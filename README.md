@@ -4,29 +4,30 @@
 
 ## 本次新增交付
 
-- `job_rag/cli.py`：流式读取招聘 CSV、去除复制 JD、建立 JSONL 证据库。
-- `job_rag/pipeline.py`：基于检索证据生成 `AI Agent工程师`、`RAG工程师` 等岗位定义；技能逐项绑定证据 ID、来源文件和行号。
+- `loader/csv_loader.py`：流式读取招聘 CSV、去除复制 JD、建立候选证据集。
+- `rag/rag_pipeline.py`：基于一次检索得到的 JD 生成岗位定义；技能逐项绑定证据 ID、来源文件和行号。
 - 岗位定义 JSON：岗位名称、职责、必备技能、加分技能、典型场景及证据汇总。
 - 技能证据 CSV：技能、证据片段、证据数量、来源多样性、可信度和审核状态。
 - 幻觉防控：无证据或证据不足的技能一律标为 `待审核`，不能以“已验证”进入图谱。
 
 ## 一次运行示例
 
-使用 `uv`，以 2025–2026 年的 JD 抽样建立可演示的证据库，并生成两个重点岗位的交付物：
+使用 `uv`，以 2026 年 JD 抽样检索长岗位描述，并生成岗位定义和技能证据表：
 
 ```powershell
-uv run python -m job_rag.cli run `
-  --input "D:\资料\挑战杯\岗位数据\人工智能招聘大数据2025.csv" "D:\资料\挑战杯\岗位数据\人工智能招聘大数据2026.csv" `
-  --years 2025,2026 `
+uv run python -m rag.run_rag `
+  --input "D:\资料\挑战杯\岗位数据\人工智能招聘大数据2026.csv" `
+  --requirement "构建企业知识库与智能问答系统，要求具备检索增强、向量库和大模型应用工程经验" `
+  --role-name "企业知识库智能应用工程师" `
   --max-rows 5000 `
-  --output-dir data\job_rag_output
+  --output data\job_definition.json `
+  --skills-csv data\skill_evidence.csv
 ```
 
 输出目录包括：
 
-- `rag_evidence_library.jsonl`：RAG 证据库。每条记录保留 `source_file`、`source_row`、平台、公司与发布日期。
-- `AI_Agent工程师_definition.json`、`RAG工程师_definition.json`：岗位定义。
-- `*_skill_evidence.csv`：能力项证据表，可直接导入图谱或供人工审核。
+- `data/job_definition.json`：岗位定义，包含职责、必备技能、加分技能与证据汇总。
+- `data/skill_evidence.csv`：能力项证据表，可直接导入图谱或供人工审核。
 
 为取得更稳定的统计结果，正式跑数时可提高 `--max-rows`，仍会流式处理，不会全量载入数 GB 的原始 CSV。
 
@@ -34,12 +35,28 @@ uv run python -m job_rag.cli run `
 
 ## 幻觉防控与可信度
 
-流程为“检索 JD → 技能匹配 → 证据绑定 → 可信度计算 → 审核状态”。同一描述的复制 JD 在入库时按规范化描述去重，避免虚高；可信度由独立 JD 数、公司/来源多样性和来源类型共同计算。至少两条独立证据且分数达到阈值才标记为 `已验证`，其他技能均为 `待审核`。这使模型后续仅负责组织表述，不能绕过证据校验。
+流程为“检索 JD → 技能/职责/场景抽取 → 证据绑定 → 可信度计算 → 审核状态”。同一描述的复制 JD 在入库时按规范化描述去重，避免虚高；可信度由饱和证据强度、平台/公司多样性、来源类型和跨公司表述一致性共同计算。只有至少两条、来自至少两家公司的 JD 且可信度不低于 `0.65` 才标记为 `已验证`，其他技能均为 `待审核`。
+
+当前岗位定义主流程位于 `rag/rag_pipeline.py`。对于用户输入的长岗位描述，先调用一次 `EvidenceStore.retrieve(description)`，再调用 `JobDefinitionGenerator.generate_from_records(description, records)`；后者只扫描这批 `records` 的 JD 文本，识别技能、提取证据片段并计算可信度，不会用岗位名/技能到全库再次检索或重排。
+
+技能抽取采用“受控词表归一化 + 中文精确分词/英文边界匹配 + 要求段动态技术词”三层策略，且按 JD 标题和描述缓存，避免同一证据在多轮生成中重复扫描。离线模式会直接抽取 JD 原句作为职责和场景；若没有明确原句则返回空列表，不再输出硬编码的通用职责。
+
+启用 `--use-llm` 后，[generator/llm_client.py](generator/llm_client.py) 中的 `JobDefinitionAgent` 会输出带 `evidence_ids` 的结构化技能、职责和场景。RAG 层只在本次检索的 JD 集合中验证这些引用；无引用、引用越界或与证据文本重合不足的职责/场景会保留为 `待审核`，不会被规则模板替换。
+
+可用 `rag/run_rag.py` 直接运行该流程：
+
+```powershell
+uv run python -m rag.run_rag `
+  --input "D:\资料\挑战杯\岗位数据\人工智能招聘大数据2026.csv" `
+  --requirement "构建企业知识库与智能问答系统，要求具备检索增强、向量库和大模型应用工程经验" `
+  --role-name "企业知识库智能应用工程师" `
+  --max-rows 5000
+```
 
 新增逻辑的离线单元测试：
 
 ```powershell
-uv run python -m unittest tests/test_job_rag.py -v
+uv run python -m unittest tests/test_rag_pipeline.py -v
 ```
 
 ---

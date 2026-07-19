@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from dataclasses import dataclass, asdict
 from typing import Any
 from langchain_core.documents import Document
@@ -20,30 +22,44 @@ class JobRecord:
     def text(self) -> str:
         return f"岗位：{self.title}\n职位描述：{self.description}"
 
+    @staticmethod
     def extract_description(full_text: str) -> str:
-        # 按换行分割两段
-        lines = full_text.split("\n")
-        desc_part = ""
-        for line in lines:
-            if line.startswith("职位描述："):
-                desc_part = line.removeprefix("职位描述：")
-                break
-        return desc_part
+        """从 Document 正文还原描述，保留原 JD 中的换行。"""
+        marker = "职位描述："
+        position = full_text.find(marker)
+        return full_text[position + len(marker) :].strip() if position >= 0 else full_text.strip()
 
     def to_dict(self) -> dict[str, Any]:
+        """用于 JSON/JSONL 序列化的完整记录。"""
         return {
-                "chunk_id": self.evidence_id,
-                "filename": self.source_file,
-                "source": self.source_file,
-                "source_row": self.source_row,
-                "title": self.title,
-                "company": self.company,
-                "city": self.city,
-                "year": self.year,
-                "provider": self.provider,
-                "source_type": self.source_type,
-                "published_at": self.published_at,
-            }
+            "evidence_id": self.evidence_id,
+            "title": self.title,
+            "description": self.description,
+            "company": self.company,
+            "city": self.city,
+            "published_at": self.published_at,
+            "year": self.year,
+            "provider": self.provider,
+            "source_file": self.source_file,
+            "source_row": self.source_row,
+            "source_type": self.source_type,
+        }
+
+    def to_document_metadata(self) -> dict[str, Any]:
+        """Chroma/BM25 检索时使用的元数据。"""
+        return {
+            "chunk_id": self.evidence_id,
+            "filename": self.source_file,
+            "source": self.source_file,
+            "source_row": self.source_row,
+            "title": self.title,
+            "company": self.company,
+            "city": self.city,
+            "year": self.year,
+            "provider": self.provider,
+            "source_type": self.source_type,
+            "published_at": self.published_at,
+        }
 
     @classmethod
     def from_document(
@@ -54,7 +70,7 @@ class JobRecord:
         return cls(
             evidence_id=metadata.get("chunk_id", ""),
             title=metadata.get("title", ""),
-            description=self.extract_description(page_content),
+            description=metadata.get("description") or cls.extract_description(page_content),
             company=metadata.get("company", ""),
             city=metadata.get("city", ""),
             published_at=metadata.get("published_at", ""),
@@ -66,7 +82,7 @@ class JobRecord:
         )
 
     def to_document(self) -> "Document":
-        return Document(page_content=self.text, metadata=self.to_dict())
+        return Document(page_content=self.text, metadata=self.to_document_metadata())
 
 @dataclass
 class SkillEvidence:
@@ -78,6 +94,9 @@ class SkillEvidence:
     confidence: float
     status: str
     snippets: list[str]
+    required_signal_count: int = 0
+    company_count: int = 0
+    consistency_score: float = 0.0
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

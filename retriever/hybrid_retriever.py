@@ -1,7 +1,7 @@
-from typing import List, Dict, Optional
+from typing import List, Dict, Optional, Sequence
 from langchain_core.documents import Document
 from .BM25_retriever import BM25RetrieverWrapper
-from .vector_retriever import ChromaRetriever
+from .vector_store import ChromaRetriever
 from .bge_reranker import Reranker
 
 class HybridRetriever:
@@ -33,12 +33,15 @@ class HybridRetriever:
         
         print(f"🔄 HybridRetriever 初始化完成，当前总文档数: {len(synchronized_documents)}")
 
-    def add_documents(self, texts: List[str], metadatas: Optional[List[dict]] = None):
+    def add_documents(self, texts: Sequence[str | Document], metadatas: Optional[List[dict]] = None):
         """
         向检索器中添加新文档，并同步更新 BM25 检索器。
         """
         new_documents = []
         for index, text in enumerate(texts):
+            if isinstance(text, Document):
+                new_documents.append(text)
+                continue
             metadata = metadatas[index] if metadatas else {"chunk_id": f"doc_{index}"}
             new_documents.append(Document(page_content=text, metadata=metadata))
             

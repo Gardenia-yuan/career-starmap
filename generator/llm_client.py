@@ -2,6 +2,9 @@ import os
 import sys
 import base64
 import asyncio
+import json
+import re
+from typing import Any, Iterable
 from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv, find_dotenv
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -93,6 +96,79 @@ class LLMClient:
     def generate_response(self, messages):
         response = self.llm.invoke(messages)
         return response.content
+
+
+class JobDefinitionAgent:
+    """将固定的 JD 证据集转成带引用的岗位定义候选。
+
+    此智能体不负责检索，也不判定事实真伪：调用方必须把检索得到的
+    ``JobRecord`` 传入；RAG 层随后会按 evidence_id 和技能原文再次校验。
+    """
+
+    SYSTEM_PROMPT = """你是人岗匹配系统中的“岗位定义证据抽取智能体”。
+你只能依据输入的 JD 证据工作，不能补充外部常识。每个结论都必须给出支撑它的
+evidence_ids；证据不足时返回空数组。只输出一个 JSON 对象，不要 Markdown。
+
+JSON 格式：
+{
+  "role_name": "岗位名称或空字符串",
+  "required_skills": [{"name": "技能", "evidence_ids": ["jd_x"]}],
+  "bonus_skills": [{"name": "技能", "evidence_ids": ["jd_x"]}],
+  "core_responsibilities": [{"text": "简洁职责", "evidence_ids": ["jd_x"]}],
+  "typical_scenarios": [{"text": "具体行业/业务应用场景", "evidence_ids": ["jd_x"]}]
+}
+
+规则：技能名称尽量采用 JD 原文中的技术名称；职责和场景只能概括证据中明确出现的
+工作内容/行业，不能写“负责所有相关工作”等空泛句；每项最多引用 3 个证据。"""
+
+    def __init__(self, client: Optional[OpeLLMClient] = None):
+        if not client:
+            self.client = LLMClient()  # 默认使用 Qwen3-14B
+        else:
+            self.client = client
+
+    @staticmethod
+    def build_evidence_payload(records: Iterable[Any], description_limit: int = 1200) -> list[dict[str, Any]]:
+        """将 JobRecord 序列化为模型所需的最小证据，不引入 RAG 依赖。"""
+        return [
+            {
+                "evidence_id": record.evidence_id,
+                "title": record.title,
+                "description": record.description[:description_limit],
+                "source": {
+                    "file": record.source_file,
+                    "row": record.source_row,
+                    "provider": record.provider,
+                },
+            }
+            for record in records
+        ]
+
+    def build_messages(self, requirement: str, records: Iterable[Any]) -> list[Any]:
+        evidence = self.build_evidence_payload(records)
+        user_prompt = (
+            f"用户岗位定义需求：{requirement}\n"
+            f"可用 JD 证据（JSON）：\n{json.dumps(evidence, ensure_ascii=False)}"
+        )
+        return [SystemMessage(content=self.SYSTEM_PROMPT), HumanMessage(content=user_prompt)]
+
+    def extract(self, requirement: str, records: Iterable[Any]) -> dict[str, Any] | None:
+        """调用模型并容错解析 JSON；调用失败由 RAG 层回退到原文规则抽取。"""
+        raw = self.client.generate_response(self.build_messages(requirement, records))
+        print("原始模型输出：", raw)
+        return self.parse_json(raw)
+
+    @staticmethod
+    def parse_json(value: Any) -> dict[str, Any] | None:
+        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", str(value).strip(), flags=re.I)
+        start, end = text.find("{"), text.rfind("}")
+        if start < 0 or end <= start:
+            return None
+        try:
+            payload = json.loads(text[start : end + 1])
+        except json.JSONDecodeError:
+            return None
+        return payload if isinstance(payload, dict) else None
 
 
 # ✅ 测试用例（可在命令行运行：python llm_client.py）

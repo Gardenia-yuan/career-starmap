@@ -1,37 +1,39 @@
-import asyncio
-import os
-from data_loader import DataLoader
-from csv_loader import CSVJobLoader
-from rag_pipeline import RAGPipeline
+"""从用户的长岗位描述生成可追溯岗位定义的命令行示例。"""
 
-csv_folder_path = r"D:/资料/挑战杯/岗位数据/"
+from __future__ import annotations
 
-async def main():
-    # 1. 初始化数据加载器和 RAG 系统
-    document_loader = CSVJobLoader()
-    rag = RAGPipeline(model_name="Qwen/Qwen3-14B", use_reranker=True)  #Qwen/Qwen3-14B
+import argparse
 
-    print(f"🚀 正在从 {csv_folder_path} 加载CSV文件...")
-    loaded_documents = document_loader.load_csv_folder(folder_path=csv_folder_path, max_rows=10, years={"2023", "2024" , "2025" , "2026"})
-    
-    # 2. 将加载的文档添加到 RAG 的向量检索器中
-    print(f"📦 已加载 {len(loaded_documents)} 个文档，正在添加到向量检索器...")
-    rag.retriever.vector_retriever.add_documents(loaded_documents)
-    synchronized_documents = rag.retriever.vector_retriever.get_all_documents()
+from loader.csv_loader import CSVJobLoader
+from rag.rag_pipeline import EvidenceStore, JobDefinitionGenerator, LLMJobDefinitionGenerator, export_definition
 
-    # 3. 同步更新 BM25 检索器的文档和索引
-    print(f"🔄 正在同步更新 BM25 检索器，当前总文档数: {len(synchronized_documents)}...")
-    rag.retriever.bm25_retriever.all_documents = synchronized_documents
-    rag.retriever.bm25_retriever._build_retriever()
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="基于一次 JD 检索生成岗位定义和技能证据表。")
+    parser.add_argument("--input", nargs="+", required=True, help="招聘 CSV 路径")
+    parser.add_argument("--requirement", required=True, help="用户输入的岗位名称或较长岗位描述")
+    parser.add_argument("--role-name", help="人工确认的岗位名称；长描述场景建议提供")
+    parser.add_argument("--output", default="data/job_definition.json")
+    parser.add_argument("--skills-csv", default="data/skill_evidence.csv")
+    parser.add_argument("--max-rows", type=int, default=5000)
+    parser.add_argument("--years", help="逗号分隔的招聘发布年份，例如 2025,2026")
+    parser.add_argument("--use-llm", action="store_true", help="启用带引用的岗位定义智能体（需配置 .env）")
+    args = parser.parse_args()
+
+    years = {item.strip() for item in args.years.split(",") if item.strip()} if args.years else None
+    records = list(CSVJobLoader().iter_records(args.input, max_rows=args.max_rows, years=years))
+    store = EvidenceStore(records, use_reranker=False)
+    if args.use_llm:
+        from generator.llm_client import LLMClient
+
+        definition = LLMJobDefinitionGenerator(store).generate_with_llm(
+            args.requirement, LLMClient(), role_name=args.role_name
+        )
+    else:
+        definition = JobDefinitionGenerator(store).generate(args.requirement, role_name=args.role_name)
+    export_definition(definition, args.output, args.skills_csv)
+    print(f"已基于 {definition.evidence_summary['retrieved_jd_count']} 条检索 JD 生成：{args.output}")
+
 
 if __name__ == "__main__":
-    # 确保输出目录存在
-    if not os.path.exists(r".\data"):
-        os.makedirs(r".\data")
-        
-    try:
-        asyncio.run(main())
-    except KeyboardInterrupt:
-        print("🛑 用户中断，程序已停止。")
-    except Exception as e:
-        print(f"❌ 发生错误: {e}")
+    main()

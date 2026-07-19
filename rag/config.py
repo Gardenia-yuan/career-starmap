@@ -20,6 +20,23 @@ SKILL_PATTERNS: dict[str, tuple[str, ...]] = {
     "机器学习": ("机器学习", "机器学习算法", "tensorflow", "pytorch"),
     "数据分析": ("数据分析", "pandas", "spark", "hadoop"),
     "模型评估": ("模型评估", "效果评估", "评测"),
+    "PyTorch": ("pytorch",),
+    "TensorFlow": ("tensorflow",),
+    "NLP": ("nlp", "自然语言处理"),
+    "Git": ("git",),
+    "Kubernetes": ("kubernetes", "k8s"),
+    "Linux": ("linux",),
+    "Kafka": ("kafka",),
+    "消息队列": ("消息队列", "rabbitmq", "rocketmq"),
+    "Spring Cloud": ("spring cloud",),
+    "Dubbo": ("dubbo",),
+    "MySQL": ("mysql",),
+    "NoSQL": ("mongodb", "nosql"),
+    "计算机视觉": ("计算机视觉", "cv", "opencv"),
+    "AIGC": ("aigc", "生成式ai", "生成式人工智能"),
+    "Dify": ("dify",),
+    "Coze": ("coze", "扣子"),
+    "云计算": ("云计算", "aws", "aliyun", "azure"),
 }
 
 ROLE_SKILLS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {

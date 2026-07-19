@@ -1,120 +1,305 @@
-import asyncio
-from typing import List, Optional
-from langchain_core.messages import HumanMessage, SystemMessage
-from retriever.hybrid_retriever import HybridRetriever
-from generate.llm_client import LLMClient
-from .models import JobRecord, SkillEvidence, JobDefinition
-from .config import SKILL_PATTERNS, ROLE_SKILLS, ROLE_QUERY_ALIASES
+"""岗位定义 RAG：对一次检索得到的 JD 直接做技能证据聚合。
 
-DEFAULT_SYSTEM_PROMPT = """你是一个专业的问答助手。请根据提供的上下文内容来回答用户的问题。
-如果上下文中没有相关信息，请诚实地告诉用户你不知道，不要胡乱猜测。
-保持回答专业、简洁、准确。"""
+用户输入可以是一段很长的岗位描述。流程固定为：
+1. ``EvidenceStore.retrieve`` 使用混合检索召回 JobRecord；
+2. ``generate_from_records`` 仅使用这批 JobRecord 识别技能、绑定证据和计算可信度。
 
-DEFAULT_USER_TEMPLATE = """上下文信息如下：
----------------------
-{context}
----------------------
-请根据以上上下文信息回答问题：{question}
+第二步绝不按岗位名或技能做二次检索，避免长描述被关键词重排稀释。
 """
 
-# 可选：补充行业自定义词，提升招聘JD分词精度
-CUSTOM_WORDS = [
-    "RAG", "大模型", "LLM", "LangChain", "向量数据库", "微调", "多模态",
-    "知识图谱", "智能体", "Agent", "Qdrant", "Milvus", "Embedding"
-]
-# for word in CUSTOM_WORDS:
-#     jieba.add_word(word)
+from __future__ import annotations
 
-# 简易停用词集合（JD高频无意义词汇）
-STOP_WORDS = {"的", "和", "与", "及", "掌握", "熟悉", "了解", "精通", "能够", "负责", "相关", "等", "具有"}
+import csv
+import json
+import math
+import re
+from collections import defaultdict
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Iterable, Optional, Sequence
 
-def _tokens(value: str) -> Set[str]:
-    """
-    jieba分词版本，中英文混合JD专用，替代原生bigram方案
-    :param value: 原始文本
-    :return: 分词集合（小写、去重、过滤停用词）
-    """
-    # 统一小写处理英文
-    lower_text = value.lower()
+import jieba
 
-    # 1. 提取英文/数字技术术语（保留原有正则逻辑，保证专有名词完整）
-    english_words = re.findall(r"[a-zA-Z][a-zA-Z0-9+#.]{1,}", lower_text)
+from .config import SKILL_PATTERNS
+from .models import JobDefinition, JobRecord, SkillEvidence
 
-    # 2. jieba精确模式分词中文
-    raw_cut = jieba.lcut(lower_text)
-    chinese_tokens = []
-    for word in raw_cut:
-        # 只保留2字及以上中文，过滤单字、停用词
-        if len(word) >= 2 and word not in STOP_WORDS and re.fullmatch(r"[\u4e00-\u9fff]+", word):
-            chinese_tokens.append(word)
 
-    # 合并英文术语 + 中文分词，转集合去重
-    all_tokens = english_words + chinese_tokens
-    return set(all_tokens)
+REQUIREMENT_CUES = (
+    "任职资格", "任职要求", "岗位要求", "职位要求", "技能要求", "能力要求",
+    "熟悉", "精通", "掌握", "具备", "能够", "经验", "优先", "必备",
+)
+SKILL_SECTION_CUES = ("技能", "技术栈", "任职", "资格", "加分", "能力要求", "岗位要求")
+NON_SKILL_SECTION_CUES = ("岗位职责", "工作职责", "工作内容", "福利", "薪资", "公司介绍")
+_ENGLISH_TERM = re.compile(r"\b[A-Za-z][A-Za-z0-9+.#-]{1,}\b")
+_CHINESE_TECH_TERM = re.compile(
+    r"[\u4e00-\u9fff]{2,12}(?:框架|数据库|模型|算法|平台|引擎|架构|开发|编程|系统|技术|工具|服务)"
+)
+_DYNAMIC_STOP_WORDS = {
+    "and", "the", "for", "with", "from", "that", "this", "have", "has", "years",
+    "work", "skill",
+}
+
+# 把受控中文词加入分词器，避免“学习”之类短词以子串方式误命中“机器学习”。
+for _aliases in SKILL_PATTERNS.values():
+    for _alias in _aliases:
+        if re.search(r"[\u4e00-\u9fff]", _alias):
+            jieba.add_word(_alias)
+
+
+@dataclass
+class _SkillMention:
+    """一个技能在单条 JD 中的命中信息（仅内部使用）。"""
+
+    snippets: list[str] = field(default_factory=list)
+    required: bool = False
+
+
+def _normalise_text(value: str) -> str:
+    return re.sub(r"\s+", " ", value or "").strip()
+
+
+def _contains_term(text: str, term: str) -> bool:
+    """英文按词边界匹配，中文按子串匹配，降低 ``git``/``digit`` 误命中。"""
+    if re.fullmatch(r"[A-Za-z0-9+.# -]+", term):
+        return re.search(rf"(?<![A-Za-z0-9+.#-]){re.escape(term)}(?![A-Za-z0-9+.#-])", text, re.I) is not None
+    return term.lower() in text.lower()
+
+
+def _snippet(text: str, term: str, width: int = 180) -> str:
+    position = text.lower().find(term.lower())
+    if position < 0:
+        return _normalise_text(text)[:width]
+    return _normalise_text(text[max(0, position - 70) : position + len(term) + 110])[:width]
+
+
+def _is_requirement_context(text: str, term: str) -> bool:
+    position = text.lower().find(term.lower())
+    if position < 0:
+        return False
+    window = text[max(0, position - 100) : position + len(term) + 40]
+    return _has_requirement_cue(window)
+
+
+def _has_requirement_cue(text: str) -> bool:
+    return any(cue in text for cue in REQUIREMENT_CUES) or re.search(r"有[^。；;\n]{0,12}经验", text) is not None
+
+
+def _known_skill_for_term(term: str) -> str | None:
+    """将动态候选映射回受控技能节点；未覆盖时返回 None。"""
+    for canonical, aliases in SKILL_PATTERNS.items():
+        if term.lower() == canonical.lower() or any(term.lower() == alias.lower() for alias in aliases):
+            return canonical
+    return None
+
+
+@lru_cache(maxsize=50_000)
+def _extract_skills_cached(title: str, description: str) -> tuple[tuple[str, tuple[str, ...], bool], ...]:
+    """纯函数缓存层：分词和词表扫描只为同一 JD 执行一次。"""
+    text = f"岗位：{title}\n职位描述：{description}"
+    chinese_tokens = set(jieba.lcut(text))
+    mentions: dict[str, _SkillMention] = {}
+
+    def add(skill: str, term: str) -> None:
+        skill = _normalise_text(skill)
+        if not skill:
+            return
+        mention = mentions.setdefault(skill, _SkillMention())
+        excerpt = _snippet(text, term)
+        if excerpt not in mention.snippets:
+            mention.snippets.append(excerpt)
+        mention.required = mention.required or _is_requirement_context(text, term)
+
+    # 中文用精确分词 token 匹配；英文/符号术语保留边界正则，规避子串误报。
+    for skill, aliases in SKILL_PATTERNS.items():
+        for alias in aliases:
+            is_chinese = re.search(r"[\u4e00-\u9fff]", alias) is not None
+            matched = alias in chinese_tokens if is_chinese else _contains_term(text, alias)
+            if matched:
+                add(skill, alias)
+                break
+
+    # 词表外候选只从岗位要求语境中获取。Java 不再被停用；若词表没有它仍可被保留。
+    in_skill_section = False
+    for sentence in re.split(r"[。；;\n]", text):
+        if any(cue in sentence for cue in NON_SKILL_SECTION_CUES):
+            in_skill_section = False
+        if any(cue in sentence for cue in SKILL_SECTION_CUES):
+            in_skill_section = True
+        if not (in_skill_section or _has_requirement_cue(sentence)):
+            continue
+        for term in _ENGLISH_TERM.findall(sentence):
+            normalised = term.lower()
+            if normalised in _DYNAMIC_STOP_WORDS or len(normalised) < 2:
+                continue
+            if _known_skill_for_term(term) is None:
+                add(term, term)
+        for term in _CHINESE_TECH_TERM.findall(sentence):
+            if _known_skill_for_term(term) is None:
+                add(term, term)
+
+    return tuple(
+        (skill, tuple(mention.snippets), mention.required)
+        for skill, mention in sorted(mentions.items())
+    )
+
+
+def _content_tokens(text: str) -> set[str]:
+    english = {token.lower() for token in _ENGLISH_TERM.findall(text)}
+    chinese = {token for token in jieba.lcut(text) if len(token) >= 2 and token not in REQUIREMENT_CUES}
+    return english | chinese
+
+
+def _cross_company_consistency(snippets: Sequence[str]) -> float:
+    """以技术语义词的 Jaccard 相似度近似跨公司表述一致性，取值 0–1。"""
+    token_sets = [_content_tokens(text) for text in snippets if text]
+    if len(token_sets) < 2:
+        return 0.0
+    scores = []
+    for index, left in enumerate(token_sets):
+        for right in token_sets[index + 1 :]:
+            union = left | right
+            scores.append(len(left & right) / len(union) if union else 0.0)
+    return round(sum(scores) / len(scores), 3) if scores else 0.0
+
 
 class EvidenceStore:
-    """储存和检索岗位描述证据的类，支持去重和检索。"""
+    """岗位 JD 证据库；检索和后续证据聚合严格分离。"""
 
     def __init__(
-        self, 
+        self,
         records: Iterable[JobRecord] = (),
-        docs: Optional[List[Document]] = None,
-        use_reranker: bool = False
+        docs: Optional[list] = None,
+        use_reranker: bool = False,
+        retriever: Any | None = None,
     ):
-        self.retriever = HybridRetriever(docs=docs, use_reranker=use_reranker)
-        for record in records:
-            self.add(record)
+        if retriever is None:
+            # 延迟导入较重的 Chroma/Embedding 依赖，使离线技能抽取与单测无需加载模型。
+            from retriever.hybrid_retriever import HybridRetriever
 
-    def add(self, record: JobRecord):
+            retriever = HybridRetriever(docs=docs, use_reranker=use_reranker)
+        self.retriever = retriever
+        self.records: list[JobRecord] = []
+        self._record_ids: set[str] = set()
+        initial_documents = []
+        for record in records:
+            if record.evidence_id and record.evidence_id not in self._record_ids:
+                self._record_ids.add(record.evidence_id)
+                self.records.append(record)
+                initial_documents.append(record.to_document())
+        # 批量写入避免每条 JD 都重建一次 BM25 索引。
+        if initial_documents:
+            self.retriever.add_documents(initial_documents)
+
+    def add(self, record: JobRecord) -> bool:
+        """写入检索库，同时维护本次建库记录；按 evidence_id 去重。"""
+        if not record.evidence_id or record.evidence_id in self._record_ids:
+            return False
         self.retriever.add_documents([record.to_document()])
+        self._record_ids.add(record.evidence_id)
+        self.records.append(record)
+        return True
 
     def retrieve(self, query: str, k: int = 12) -> list[JobRecord]:
-        relevant_docs = self.retriever.search(query, k=k)
-        return [JobRecord.from_document(doc.metadata, doc.page_content) for doc in relevant_docs]
+        """唯一的召回入口。生成阶段请把返回值传给 ``generate_from_records``。"""
+        seen: set[str] = set()
+        records: list[JobRecord] = []
+        for document in self.retriever.search(query, k=k):
+            record = JobRecord.from_document(document.metadata, document.page_content)
+            if record.evidence_id and record.evidence_id not in seen:
+                seen.add(record.evidence_id)
+                records.append(record)
+        return records
 
-    def reduplication_retrieve(self, query: str, k: int = 12) -> list[JobRecord]:
-        query_tokens = _tokens(query)
-        if not query_tokens:
-            return []
-        ranked: list[tuple[float, JobRecord]] = []
-        docs = self.retriever.get_all_documents()
-        for doc in docs:
-            title_tokens = _tokens(doc.metadata.get("title", ""))
-            text_tokens = _tokens(doc.page_content)
-            title_overlap = len(query_tokens & title_tokens)
-            text_overlap = len(query_tokens & text_tokens)
-            if not text_overlap:
+    @staticmethod
+    def extract_skills(record: JobRecord) -> dict[str, _SkillMention]:
+        """提取单条 JD 的技能；结果按标题和描述缓存，避免多轮 Prompt 重复计算。"""
+        cached = _extract_skills_cached(record.title, record.description)
+        return {
+            skill: _SkillMention(snippets=list(snippets), required=required)
+            for skill, snippets, required in cached
+        }
+
+    @staticmethod
+    def _canonical_skill_name(skill: str) -> str:
+        """将 LLM 的“Python编程”等表述归一到图谱使用的技能节点。"""
+        cleaned = _normalise_text(skill)
+        chinese_tokens = set(jieba.lcut(cleaned))
+        for canonical, aliases in SKILL_PATTERNS.items():
+            if cleaned.lower() == canonical.lower() or any(
+                alias in chinese_tokens if re.search(r"[\u4e00-\u9fff]", alias) else _contains_term(cleaned, alias)
+                for alias in aliases
+            ):
+                return canonical
+        return cleaned
+
+    @classmethod
+    def build_skill_evidence(
+        cls, records: Sequence[JobRecord], skills: Optional[Sequence[str]] = None
+    ) -> list[SkillEvidence]:
+        """仅基于 ``records`` 聚合技能证据；不会访问向量库或执行任何检索。"""
+        requested = {cls._canonical_skill_name(skill) for skill in skills or () if _normalise_text(skill)}
+        aggregates: dict[str, list[tuple[JobRecord, _SkillMention]]] = defaultdict(list)
+        seen_records: set[str] = set()
+        for record in records:
+            # 同一 JD 在 retriever 两路召回时只计算一次。
+            if not record.evidence_id or record.evidence_id in seen_records:
                 continue
-            score = 2.0 * title_overlap + text_overlap / math.sqrt(max(len(text_tokens), 1))
-            # Newer JDs receive a small tie-breaker, never enough to hide relevance.
-            score += 0.02 * int(record.year) if record.year.isdigit() else 0.0
-            ranked.append((score, record))
-        return [record for _, record in sorted(ranked, key=lambda item: item[0], reverse=True)[:k]]
+            seen_records.add(record.evidence_id)
+            for skill, mention in cls.extract_skills(record).items():
+                if not requested or skill in requested:
+                    aggregates[skill].append((record, mention))
+        for skill in requested:
+            aggregates.setdefault(skill, [])
 
-    def supports_skill(self, role: str, skill: str, k: int = 12) -> SkillEvidence:
-        patterns = SKILL_PATTERNS.get(skill, (skill,))
-        candidates = self.reduplication_retrieve(f"{ROLE_QUERY_ALIASES.get(role, role)} {skill}", k=k)
-        matched = [record for record in candidates if any(pattern.lower() in record.text.lower() for pattern in patterns)]
-        providers = {record.provider for record in matched if record.provider}
-        source_types = {record.source_type for record in matched if record.source_type}
-        snippets = [_skill_snippet(record.description, patterns) for record in matched[:3]]
-        count = len(matched)
-        # Evidence quantity, source-type diversity and cross-company consistency
-        # are all visible in the score; copied JDs were removed during ingestion.
-        confidence = min(0.45, 0.15 * count) + min(0.20, 0.10 * len(providers)) + min(0.15, 0.15 * len(source_types))
-        companies = {record.company for record in matched if record.company}
-        confidence += min(0.20, 0.05 * len(companies))
-        confidence = round(min(confidence, 1.0), 2)
-        status = "已验证" if count >= 2 and confidence >= 0.5 else "待审核"
-        return SkillEvidence(
-            skill=skill,
-            evidence_ids=[record.evidence_id for record in matched],
-            evidence_count=count,
-            provider_count=len(providers),
-            source_type_count=len(source_types),
-            confidence=confidence,
-            status=status,
-            snippets=snippets,
+        evidence: list[SkillEvidence] = []
+        for skill, matches in aggregates.items():
+            providers = {record.provider for record, _ in matches if record.provider}
+            companies = {record.company for record, _ in matches if record.company}
+            source_types = {record.source_type for record, _ in matches if record.source_type}
+            all_snippets = [snippet for _, mention in matches for snippet in mention.snippets]
+            snippets = all_snippets[:3]
+            count = len(matches)
+            required_signals = sum(mention.required for _, mention in matches)
+            consistency = _cross_company_consistency(all_snippets)
+            # 可信度采用饱和证据强度 + 多源熵近似 + 跨公司表述一致性。
+            # 这样同一来源堆叠的 JD 不会线性抬高分数，且两条偶发证据不足以直接通过。
+            evidence_strength = 1 - math.exp(-0.55 * count)
+            provider_diversity = len(providers) / max(count, 1)
+            company_diversity = len(companies) / max(count, 1)
+            source_diversity = len(source_types) / max(count, 1)
+            confidence = (
+                0.40 * evidence_strength
+                + 0.20 * provider_diversity
+                + 0.15 * company_diversity
+                + 0.10 * source_diversity
+                + 0.15 * consistency
+            )
+            confidence = round(min(confidence, 1.0), 2)
+            evidence.append(
+                SkillEvidence(
+                    skill=skill,
+                    evidence_ids=[record.evidence_id for record, _ in matches],
+                    evidence_count=count,
+                    provider_count=len(providers),
+                    source_type_count=len(source_types),
+                    confidence=confidence,
+                    status=(
+                        "已验证"
+                        if count >= 2 and len(companies) >= 2 and confidence >= 0.65
+                        else "待审核"
+                    ),
+                    snippets=snippets,
+                    required_signal_count=required_signals,
+                    company_count=len(companies),
+                    consistency_score=consistency,
+                )
+            )
+        return sorted(
+            evidence,
+            key=lambda item: (item.required_signal_count > 0, item.confidence, item.evidence_count, item.skill),
+            reverse=True,
         )
 
     def to_jsonl(self, path: str | Path) -> None:
@@ -125,183 +310,232 @@ class EvidenceStore:
                 handle.write(json.dumps(record.to_dict(), ensure_ascii=False) + "\n")
 
     @classmethod
-    def from_jsonl(cls, path: str | Path) -> "EvidenceStore":
+    def from_jsonl(cls, path: str | Path, **kwargs: Any) -> "EvidenceStore":
         with Path(path).open("r", encoding="utf-8") as handle:
-            records = (JobRecord(**{key: value for key, value in json.loads(line).items() if key != "text"}) for line in handle if line.strip())
-            return cls(records)
+            records = (JobRecord(**json.loads(line)) for line in handle if line.strip())
+            return cls(records, **kwargs)
+
 
 class JobDefinitionGenerator:
-    """Generate structured role definitions and validate every skill against RAG evidence."""
+    """由用户描述召回 JD，并从这批固定 JD 中构建岗位定义。"""
 
     def __init__(self, store: EvidenceStore):
         self.store = store
 
-    def generate(self, role: str) -> JobDefinition:
-        required, bonus = ROLE_SKILLS.get(role, ((), ()))
-        if not required:
-            discovered = self._discover_skills(role)
-            required, bonus = tuple(discovered[:4]), tuple(discovered[4:10])
-        required_evidence = [self.store.supports_skill(role, skill) for skill in required]
-        bonus_evidence = [self.store.supports_skill(role, skill) for skill in bonus]
-        role_docs = self.store.reduplication_retrieve(ROLE_QUERY_ALIASES.get(role, role), k=8)
-        evidence_ids = [record.evidence_id for record in role_docs]
-        scenarios = self._scenarios(role_docs)
-        responsibilities = [
-            {"text": "参与需求分析、方案设计与功能交付，并沉淀可维护的技术文档。", "evidence_ids": evidence_ids[:3]},
-            {"text": "围绕业务场景完成模型/检索能力集成、测试与持续优化。", "evidence_ids": evidence_ids[:3]},
-            {"text": "与产品和工程团队协作，保障系统稳定性、质量与可观测性。", "evidence_ids": evidence_ids[:3]},
-        ]
-        all_skills = required_evidence + bonus_evidence
+    def generate(self, requirement: str, *, role_name: Optional[str] = None, k: int = 12) -> JobDefinition:
+        records = self.store.retrieve(requirement, k=k)
+        return self.generate_from_records(requirement, records, role_name=role_name)
+
+    def generate_from_records(
+        self, requirement: str, records: Sequence[JobRecord], *, role_name: Optional[str] = None
+    ) -> JobDefinition:
+        """核心入口：不检索，只从调用方给定的 JobRecord 提取技能与证据。"""
+        unique_records = _unique_records(records)
+        skills = EvidenceStore.build_skill_evidence(unique_records)
+        required, bonus = self._partition_skills(skills)
+        evidence_ids = [record.evidence_id for record in unique_records]
+        all_skills = required + bonus
         return JobDefinition(
-            role_name=role,
-            core_responsibilities=responsibilities,
-            required_skills=required_evidence,
-            bonus_skills=bonus_evidence,
-            typical_scenarios=scenarios,
+            role_name=role_name or self._display_role_name(requirement),
+            core_responsibilities=self._responsibilities(unique_records),
+            required_skills=required,
+            bonus_skills=bonus,
+            typical_scenarios=self._scenarios(unique_records),
             evidence_summary={
-                "retrieved_jd_count": len(role_docs),
+                "retrieved_jd_count": len(unique_records),
                 "total_evidence_count": len(self.store.records),
                 "verified_skill_count": sum(item.status == "已验证" for item in all_skills),
                 "pending_review_skill_count": sum(item.status == "待审核" for item in all_skills),
                 "evidence_ids": evidence_ids,
+                "evidence_scope": "仅使用本次 retrieve 返回的 JobRecord；未执行二次技能检索。",
             },
             generated_at=datetime.now(timezone.utc).isoformat(),
         )
 
-    def _discover_skills(self, role: str) -> list[str]:
-        counts: Counter[str] = Counter()
-        for record in self.store.retrieve(ROLE_QUERY_ALIASES.get(role, role), k=60):
-            for skill, patterns in SKILL_PATTERNS.items():
-                if any(pattern.lower() in record.text.lower() for pattern in patterns):
-                    counts[skill] += 1
-        return [skill for skill, _ in counts.most_common()]
+    @staticmethod
+    def _display_role_name(requirement: str) -> str:
+        requirement = _normalise_text(requirement)
+        return requirement if len(requirement) <= 40 else "待人工命名的新兴岗位"
+
+    @staticmethod
+    def _partition_skills(skills: Sequence[SkillEvidence]) -> tuple[list[SkillEvidence], list[SkillEvidence]]:
+        # 任职要求上下文命中的优先进入必备技能；若文本未显式分段，补足高可信技能。
+        required = [item for item in skills if item.required_signal_count > 0][:8]
+        required_names = {item.skill for item in required}
+        for item in skills:
+            if len(required) >= min(5, len(skills)):
+                break
+            if item.skill not in required_names:
+                required.append(item)
+                required_names.add(item.skill)
+        bonus = [item for item in skills if item.skill not in required_names][:8]
+        return required, bonus
+
+    @staticmethod
+    def _responsibilities(records: Sequence[JobRecord]) -> list[dict[str, Any]]:
+        return _extract_grounded_sentences(
+            records,
+            anchors=("负责", "参与", "主导", "搭建", "开发", "设计", "优化", "实施", "交付", "维护", "推动"),
+            field="text",
+            limit=5,
+        )
 
     @staticmethod
     def _scenarios(records: Sequence[JobRecord]) -> list[dict[str, Any]]:
-        keywords = ("智能客服", "金融", "电商", "企业服务", "知识库", "代码", "数据")
-        scenarios: list[dict[str, Any]] = []
-        corpus = " ".join(record.text for record in records)
-        ids = [record.evidence_id for record in records[:3]]
-        for keyword in keywords:
-            if keyword in corpus:
-                scenarios.append({"name": keyword + "相关业务场景", "evidence_ids": ids})
-        return scenarios[:3] or [{"name": "企业智能化应用场景（待补充更多行业证据）", "evidence_ids": ids}]
+        return _extract_grounded_sentences(
+            records,
+            anchors=("应用于", "用于", "场景", "行业", "面向", "智能客服", "知识库问答", "金融", "电商", "安全", "医疗", "制造"),
+            field="name",
+            limit=4,
+        )
 
-    @staticmethod
-    def validate_external_skills(role: str, skills: Sequence[str], store: EvidenceStore) -> list[SkillEvidence]:
-        """Validate LLM/user-proposed skills before accepting them into a graph."""
-        return [store.supports_skill(role, _clean(skill)) for skill in skills if _clean(skill)]
+
+def _extract_grounded_sentences(
+    records: Sequence[JobRecord], *, anchors: Sequence[str], field: str, limit: int
+) -> list[dict[str, Any]]:
+    """从 JD 原句抽取职责/场景；无明确原文时返回空列表而非生成套话。"""
+    results: list[dict[str, Any]] = []
+    fingerprints: list[set[str]] = []
+    for record in records:
+        for sentence in re.split(r"[\n。；;]", record.description):
+            sentence = re.sub(r"^\s*(?:[（(]?[一二三四五六七八九十\d]+[）).、:：-]?|[-•])\s*", "", sentence)
+            sentence = _normalise_text(sentence)
+            if not (12 <= len(sentence) <= 180) or not any(anchor in sentence for anchor in anchors):
+                continue
+            tokens = _content_tokens(sentence)
+            if any(len(tokens & existing) / max(len(tokens | existing), 1) >= 0.82 for existing in fingerprints):
+                continue
+            fingerprints.append(tokens)
+            results.append(
+                {
+                    field: sentence,
+                    "evidence_ids": [record.evidence_id],
+                    "status": "已验证",
+                    "extraction_method": "jd_sentence_extract",
+                }
+            )
+            if len(results) >= limit:
+                return results
+    return results
 
 
 class LLMJobDefinitionGenerator(JobDefinitionGenerator):
-    """Optional LLM wording layer; skills are still admitted only after validation."""
+    """通过 JobDefinitionAgent 生成带引用的候选，再在同一证据集内核验。"""
 
-    SYSTEM_PROMPT = """你是岗位能力图谱助手。只能使用给定JD证据，不得补充常识或虚构技能。
-请仅返回JSON对象：{"role_name": str, "core_responsibilities": [str],
-"required_skills": [str], "bonus_skills": [str], "typical_scenarios": [str]}。
-若证据不足，宁可返回空列表。"""
+    @staticmethod
+    def build_prompt(requirement: str, records: Sequence[JobRecord]) -> str:
+        from generator.llm_client import JobDefinitionAgent
 
-    def build_prompt(self, role: str) -> str:
-        records = self.store.retrieve(ROLE_QUERY_ALIASES.get(role, role), k=8)
-        evidence = [
-            {
-                "evidence_id": record.evidence_id,
-                "title": record.title,
-                "description": record.description[:1200],
-                "source": {"file": record.source_file, "row": record.source_row, "provider": record.provider},
-            }
-            for record in records
-        ]
-        return f"目标岗位：{role}\n可用JD证据（JSON）：\n{json.dumps(evidence, ensure_ascii=False)}"
+        evidence = JobDefinitionAgent.build_evidence_payload(records)
+        return f"用户岗位定义需求：{requirement}\n可用 JD 证据（JSON）：\n{json.dumps(evidence, ensure_ascii=False)}"
 
-    def generate_with_llm(self, role: str, llm_client: Any) -> JobDefinition:
-        """Ask the supplied client for wording, then bind/validate all proposed skills.
-
-        A malformed response intentionally falls back to the deterministic result,
-        so an unavailable model cannot interrupt evidence-library construction.
-        """
+    def generate_with_llm(
+        self, requirement: str, llm_client: Optional[Any] = None, *, role_name: Optional[str] = None, k: int = 12
+    ) -> JobDefinition:
+        records = self.store.retrieve(requirement, k=k)
+        fallback = self.generate_from_records(requirement, records, role_name=role_name)
         try:
-            from langchain_core.messages import HumanMessage, SystemMessage
+            from generator.llm_client import JobDefinitionAgent
 
-            raw = llm_client.generate_response(
-                [SystemMessage(content=self.SYSTEM_PROMPT), HumanMessage(content=self.build_prompt(role))]
-            )
-            payload = _extract_json_object(raw)
+            payload = JobDefinitionAgent(llm_client).extract(requirement, records)
         except Exception:
-            return self.generate(role)
+            return fallback
         if not isinstance(payload, dict):
-            return self.generate(role)
+            return fallback
 
-        fallback = self.generate(role)
-        required = self.validate_external_skills(role, _string_list(payload.get("required_skills")), self.store)
-        bonus = self.validate_external_skills(role, _string_list(payload.get("bonus_skills")), self.store)
-        # An LLM is not allowed to silently erase the evidence-backed baseline.
-        if not required:
-            required = fallback.required_skills
-        if not bonus:
-            bonus = fallback.bonus_skills
-        evidence_ids = fallback.evidence_summary["evidence_ids"]
-        responsibilities = [
-            {"text": text, "evidence_ids": evidence_ids[:3]}
-            for text in _string_list(payload.get("core_responsibilities"))[:5]
-        ] or fallback.core_responsibilities
-        scenarios = [
-            {"name": text, "evidence_ids": evidence_ids[:3]}
-            for text in _string_list(payload.get("typical_scenarios"))[:3]
-        ] or fallback.typical_scenarios
-        definition = JobDefinition(
-            role_name=_clean(payload.get("role_name")) or role,
+        # 注意：下列校验全部传入 records，绝不调用 retrieve/similarity_search。
+        proposed_required = EvidenceStore.build_skill_evidence(records, _claim_texts(payload.get("required_skills")))
+        proposed_bonus = EvidenceStore.build_skill_evidence(records, _claim_texts(payload.get("bonus_skills")))
+        responsibilities = _validate_agent_claims(payload.get("core_responsibilities"), records, field="text")
+        scenarios = _validate_agent_claims(payload.get("typical_scenarios"), records, field="name")
+        summary = dict(fallback.evidence_summary)
+        summary["llm_proposed_skill_count"] = len(proposed_required) + len(proposed_bonus)
+        summary["llm_claims_pending_review"] = sum(
+            item.get("status") == "待审核" for item in responsibilities + scenarios
+        )
+        return JobDefinition(
+            role_name=_normalise_text(payload.get("role_name", "")) or fallback.role_name,
             core_responsibilities=responsibilities,
-            required_skills=required,
-            bonus_skills=bonus,
+            required_skills=proposed_required,
+            bonus_skills=proposed_bonus,
             typical_scenarios=scenarios,
-            evidence_summary=fallback.evidence_summary,
+            evidence_summary=summary,
             generated_at=datetime.now(timezone.utc).isoformat(),
             generation_mode="llm_evidence_validated",
         )
-        definition.evidence_summary["llm_proposed_skill_count"] = len(_string_list(payload.get("required_skills"))) + len(_string_list(payload.get("bonus_skills")))
-        return definition
 
 
-def _string_list(value: Any) -> list[str]:
+def _unique_records(records: Sequence[JobRecord]) -> list[JobRecord]:
+    unique: list[JobRecord] = []
+    seen: set[str] = set()
+    for record in records:
+        if record.evidence_id and record.evidence_id not in seen:
+            seen.add(record.evidence_id)
+            unique.append(record)
+    return unique
+
+
+def _claim_texts(value: Any) -> list[str]:
     if not isinstance(value, list):
         return []
-    return [_clean(item.get("name", "")) if isinstance(item, dict) else _clean(item) for item in value if _clean(item.get("name", "") if isinstance(item, dict) else item)]
+    return [
+        _normalise_text(item.get("name", item.get("text", "")) if isinstance(item, dict) else item)
+        for item in value
+        if _normalise_text(item.get("name", item.get("text", "")) if isinstance(item, dict) else item)
+    ]
 
 
-def _extract_json_object(value: Any) -> dict[str, Any] | None:
-    text = str(value).strip()
-    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.IGNORECASE)
-    start, end = text.find("{"), text.rfind("}")
-    if start < 0 or end <= start:
-        return None
-    try:
-        loaded = json.loads(text[start : end + 1])
-    except json.JSONDecodeError:
-        return None
-    return loaded if isinstance(loaded, dict) else None
+def _validate_agent_claims(value: Any, records: Sequence[JobRecord], *, field: str) -> list[dict[str, Any]]:
+    """验证智能体的职责/场景引用；无有效引用保留但明确标为待审核。"""
+    if not isinstance(value, list):
+        return []
+    by_id = {record.evidence_id: record for record in records}
+    validated: list[dict[str, Any]] = []
+    for item in value[:5]:
+        if isinstance(item, dict):
+            text = _normalise_text(item.get(field, item.get("text", "")))
+            raw_ids = item.get("evidence_ids", [])
+        else:
+            text, raw_ids = _normalise_text(item), []
+        if not text:
+            continue
+        evidence_ids = [evidence_id for evidence_id in raw_ids if evidence_id in by_id][:3] if isinstance(raw_ids, list) else []
+        claim_tokens = _content_tokens(text)
+        source_tokens = set().union(*(_content_tokens(by_id[evidence_id].text) for evidence_id in evidence_ids)) if evidence_ids else set()
+        overlap = len(claim_tokens & source_tokens) / max(len(claim_tokens), 1)
+        status = "已验证" if evidence_ids and overlap >= 0.20 else "待审核"
+        validated.append(
+            {
+                field: text,
+                "evidence_ids": evidence_ids,
+                "status": status,
+                "grounding_overlap": round(overlap, 3),
+                "extraction_method": "llm_agent",
+            }
+        )
+    return validated
 
 
 def build_evidence_store_from_csv(
-    paths: Sequence[str | Path], *, max_rows: int | None = 5000, years: Iterable[str] | None = None
+    paths: Sequence[str | Path], *, max_rows: int | None = 5000, years: Iterable[str] | None = None, **store_kwargs: Any
 ) -> EvidenceStore:
+    from loader.csv_loader import CSVJobLoader
+
     loader = CSVJobLoader()
-    return EvidenceStore(loader.iter_records(paths, max_rows=max_rows, years=set(years) if years else None))
+    return EvidenceStore(loader.iter_records(paths, max_rows=max_rows, years=set(years) if years else None), **store_kwargs)
 
 
 def export_definition(definition: JobDefinition, json_path: str | Path, csv_path: str | Path | None = None) -> None:
-    json_output = Path(json_path)
-    json_output.parent.mkdir(parents=True, exist_ok=True)
-    json_output.write_text(json.dumps(definition.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8")
+    output = Path(json_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(definition.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8")
     if csv_path is None:
         return
-    csv_output = Path(csv_path)
-    csv_output.parent.mkdir(parents=True, exist_ok=True)
-    with csv_output.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["role_name", "skill", "category", "status", "confidence", "evidence_count", "evidence_ids", "snippets"])
+    with Path(csv_path).open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["role_name", "skill", "category", "status", "confidence", "evidence_count", "provider_count", "company_count", "source_type_count", "consistency_score", "required_signal_count", "evidence_ids", "snippets"])
         writer.writeheader()
-        for category, skills in (("必备技能", definition.required_skills), ("加分技能", definition.bonus_skills)):
-            for item in skills:
+        for category, items in (("必备技能", definition.required_skills), ("加分技能", definition.bonus_skills)):
+            for item in items:
                 writer.writerow({
                     "role_name": definition.role_name,
                     "skill": item.skill,
@@ -309,26 +543,11 @@ def export_definition(definition: JobDefinition, json_path: str | Path, csv_path
                     "status": item.status,
                     "confidence": item.confidence,
                     "evidence_count": item.evidence_count,
+                    "provider_count": item.provider_count,
+                    "company_count": item.company_count,
+                    "source_type_count": item.source_type_count,
+                    "consistency_score": item.consistency_score,
+                    "required_signal_count": item.required_signal_count,
                     "evidence_ids": ";".join(item.evidence_ids),
                     "snippets": " | ".join(item.snippets),
                 })
-
-# ✅ 快速测试
-if __name__ == "__main__":
-    async def main():
-        # 简单测试数据
-        test_docs = [
-            "人工智能（AI）是模拟人类智能的技术。",
-            "RAG 技术通过检索外部知识来增强 LLM 的能力。",
-            "Python 是数据科学中最受欢迎的编程语言。"
-        ]
-        
-        # 初始化系统
-        rag = RAGPipeline(model_name="Qwen/Qwen1.5-7B-Chat") # 假设使用 7B 模型测试qwen3-8b
-        rag.add_documents(test_docs)
-        
-        # 提问
-        answer = await rag.answer("什么是 RAG 技术？", stream=True)
-        print(f"最终回答: {answer}")
-
-    asyncio.run(main())
