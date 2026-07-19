@@ -6,6 +6,7 @@ import json
 import re
 from typing import Any, Iterable, Optional
 from langchain_openai import ChatOpenAI
+from langchain_openai import OpenAIEmbeddings
 from dotenv import load_dotenv, find_dotenv
 from langchain_core.messages import HumanMessage, SystemMessage
 from tenacity import (
@@ -43,6 +44,8 @@ class LLMClient:
             raise ValueError("❌ OPENAI_API_BASE 未配置，请检查环境变量")
         if not access_key:
             raise ValueError("❌ OPENAI_API_KEY 未配置，请检查环境变量")
+        self.endpoint = endpoint
+        self.access_key = access_key
         # 构造初始化参数
         client_options = {
             "base_url": endpoint,
@@ -58,6 +61,12 @@ class LLMClient:
             client_options["extra_body"] = {"enable_thinking": True}
             
         self.llm = ChatOpenAI(**client_options)
+
+        self.embedding_model = OpenAIEmbeddings(
+            base_url=self.endpoint,
+            api_key=self.access_key,
+            model="BAAI/bge-large-zh-v1.5",  # 使用大模型进行中文嵌入
+        )
 
     @retry(
         wait=wait_random_exponential(min=1, max=60), 
@@ -93,6 +102,8 @@ class LLMClient:
         stop=stop_after_attempt(3),
         before_sleep=before_sleep_log(logger, logging.INFO) # 重试前打印日志
     )
+    def encode_text(self, texts: list[str]) -> list[list[float]]:
+        return self.embedding_model.embed_documents(texts)
     def generate_response(self, messages):
         response = self.llm.invoke(messages)
         return response.content
@@ -199,6 +210,45 @@ insufficient；没有支持证据或候选与 JD 矛盾时给 unsupported。sema
         evidence = JobDefinitionAgent.build_evidence_payload(records)
         user_prompt = (
             f"待验证技能（JSON）：\n{json.dumps(candidates, ensure_ascii=False)}\n"
+            f"可用 JD 证据（JSON）：\n{json.dumps(evidence, ensure_ascii=False)}"
+        )
+        return [SystemMessage(content=self.SYSTEM_PROMPT), HumanMessage(content=user_prompt)]
+
+    def verify(self, candidates: list[dict[str, Any]], records: Iterable[Any]) -> dict[str, Any] | None:
+        if not candidates:
+            return {"verifications": []}
+        raw = self.client.generate_response(self.build_messages(candidates, records))
+        return JobDefinitionAgent.parse_json(raw)
+
+
+class ClaimVerifierAgent:
+    """验证职责和业务场景候选；不生成新结论，也不执行检索。"""
+
+    SYSTEM_PROMPT = """你是人岗匹配系统中的“职责与场景证据验证智能体”。
+只依据给定 JD 证据核验候选职责/场景，不能新增或改写候选。每个候选都必须独立判断。
+只输出 JSON：
+{
+  "verifications": [
+    {
+      "kind": "responsibility 或 scenario",
+      "text": "与候选完全一致的文本",
+      "verdict": "supported / unsupported / insufficient",
+      "semantic_confidence": 0.0,
+      "evidence_ids": ["jd_x"],
+      "reason": "不超过40字的判断理由"
+    }
+  ]
+}
+规则：JD 明确表达相同职责/场景才可给 supported；概念相近但不能支持完整结论时给
+insufficient；每项最多引用 3 个输入中存在的 evidence_ids。"""
+
+    def __init__(self, client: Optional[LLMClient] = None):
+        self.client = client or LLMClient()
+
+    def build_messages(self, candidates: list[dict[str, Any]], records: Iterable[Any]) -> list[Any]:
+        evidence = JobDefinitionAgent.build_evidence_payload(records)
+        user_prompt = (
+            f"待验证职责/场景（JSON）：\n{json.dumps(candidates, ensure_ascii=False)}\n"
             f"可用 JD 证据（JSON）：\n{json.dumps(evidence, ensure_ascii=False)}"
         )
         return [SystemMessage(content=self.SYSTEM_PROMPT), HumanMessage(content=user_prompt)]

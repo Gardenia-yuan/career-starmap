@@ -45,8 +45,9 @@ uv run python -m rag.run_rag `
 
 - `JobDefinitionAgent`：只从固定 JD 证据集提出岗位名称、技能、职责和场景候选，并附上引用。
 - `SkillVerifierAgent`：只审查候选技能，输出 `supported / unsupported / insufficient`、语义置信度、理由与可用 JD 引用；不得新增技能。
+- `ClaimVerifierAgent`：独立审查职责和场景候选。若该智能体不可调用，系统复用 `LLMClient.encode_text` 的嵌入服务回退验证：每条 JD 按 400 token 窗口、64 token 重叠切分，所有窗口独立编码；候选职责/场景向量与窗口逐一计算余弦相似度，并取每条 JD 的最大值作为该 JD 的匹配分。
 
-LLM 路径完全不调用 `_extract_skills_cached` 或 `build_skill_evidence`。验证通过需要验证智能体判为 `supported`、至少两条来自两家公司的引用，并满足综合置信度阈值；其他候选保留为 `待审核`。无引用、引用越界或与证据文本重合不足的职责/场景也会保留为 `待审核`，不会被规则模板替换。
+LLM 路径完全不调用 `_extract_skills_cached` 或 `build_skill_evidence`。验证通过需要验证智能体判为 `supported`、至少两条来自两家公司的引用，并满足综合置信度阈值；其他候选保留为 `待审核`。职责/场景优先由 `ClaimVerifierAgent` 审查，模型不可用时才走滑窗向量回退；两种路径均不再次检索，也不会被规则模板替换。
 
 可用 `rag/run_rag.py` 直接运行该流程：
 

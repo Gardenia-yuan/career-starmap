@@ -2,7 +2,8 @@ import unittest
 from unittest.mock import patch
 
 from rag.models import JobRecord
-from rag.rag_pipeline import EvidenceStore, JobDefinitionGenerator, LLMJobDefinitionGenerator
+from rag.rag_pipeline import EvidenceStore, JobDefinitionGenerator, LLMJobDefinitionGenerator, _validate_agent_claims
+from rag.semantic_verifier import SlidingWindowSemanticVerifier, token_windows
 
 
 class StubRetriever:
@@ -93,7 +94,11 @@ class JobRAGPipelineTests(unittest.TestCase):
 
     def test_llm_agent_claim_keeps_its_own_citation(self):
         class FakeLLM:
-            def generate_response(self, _messages):
+            def generate_response(self, messages):
+                if "技能证据验证智能体" in messages[0].content:
+                    return '{"verifications":[{"name":"Python","category":"required","verdict":"supported","semantic_confidence":0.9,"evidence_ids":["jd_rag_1","jd_rag_2"],"reason":"JD明确要求"}]}'
+                if "职责与场景证据验证智能体" in messages[0].content:
+                    return '{"verifications":[{"kind":"responsibility","text":"负责构建企业知识库 RAG 检索服务","verdict":"supported","semantic_confidence":0.92,"evidence_ids":["jd_rag_1"],"reason":"职责原文明确出现"}]}'
                 return '''{
                   "role_name":"知识库工程师",
                   "required_skills":[{"name":"Python","evidence_ids":["jd_rag_1"]}],
@@ -106,6 +111,7 @@ class JobRAGPipelineTests(unittest.TestCase):
         responsibility = definition.core_responsibilities[0]
         self.assertEqual(responsibility["evidence_ids"], ["jd_rag_1"])
         self.assertEqual(responsibility["status"], "已验证")
+        self.assertEqual(responsibility["verification_method"], "claim_verifier_agent")
 
     def test_llm_skill_verifier_does_not_invoke_rule_skill_extractor(self):
         class TwoAgentLLM:
@@ -139,6 +145,63 @@ class JobRAGPipelineTests(unittest.TestCase):
         self.assertEqual(python.verifier_verdict, "supported")
         self.assertEqual(python.status, "已验证")
         self.assertIn("未调用规则技能匹配", definition.evidence_summary["evidence_scope"])
+
+    def test_claim_verifier_failure_uses_sliding_window_semantic_fallback(self):
+        class FailingClient:
+            def generate_response(self, _messages):
+                raise RuntimeError("模拟验证智能体不可用")
+
+        class StubSemanticVerifier:
+            def verify(self, candidates, _records):
+                return [
+                    {
+                        "kind": candidates[0]["kind"],
+                        "text": candidates[0]["text"],
+                        "status": "已验证",
+                        "evidence_ids": ["jd_rag_1"],
+                        "semantic_confidence": 0.83,
+                        "jd_match_scores": {"jd_rag_1": 0.83, "jd_rag_2": 0.41},
+                        "verification_method": "sliding_window_embedding",
+                        "window_tokens": 400,
+                        "overlap_tokens": 64,
+                    }
+                ]
+
+        result = _validate_agent_claims(
+            [{"text": "负责构建企业知识库 RAG 检索服务", "evidence_ids": ["jd_rag_1"]}],
+            [self.rag_1, self.rag_2],
+            field="text",
+            verifier_client=FailingClient(),
+            semantic_fallback=StubSemanticVerifier(),
+        )
+        self.assertEqual(result[0]["verification_method"], "sliding_window_embedding")
+        self.assertEqual(result[0]["evidence_ids"], ["jd_rag_1"])
+        self.assertEqual(result[0]["window_tokens"], 400)
+        self.assertEqual(result[0]["overlap_tokens"], 64)
+
+    def test_sliding_window_uses_400_tokens_with_64_token_overlap(self):
+        windows = token_windows(" ".join(f"t{i}" for i in range(900)))
+        self.assertEqual(len(windows[0].split()), 400)
+        self.assertEqual(windows[0].split()[-64:], windows[1].split()[:64])
+
+    def test_sliding_window_reuses_llm_client_encode_text(self):
+        class RecordingEncoder:
+            def __init__(self):
+                self.batches = []
+
+            def encode_text(self, texts):
+                self.batches.append(texts)
+                return [[float(index + 1), 1.0] for index, _ in enumerate(texts)]
+
+        encoder = RecordingEncoder()
+        result = SlidingWindowSemanticVerifier(encoder=encoder, threshold=0.0).verify(
+            [{"kind": "scenario", "text": "企业知识库检索场景"}],
+            [self.rag_1, self.rag_2],
+        )
+        self.assertEqual(len(encoder.batches), 1)
+        # 一次批量请求：候选向量 + 每条 JD 至少一个滑动窗口。
+        self.assertEqual(len(encoder.batches[0]), 3)
+        self.assertEqual(result[0]["verification_method"], "sliding_window_embedding")
 
 
 if __name__ == "__main__":

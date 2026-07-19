@@ -515,6 +515,8 @@ class LLMJobDefinitionGenerator(JobDefinitionGenerator):
         llm_client: Optional[Any] = None,
         *,
         verifier_client: Optional[Any] = None,
+        claim_verifier_client: Optional[Any] = None,
+        semantic_fallback: Optional[Any] = None,
         role_name: Optional[str] = None,
         k: int = 12,
     ) -> JobDefinition:
@@ -539,8 +541,20 @@ class LLMJobDefinitionGenerator(JobDefinitionGenerator):
         verified_skills = EvidenceStore.build_llm_verified_skill_evidence(candidates, verification_payload, records)
         proposed_required = [item for category, item in verified_skills if category == "required"]
         proposed_bonus = [item for category, item in verified_skills if category == "bonus"]
-        responsibilities = _validate_agent_claims(payload.get("core_responsibilities"), records, field="text")
-        scenarios = _validate_agent_claims(payload.get("typical_scenarios"), records, field="name")
+        responsibilities = _validate_agent_claims(
+            payload.get("core_responsibilities"),
+            records,
+            field="text",
+            verifier_client=claim_verifier_client or llm_client,
+            semantic_fallback=semantic_fallback,
+        )
+        scenarios = _validate_agent_claims(
+            payload.get("typical_scenarios"),
+            records,
+            field="name",
+            verifier_client=claim_verifier_client or llm_client,
+            semantic_fallback=semantic_fallback,
+        )
         all_skills = proposed_required + proposed_bonus
         summary = {
             "retrieved_jd_count": len(records),
@@ -603,41 +617,118 @@ def _agent_skill_candidates(payload: dict[str, Any]) -> list[dict[str, Any]]:
     return candidates
 
 
-def _claim_texts(value: Any) -> list[str]:
+def _agent_claim_candidates(value: Any, *, field: str) -> list[dict[str, Any]]:
+    """将抽取智能体的职责/场景结果转为验证智能体的固定输入。"""
     if not isinstance(value, list):
         return []
+    kind = "responsibility" if field == "text" else "scenario"
+    candidates: list[dict[str, Any]] = []
+    for item in value[:5]:
+        text = _normalise_text(item.get(field, item.get("text", "")) if isinstance(item, dict) else item)
+        if not text:
+            continue
+        raw_ids = item.get("evidence_ids", []) if isinstance(item, dict) else []
+        candidates.append(
+            {
+                "kind": kind,
+                "text": text,
+                "claimed_evidence_ids": raw_ids if isinstance(raw_ids, list) else [],
+            }
+        )
+    return candidates
+
+
+def _validate_agent_claims(
+    value: Any,
+    records: Sequence[JobRecord],
+    *,
+    field: str,
+    verifier_client: Optional[Any] = None,
+    semantic_fallback: Optional[Any] = None,
+) -> list[dict[str, Any]]:
+    """优先用职责/场景验证智能体，调用失败时回退至滑窗向量余弦相似度。"""
+    candidates = _agent_claim_candidates(value, field=field)
+    if not candidates:
+        return []
+    try:
+        from generator.llm_client import ClaimVerifierAgent
+
+        payload = ClaimVerifierAgent(verifier_client).verify(candidates, records)
+        validated = _claims_from_verifier(payload, candidates, records, field=field)
+        if validated is not None:
+            return validated
+    except Exception:
+        pass
+
+    from rag.semantic_verifier import SlidingWindowSemanticVerifier
+
+    fallback = semantic_fallback or SlidingWindowSemanticVerifier()
+    semantic_results = fallback.verify(candidates, records)
     return [
-        _normalise_text(item.get("name", item.get("text", "")) if isinstance(item, dict) else item)
-        for item in value
-        if _normalise_text(item.get("name", item.get("text", "")) if isinstance(item, dict) else item)
+        {
+            field: item["text"],
+            "evidence_ids": item.get("evidence_ids", []),
+            "status": item.get("status", "待审核"),
+            "semantic_confidence": item.get("semantic_confidence", 0.0),
+            "jd_match_scores": item.get("jd_match_scores", {}),
+            "verification_method": item.get("verification_method", "sliding_window_embedding"),
+            "window_tokens": item.get("window_tokens", 400),
+            "overlap_tokens": item.get("overlap_tokens", 64),
+            "reason": item.get("reason", ""),
+            "extraction_method": "llm_agent",
+        }
+        for item in semantic_results
     ]
 
 
-def _validate_agent_claims(value: Any, records: Sequence[JobRecord], *, field: str) -> list[dict[str, Any]]:
-    """验证智能体的职责/场景引用；无有效引用保留但明确标为待审核。"""
-    if not isinstance(value, list):
-        return []
+def _claims_from_verifier(
+    payload: Any, candidates: Sequence[dict[str, Any]], records: Sequence[JobRecord], *, field: str
+) -> list[dict[str, Any]] | None:
+    """将验证智能体结果映射回候选；无有效结构时返回 None 触发向量回退。"""
+    if not isinstance(payload, dict) or not isinstance(payload.get("verifications"), list):
+        return None
     by_id = {record.evidence_id: record for record in records}
-    validated: list[dict[str, Any]] = []
-    for item in value[:5]:
+    kind = "responsibility" if field == "text" else "scenario"
+    index: dict[tuple[str, str], dict[str, Any]] = {}
+    for item in payload["verifications"]:
         if isinstance(item, dict):
-            text = _normalise_text(item.get(field, item.get("text", "")))
-            raw_ids = item.get("evidence_ids", [])
-        else:
-            text, raw_ids = _normalise_text(item), []
-        if not text:
+            text = _normalise_text(item.get("text", ""))
+            item_kind = _normalise_text(item.get("kind", ""))
+            if text and item_kind in {"responsibility", "scenario"}:
+                index[(item_kind, text)] = item
+    validated: list[dict[str, Any]] = []
+    for candidate in candidates:
+        verification = index.get((kind, candidate["text"]))
+        if verification is None:
+            validated.append(
+                {
+                    field: candidate["text"],
+                    "evidence_ids": [],
+                    "status": "待审核",
+                    "semantic_confidence": 0.0,
+                    "verification_method": "claim_verifier_agent",
+                    "reason": "验证智能体未返回该候选的独立结论",
+                    "extraction_method": "llm_agent",
+                }
+            )
             continue
-        evidence_ids = [evidence_id for evidence_id in raw_ids if evidence_id in by_id][:3] if isinstance(raw_ids, list) else []
-        claim_tokens = _content_tokens(text)
-        source_tokens = set().union(*(_content_tokens(by_id[evidence_id].text) for evidence_id in evidence_ids)) if evidence_ids else set()
-        overlap = len(claim_tokens & source_tokens) / max(len(claim_tokens), 1)
-        status = "已验证" if evidence_ids and overlap >= 0.20 else "待审核"
+        verdict = str(verification.get("verdict", "insufficient")).lower()
+        try:
+            confidence = max(0.0, min(1.0, float(verification.get("semantic_confidence", 0.0))))
+        except (TypeError, ValueError):
+            confidence = 0.0
+        raw_ids = verification.get("evidence_ids", [])
+        evidence_ids = [item for item in raw_ids if item in by_id][:3] if isinstance(raw_ids, list) else []
+        status = "已验证" if verdict == "supported" and evidence_ids and confidence >= 0.70 else "待审核"
         validated.append(
             {
-                field: text,
+                field: candidate["text"],
                 "evidence_ids": evidence_ids,
                 "status": status,
-                "grounding_overlap": round(overlap, 3),
+                "semantic_confidence": confidence,
+                "verification_method": "claim_verifier_agent",
+                "verifier_verdict": verdict,
+                "reason": _normalise_text(verification.get("reason", ""))[:160],
                 "extraction_method": "llm_agent",
             }
         )
