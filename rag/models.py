@@ -97,6 +97,8 @@ class SkillEvidence:
     required_signal_count: int = 0
     company_count: int = 0
     consistency_score: float = 0.0
+    verifier_verdict: str = ""
+    verifier_reason: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from rag.models import JobRecord
 from rag.rag_pipeline import EvidenceStore, JobDefinitionGenerator, LLMJobDefinitionGenerator
@@ -105,6 +106,39 @@ class JobRAGPipelineTests(unittest.TestCase):
         responsibility = definition.core_responsibilities[0]
         self.assertEqual(responsibility["evidence_ids"], ["jd_rag_1"])
         self.assertEqual(responsibility["status"], "已验证")
+
+    def test_llm_skill_verifier_does_not_invoke_rule_skill_extractor(self):
+        class TwoAgentLLM:
+            def __init__(self):
+                self.calls = 0
+
+            def generate_response(self, messages):
+                self.calls += 1
+                if "技能证据验证智能体" in messages[0].content:
+                    return '''{
+                      "verifications":[{
+                        "name":"Python", "category":"required", "verdict":"supported",
+                        "semantic_confidence":0.94,
+                        "evidence_ids":["jd_rag_1","jd_rag_2"], "reason":"两条JD均明确列为任职要求"
+                      }]
+                    }'''
+                return '''{
+                  "role_name":"知识库工程师",
+                  "required_skills":[{"name":"Python","evidence_ids":["jd_rag_1"]}],
+                  "bonus_skills":[], "core_responsibilities":[], "typical_scenarios":[]
+                }'''
+
+        client = TwoAgentLLM()
+        with patch.object(EvidenceStore, "build_skill_evidence", side_effect=AssertionError("规则抽取不应被调用")):
+            definition = LLMJobDefinitionGenerator(self.store).generate_with_llm("长岗位描述", client)
+
+        python = definition.required_skills[0]
+        self.assertEqual(client.calls, 2)
+        self.assertEqual(definition.generation_mode, "llm_double_agent_verified")
+        self.assertEqual(python.evidence_ids, ["jd_rag_1", "jd_rag_2"])
+        self.assertEqual(python.verifier_verdict, "supported")
+        self.assertEqual(python.status, "已验证")
+        self.assertIn("未调用规则技能匹配", definition.evidence_summary["evidence_scope"])
 
 
 if __name__ == "__main__":

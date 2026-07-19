@@ -4,7 +4,7 @@ import base64
 import asyncio
 import json
 import re
-from typing import Any, Iterable
+from typing import Any, Iterable, Optional
 from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv, find_dotenv
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -32,7 +32,7 @@ class LLMClient:
 
     def __init__(
         self,
-        model_name: str = "Qwen/Qwen3-14B",  #Qwen/Qwen3.5-122B-A10B
+        model_name: str = "Qwen/Qwen3-8B",  #Qwen/Qwen3.5-122B-A10B
         temperature: float = 0.7,
         max_tokens: int = 8192,
         enable_thinking: bool = True
@@ -121,11 +121,8 @@ JSON 格式：
 规则：技能名称尽量采用 JD 原文中的技术名称；职责和场景只能概括证据中明确出现的
 工作内容/行业，不能写“负责所有相关工作”等空泛句；每项最多引用 3 个证据。"""
 
-    def __init__(self, client: Optional[OpeLLMClient] = None):
-        if not client:
-            self.client = LLMClient()  # 默认使用 Qwen3-14B
-        else:
-            self.client = client
+    def __init__(self, client: Optional[LLMClient] = None):
+        self.client = client or LLMClient()
 
     @staticmethod
     def build_evidence_payload(records: Iterable[Any], description_limit: int = 1200) -> list[dict[str, Any]]:
@@ -155,7 +152,6 @@ JSON 格式：
     def extract(self, requirement: str, records: Iterable[Any]) -> dict[str, Any] | None:
         """调用模型并容错解析 JSON；调用失败由 RAG 层回退到原文规则抽取。"""
         raw = self.client.generate_response(self.build_messages(requirement, records))
-        print("原始模型输出：", raw)
         return self.parse_json(raw)
 
     @staticmethod
@@ -171,10 +167,53 @@ JSON 格式：
         return payload if isinstance(payload, dict) else None
 
 
+class SkillVerifierAgent:
+    """只验证 JobDefinitionAgent 提出的技能，不检索、不生成新技能。"""
+
+    SYSTEM_PROMPT = """你是人岗匹配系统中的“技能证据验证智能体”。
+请仅依据给定 JD 证据，逐条核验候选技能；绝不能新增、改写或合并候选技能。
+候选技能的证据引用必须是输入 JD 中存在的 evidence_id。
+
+只输出 JSON：
+{
+  "verifications": [
+    {
+      "name": "与候选完全一致的技能名",
+      "category": "required 或 bonus",
+      "verdict": "supported / unsupported / insufficient",
+      "semantic_confidence": 0.0,
+      "evidence_ids": ["jd_x"],
+      "reason": "不超过40字的证据判断理由"
+    }
+  ]
+}
+
+规则：只有 JD 明确要求、使用或描述某项技能时才能给 supported；无法从证据判断时给
+insufficient；没有支持证据或候选与 JD 矛盾时给 unsupported。semantic_confidence 必须在
+0 到 1 之间。每项最多 3 个 evidence_ids。"""
+
+    def __init__(self, client: Optional[LLMClient] = None):
+        self.client = client or LLMClient()
+
+    def build_messages(self, candidates: list[dict[str, Any]], records: Iterable[Any]) -> list[Any]:
+        evidence = JobDefinitionAgent.build_evidence_payload(records)
+        user_prompt = (
+            f"待验证技能（JSON）：\n{json.dumps(candidates, ensure_ascii=False)}\n"
+            f"可用 JD 证据（JSON）：\n{json.dumps(evidence, ensure_ascii=False)}"
+        )
+        return [SystemMessage(content=self.SYSTEM_PROMPT), HumanMessage(content=user_prompt)]
+
+    def verify(self, candidates: list[dict[str, Any]], records: Iterable[Any]) -> dict[str, Any] | None:
+        if not candidates:
+            return {"verifications": []}
+        raw = self.client.generate_response(self.build_messages(candidates, records))
+        return JobDefinitionAgent.parse_json(raw)
+
+
 # ✅ 测试用例（可在命令行运行：python llm_client.py）
 if __name__ == "__main__":
     async def test():
-        client = LLMClient(model_name="Qwen/Qwen3-14B")  #qwen3-8b
+        client = LLMClient(model_name="Qwen/Qwen3-8B")  #qwen3-8b
         result = await client.query([HumanMessage(content="你好")])
         print("模型输出：", result)
 

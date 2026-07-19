@@ -31,7 +31,7 @@ uv run python -m rag.run_rag `
 
 为取得更稳定的统计结果，正式跑数时可提高 `--max-rows`，仍会流式处理，不会全量载入数 GB 的原始 CSV。
 
-若 `.env` 中已经配置模型服务，可在上述命令末尾添加 `--use-llm`。此时模型只负责把已检索的 JD 整理成职责、技能和场景 JSON；其输出技能会再次逐条检索校验，解析失败、无证据或证据不足时自动降级为离线结果/`待审核`，不会直接写入能力图谱。
+若 `.env` 中已经配置模型服务，可在上述命令末尾添加 `--use-llm`。此时系统会启用双智能体流程：抽取智能体提出技能候选，验证智能体在同一批 JD 中逐项裁定。两者均不触发新的检索；验证异常时技能会整体标为 `待审核`，不会回退到词表匹配。
 
 ## 幻觉防控与可信度
 
@@ -41,7 +41,12 @@ uv run python -m rag.run_rag `
 
 技能抽取采用“受控词表归一化 + 中文精确分词/英文边界匹配 + 要求段动态技术词”三层策略，且按 JD 标题和描述缓存，避免同一证据在多轮生成中重复扫描。离线模式会直接抽取 JD 原句作为职责和场景；若没有明确原句则返回空列表，不再输出硬编码的通用职责。
 
-启用 `--use-llm` 后，[generator/llm_client.py](generator/llm_client.py) 中的 `JobDefinitionAgent` 会输出带 `evidence_ids` 的结构化技能、职责和场景。RAG 层只在本次检索的 JD 集合中验证这些引用；无引用、引用越界或与证据文本重合不足的职责/场景会保留为 `待审核`，不会被规则模板替换。
+启用 `--use-llm` 后，[generator/llm_client.py](generator/llm_client.py) 中的两个角色按顺序协作：
+
+- `JobDefinitionAgent`：只从固定 JD 证据集提出岗位名称、技能、职责和场景候选，并附上引用。
+- `SkillVerifierAgent`：只审查候选技能，输出 `supported / unsupported / insufficient`、语义置信度、理由与可用 JD 引用；不得新增技能。
+
+LLM 路径完全不调用 `_extract_skills_cached` 或 `build_skill_evidence`。验证通过需要验证智能体判为 `supported`、至少两条来自两家公司的引用，并满足综合置信度阈值；其他候选保留为 `待审核`。无引用、引用越界或与证据文本重合不足的职责/场景也会保留为 `待审核`，不会被规则模板替换。
 
 可用 `rag/run_rag.py` 直接运行该流程：
 
@@ -56,7 +61,7 @@ uv run python -m rag.run_rag `
 新增逻辑的离线单元测试：
 
 ```powershell
-uv run python -m unittest tests/test_rag_pipeline.py -v
+uv run python -m unittest tests.test_rag_pipeline -v
 ```
 
 ---

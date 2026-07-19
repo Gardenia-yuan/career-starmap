@@ -302,6 +302,86 @@ class EvidenceStore:
             reverse=True,
         )
 
+    @staticmethod
+    def build_llm_verified_skill_evidence(
+        candidates: Sequence[dict[str, Any]], verification_payload: Optional[dict[str, Any]], records: Sequence[JobRecord]
+    ) -> list[tuple[str, SkillEvidence]]:
+        """将验证智能体的语义裁定转换为技能证据。
+
+        此方法只读取验证智能体给出的 evidence_ids 和 JD 元数据；刻意不调用
+        ``extract_skills`` / ``_extract_skills_cached``，从而与离线规则机制解耦。
+        """
+        by_id = {record.evidence_id: record for record in records}
+        raw_verifications = verification_payload.get("verifications", []) if isinstance(verification_payload, dict) else []
+        verification_index: dict[tuple[str, str], dict[str, Any]] = {}
+        for item in raw_verifications if isinstance(raw_verifications, list) else []:
+            if not isinstance(item, dict):
+                continue
+            name = _normalise_text(item.get("name", ""))
+            category = _normalise_text(item.get("category", ""))
+            if name and category in {"required", "bonus"}:
+                verification_index[(name.casefold(), category)] = item
+
+        result: list[tuple[str, SkillEvidence]] = []
+        for candidate in candidates:
+            name = _normalise_text(candidate.get("name", ""))
+            category = candidate.get("category", "")
+            if not name or category not in {"required", "bonus"}:
+                continue
+            verification = verification_index.get((name.casefold(), category), {})
+            verdict = str(verification.get("verdict", "insufficient")).lower()
+            if verdict not in {"supported", "unsupported", "insufficient"}:
+                verdict = "insufficient"
+            try:
+                semantic_confidence = float(verification.get("semantic_confidence", 0.0))
+            except (TypeError, ValueError):
+                semantic_confidence = 0.0
+            semantic_confidence = max(0.0, min(1.0, semantic_confidence))
+            raw_ids = verification.get("evidence_ids", [])
+            evidence_ids = [item for item in raw_ids if item in by_id][:3] if isinstance(raw_ids, list) else []
+            cited = [by_id[item] for item in evidence_ids]
+            providers = {record.provider for record in cited if record.provider}
+            companies = {record.company for record in cited if record.company}
+            source_types = {record.source_type for record in cited if record.source_type}
+            count = len(cited)
+            # 元数据可靠性不依赖词重叠；由独立证据规模和来源多样性组成。
+            metadata_reliability = (
+                0.45 * (1 - math.exp(-0.7 * count))
+                + 0.25 * (len(providers) / max(count, 1))
+                + 0.20 * (len(companies) / max(count, 1))
+                + 0.10 * (len(source_types) / max(count, 1))
+            )
+            confidence = round(0.70 * semantic_confidence + 0.30 * metadata_reliability, 2)
+            if verdict != "supported":
+                confidence = min(confidence, 0.49)
+            status = (
+                "已验证"
+                if verdict == "supported" and count >= 2 and len(companies) >= 2 and confidence >= 0.70
+                else "待审核"
+            )
+            reason = _normalise_text(verification.get("reason", ""))[:160]
+            result.append(
+                (
+                    category,
+                    SkillEvidence(
+                        skill=name,
+                        evidence_ids=evidence_ids,
+                        evidence_count=count,
+                        provider_count=len(providers),
+                        source_type_count=len(source_types),
+                        confidence=confidence,
+                        status=status,
+                        snippets=[record.description[:180] for record in cited[:3]],
+                        required_signal_count=count if category == "required" else 0,
+                        company_count=len(companies),
+                        consistency_score=semantic_confidence,
+                        verifier_verdict=verdict,
+                        verifier_reason=reason,
+                    ),
+                )
+            )
+        return result
+
     def to_jsonl(self, path: str | Path) -> None:
         output = Path(path)
         output.parent.mkdir(parents=True, exist_ok=True)
@@ -430,38 +510,62 @@ class LLMJobDefinitionGenerator(JobDefinitionGenerator):
         return f"用户岗位定义需求：{requirement}\n可用 JD 证据（JSON）：\n{json.dumps(evidence, ensure_ascii=False)}"
 
     def generate_with_llm(
-        self, requirement: str, llm_client: Optional[Any] = None, *, role_name: Optional[str] = None, k: int = 12
+        self,
+        requirement: str,
+        llm_client: Optional[Any] = None,
+        *,
+        verifier_client: Optional[Any] = None,
+        role_name: Optional[str] = None,
+        k: int = 12,
     ) -> JobDefinition:
         records = self.store.retrieve(requirement, k=k)
-        fallback = self.generate_from_records(requirement, records, role_name=role_name)
         try:
             from generator.llm_client import JobDefinitionAgent
 
             payload = JobDefinitionAgent(llm_client).extract(requirement, records)
         except Exception:
-            return fallback
+            return self.generate_from_records(requirement, records, role_name=role_name)
         if not isinstance(payload, dict):
-            return fallback
+            return self.generate_from_records(requirement, records, role_name=role_name)
 
-        # 注意：下列校验全部传入 records，绝不调用 retrieve/similarity_search。
-        proposed_required = EvidenceStore.build_skill_evidence(records, _claim_texts(payload.get("required_skills")))
-        proposed_bonus = EvidenceStore.build_skill_evidence(records, _claim_texts(payload.get("bonus_skills")))
+        candidates = _agent_skill_candidates(payload)
+        try:
+            from generator.llm_client import SkillVerifierAgent
+
+            verification_payload = SkillVerifierAgent(verifier_client or llm_client).verify(candidates, records)
+        except Exception:
+            # 验证模型不可用时保留候选，但全部待审核；不能回退到规则词表验证。
+            verification_payload = None
+        verified_skills = EvidenceStore.build_llm_verified_skill_evidence(candidates, verification_payload, records)
+        proposed_required = [item for category, item in verified_skills if category == "required"]
+        proposed_bonus = [item for category, item in verified_skills if category == "bonus"]
         responsibilities = _validate_agent_claims(payload.get("core_responsibilities"), records, field="text")
         scenarios = _validate_agent_claims(payload.get("typical_scenarios"), records, field="name")
-        summary = dict(fallback.evidence_summary)
-        summary["llm_proposed_skill_count"] = len(proposed_required) + len(proposed_bonus)
+        all_skills = proposed_required + proposed_bonus
+        summary = {
+            "retrieved_jd_count": len(records),
+            "total_evidence_count": len(self.store.records),
+            "verified_skill_count": sum(item.status == "已验证" for item in all_skills),
+            "pending_review_skill_count": sum(item.status == "待审核" for item in all_skills),
+            "evidence_ids": [record.evidence_id for record in records],
+            "evidence_scope": "仅使用本次 retrieve 返回的 JobRecord；抽取和验证均未调用规则技能匹配。",
+        }
+        summary["llm_proposed_skill_count"] = len(candidates)
+        summary["verifier_available"] = verification_payload is not None
+        summary["verified_by_agent_count"] = sum(item.status == "已验证" for _, item in verified_skills)
+        summary["pending_skill_review_count"] = sum(item.status == "待审核" for _, item in verified_skills)
         summary["llm_claims_pending_review"] = sum(
             item.get("status") == "待审核" for item in responsibilities + scenarios
         )
         return JobDefinition(
-            role_name=_normalise_text(payload.get("role_name", "")) or fallback.role_name,
+            role_name=_normalise_text(payload.get("role_name", "")) or role_name or self._display_role_name(requirement),
             core_responsibilities=responsibilities,
             required_skills=proposed_required,
             bonus_skills=proposed_bonus,
             typical_scenarios=scenarios,
             evidence_summary=summary,
             generated_at=datetime.now(timezone.utc).isoformat(),
-            generation_mode="llm_evidence_validated",
+            generation_mode="llm_double_agent_verified",
         )
 
 
@@ -473,6 +577,30 @@ def _unique_records(records: Sequence[JobRecord]) -> list[JobRecord]:
             seen.add(record.evidence_id)
             unique.append(record)
     return unique
+
+
+def _agent_skill_candidates(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    """保留抽取智能体的技能原貌及类别，供验证智能体逐项核验。"""
+    candidates: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    for field, category in (("required_skills", "required"), ("bonus_skills", "bonus")):
+        value = payload.get(field, [])
+        if not isinstance(value, list):
+            continue
+        for item in value:
+            name = _normalise_text(item.get("name", "") if isinstance(item, dict) else item)
+            if not name or (name.casefold(), category) in seen:
+                continue
+            seen.add((name.casefold(), category))
+            raw_ids = item.get("evidence_ids", []) if isinstance(item, dict) else []
+            candidates.append(
+                {
+                    "name": name,
+                    "category": category,
+                    "claimed_evidence_ids": raw_ids if isinstance(raw_ids, list) else [],
+                }
+            )
+    return candidates
 
 
 def _claim_texts(value: Any) -> list[str]:
@@ -532,7 +660,7 @@ def export_definition(definition: JobDefinition, json_path: str | Path, csv_path
     if csv_path is None:
         return
     with Path(csv_path).open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["role_name", "skill", "category", "status", "confidence", "evidence_count", "provider_count", "company_count", "source_type_count", "consistency_score", "required_signal_count", "evidence_ids", "snippets"])
+        writer = csv.DictWriter(handle, fieldnames=["role_name", "skill", "category", "status", "confidence", "evidence_count", "provider_count", "company_count", "source_type_count", "consistency_score", "verifier_verdict", "verifier_reason", "required_signal_count", "evidence_ids", "snippets"])
         writer.writeheader()
         for category, items in (("必备技能", definition.required_skills), ("加分技能", definition.bonus_skills)):
             for item in items:
@@ -547,6 +675,8 @@ def export_definition(definition: JobDefinition, json_path: str | Path, csv_path
                     "company_count": item.company_count,
                     "source_type_count": item.source_type_count,
                     "consistency_score": item.consistency_score,
+                    "verifier_verdict": item.verifier_verdict,
+                    "verifier_reason": item.verifier_reason,
                     "required_signal_count": item.required_signal_count,
                     "evidence_ids": ";".join(item.evidence_ids),
                     "snippets": " | ".join(item.snippets),
