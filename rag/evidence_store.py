@@ -146,11 +146,19 @@ class EvidenceStore:
             if evidence_ids and not snippet_complete:
                 reason = f"{reason}；验证智能体未返回可核验的逐条证据片段".strip("；")
             result.append((category, SkillEvidence(
-                skill=name, evidence_ids=evidence_ids, evidence_count=count,
-                provider_count=len(providers), source_type_count=len(source_types), confidence=confidence,
-                status=status, snippets=snippets, required_signal_count=count if category == "required" else 0,
-                company_count=len(companies), consistency_score=semantic_confidence,
-                verifier_verdict=verdict, verifier_reason=reason,
+                skill=name, 
+                evidence_ids=evidence_ids, 
+                evidence_count=count,
+                provider_count=len(providers), 
+                source_type_count=len(source_types), 
+                confidence=confidence,
+                status=status, 
+                snippets=snippets, 
+                required_signal_count=count if category == "required" else 0,
+                company_count=len(companies), 
+                consistency_score=semantic_confidence,
+                verifier_verdict=verdict, 
+                verifier_reason=reason,
             )))
         return result
 

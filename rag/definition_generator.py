@@ -93,7 +93,8 @@ class LLMJobDefinitionGenerator(JobDefinitionGenerator):
             role_name=normalise_text(payload.get("role_name", "")) or role_name or self._display_role_name(requirement),
             core_responsibilities=responsibilities, required_skills=required, bonus_skills=bonus, typical_scenarios=scenarios,
             evidence_summary={
-                "retrieved_jd_count": len(records), "total_evidence_count": len(self.store.records),
+                "retrieved_jd_count": len(records), 
+                "total_evidence_count": len(self.store.records),
                 "verified_skill_count": sum(item.status == "已验证" for item in all_skills),
                 "pending_review_skill_count": sum(item.status == "待审核" for item in all_skills),
                 "evidence_ids": [record.evidence_id for record in records],

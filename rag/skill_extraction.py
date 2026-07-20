@@ -119,10 +119,13 @@ def canonical_skill_name(skill: str) -> str:
 
 
 def content_tokens(text: str) -> set[str]:
-    return {token.lower() for token in ENGLISH_TERM.findall(text)} | {token for token in jieba.lcut(text) if len(token) >= 2 and token not in REQUIREMENT_CUES}
+    english = {token.lower() for token in _ENGLISH_TERM.findall(text)}
+    chinese = {token for token in jieba.lcut(text) if len(token) >= 2 and token not in REQUIREMENT_CUES}
+    return english | chinese
 
 
 def cross_company_consistency(snippets: Sequence[str]) -> float:
+    """以技术语义词的 Jaccard 相似度近似跨公司表述一致性，取值 0–1。"""
     token_sets = [content_tokens(text) for text in snippets if text]
     if len(token_sets) < 2:
         return 0.0

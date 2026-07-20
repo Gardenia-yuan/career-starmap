@@ -32,11 +32,19 @@ def export_definition(definition: JobDefinition, json_path: str | Path, csv_path
         for category, items in (("必备技能", definition.required_skills), ("加分技能", definition.bonus_skills)):
             for item in items:
                 writer.writerow({
-                    "role_name": definition.role_name, "skill": item.skill, "category": category,
-                    "status": item.status, "confidence": item.confidence, "evidence_count": item.evidence_count,
-                    "provider_count": item.provider_count, "company_count": item.company_count,
-                    "source_type_count": item.source_type_count, "consistency_score": item.consistency_score,
-                    "verifier_verdict": item.verifier_verdict, "verifier_reason": item.verifier_reason,
+                    "role_name": definition.role_name, 
+                    "skill": item.skill, 
+                    "category": category,
+                    "status": item.status, 
+                    "confidence": item.confidence, 
+                    "evidence_count": item.evidence_count,
+                    "provider_count": item.provider_count, 
+                    "company_count": item.company_count,
+                    "source_type_count": item.source_type_count, 
+                    "consistency_score": item.consistency_score,
+                    "verifier_verdict": item.verifier_verdict, 
+                    "verifier_reason": item.verifier_reason,
                     "required_signal_count": item.required_signal_count,
-                    "evidence_ids": ";".join(item.evidence_ids), "snippets": " | ".join(item.snippets),
+                    "evidence_ids": ";".join(item.evidence_ids), 
+                    "snippets": " | ".join(item.snippets),
                 })
