@@ -5,7 +5,9 @@
 ## 本次新增交付
 
 - `loader/csv_loader.py`：流式读取招聘 CSV、去除复制 JD、建立候选证据集。
-- `rag/rag_pipeline.py`：基于一次检索得到的 JD 生成岗位定义；技能逐项绑定证据 ID、来源文件和行号。
+- `rag/evidence_store.py`：JD 检索、规则词表聚合及验证智能体结果落库。
+- `rag/definition_generator.py`：离线/双智能体岗位定义生成与职责、场景验证。
+- `rag/skill_extraction.py`、`rag/io.py`：离线技能抽取和 CSV/JSON/CSV 交付处理；`rag/rag_pipeline.py` 保留兼容导出接口。
 - 岗位定义 JSON：岗位名称、职责、必备技能、加分技能、典型场景及证据汇总。
 - 技能证据 CSV：技能、证据片段、证据数量、来源多样性、可信度和审核状态。
 - 幻觉防控：无证据或证据不足的技能一律标为 `待审核`，不能以“已验证”进入图谱。
@@ -31,7 +33,7 @@ uv run python -m rag.run_rag `
 
 为取得更稳定的统计结果，正式跑数时可提高 `--max-rows`，仍会流式处理，不会全量载入数 GB 的原始 CSV。
 
-若 `.env` 中已经配置模型服务，可在上述命令末尾添加 `--use-llm`。此时系统会启用双智能体流程：抽取智能体提出技能候选，验证智能体在同一批 JD 中逐项裁定。两者均不触发新的检索；验证异常时技能会整体标为 `待审核`，不会回退到词表匹配。
+若 `.env` 中已经配置模型服务，可在上述命令末尾添加 `--use-llm`。此时系统会启用双智能体流程：抽取智能体提出技能候选，验证智能体在同一批 JD 中逐项裁定。两者均不触发新的检索；技能验证模型异常或返回无效结构时，会仅对抽取到的候选技能回退至规则词表验证。
 
 ## 幻觉防控与可信度
 
@@ -44,8 +46,8 @@ uv run python -m rag.run_rag `
 启用 `--use-llm` 后，[generator/llm_client.py](generator/llm_client.py) 中的两个角色按顺序协作：
 
 - `JobDefinitionAgent`：只从固定 JD 证据集提出岗位名称、技能、职责和场景候选，并附上引用。
-- `SkillVerifierAgent`：只审查候选技能，输出 `supported / unsupported / insufficient`、语义置信度、理由与可用 JD 引用；不得新增技能。
-- `ClaimVerifierAgent`：独立审查职责和场景候选。若该智能体不可调用，系统复用 `LLMClient.encode_text` 的嵌入服务回退验证：每条 JD 按 400 token 窗口、64 token 重叠切分，所有窗口独立编码；候选职责/场景向量与窗口逐一计算余弦相似度，并取每条 JD 的最大值作为该 JD 的匹配分。
+- `SkillVerifierAgent`：只审查候选技能，输出 `supported / unsupported / insufficient`、语义置信度、理由、可用 JD 引用及与 ID 一一对应的 `evidence_snippets`；不得新增技能。
+- `ClaimVerifierAgent`：独立审查职责和场景候选，同样输出可定位的 `evidence_snippets`。若该智能体不可调用，系统复用 `LLMClient.encode_text` 的嵌入服务回退验证：每条 JD 按 400 token 窗口、64 token 重叠切分，所有窗口独立编码；候选职责/场景向量与窗口逐一计算余弦相似度，并取每条 JD 的最大值作为该 JD 的匹配分。
 
 LLM 路径完全不调用 `_extract_skills_cached` 或 `build_skill_evidence`。验证通过需要验证智能体判为 `supported`、至少两条来自两家公司的引用，并满足综合置信度阈值；其他候选保留为 `待审核`。职责/场景优先由 `ClaimVerifierAgent` 审查，模型不可用时才走滑窗向量回退；两种路径均不再次检索，也不会被规则模板替换。
 

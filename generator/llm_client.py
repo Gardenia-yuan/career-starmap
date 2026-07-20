@@ -194,6 +194,7 @@ class SkillVerifierAgent:
       "verdict": "supported / unsupported / insufficient",
       "semantic_confidence": 0.0,
       "evidence_ids": ["jd_x"],
+      "evidence_snippets": [{"evidence_id":"jd_x", "snippet":"该JD中的原文句子"}],
       "reason": "不超过40字的证据判断理由"
     }
   ]
@@ -201,7 +202,8 @@ class SkillVerifierAgent:
 
 规则：只有 JD 明确要求、使用或描述某项技能时才能给 supported；无法从证据判断时给
 insufficient；没有支持证据或候选与 JD 矛盾时给 unsupported。semantic_confidence 必须在
-0 到 1 之间。每项最多 3 个 evidence_ids。"""
+0 到 1 之间。每项最多 3 个 evidence_ids，且必须为每个 ID 返回一条可在对应 JD 描述
+中逐字定位的 evidence_snippet。"""
 
     def __init__(self, client: Optional[LLMClient] = None):
         self.client = client or LLMClient()
@@ -235,12 +237,14 @@ class ClaimVerifierAgent:
       "verdict": "supported / unsupported / insufficient",
       "semantic_confidence": 0.0,
       "evidence_ids": ["jd_x"],
+      "evidence_snippets": [{"evidence_id":"jd_x", "snippet":"该JD中的原文句子"}],
       "reason": "不超过40字的判断理由"
     }
   ]
 }
 规则：JD 明确表达相同职责/场景才可给 supported；概念相近但不能支持完整结论时给
-insufficient；每项最多引用 3 个输入中存在的 evidence_ids。"""
+insufficient；每项最多引用 3 个输入中存在的 evidence_ids，且每个引用都必须配一条可在
+对应 JD 描述中逐字定位的 evidence_snippet。"""
 
     def __init__(self, client: Optional[LLMClient] = None):
         self.client = client or LLMClient()

@@ -96,9 +96,9 @@ class JobRAGPipelineTests(unittest.TestCase):
         class FakeLLM:
             def generate_response(self, messages):
                 if "技能证据验证智能体" in messages[0].content:
-                    return '{"verifications":[{"name":"Python","category":"required","verdict":"supported","semantic_confidence":0.9,"evidence_ids":["jd_rag_1","jd_rag_2"],"reason":"JD明确要求"}]}'
+                    return '{"verifications":[{"name":"Python","category":"required","verdict":"supported","semantic_confidence":0.9,"evidence_ids":["jd_rag_1","jd_rag_2"],"evidence_snippets":[{"evidence_id":"jd_rag_1","snippet":"精通 Python、LangChain 和 Milvus"},{"evidence_id":"jd_rag_2","snippet":"熟悉 Python、RAG"}],"reason":"JD明确要求"}]}'
                 if "职责与场景证据验证智能体" in messages[0].content:
-                    return '{"verifications":[{"kind":"responsibility","text":"负责构建企业知识库 RAG 检索服务","verdict":"supported","semantic_confidence":0.92,"evidence_ids":["jd_rag_1"],"reason":"职责原文明确出现"}]}'
+                    return '{"verifications":[{"kind":"responsibility","text":"负责构建企业知识库 RAG 检索服务","verdict":"supported","semantic_confidence":0.92,"evidence_ids":["jd_rag_1"],"evidence_snippets":[{"evidence_id":"jd_rag_1","snippet":"负责构建企业知识库 RAG 检索服务"}],"reason":"职责原文明确出现"}]}'
                 return '''{
                   "role_name":"知识库工程师",
                   "required_skills":[{"name":"Python","evidence_ids":["jd_rag_1"]}],
@@ -112,6 +112,7 @@ class JobRAGPipelineTests(unittest.TestCase):
         self.assertEqual(responsibility["evidence_ids"], ["jd_rag_1"])
         self.assertEqual(responsibility["status"], "已验证")
         self.assertEqual(responsibility["verification_method"], "claim_verifier_agent")
+        self.assertEqual(responsibility["evidence_snippets"], ["负责构建企业知识库 RAG 检索服务"])
 
     def test_llm_skill_verifier_does_not_invoke_rule_skill_extractor(self):
         class TwoAgentLLM:
@@ -125,7 +126,8 @@ class JobRAGPipelineTests(unittest.TestCase):
                       "verifications":[{
                         "name":"Python", "category":"required", "verdict":"supported",
                         "semantic_confidence":0.94,
-                        "evidence_ids":["jd_rag_1","jd_rag_2"], "reason":"两条JD均明确列为任职要求"
+                        "evidence_ids":["jd_rag_1","jd_rag_2"],
+                        "evidence_snippets":[{"evidence_id":"jd_rag_1","snippet":"精通 Python、LangChain 和 Milvus"},{"evidence_id":"jd_rag_2","snippet":"熟悉 Python、RAG"}], "reason":"两条JD均明确列为任职要求"
                       }]
                     }'''
                 return '''{
@@ -142,9 +144,27 @@ class JobRAGPipelineTests(unittest.TestCase):
         self.assertEqual(client.calls, 2)
         self.assertEqual(definition.generation_mode, "llm_double_agent_verified")
         self.assertEqual(python.evidence_ids, ["jd_rag_1", "jd_rag_2"])
+        self.assertEqual(python.snippets, ["精通 Python、LangChain 和 Milvus", "熟悉 Python、RAG"])
         self.assertEqual(python.verifier_verdict, "supported")
         self.assertEqual(python.status, "已验证")
         self.assertIn("未调用规则技能匹配", definition.evidence_summary["evidence_scope"])
+
+    def test_skill_verifier_failure_falls_back_to_rule_taxonomy(self):
+        class FailingSkillVerifier:
+            def generate_response(self, messages):
+                if "技能证据验证智能体" in messages[0].content:
+                    raise RuntimeError("验证模型不可用")
+                return '''{
+                  "role_name":"知识库工程师",
+                  "required_skills":[{"name":"Python","evidence_ids":["jd_rag_1"]}],
+                  "bonus_skills":[], "core_responsibilities":[], "typical_scenarios":[]
+                }'''
+
+        definition = LLMJobDefinitionGenerator(self.store).generate_with_llm("长岗位描述", FailingSkillVerifier())
+        python = definition.required_skills[0]
+        self.assertEqual(definition.generation_mode, "llm_rule_skill_fallback")
+        self.assertEqual(definition.evidence_summary["skill_verification_mode"], "rule_taxonomy_fallback")
+        self.assertEqual(python.evidence_count, 2)
 
     def test_claim_verifier_failure_uses_sliding_window_semantic_fallback(self):
         class FailingClient:
