@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import argparse
 
+import sys
+from pathlib import Path
+sys.path.append(str(Path(__file__).parent.parent))
+
 from loader.csv_loader import CSVJobLoader
-from rag.rag_pipeline import EvidenceStore, JobDefinitionGenerator, LLMJobDefinitionGenerator, export_definition
+from rag.rag_pipeline import EvidenceStore, JobDefinitionGenerator, LLMJobDefinitionGenerator, export_definition, RAGPipeline
 
-
-def main() -> None:
+def main1() -> None:
     parser = argparse.ArgumentParser(description="基于一次 JD 检索生成岗位定义和技能证据表。")
     parser.add_argument("--input", nargs="+", required=True, help="招聘 CSV 路径")
     parser.add_argument("--requirement", required=True, help="用户输入的岗位名称或较长岗位描述")
@@ -35,5 +38,18 @@ def main() -> None:
     print(f"已基于 {definition.evidence_summary['retrieved_jd_count']} 条检索 JD 生成：{args.output}")
 
 
+def main2():
+    loader = CSVJobLoader()
+    documents = loader.load_csv(
+        "D:/资料/挑战杯/岗位数据/人工智能招聘大数据2026.csv",
+        max_rows=2000,
+        years={"2023", "2024", "2025", "2026"},
+    )
+    rag = RAGPipeline(documents)
+    definition = rag.generate_definition(
+        requirement="AI Agent 应用工程师",
+    )
+
+
 if __name__ == "__main__":
-    main()
+    main2()

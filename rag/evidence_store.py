@@ -15,12 +15,21 @@ from .skill_extraction import (
     cross_company_consistency,
     extract_skills,
     normalise_text,
+    snippet_matches_source,
 )
+from .io import write_chain_log  # 引入全局函数
 
 
 class EvidenceStore:
-    def __init__(self, records: Iterable[JobRecord] = (), docs: Optional[list] = None, use_reranker: bool = False, retriever: Any | None = None):
+    def __init__(
+        self, 
+        records: Iterable[JobRecord] = (), 
+        docs: Optional[list] = None, 
+        use_reranker: bool = False, 
+        retriever: Any | None = None
+    ):
         if retriever is None:
+            # 延迟导入较重的 Chroma/Embedding 依赖，使离线技能抽取与单测无需加载模型。
             from retriever.hybrid_retriever import HybridRetriever
 
             retriever = HybridRetriever(docs=docs, use_reranker=use_reranker)
@@ -33,10 +42,13 @@ class EvidenceStore:
                 self._record_ids.add(record.evidence_id)
                 self.records.append(record)
                 initial_documents.append(record.to_document())
+        # 批量写入避免每条 JD 都重建一次 BM25 索引。
         if initial_documents:
             self.retriever.add_documents(initial_documents)
 
     def add(self, record: JobRecord) -> bool:
+        """写入检索库，同时维护本次建库记录；按 evidence_id 去重。"""
+
         if not record.evidence_id or record.evidence_id in self._record_ids:
             return False
         self.retriever.add_documents([record.to_document()])
@@ -45,6 +57,8 @@ class EvidenceStore:
         return True
 
     def retrieve(self, query: str, k: int = 12) -> list[JobRecord]:
+        """唯一的召回入口。生成阶段请把返回值传给 ``generate_from_records``。"""
+        
         seen, records = set(), []
         for document in self.retriever.search(query, k=k):
             record = JobRecord.from_document(document.metadata, document.page_content)
@@ -57,17 +71,25 @@ class EvidenceStore:
     _canonical_skill_name = staticmethod(canonical_skill_name)
 
     @classmethod
-    def build_skill_evidence(cls, records: Sequence[JobRecord], skills: Optional[Sequence[str]] = None) -> list[SkillEvidence]:
+    def build_skill_evidence(
+        cls, 
+        records: Sequence[JobRecord], 
+        skills: Optional[Sequence[str]] = None
+    ) -> list[SkillEvidence]:
+        """从 JD 证据库中聚合技能证据，按技能去重、统计、评分。"""
+
         requested = {canonical_skill_name(skill) for skill in skills or () if normalise_text(skill)}
         aggregates: dict[str, list[tuple[JobRecord, SkillMention]]] = defaultdict(list)
         seen_records: set[str] = set()
         for record in records:
+            # 同一 JD 在 retriever 两路召回时只计算一次。
             if not record.evidence_id or record.evidence_id in seen_records:
                 continue
             seen_records.add(record.evidence_id)
             for skill, mention in extract_skills(record).items():
-                if not requested or skill in requested:
-                    aggregates[skill].append((record, mention))
+                normalized_skill = canonical_skill_name(skill)  # 关键：确保归一化一致
+                if not requested or normalized_skill in requested:
+                    aggregates[normalized_skill].append((record, mention))
         for skill in requested:
             aggregates.setdefault(skill, [])
 
@@ -77,34 +99,72 @@ class EvidenceStore:
             companies = {record.company for record, _ in matches if record.company}
             source_types = {record.source_type for record, _ in matches if record.source_type}
             all_snippets = [snippet for _, mention in matches for snippet in mention.snippets]
+            snippets = all_snippets[:3]
             count = len(matches)
+            required_signals = sum(mention.required for _, mention in matches)
             consistency = cross_company_consistency(all_snippets)
+            # 可信度采用饱和证据强度 + 多源熵近似 + 跨公司表述一致性。
+            # 这样同一来源堆叠的 JD 不会线性抬高分数，且两条偶发证据不足以直接通过。
+            evidence_strength = 1 - math.exp(-0.55 * count)
+            provider_diversity = len(providers) / max(count, 1)
+            company_diversity = len(companies) / max(count, 1)
+            source_diversity = len(source_types) / max(count, 1)
             confidence = (
-                0.40 * (1 - math.exp(-0.55 * count))
-                + 0.20 * (len(providers) / max(count, 1))
-                + 0.15 * (len(companies) / max(count, 1))
-                + 0.10 * (len(source_types) / max(count, 1))
+                0.40 * evidence_strength
+                + 0.20 * provider_diversity
+                + 0.15 * company_diversity
+                + 0.10 * source_diversity
                 + 0.15 * consistency
             )
             confidence = round(min(confidence, 1.0), 2)
-            evidence.append(SkillEvidence(
-                skill=skill,
-                evidence_ids=[record.evidence_id for record, _ in matches],
-                evidence_count=count,
-                provider_count=len(providers),
-                source_type_count=len(source_types),
-                confidence=confidence,
-                status="已验证" if count >= 2 and len(companies) >= 2 and confidence >= 0.65 else "待审核",
-                snippets=all_snippets[:3],
-                required_signal_count=sum(mention.required for _, mention in matches),
-                company_count=len(companies),
-                consistency_score=consistency,
-            ))
-        return sorted(evidence, key=lambda item: (item.required_signal_count > 0, item.confidence, item.evidence_count, item.skill), reverse=True)
+            evidence.append(
+                SkillEvidence(
+                    skill=skill,
+                    evidence_ids=[record.evidence_id for record, _ in matches],
+                    evidence_count=count,
+                    provider_count=len(providers),
+                    source_type_count=len(source_types),
+                    confidence=confidence,
+                    status=(
+                        "已验证" 
+                        if count >= 2 and len(companies) >= 2 and confidence >= 0.65 
+                        else "待审核"
+                    ),
+                    snippets=snippets,
+                    required_signal_count=required_signals,
+                    company_count=len(companies),
+                    consistency_score=consistency,
+                )
+            )
+
+        evidence = sorted(
+            evidence, 
+            key=lambda item: (item.required_signal_count > 0, item.confidence, item.evidence_count, item.skill), 
+            reverse=True
+        )
+
+        write_chain_log(
+            agent_name="evidence_store", 
+            input_data={
+                "records": [record.to_dict() for record in records],
+                "skills": list(skills) if skills else None,
+            },
+            model_raw=json.dumps([skill_evidence.to_dict() for skill_evidence in evidence], ensure_ascii=False, indent=2)
+        )
+
+        return evidence
 
     @staticmethod
-    def build_llm_verified_skill_evidence(candidates: Sequence[dict[str, Any]], verification_payload: Optional[dict[str, Any]], records: Sequence[JobRecord]) -> list[tuple[str, SkillEvidence]]:
-        """仅使用验证智能体的语义裁定和引用，不调用规则技能抽取。"""
+    def build_llm_verified_skill_evidence(
+        candidates: Sequence[dict[str, Any]], 
+        verification_payload: Optional[dict[str, Any]], 
+        records: Sequence[JobRecord]
+    ) -> list[tuple[str, SkillEvidence]]:
+        """将验证智能体的语义裁定转换为技能证据。
+
+        此方法只读取验证智能体给出的 evidence_ids 和 JD 元数据；刻意不调用
+        ``extract_skills`` / ``_extract_skills_cached``，从而与离线规则机制解耦。
+        """
         by_id = {record.evidence_id: record for record in records}
         raw = verification_payload.get("verifications", []) if isinstance(verification_payload, dict) else []
         index = {
@@ -131,6 +191,7 @@ class EvidenceStore:
             companies = {record.company for record in cited if record.company}
             source_types = {record.source_type for record in cited if record.source_type}
             count = len(cited)
+            # 元数据可靠性不依赖词重叠；由独立证据规模和来源多样性组成。
             metadata_reliability = (
                 0.45 * (1 - math.exp(-0.7 * count))
                 + 0.25 * (len(providers) / max(count, 1))
@@ -140,26 +201,31 @@ class EvidenceStore:
             confidence = round(0.70 * semantic_confidence + 0.30 * metadata_reliability, 2)
             if verdict != "supported":
                 confidence = min(confidence, 0.49)
-            snippet_complete = len(snippets) == len(evidence_ids) and bool(evidence_ids)
+            snippet_complete = len(snippets) >= min(2, len(evidence_ids)) if evidence_ids else False
             status = "已验证" if verdict == "supported" and count >= 2 and len(companies) >= 2 and confidence >= 0.70 and snippet_complete else "待审核"
             reason = normalise_text(verification.get("reason", ""))[:160]
             if evidence_ids and not snippet_complete:
                 reason = f"{reason}；验证智能体未返回可核验的逐条证据片段".strip("；")
-            result.append((category, SkillEvidence(
-                skill=name, 
-                evidence_ids=evidence_ids, 
-                evidence_count=count,
-                provider_count=len(providers), 
-                source_type_count=len(source_types), 
-                confidence=confidence,
-                status=status, 
-                snippets=snippets, 
-                required_signal_count=count if category == "required" else 0,
-                company_count=len(companies), 
-                consistency_score=semantic_confidence,
-                verifier_verdict=verdict, 
-                verifier_reason=reason,
-            )))
+            result.append(
+                (
+                    category, 
+                    SkillEvidence(
+                        skill=name, 
+                        evidence_ids=evidence_ids, 
+                        evidence_count=count,
+                        provider_count=len(providers), 
+                        source_type_count=len(source_types), 
+                        confidence=confidence,
+                        status=status, 
+                        snippets=snippets, 
+                        required_signal_count=count if category == "required" else 0,
+                        company_count=len(companies), 
+                        consistency_score=semantic_confidence,
+                        verifier_verdict=verdict, 
+                        verifier_reason=reason,
+                        ),
+                    )
+                )
         return result
 
     def to_jsonl(self, path: str | Path) -> None:
@@ -172,11 +238,13 @@ class EvidenceStore:
     @classmethod
     def from_jsonl(cls, path: str | Path, **kwargs: Any) -> "EvidenceStore":
         with Path(path).open("r", encoding="utf-8") as handle:
-            return cls((JobRecord(**json.loads(line)) for line in handle if line.strip()), **kwargs)
+            records = (JobRecord(**json.loads(line)) for line in handle if line.strip())
+            return cls(records, **kwargs)
 
 
 def _validated_agent_snippets(value: Any, evidence_ids: Sequence[str], by_id: dict[str, JobRecord]) -> list[str]:
     """仅保存验证智能体返回且可在对应 JD 原文中定位的 evidence snippet。"""
+
     if not isinstance(value, list):
         return []
     raw_map = {
@@ -186,7 +254,7 @@ def _validated_agent_snippets(value: Any, evidence_ids: Sequence[str], by_id: di
     snippets = []
     for evidence_id in evidence_ids:
         snippet = raw_map.get(evidence_id, "")
-        source = normalise_text(by_id[evidence_id].description)
-        if snippet and normalise_text(snippet) in source:
+        source = by_id[evidence_id].description
+        if snippet and snippet_matches_source(snippet, source):
             snippets.append(snippet)
     return snippets

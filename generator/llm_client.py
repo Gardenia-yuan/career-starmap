@@ -17,6 +17,7 @@ from tenacity import (
     before_sleep_log
 )
 import logging
+from rag.io import write_chain_log  # 引入全局函数
 # 加载环境变量
 load_dotenv(find_dotenv())
 
@@ -33,17 +34,17 @@ class LLMClient:
 
     def __init__(
         self,
-        model_name: str = "Qwen/Qwen3-8B",  #Qwen/Qwen3.5-122B-A10B
+        model_name: str = "Qwen/Qwen3.6-27B-FP8", # "Qwen/Qwen3-8B",  #Qwen/Qwen3.5-122B-A10B
         temperature: float = 0.7,
         max_tokens: int = 8192,
-        enable_thinking: bool = True
+        enable_thinking: bool = True,  # 是否启用思考模式
     ):
-        endpoint = os.getenv("OPENAI_API_BASE", "")
-        access_key = os.getenv("OPENAI_API_KEY", "")
+        endpoint = os.getenv("MODELSCOPE_BASE_URL", "")
+        access_key = os.getenv("MODELSCOPE_API_KEY", "")
         if not endpoint:
-            raise ValueError("❌ OPENAI_API_BASE 未配置，请检查环境变量")
+            raise ValueError("❌ MODELSCOPE_BASE_URL 未配置，请检查环境变量")
         if not access_key:
-            raise ValueError("❌ OPENAI_API_KEY 未配置，请检查环境变量")
+            raise ValueError("❌ MODELSCOPE_API_KEY 未配置，请检查环境变量")
         self.endpoint = endpoint
         self.access_key = access_key
         # 构造初始化参数
@@ -162,7 +163,20 @@ JSON 格式：
 
     def extract(self, requirement: str, records: Iterable[Any]) -> dict[str, Any] | None:
         """调用模型并容错解析 JSON；调用失败由 RAG 层回退到原文规则抽取。"""
-        raw = self.client.generate_response(self.build_messages(requirement, records))
+
+        # 1. 调用大模型获取原始输出
+        messages = self.build_messages(requirement, records)
+        raw = self.client.generate_response(messages)
+
+        # 2. 调用全局函数写入日志
+        write_chain_log(
+            agent_name="extract_agent",
+            input_data={
+                "user_prompt": messages[1].content,
+            },
+            model_raw=raw
+        )
+
         return self.parse_json(raw)
 
     @staticmethod
@@ -218,8 +232,28 @@ insufficient；没有支持证据或候选与 JD 矛盾时给 unsupported。sema
 
     def verify(self, candidates: list[dict[str, Any]], records: Iterable[Any]) -> dict[str, Any] | None:
         if not candidates:
+            write_chain_log(
+                agent_name="skill_verify_agent",
+                input_data={
+                    "user_prompt": "无候选技能，直接返回空结果"
+                },
+                model_raw=None
+            )
+            print("⚠️ 警告：无候选技能，技能验证智能体返回空结果")
             return {"verifications": []}
-        raw = self.client.generate_response(self.build_messages(candidates, records))
+
+        messages = self.build_messages(candidates, records)
+        raw = self.client.generate_response(messages)
+
+        # 同一全局函数，区分agent名称
+        write_chain_log(
+            agent_name="skill_verify_agent",
+            input_data={
+                "user_prompt": messages[1].content,
+            },
+            model_raw=raw
+        )
+
         return JobDefinitionAgent.parse_json(raw)
 
 
@@ -259,8 +293,28 @@ insufficient；每项最多引用 3 个输入中存在的 evidence_ids，且每�
 
     def verify(self, candidates: list[dict[str, Any]], records: Iterable[Any]) -> dict[str, Any] | None:
         if not candidates:
+            write_chain_log(
+                agent_name="claim_verify_agent",
+                input_data={
+                    "user_prompt": "无候选职责/场景，直接返回空结果"
+                },
+                model_raw=None
+            )
+            print("⚠️ 警告：无候选职责/场景，职责与场景证据验证智能体返回空结果")
             return {"verifications": []}
-        raw = self.client.generate_response(self.build_messages(candidates, records))
+
+        messages = self.build_messages(candidates, records)
+        raw = self.client.generate_response(messages)
+
+        # 同一全局函数，区分agent名称
+        write_chain_log(
+            agent_name="claim_verify_agent",
+            input_data={
+                "user_prompt": messages[1].content
+            },
+            model_raw=raw
+        )
+
         return JobDefinitionAgent.parse_json(raw)
 
 

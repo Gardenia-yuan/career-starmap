@@ -18,3 +18,25 @@ __all__ = [
     "_extract_skills_cached",
     "_validate_agent_claims",
 ]
+
+class RAGPipeline:
+    """兼容旧接口的 RAG 管道类，已拆分到各模块。"""
+
+    def __init__(
+        self, 
+        documents=None,
+    ):
+        self.store = EvidenceStore(docs=documents)
+        self.generator = LLMJobDefinitionGenerator(self.store)
+
+    def generate_definition(
+        self, 
+        requirement: str, 
+        role_name: str | None = None
+    ) -> dict:
+        job_definition = self.generator.generate_with_llm(
+            requirement=requirement, 
+            role_name=role_name
+        )
+        print(f"已基于 {job_definition.evidence_summary['retrieved_jd_count']} 条检索 JD 生成岗位定义。")
+        return job_definition.to_dict()

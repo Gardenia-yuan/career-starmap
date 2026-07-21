@@ -3,6 +3,8 @@ from unittest.mock import patch
 
 from rag.models import JobRecord
 from rag.rag_pipeline import EvidenceStore, JobDefinitionGenerator, LLMJobDefinitionGenerator, _validate_agent_claims
+from rag.evidence_store import _validated_agent_snippets
+from rag.definition_generator import _claim_snippets
 from rag.semantic_verifier import SlidingWindowSemanticVerifier, token_windows
 
 
@@ -222,6 +224,13 @@ class JobRAGPipelineTests(unittest.TestCase):
         # 一次批量请求：候选向量 + 每条 JD 至少一个滑动窗口。
         self.assertEqual(len(encoder.batches[0]), 3)
         self.assertEqual(result[0]["verification_method"], "sliding_window_embedding")
+
+    def test_agent_snippets_accept_token_overlap_paraphrase(self):
+        records = {"jd_rag_1": self.rag_1}
+        snippets = [{"evidence_id": "jd_rag_1", "snippet": "精通 Python、LangChain 与 Milvus"}]
+        self.assertEqual(_validated_agent_snippets(snippets, ["jd_rag_1"], records), ["精通 Python、LangChain 与 Milvus"])
+        claim = [{"evidence_id": "jd_rag_1", "snippet": "构建企业知识库检索服务"}]
+        self.assertEqual(_claim_snippets(claim, ["jd_rag_1"], records), ["构建企业知识库检索服务"])
 
 
 if __name__ == "__main__":

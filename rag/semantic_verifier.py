@@ -7,6 +7,7 @@ import re
 from typing import Any, Iterable, Sequence
 
 from .models import JobRecord
+from .io import write_chain_log  # 引入全局函数
 
 
 _TOKEN_PATTERN = re.compile(r"[\u4e00-\u9fff]|[A-Za-z][A-Za-z0-9+.#_-]*|\S")
@@ -14,6 +15,7 @@ _TOKEN_PATTERN = re.compile(r"[\u4e00-\u9fff]|[A-Za-z][A-Za-z0-9+.#_-]*|\S")
 
 def token_windows(text: str, window_tokens: int = 400, overlap_tokens: int = 64) -> list[str]:
     """按近似 tokenizer 单元滑窗，400/64 默认值低于 512 token 模型上限。"""
+
     if window_tokens <= 0 or not 0 <= overlap_tokens < window_tokens:
         raise ValueError("window_tokens 必须为正，且 overlap_tokens 必须小于窗口长度")
     tokens = _TOKEN_PATTERN.findall(text or "")
@@ -55,7 +57,7 @@ class SlidingWindowSemanticVerifier:
 
     def _get_encoder(self) -> Any:
         if self.encoder is None:
-            from generator.llm_client import LLMClient
+            from .llm_client import LLMClient
 
             self.encoder = LLMClient()
         return self.encoder
@@ -114,6 +116,18 @@ class SlidingWindowSemanticVerifier:
                     "overlap_tokens": self.overlap_tokens,
                 }
             )
+
+        write_chain_log(
+            agent_name="sliding_window_embedding_verifier",
+            input_data={
+                "candidates": candidates,
+                "records": [record.to_dict() for record in records],
+                "window_tokens": self.window_tokens,
+                "overlap_tokens": self.overlap_tokens,
+                "threshold": self.threshold,
+            },
+            model_raw=results
+        )
         return results
 
     @staticmethod
