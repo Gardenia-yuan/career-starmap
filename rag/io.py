@@ -11,6 +11,8 @@ from .models import JobDefinition
 
 from datetime import datetime
 
+import re
+
 
 def build_evidence_store_from_csv(
     paths: Sequence[str | Path],
@@ -71,7 +73,7 @@ def write_chain_log(agent_name: str, input_data: dict[str, Any], model_raw: str)
     :param input_data: 当前方法入参
     :param model_raw: 大模型原始返回文本
     """
-    save_path = Path(r"D:\BUAA\MyCodeFiles\python\挑战杯\PJF_Baseline\data\output\chain.json")
+    save_path = Path(r"D:\BUAA\MyCodeFiles\python\挑战杯\PJF_Baseline\data\output\chain_007.json")
     save_path.parent.mkdir(exist_ok=True)
 
     # 读取已有日志，不存在则空列表
@@ -79,16 +81,57 @@ def write_chain_log(agent_name: str, input_data: dict[str, Any], model_raw: str)
     if save_path.exists():
         with open(save_path, "r", encoding="utf-8") as f:
             logs = json.load(f)
-    
+
+    # 转为字符串并去除首尾空白
+    raw_text = str(model_raw).strip()
+
+    # 找到 </think> 结束标记位置
+    think_suffix = "</think>"
+    think_pos = raw_text.find(think_suffix)
+    if think_pos != -1:
+        # 只取 </think> 后面的内容，丢弃前面所有思考过程
+        text = raw_text[think_pos + len(think_suffix):].strip()
+    else:
+        # 无思考标签，使用全文
+        text = raw_text
+
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.I)
+    start, end = text.find("{"), text.rfind("}")
+    model_raw_cut = text[start : end + 1]
+    parsed_data = None
+    try:
+        parsed_data = json.loads(model_raw_cut)
+    except json.JSONDecodeError:
+        parsed_data = {"error": "JSONDecodeError", "raw": model_raw}
+        pass
+
     # 组装单条日志记录
     log_item = {
         "source": agent_name,
         "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "input": input_data,
-        "model_raw_output": model_raw
+        "model_output": parsed_data
     }
     logs.append(log_item)
 
     # 覆盖写回（列表追加，不会丢失历史）
     with open(save_path, "w", encoding="utf-8") as f:
         json.dump(logs, f, ensure_ascii=False, indent=2)
+
+def write_agent_log(agent_name: str, model_raw: str):
+    """
+    全局通用：将智能体输出追加写入 agent.txt
+    :param agent_name: 智能体名称
+    :param model_raw: 大模型原始返回文本
+    """
+    save_path = Path(r"D:\BUAA\MyCodeFiles\python\挑战杯\PJF_Baseline\data\output\agent_007.txt")
+    save_path.parent.mkdir(exist_ok=True)
+
+    existing_content = ""
+    if save_path.exists():
+        with open(save_path, "r", encoding="utf-8") as f:
+            existing_content = f.read()
+
+    existing_content += f"\n[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {agent_name}:\n{model_raw}\n{'-'*80}\n\n"
+    with open(save_path, "w", encoding="utf-8") as f:
+        f.write(existing_content)

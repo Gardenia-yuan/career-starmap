@@ -42,12 +42,12 @@ def main2():
     loader = CSVJobLoader()
     documents = loader.load_csv(
         "D:/资料/挑战杯/岗位数据/人工智能招聘大数据2026.csv",
-        max_rows=2000,
+        max_rows=3000,
         years={"2023", "2024", "2025", "2026"},
     )
     rag = RAGPipeline(documents)
     definition = rag.generate_definition(
-        requirement="AI Agent 应用工程师",
+        requirement="我需要搭建一套企业级RAG（检索增强生成）系统，要求有知识库管理、多路召回、重排序和LLM生成能力。请帮我定义这个岗位。",
     )
 
 

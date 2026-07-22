@@ -40,6 +40,7 @@ class SkillMention:
     """一个技能在单条 JD 中的命中信息（仅内部使用）。"""
 
     snippets: list[str] = field(default_factory=list)
+    companies: list[str] = field(default_factory=list)
     required: bool = False
 
 
@@ -81,7 +82,11 @@ def known_skill_for_term(term: str) -> str | None:
 
 
 @lru_cache(maxsize=50_000)
-def _extract_skills_cached(title: str, description: str) -> tuple[tuple[str, tuple[str, ...], bool], ...]:
+def _extract_skills_cached(
+    title: str, 
+    description: str,
+    company: str,
+) -> tuple[tuple[str, tuple[str, ...], bool], ...]:
     """纯函数缓存层：分词和词表扫描只为同一 JD 执行一次。"""
 
     text = f"岗位：{title}\n职位描述：{description}"
@@ -90,9 +95,10 @@ def _extract_skills_cached(title: str, description: str) -> tuple[tuple[str, tup
 
     def add(skill: str, term: str) -> None:
         mention = mentions.setdefault(normalise_text(skill), SkillMention())
-        snippet = text_snippet(text, term)
+        snippet = "..." + text_snippet(text, term) + "..."
         if snippet not in mention.snippets:
             mention.snippets.append(snippet)
+            mention.companies.append(company)
         mention.required = mention.required or is_requirement_context(text, term)
 
     # 中文用精确分词 token 匹配；英文/符号术语保留边界正则，规避子串误报。
@@ -107,6 +113,7 @@ def _extract_skills_cached(title: str, description: str) -> tuple[tuple[str, tup
                 add(skill, alias)
                 break
 
+    '''
     # 词表外候选只从岗位要求语境中获取。Java 不再被停用；若词表没有它仍可被保留。
     in_skill_section = False
     for sentence in re.split(r"[。；;\n]", text):
@@ -122,9 +129,10 @@ def _extract_skills_cached(title: str, description: str) -> tuple[tuple[str, tup
         for term in CHINESE_TECH_TERM.findall(sentence):
             if known_skill_for_term(term) is None:
                 add(term, term)
+    '''
 
     return tuple(
-        (skill, tuple(mention.snippets), mention.required)
+        (skill, tuple(mention.snippets), tuple(mention.companies), mention.required)
         for skill, mention in sorted(mentions.items())
     )
 
@@ -132,10 +140,10 @@ def _extract_skills_cached(title: str, description: str) -> tuple[tuple[str, tup
 def extract_skills(record: JobRecord) -> dict[str, SkillMention]:
     """提取单条 JD 的技能；结果按标题和描述缓存，避免多轮 Prompt 重复计算。"""
 
-    cached = _extract_skills_cached(record.title, record.description)
+    cached = _extract_skills_cached(record.title, record.description, record.company)
     return {
-        skill: SkillMention(list(snippets), required)
-        for skill, snippets, required in cached
+        skill: SkillMention(list(snippets), list(companies), required)
+        for skill, snippets, companies, required in cached
     }
 
 
@@ -174,15 +182,22 @@ def snippet_matches_source(snippet: str, source: str, threshold: float = 0.40) -
     return len(snippet_tokens & content_tokens(source)) / len(snippet_tokens) >= threshold
 
 
-def cross_company_consistency(snippets: Sequence[str]) -> float:
+def cross_company_consistency(snippets: Sequence[str], companies: Sequence[str]) -> float:
     """以技术语义词的 Jaccard 相似度近似跨公司表述一致性，取值 0–1。"""
 
-    token_sets = [content_tokens(text) for text in snippets if text]
-    if len(token_sets) < 2:
+    pair_list = []
+    for text, comp in zip(snippets, companies):
+        if text.strip():  # 过滤空白字符串
+            token_set = content_tokens(text)
+            pair_list.append((token_set, comp))
+
+    if len(pair_list) < 2:
         return 0.0
     scores = []
-    for index, left in enumerate(token_sets):
-        for right in token_sets[index + 1 :]:
+    for index_1, (left, company_left) in enumerate(pair_list):
+        for index_2, (right, company_right) in enumerate(pair_list[index_1 + 1 :]):
+            if company_left and company_right and company_left == company_right:
+                continue
             union = left | right
             scores.append(len(left & right) / len(union) if union else 0.0)
     return round(sum(scores) / len(scores), 3) if scores else 0.0

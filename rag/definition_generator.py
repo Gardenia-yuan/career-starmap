@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import json
 from datetime import datetime, timezone
 from typing import Any, Optional, Sequence
 
@@ -41,7 +42,7 @@ class JobDefinitionGenerator:
         skills = EvidenceStore.build_skill_evidence(records)
         required, bonus = self._partition_skills(skills)
         all_skills = required + bonus
-        return JobDefinition(
+        job_defination = JobDefinition(
             role_name=role_name or self._display_role_name(requirement),
             core_responsibilities=extract_grounded_sentences(records, ("负责", "参与", "主导", "搭建", "开发", "设计", "优化", "实施", "交付", "维护", "推动"), "text", 5),
             required_skills=required,
@@ -56,6 +57,12 @@ class JobDefinitionGenerator:
             },
             generated_at=datetime.now(timezone.utc).isoformat(),
         )
+        write_chain_log(
+            agent_name="llm_job_definition_generator",
+            input_data=None,
+            model_raw=job_defination.to_dict()
+        )
+        return job_defination
 
     @staticmethod
     def _display_role_name(requirement: str) -> str:
@@ -99,6 +106,7 @@ class LLMJobDefinitionGenerator(JobDefinitionGenerator):
             print("⚠️ 警告：岗位定义智能体不可用，回退至原文规则抽取。")
             return self.generate_from_records(requirement, records, role_name=role_name)
         if not isinstance(payload, dict):
+            print("⚠️ 警告：岗位定义智能体返回非字典结构，回退至原文规则抽取。")
             return self.generate_from_records(requirement, records, role_name=role_name)
 
         candidates = agent_skill_candidates(payload)
@@ -161,10 +169,11 @@ class LLMJobDefinitionGenerator(JobDefinitionGenerator):
             generation_mode="llm_double_agent_verified" if verification_mode == "llm_verifier_agent" else "llm_rule_skill_fallback",
         )
 
+        print(f"✅已基于 {job_defination.evidence_summary['retrieved_jd_count']} 条检索 JD 生成岗位定义，技能验证模式：{verification_mode}。")
         write_chain_log(
             agent_name="llm_job_definition_generator",
-            input_data=None,
-            nodel_raw=job_defination.to_dict()
+            input_data={},
+            model_raw=json.dumps(job_defination.to_dict(), ensure_ascii=False, indent=2)
         )
         return job_defination
 

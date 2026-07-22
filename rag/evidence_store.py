@@ -99,10 +99,11 @@ class EvidenceStore:
             companies = {record.company for record, _ in matches if record.company}
             source_types = {record.source_type for record, _ in matches if record.source_type}
             all_snippets = [snippet for _, mention in matches for snippet in mention.snippets]
+            all_companies = [company for _, mention in matches for company in mention.companies]
             snippets = all_snippets[:3]
             count = len(matches)
             required_signals = sum(mention.required for _, mention in matches)
-            consistency = cross_company_consistency(all_snippets)
+            consistency = cross_company_consistency(all_snippets, all_companies)
             # 可信度采用饱和证据强度 + 多源熵近似 + 跨公司表述一致性。
             # 这样同一来源堆叠的 JD 不会线性抬高分数，且两条偶发证据不足以直接通过。
             evidence_strength = 1 - math.exp(-0.55 * count)
@@ -110,11 +111,11 @@ class EvidenceStore:
             company_diversity = len(companies) / max(count, 1)
             source_diversity = len(source_types) / max(count, 1)
             confidence = (
-                0.40 * evidence_strength
-                + 0.20 * provider_diversity
-                + 0.15 * company_diversity
-                + 0.10 * source_diversity
-                + 0.15 * consistency
+                0.40 * evidence_strength    #0.40 0.20 0.15 0.10 0.15
+                # + 0.20 * provider_diversity
+                + 0.30 * company_diversity
+                + 0.25 * source_diversity
+                + 0.05 * consistency    # 0.15
             )
             confidence = round(min(confidence, 1.0), 2)
             evidence.append(
@@ -139,7 +140,7 @@ class EvidenceStore:
 
         evidence = sorted(
             evidence, 
-            key=lambda item: (item.required_signal_count > 0, item.confidence, item.evidence_count, item.skill), 
+            key=lambda item: (item.confidence, item.evidence_count, item.skill),  # item.required_signal_count > 0, # 
             reverse=True
         )
 
@@ -149,7 +150,7 @@ class EvidenceStore:
                 "records": [record.to_dict() for record in records],
                 "skills": list(skills) if skills else None,
             },
-            model_raw=json.dumps([skill_evidence.to_dict() for skill_evidence in evidence], ensure_ascii=False, indent=2)
+            model_raw=[skill_evidence.to_dict() for skill_evidence in evidence]
         )
 
         return evidence
@@ -192,11 +193,15 @@ class EvidenceStore:
             source_types = {record.source_type for record in cited if record.source_type}
             count = len(cited)
             # 元数据可靠性不依赖词重叠；由独立证据规模和来源多样性组成。
+            evidence_strength = 1 - math.exp(-0.7 * count)
+            provider_diversity = len(providers) / max(count, 1)
+            company_diversity = len(companies) / max(count, 1)
+            source_diversity = len(source_types) / max(count, 1)
             metadata_reliability = (
-                0.45 * (1 - math.exp(-0.7 * count))
-                + 0.25 * (len(providers) / max(count, 1))
-                + 0.20 * (len(companies) / max(count, 1))
-                + 0.10 * (len(source_types) / max(count, 1))
+                0.45 * evidence_strength
+                # + 0.25 * provider_diversity
+                + 0.20 * company_diversity
+                + 0.10 * source_diversity
             )
             confidence = round(0.70 * semantic_confidence + 0.30 * metadata_reliability, 2)
             if verdict != "supported":

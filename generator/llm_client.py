@@ -17,7 +17,13 @@ from tenacity import (
     before_sleep_log
 )
 import logging
-from rag.io import write_chain_log  # 引入全局函数
+from pathlib import Path
+
+# 获取当前 llm_client.py 所在目录的上级（也就是 PJF_Baseline 根目录）
+ROOT_DIR = Path(__file__).parent.parent
+sys.path.append(str(ROOT_DIR))
+from rag.io import write_chain_log, write_agent_log  # 引入全局函数
+
 # 加载环境变量
 load_dotenv(find_dotenv())
 
@@ -34,9 +40,9 @@ class LLMClient:
 
     def __init__(
         self,
-        model_name: str = "Qwen/Qwen3.6-27B-FP8", # "Qwen/Qwen3-8B",  #Qwen/Qwen3.5-122B-A10B
+        model_name: str = "Qwen/Qwen3.5-27B", # "Qwen/Qwen3-8B",  #Qwen/Qwen3.5-122B-A10B
         temperature: float = 0.7,
-        max_tokens: int = 8192,
+        max_tokens: int = 32768,
         enable_thinking: bool = True,  # 是否启用思考模式
     ):
         endpoint = os.getenv("MODELSCOPE_BASE_URL", "")
@@ -165,14 +171,26 @@ JSON 格式：
         """调用模型并容错解析 JSON；调用失败由 RAG 层回退到原文规则抽取。"""
 
         # 1. 调用大模型获取原始输出
-        messages = self.build_messages(requirement, records)
+        record_list = list(records)
+        messages = self.build_messages(requirement, record_list)
+        evidence = self.build_evidence_payload(record_list)
+
+        print(f"🤖正在调用岗位定义智能体，处理 {len(record_list)} 条 JD 证据...")
         raw = self.client.generate_response(messages)
+        print("📝正在写入岗位定义智能体日志...")
+        write_agent_log(
+            agent_name="extract_agent", 
+            model_raw=raw
+        )  # 写入 agent 日志
 
         # 2. 调用全局函数写入日志
         write_chain_log(
             agent_name="extract_agent",
             input_data={
-                "user_prompt": messages[1].content,
+                "user_prompt": {
+                    "用户岗位定义需求": requirement,
+                    "可用 JD 证据（JSON）": evidence
+                }
             },
             model_raw=raw
         )
@@ -181,7 +199,20 @@ JSON 格式：
 
     @staticmethod
     def parse_json(value: Any) -> dict[str, Any] | None:
-        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", str(value).strip(), flags=re.I)
+        # 转为字符串并去除首尾空白
+        raw_text = str(value).strip()
+
+        # 找到 </think> 结束标记位置
+        think_suffix = "</think>"
+        think_pos = raw_text.find(think_suffix)
+        if think_pos != -1:
+            # 只取 </think> 后面的内容，丢弃前面所有思考过程
+            text = raw_text[think_pos + len(think_suffix):].strip()
+        else:
+            # 无思考标签，使用全文
+            text = raw_text
+
+        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.I)
         start, end = text.find("{"), text.rfind("}")
         if start < 0 or end <= start:
             return None
@@ -235,21 +266,36 @@ insufficient；没有支持证据或候选与 JD 矛盾时给 unsupported。sema
             write_chain_log(
                 agent_name="skill_verify_agent",
                 input_data={
-                    "user_prompt": "无候选技能，直接返回空结果"
+                    "user_prompt": {
+                        "待验证技能（JSON）": [],
+                        "可用 JD 证据（JSON）": {}
+                    }
                 },
-                model_raw=None
+                model_raw="None"
             )
             print("⚠️ 警告：无候选技能，技能验证智能体返回空结果")
             return {"verifications": []}
 
-        messages = self.build_messages(candidates, records)
+        record_list = list(records)
+        messages = self.build_messages(candidates, record_list)
+        evidence = JobDefinitionAgent.build_evidence_payload(record_list)
+
+        print(f"🤖正在调用技能验证智能体，处理 {len(candidates)} 条候选技能和 {len(record_list)} 条 JD 证据...")
         raw = self.client.generate_response(messages)
+        print("📝正在写入技能验证智能体日志...")
+        write_agent_log(
+            agent_name="skill_verify_agent", 
+            model_raw=raw
+        )  # 写入 agent 日志
 
         # 同一全局函数，区分agent名称
         write_chain_log(
             agent_name="skill_verify_agent",
             input_data={
-                "user_prompt": messages[1].content,
+                "user_prompt": {
+                    "待验证技能（JSON）": candidates,
+                    "可用 JD 证据（JSON）": evidence
+                }
             },
             model_raw=raw
         )
@@ -296,21 +342,36 @@ insufficient；每项最多引用 3 个输入中存在的 evidence_ids，且每�
             write_chain_log(
                 agent_name="claim_verify_agent",
                 input_data={
-                    "user_prompt": "无候选职责/场景，直接返回空结果"
+                    "user_prompt": {
+                        "待验证职责/场景（JSON）": [],
+                        "可用 JD 证据（JSON）": {}
+                    }
                 },
-                model_raw=None
+                model_raw="None"
             )
             print("⚠️ 警告：无候选职责/场景，职责与场景证据验证智能体返回空结果")
             return {"verifications": []}
 
-        messages = self.build_messages(candidates, records)
+        record_list = list(records)
+        messages = self.build_messages(candidates, record_list)
+        evidence = JobDefinitionAgent.build_evidence_payload(record_list)
+
+        print(f"🤖正在调用职责与场景验证智能体，处理 {len(candidates)} 条候选职责/场景和 {len(record_list)} 条 JD 证据...")
         raw = self.client.generate_response(messages)
+        print("📝正在写入职责与场景验证智能体日志...")
+        write_agent_log(
+            agent_name="claim_verify_agent", 
+            model_raw=raw
+        )  # 写入 agent 日志
 
         # 同一全局函数，区分agent名称
         write_chain_log(
             agent_name="claim_verify_agent",
             input_data={
-                "user_prompt": messages[1].content
+                "user_prompt": {
+                    "待验证职责/场景（JSON）": candidates,
+                    "可用 JD 证据（JSON）": evidence
+                }
             },
             model_raw=raw
         )
@@ -318,11 +379,92 @@ insufficient；每项最多引用 3 个输入中存在的 evidence_ids，且每�
         return JobDefinitionAgent.parse_json(raw)
 
 
+# 日志写入专用测试代码 
+def test_agent_log_write():
+    """测试三个智能体：JobDefinitionAgent / SkillVerifierAgent / ClaimVerifierAgent 日志写入能力"""
+    from datetime import datetime
+
+    # 伪造标准LLM返回内容
+    mock_def_raw = """```json
+{
+  "role_name": "AI Agent应用工程师",
+  "required_skills": [{"name": "Python", "evidence_ids": ["jd_001"]}],
+  "bonus_skills": [],
+  "core_responsibilities": [],
+  "typical_scenarios": []
+}
+```"""
+
+    mock_skill_raw = """```json
+{
+  "verifications": [
+    {
+      "name": "Python",
+      "category": "required",
+      "verdict": "supported",
+      "semantic_confidence": 0.85,
+      "evidence_ids": ["jd_001"],
+      "evidence_snippets": [{"evidence_id":"jd_001", "snippet":"使用Python开发AI智能体"}],
+      "reason": "JD明确要求Python开发智能体"
+    }
+  ]
+}
+```"""
+
+    mock_claim_raw = """```json
+{
+  "verifications": [
+    {
+      "kind": "responsibility",
+      "text": "负责AI Agent系统开发",
+      "verdict": "supported",
+      "semantic_confidence": 0.8,
+      "evidence_ids": ["jd_001"],
+      "evidence_snippets": [{"evidence_id":"jd_001", "snippet":"完成AI Agent整体设计与编码"}],
+      "reason": "原文存在对应工作描述"
+    }
+  ]
+}
+```"""
+
+    # 1、测试岗位抽取Agent日志
+    print("===== 写入 JobDefinitionAgent 日志 =====")
+    input_def_data = {"user_prompt": "提取AI Agent应用工程师岗位定义", "time": str(datetime.now())}
+    write_chain_log(agent_name="extract_agent", input_data=input_def_data, model_raw=mock_def_raw)
+    write_agent_log(agent_name="extract_agent", model_raw=mock_def_raw)
+
+    # 2、测试技能校验Agent 正常日志 + 空候选分支日志
+    print("===== 写入 SkillVerifierAgent 正常日志 =====")
+    input_skill_data = {"user_prompt": "校验Python、LangChain相关技能可信度"}
+    write_chain_log(agent_name="skill_verify_agent", input_data=input_skill_data, model_raw=mock_skill_raw)
+    write_agent_log(agent_name="skill_verify_agent", model_raw=mock_skill_raw)
+
+    print("===== 写入 SkillVerifierAgent 无候选技能空日志 =====")
+    empty_skill_input = {"user_prompt": "无任何待校验技能，返回空数组"}
+    write_chain_log(agent_name="skill_verify_agent", input_data=empty_skill_input, model_raw=None)
+
+    # 3、测试职责场景校验Agent日志
+    print("===== 写入 ClaimVerifierAgent 日志 =====")
+    input_claim_data = {"user_prompt": "核验Agent开发相关工作职责真实性"}
+    write_chain_log(agent_name="claim_verify_agent", input_data=input_claim_data, model_raw=mock_claim_raw)
+    write_agent_log(agent_name="claim_verify_agent", model_raw=mock_claim_raw)
+
+    print("\n✅ 全部日志写入调用执行完毕，请打开 chain_004.json 文件检查：")
+    print("1. 文件是否新增5条日志记录")
+    print("2. json整体格式无报错、不会出现脏数据")
+    print("3. agent名称、时间、入参、清洗后的model_raw都正常存储")
+
+
 # ✅ 测试用例（可在命令行运行：python llm_client.py）
 if __name__ == "__main__":
-    async def test():
-        client = LLMClient(model_name="Qwen/Qwen3-8B")  #qwen3-8b
-        result = await client.query([HumanMessage(content="你好")])
-        print("模型输出：", result)
+    # 选项：True执行日志测试；False执行原始模型连通性测试
+    RUN_LOG_TEST = True
 
-    asyncio.run(test())
+    if RUN_LOG_TEST:
+        test_agent_log_write()
+    else:
+        async def test():
+            client = LLMClient()
+            result = await client.query([HumanMessage(content="你好")])
+            print("模型输出：", result)
+        asyncio.run(test())
