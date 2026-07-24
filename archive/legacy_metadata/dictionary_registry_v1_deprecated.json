@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-07-18",
+  "recommended_modeling_years": [2022, 2023, 2024, 2025, 2026],
+  "seed_version": "V0",
+  "provenance_status": "partial",
+  "provenance_note": "仓库没有种子字典逐条创建日志；以下来源根据交付目录、文件内容和现有项目文档登记，不将其表述为全部人工或全部AI生成。",
+  "dictionaries": {
+    "position": {
+      "path": "2026/dictionaries2026/position_dict.json",
+      "standard_count": 58,
+      "source": "随2026结构化招聘数据和同学代码一并交付的岗位标准名、别名与类型映射"
+    },
+    "skill": {
+      "path": "2026/dictionaries2026/skill_dict.json",
+      "standard_count": 67,
+      "synonym_group_count": 35,
+      "source": "随2026结构化招聘数据交付；主项目只补充现有标准技能的确定性中英文别名"
+    },
+    "responsibility": {
+      "path": "data/dictionaries/sample_2022_2026/职责类别归一化字典_2022-2026小样本.json",
+      "standard_count": 63,
+      "mapping_count": 1019,
+      "source": "2022—2026每年50条小样本的职责归一化资产"
+    },
+    "scenario": {
+      "path": "data/dictionaries/sample_2022_2026/应用场景归一化字典_2022-2026小样本.json",
+      "standard_count": 12,
+      "mapping_count": 97,
+      "pending_review_count": 140,
+      "source": "2022—2026每年50条小样本的应用场景归一化资产"
+    }
+  },
+  "update_policy": {
+    "candidate_generation": "规则聚合未知词，要求频次、企业覆盖和原文证据",
+    "semantic_adjudication": "DeepSeek提议add、merge_alias、reject或observe",
+    "publication": "只有human_decision=approve的候选进入下一版reviewed字典",
+    "finalization": "冻结最终版本后使用同一字典从头重跑2022—2026全部JD"
+  }
+}

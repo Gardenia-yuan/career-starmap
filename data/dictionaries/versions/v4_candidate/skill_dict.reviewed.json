@@ -1,0 +1,1664 @@
+{
+  "skills": {
+    "Java": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "Python": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "C++": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "C#": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "Go": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "Rust": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "PHP": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "JavaScript": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "TypeScript": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "Shell": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "Bash": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "SQL": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "Spring Boot": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "Spring Cloud": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "Spring MVC": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "MyBatis": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "Hibernate": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "Dubbo": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "Django": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "Flask": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "FastAPI": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "Vue": {
+      "category": "前端技术",
+      "layer": "frontend"
+    },
+    "React": {
+      "category": "前端技术",
+      "layer": "frontend"
+    },
+    "Angular": {
+      "category": "前端技术",
+      "layer": "frontend"
+    },
+    "Node.js": {
+      "category": "前端技术",
+      "layer": "frontend"
+    },
+    "HTML5": {
+      "category": "前端技术",
+      "layer": "frontend"
+    },
+    "CSS3": {
+      "category": "前端技术",
+      "layer": "frontend"
+    },
+    "MySQL": {
+      "category": "数据库",
+      "layer": "database"
+    },
+    "Oracle": {
+      "category": "数据库",
+      "layer": "database"
+    },
+    "PostgreSQL": {
+      "category": "数据库",
+      "layer": "database"
+    },
+    "SQL Server": {
+      "category": "数据库",
+      "layer": "database"
+    },
+    "MongoDB": {
+      "category": "数据库",
+      "layer": "database"
+    },
+    "Redis": {
+      "category": "数据库",
+      "layer": "database"
+    },
+    "Elasticsearch": {
+      "category": "数据库",
+      "layer": "database"
+    },
+    "HBase": {
+      "category": "数据库",
+      "layer": "database"
+    },
+    "ClickHouse": {
+      "category": "数据库",
+      "layer": "database"
+    },
+    "Hadoop": {
+      "category": "大数据",
+      "layer": "bigdata"
+    },
+    "Spark": {
+      "category": "大数据",
+      "layer": "bigdata"
+    },
+    "Flink": {
+      "category": "大数据",
+      "layer": "bigdata"
+    },
+    "Hive": {
+      "category": "大数据",
+      "layer": "bigdata"
+    },
+    "Kafka": {
+      "category": "大数据",
+      "layer": "bigdata"
+    },
+    "TensorFlow": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "PyTorch": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "LangChain": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "LangGraph": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "RAG": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "LLM": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "NLP": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "CNN": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "Transformer": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "Docker": {
+      "category": "云原生",
+      "layer": "cloud"
+    },
+    "Kubernetes": {
+      "category": "云原生",
+      "layer": "cloud"
+    },
+    "Jenkins": {
+      "category": "运维工具",
+      "layer": "devops"
+    },
+    "Git": {
+      "category": "运维工具",
+      "layer": "tools"
+    },
+    "Linux": {
+      "category": "运维工具",
+      "layer": "devops"
+    },
+    "Nginx": {
+      "category": "运维工具",
+      "layer": "devops"
+    },
+    "RabbitMQ": {
+      "category": "运维工具",
+      "layer": "devops"
+    },
+    "Jira": {
+      "category": "运维工具",
+      "layer": "tools"
+    },
+    "Prometheus": {
+      "category": "运维工具",
+      "layer": "devops"
+    },
+    "Grafana": {
+      "category": "运维工具",
+      "layer": "devops"
+    },
+    "JUnit": {
+      "category": "测试工具",
+      "layer": "tools"
+    },
+    "Selenium": {
+      "category": "测试工具",
+      "layer": "tools"
+    },
+    "JMeter": {
+      "category": "测试工具",
+      "layer": "tools"
+    },
+    "unittest": {
+      "category": "测试工具",
+      "layer": "tools"
+    },
+    "pytest": {
+      "category": "测试工具",
+      "layer": "tools"
+    },
+    "ERP": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "UI": {
+      "category": "前端技术",
+      "layer": "frontend"
+    },
+    "TCP/IP": {
+      "category": "运维工具",
+      "layer": "devops"
+    },
+    "PLC": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "Agent": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "AIGC": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "ROS": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "AWS": {
+      "category": "云原生",
+      "layer": "cloud"
+    },
+    "Matlab": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "SaaS": {
+      "category": "云原生",
+      "layer": "cloud"
+    },
+    "ARM": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "Scala": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "IoT": {
+      "category": "云原生",
+      "layer": "cloud"
+    },
+    "Photoshop": {
+      "category": "前端技术",
+      "layer": "tools"
+    },
+    "Visio": {
+      "category": "运维工具",
+      "layer": "tools"
+    },
+    "SLAM": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "OCR": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "Halcon": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "OpenCV": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "Azure": {
+      "category": "云原生",
+      "layer": "cloud"
+    },
+    "SVM": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "SDK": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "OpenStack": {
+      "category": "云原生",
+      "layer": "cloud"
+    },
+    "LSTM": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "DSP": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "VR": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "ChatGPT": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "PaaS": {
+      "category": "云原生",
+      "layer": "cloud"
+    },
+    "MCU": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "ADAS": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "Tomcat": {
+      "category": "运维工具",
+      "layer": "devops"
+    },
+    "GAN": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "RESTful": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "YOLO": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "Socket": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "VisionPro": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "KVM": {
+      "category": "云原生",
+      "layer": "cloud"
+    },
+    "RPA": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "Qt": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "PID": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "IMU": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "Figma": {
+      "category": "前端技术",
+      "layer": "frontend"
+    },
+    "TensorRT": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "HMI": {
+      "category": "前端技术",
+      "layer": "frontend"
+    },
+    "OLAP": {
+      "category": "大数据",
+      "layer": "bigdata"
+    },
+    "Unity": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "DeepSeek": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "SDN": {
+      "category": "云原生",
+      "layer": "cloud"
+    },
+    "Stable Diffusion": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "Optimization": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "AOI": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "CDN": {
+      "category": "云原生",
+      "layer": "cloud"
+    },
+    "ETL": {
+      "category": "大数据",
+      "layer": "bigdata"
+    },
+    "GPU": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "SPI": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "SAS": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "JVM": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "USB": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "GIS": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "SEO": {
+      "category": "前端技术",
+      "layer": "frontend"
+    },
+    "AGV": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "STM32": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "MapReduce": {
+      "category": "大数据",
+      "layer": "bigdata"
+    },
+    "SOC": {
+      "category": "信息安全",
+      "layer": "security"
+    },
+    "GBDT": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "Perl": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "SoC": {
+      "category": "硬件开发",
+      "layer": "hardware"
+    },
+    "Flume": {
+      "category": "大数据",
+      "layer": "bigdata"
+    },
+    "AE": {
+      "category": "前端技术",
+      "layer": "tools"
+    },
+    "GPS": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "BIM": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "BMS": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "DB2": {
+      "category": "数据库",
+      "layer": "database"
+    },
+    "CANoe": {
+      "category": "测试工具",
+      "layer": "tools"
+    },
+    "SOA": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "NPU": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "ISP": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "UE4": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "Flutter": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "Axure": {
+      "category": "前端技术",
+      "layer": "tools"
+    },
+    "AutoCAD": {
+      "category": "编程语言",
+      "layer": "tools"
+    },
+    "FPGA": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "RTOS": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "BERT": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "SFT": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "RLHF": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "CVPR": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "POC": {
+      "category": "测试工具",
+      "layer": "tools"
+    },
+    "ZooKeeper": {
+      "category": "大数据",
+      "layer": "bigdata"
+    },
+    "UML": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "DNS": {
+      "category": "运维工具",
+      "layer": "devops"
+    },
+    "ICCV": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "Impala": {
+      "category": "大数据",
+      "layer": "bigdata"
+    },
+    "XGBoost": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "LoRA": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "NGS": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "WPF": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "Sqoop": {
+      "category": "大数据",
+      "layer": "bigdata"
+    },
+    "OSPF": {
+      "category": "运维工具",
+      "layer": "devops"
+    },
+    "Doris": {
+      "category": "大数据",
+      "layer": "bigdata"
+    },
+    "ITIL": {
+      "category": "运维工具",
+      "layer": "devops"
+    },
+    "Milvus": {
+      "category": "数据库",
+      "layer": "database"
+    },
+    "PCB Layout": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "Qwen": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "RFID": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "VBA": {
+      "category": "编程语言",
+      "layer": "language"
+    },
+    "CAE": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "HIL": {
+      "category": "测试工具",
+      "layer": "tools"
+    },
+    "APS": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "MLOps": {
+      "category": "AI算法",
+      "layer": "ai"
+    },
+    "NFV": {
+      "category": "云原生",
+      "layer": "cloud"
+    },
+    "AUTOSAR": {
+      "category": "开发框架",
+      "layer": "framework"
+    },
+    "Machine Learning": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Deep Learning": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Reinforcement Learning": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Computer Vision": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Knowledge Graph": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Prompt Engineering": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Feature Engineering": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Model Fine-tuning": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Inference Optimization": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Tool Calling": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Workflow Orchestration": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Data Governance": {
+      "category": "大数据",
+      "layer": "bigdata",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Data Modeling": {
+      "category": "大数据",
+      "layer": "bigdata",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Data Annotation": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Recommendation System": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Search Algorithm": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Speech Recognition": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Time Series Forecasting": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Operations Research": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "capability_concept",
+      "include_in_core_evaluation": false
+    },
+    "Keras": {
+      "category": "开发框架",
+      "layer": "framework",
+      "skill_type": "technology",
+      "include_in_core_evaluation": true
+    },
+    "Caffe": {
+      "category": "开发框架",
+      "layer": "framework",
+      "skill_type": "technology",
+      "include_in_core_evaluation": true
+    },
+    "Apache Hudi": {
+      "category": "大数据",
+      "layer": "bigdata",
+      "skill_type": "technology",
+      "include_in_core_evaluation": true
+    },
+    "3DGS": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "technology",
+      "include_in_core_evaluation": true
+    },
+    "BMC": {
+      "category": "运维工具",
+      "layer": "devops",
+      "skill_type": "technology",
+      "include_in_core_evaluation": true
+    },
+    "BIOS": {
+      "category": "运维工具",
+      "layer": "devops",
+      "skill_type": "technology",
+      "include_in_core_evaluation": true
+    },
+    "CPLD": {
+      "category": "运维工具",
+      "layer": "devops",
+      "skill_type": "technology",
+      "include_in_core_evaluation": true
+    },
+    "UEFI": {
+      "category": "运维工具",
+      "layer": "devops",
+      "skill_type": "technology",
+      "include_in_core_evaluation": true
+    },
+    "CVAT": {
+      "category": "测试工具",
+      "layer": "tools",
+      "skill_type": "technology",
+      "include_in_core_evaluation": true
+    },
+    "Label Studio": {
+      "category": "测试工具",
+      "layer": "tools",
+      "skill_type": "technology",
+      "include_in_core_evaluation": true
+    },
+    "LabelMe": {
+      "category": "测试工具",
+      "layer": "tools",
+      "skill_type": "technology",
+      "include_in_core_evaluation": true
+    },
+    "MANO": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "technology",
+      "include_in_core_evaluation": true
+    },
+    "SMPL": {
+      "category": "AI算法",
+      "layer": "ai",
+      "skill_type": "technology",
+      "include_in_core_evaluation": true
+    }
+  },
+  "skill_synonyms": {
+    "Java": [
+      "Java/Python",
+      "j2ee",
+      "j2se",
+      "java",
+      "jdk"
+    ],
+    "Python": [
+      "Python/C++",
+      "Python/R",
+      "py",
+      "python",
+      "python3"
+    ],
+    "C++": [
+      "C++/Python",
+      "C/C+",
+      "C/C+ +",
+      "C/C++",
+      "C/C++/Python",
+      "C/C+﹢",
+      "c plus plus",
+      "c++",
+      "cpp"
+    ],
+    "Go": [
+      "Go",
+      "go",
+      "Golang",
+      "golang",
+      "go语言"
+    ],
+    "SQL": [
+      "sql",
+      "结构化查询语言"
+    ],
+    "MySQL": [
+      "mysql",
+      "my sql"
+    ],
+    "Oracle": [
+      "oracle"
+    ],
+    "Redis": [
+      "redis",
+      "缓存"
+    ],
+    "Elasticsearch": [
+      "Elasticsearch",
+      "ELK"
+    ],
+    "Spark": [
+      "spark"
+    ],
+    "Flink": [
+      "flink"
+    ],
+    "Kafka": [
+      "kafka"
+    ],
+    "TensorFlow": [
+      "tensorflow",
+      "tf"
+    ],
+    "PyTorch": [
+      "pytorch",
+      "torch"
+    ],
+    "LangChain": [
+      "langchain"
+    ],
+    "LangGraph": [
+      "langgraph"
+    ],
+    "LLM": [
+      "GPT",
+      "large language model",
+      "llm",
+      "大模型",
+      "大语言模型"
+    ],
+    "RAG": [
+      "rag",
+      "检索增强生成",
+      "检索增强"
+    ],
+    "NLP": [
+      "nlp",
+      "自然语言处理"
+    ],
+    "CNN": [
+      "cnn",
+      "卷积神经网络"
+    ],
+    "Transformer": [
+      "transformer",
+      "transformer模型"
+    ],
+    "C#": [
+      "c#",
+      "c sharp"
+    ],
+    "JavaScript": [
+      "javascript",
+      "js"
+    ],
+    "Spring Boot": [
+      "Boot",
+      "spring boot",
+      "springboot"
+    ],
+    "PostgreSQL": [
+      "postgresql",
+      "postgres"
+    ],
+    "MongoDB": [
+      "mongodb",
+      "mongo"
+    ],
+    "RabbitMQ": [
+      "rabbitmq",
+      "rabbit mq"
+    ],
+    "Docker": [
+      "docker"
+    ],
+    "Kubernetes": [
+      "K8s",
+      "k8s",
+      "Kubernetes",
+      "kubernetes"
+    ],
+    "Git": [
+      "GitHub",
+      "git"
+    ],
+    "Linux": [
+      "Linux/Unix",
+      "OS",
+      "Windows/Linux",
+      "linux"
+    ],
+    "Nginx": [
+      "nginx"
+    ],
+    "Vue": [
+      "vue",
+      "vuejs",
+      "vue.js"
+    ],
+    "React": [
+      "react",
+      "reactjs",
+      "react.js"
+    ],
+    "Node.js": [
+      "Node.js",
+      "nodejs"
+    ],
+    "ERP": [
+      "ERP",
+      "SAP"
+    ],
+    "UI": [
+      "GUI",
+      "UE",
+      "UI",
+      "UX"
+    ],
+    "TCP/IP": [
+      "TCP",
+      "TCP/IP"
+    ],
+    "PLC": [
+      "PLC"
+    ],
+    "Agent": [
+      "Agent",
+      "AI Agent",
+      "LLM Agent",
+      "智能体"
+    ],
+    "AIGC": [
+      "AIGC",
+      "生成式AI",
+      "生成式人工智能"
+    ],
+    "ROS": [
+      "ROS",
+      "ROS/ROS2",
+      "ROS2"
+    ],
+    "AWS": [
+      "AWS",
+      "Amazon"
+    ],
+    "Matlab": [
+      "MATLAB",
+      "Matlab"
+    ],
+    "SaaS": [
+      "SaaS"
+    ],
+    "SQL Server": [
+      "SQL Server",
+      "SQLServer",
+      "MS SQL Server",
+      "MS-SQL"
+    ],
+    "ARM": [
+      "ARM"
+    ],
+    "HTML5": [
+      "H5",
+      "HTML"
+    ],
+    "Spring Cloud": [
+      "Cloud",
+      "SpringCloud",
+      "cloud"
+    ],
+    "CSS3": [
+      "CSS"
+    ],
+    "Scala": [
+      "Scala"
+    ],
+    "IoT": [
+      "IoT"
+    ],
+    "Photoshop": [
+      "PS",
+      "Photoshop"
+    ],
+    "Visio": [
+      "Visio"
+    ],
+    "SLAM": [
+      "SLAM"
+    ],
+    "OCR": [
+      "OCR"
+    ],
+    "Halcon": [
+      "Halcon"
+    ],
+    "OpenCV": [
+      "CV",
+      "opencv"
+    ],
+    "Azure": [
+      "Azure"
+    ],
+    "SVM": [
+      "SVM"
+    ],
+    "SDK": [
+      "SDK"
+    ],
+    "OpenStack": [
+      "OpenStack"
+    ],
+    "LSTM": [
+      "LSTM"
+    ],
+    "DSP": [
+      "DSP"
+    ],
+    "Hadoop": [
+      "HDFS"
+    ],
+    "VR": [
+      "VR",
+      "XR"
+    ],
+    "Spring MVC": [
+      "MVC",
+      "SpringMVC"
+    ],
+    "ChatGPT": [
+      "ChatGPT",
+      "ChatGPT/AI"
+    ],
+    "PaaS": [
+      "PaaS"
+    ],
+    "MCU": [
+      "MCU"
+    ],
+    "ADAS": [
+      "AD",
+      "ADAS"
+    ],
+    "Tomcat": [
+      "Tomcat"
+    ],
+    "GAN": [
+      "GAN"
+    ],
+    "RESTful": [
+      "RESTful"
+    ],
+    "YOLO": [
+      "YOLO"
+    ],
+    "Socket": [
+      "Socket"
+    ],
+    "VisionPro": [
+      "VisionPro"
+    ],
+    "KVM": [
+      "KVM"
+    ],
+    "RPA": [
+      "RPA",
+      "机器人流程自动化"
+    ],
+    "Qt": [
+      "Qt"
+    ],
+    "PID": [
+      "PID"
+    ],
+    "IMU": [
+      "IMU"
+    ],
+    "Figma": [
+      "Figma"
+    ],
+    "TensorRT": [
+      "TensorRT"
+    ],
+    "HMI": [
+      "HMI",
+      "人机交互界面"
+    ],
+    "OLAP": [
+      "OLAP"
+    ],
+    "Unity": [
+      "Unity",
+      "Unity 3D",
+      "Unity3D"
+    ],
+    "DeepSeek": [
+      "DeepSeek"
+    ],
+    "SDN": [
+      "SDN",
+      "SDN/NFV"
+    ],
+    "Stable Diffusion": [
+      "Diffusion",
+      "Stable",
+      "Stable diffusion"
+    ],
+    "Optimization": [
+      "convex optimization",
+      "numerical optimization",
+      "优化算法",
+      "数值优化",
+      "凸优化"
+    ],
+    "AOI": [
+      "AOI"
+    ],
+    "CDN": [
+      "CDN",
+      "内容分发网络"
+    ],
+    "ETL": [
+      "ETL"
+    ],
+    "GPU": [
+      "GPU"
+    ],
+    "SPI": [
+      "SPI"
+    ],
+    "SAS": [
+      "SAS"
+    ],
+    "JVM": [
+      "JVM"
+    ],
+    "USB": [
+      "USB"
+    ],
+    "GIS": [
+      "GIS"
+    ],
+    "SEO": [
+      "SEM",
+      "SEO"
+    ],
+    "AGV": [
+      "AGV"
+    ],
+    "STM32": [
+      "STM32"
+    ],
+    "MapReduce": [
+      "MR",
+      "MapReduce"
+    ],
+    "SOC": [
+      "SOC"
+    ],
+    "GBDT": [
+      "GBDT"
+    ],
+    "Perl": [
+      "Perl"
+    ],
+    "SoC": [
+      "SoC"
+    ],
+    "Flume": [
+      "Flume"
+    ],
+    "AE": [
+      "AE"
+    ],
+    "GPS": [
+      "GPS"
+    ],
+    "BIM": [
+      "BIM"
+    ],
+    "BMS": [
+      "BMS"
+    ],
+    "DB2": [
+      "DB2"
+    ],
+    "CANoe": [
+      "CANoe"
+    ],
+    "SOA": [
+      "SOA"
+    ],
+    "NPU": [
+      "NPU"
+    ],
+    "ISP": [
+      "ISP"
+    ],
+    "UE4": [
+      "UE4"
+    ],
+    "Flutter": [
+      "Flutter"
+    ],
+    "Axure": [
+      "Axure",
+      "Axure RP"
+    ],
+    "AutoCAD": [
+      "AutoCAD"
+    ],
+    "FPGA": [
+      "FPGA"
+    ],
+    "RTOS": [
+      "RTOS"
+    ],
+    "BERT": [
+      "BERT"
+    ],
+    "SFT": [
+      "SFT"
+    ],
+    "RLHF": [
+      "RLHF"
+    ],
+    "CVPR": [
+      "CVPR"
+    ],
+    "POC": [
+      "POC"
+    ],
+    "ZooKeeper": [
+      "ZK",
+      "zookeeper"
+    ],
+    "UML": [
+      "UML"
+    ],
+    "DNS": [
+      "DNS"
+    ],
+    "ICCV": [
+      "ICCV"
+    ],
+    "Impala": [
+      "Impala"
+    ],
+    "XGBoost": [
+      "XGBoost"
+    ],
+    "LoRA": [
+      "LoRA"
+    ],
+    "NGS": [
+      "NGS"
+    ],
+    "WPF": [
+      "WPF"
+    ],
+    "Sqoop": [
+      "Sqoop"
+    ],
+    "OSPF": [
+      "OSPF"
+    ],
+    "Doris": [
+      "Doris"
+    ],
+    "ITIL": [
+      "ITIL"
+    ],
+    "Milvus": [
+      "Milvus"
+    ],
+    "PCB Layout": [
+      "Layout"
+    ],
+    "Qwen": [
+      "Qwen"
+    ],
+    "RFID": [
+      "RFID"
+    ],
+    "VBA": [
+      "VBA"
+    ],
+    "CAE": [
+      "CAE"
+    ],
+    "HIL": [
+      "HIL"
+    ],
+    "APS": [
+      "APS",
+      "高级排产",
+      "高级计划排程"
+    ],
+    "MLOps": [
+      "MLOps"
+    ],
+    "NFV": [
+      "NFV"
+    ],
+    "AUTOSAR": [
+      "AUTOSAR",
+      "AUTOSAR AP&CP",
+      "Adaptive AUTOSAR",
+      "CP AUTOSAR",
+      "Classic AUTOSAR"
+    ],
+    "Machine Learning": [
+      "Machine Learning",
+      "machine learning",
+      "机器学习",
+      "机器学习算法"
+    ],
+    "Deep Learning": [
+      "Deep Learning",
+      "deep learning",
+      "深度学习",
+      "深度神经网络"
+    ],
+    "Reinforcement Learning": [
+      "Reinforcement Learning",
+      "reinforcement learning",
+      "强化学习"
+    ],
+    "Computer Vision": [
+      "Computer Vision",
+      "computer vision",
+      "机器视觉",
+      "计算机视觉"
+    ],
+    "Knowledge Graph": [
+      "Knowledge Graph",
+      "knowledge graph",
+      "知识图谱"
+    ],
+    "Prompt Engineering": [
+      "Prompt Engineering",
+      "prompt engineering",
+      "Prompt工程",
+      "提示工程",
+      "提示词工程"
+    ],
+    "Feature Engineering": [
+      "Feature Engineering",
+      "feature engineering",
+      "特征工程"
+    ],
+    "Model Fine-tuning": [
+      "fine-tuning",
+      "Model Fine-tuning",
+      "model fine-tuning",
+      "指令微调",
+      "模型微调"
+    ],
+    "Inference Optimization": [
+      "Inference Optimization",
+      "inference optimization",
+      "推理优化",
+      "推理加速"
+    ],
+    "Tool Calling": [
+      "function calling",
+      "Tool Calling",
+      "tool calling",
+      "函数调用",
+      "工具调用"
+    ],
+    "Workflow Orchestration": [
+      "Workflow Orchestration",
+      "workflow orchestration",
+      "工作流编排",
+      "流程编排"
+    ],
+    "Data Governance": [
+      "Data Governance",
+      "data governance",
+      "数据治理"
+    ],
+    "Data Modeling": [
+      "Data Modeling",
+      "data modeling",
+      "数仓建模",
+      "数据建模"
+    ],
+    "Data Annotation": [
+      "Data Annotation",
+      "data annotation",
+      "数据标注",
+      "样本标注"
+    ],
+    "Recommendation System": [
+      "Recommendation System",
+      "recommendation system",
+      "推荐算法",
+      "推荐系统"
+    ],
+    "Search Algorithm": [
+      "Search Algorithm",
+      "search algorithm",
+      "搜索算法"
+    ],
+    "Speech Recognition": [
+      "ASR",
+      "Speech Recognition",
+      "speech recognition",
+      "语音识别"
+    ],
+    "Time Series Forecasting": [
+      "Time Series Forecasting",
+      "time series forecasting",
+      "时序预测",
+      "时间序列预测"
+    ],
+    "Operations Research": [
+      "Operations Research",
+      "operations research",
+      "运筹优化",
+      "运筹学"
+    ],
+    "Keras": [
+      "Keras",
+      "keras"
+    ],
+    "Caffe": [
+      "Caffe",
+      "caffe"
+    ],
+    "Apache Hudi": [
+      "Apache Hudi",
+      "Hudi"
+    ],
+    "3DGS": [
+      "3D Gaussian Splatting",
+      "3DGS"
+    ],
+    "BMC": [
+      "BMC"
+    ],
+    "BIOS": [
+      "BIOS"
+    ],
+    "CPLD": [
+      "CPLD"
+    ],
+    "UEFI": [
+      "UEFI"
+    ],
+    "CVAT": [
+      "CVAT"
+    ],
+    "Label Studio": [
+      "Label Studio",
+      "LabelStudio"
+    ],
+    "LabelMe": [
+      "LabelMe"
+    ],
+    "MANO": [
+      "MANO"
+    ],
+    "SMPL": [
+      "SMPL"
+    ]
+  },
+  "skill_categories": [
+    "编程语言",
+    "开发框架",
+    "数据库",
+    "大数据",
+    "云原生",
+    "AI算法",
+    "前端技术",
+    "运维工具",
+    "测试工具"
+  ],
+  "skill_layers": [
+    "language",
+    "framework",
+    "database",
+    "bigdata",
+    "cloud",
+    "ai",
+    "frontend",
+    "devops",
+    "tools"
+  ],
+  "dictionary_version": "v4_candidate",
+  "change_policy": "merge_duplicates + remove_ambiguous_aliases + bilingual_contextual_concepts",
+  "skill_implications": {
+    "MySQL": [
+      "SQL"
+    ],
+    "PostgreSQL": [
+      "SQL"
+    ],
+    "Oracle": [
+      "SQL"
+    ],
+    "SQL Server": [
+      "SQL"
+    ],
+    "SQLite": [
+      "SQL"
+    ]
+  }
+}

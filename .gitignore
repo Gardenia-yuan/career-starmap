@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+.env
+.env.*
+!*.env.example
+
+# Large local datasets and reproducible run artifacts
+data/raw/
+data/processed/
+data/samples/
+outputs/**
+!outputs/README.md
+!outputs/**/*.md
+
+# Archived source deliveries can contain large raw files or local secrets.
+archive/source_deliveries/
+archive/legacy_workflows/
+
+# Local app/agent state
+.agents/
+.claude/

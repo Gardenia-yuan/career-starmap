@@ -1,0 +1,2600 @@
+{
+  "job_dictionary": [
+    {
+      "standard_job_id": "JOB_001",
+      "standard_name": "AI算法工程师",
+      "aliases": [
+        "AI算法工程师",
+        "AI算法工程师（先进材料院）",
+        "高级算法工程师",
+        "算法工程师",
+        "算法工程师(J10595)",
+        "大数据算法工程师",
+        "AI软件开发工程师",
+        "人工智能实习生"
+      ],
+      "job_family": "人工智能/算法",
+      "definition": "负责机器学习、深度学习或人工智能算法的建模、训练、优化与业务落地",
+      "distinguishing_skills": [
+        "机器学习",
+        "深度学习",
+        "模型训练",
+        "算法优化",
+        "Python"
+      ],
+      "confidence": 0.82
+    },
+    {
+      "standard_job_id": "JOB_002",
+      "standard_name": "大模型算法工程师",
+      "aliases": [
+        "大模型算法工程师",
+        "AI应用工程师"
+      ],
+      "job_family": "人工智能/大模型",
+      "definition": "负责大模型训练、推理算法、模型压缩、量化、部署与维护，更偏模型算法与性能优化",
+      "distinguishing_skills": [
+        "大模型",
+        "模型训练",
+        "推理算法",
+        "量化",
+        "深度学习"
+      ],
+      "confidence": 0.78
+    },
+    {
+      "standard_job_id": "JOB_003",
+      "standard_name": "大模型应用/Agent工程师",
+      "aliases": [
+        "大模型应用/Agent工程师",
+        "Python算法工程师",
+        "AI平台研发",
+        "AI人工智能专家"
+      ],
+      "job_family": "人工智能/大模型应用",
+      "definition": "负责基于大模型、Agent框架或低代码AI平台开发应用模块、模型服务、开发者工具和业务应用",
+      "distinguishing_skills": [
+        "LangChain",
+        "LangGraph",
+        "Dify",
+        "COZE",
+        "Agent",
+        "RAG",
+        "模型服务API"
+      ],
+      "confidence": 0.86
+    },
+    {
+      "standard_job_id": "JOB_004",
+      "standard_name": "大模型平台/底座架构工程师",
+      "aliases": [
+        "大模型平台/底座架构工程师",
+        "大模型架构岗(J20154)",
+        "首席数据架构师"
+      ],
+      "job_family": "人工智能/平台架构",
+      "definition": "负责大模型底座、模型选型、推理加速、知识库、智能体方案、监控计费或数据底座架构",
+      "distinguishing_skills": [
+        "大模型底座",
+        "推理加速",
+        "知识库",
+        "智能体",
+        "Kubernetes",
+        "Flink"
+      ],
+      "confidence": 0.83
+    },
+    {
+      "standard_job_id": "JOB_005",
+      "standard_name": "AI架构师",
+      "aliases": [
+        "AI架构师",
+        "AI架构师（泛半导体行业）"
+      ],
+      "job_family": "人工智能/架构",
+      "definition": "负责AI产品或智能化模块的总体技术架构、技术选型、技术难题攻关与落地",
+      "distinguishing_skills": [
+        "AI架构",
+        "机器学习",
+        "大模型",
+        "微服务",
+        "高并发"
+      ],
+      "confidence": 0.84
+    },
+    {
+      "standard_job_id": "JOB_006",
+      "standard_name": "AI解决方案架构师",
+      "aliases": [
+        "AI解决方案架构师"
+      ],
+      "job_family": "人工智能/解决方案",
+      "definition": "负责面向客户的AI解决方案规划、方案包装与大模型/RAG/Agent技术方案统筹",
+      "distinguishing_skills": [
+        "RAG",
+        "Agent",
+        "大模型",
+        "方案设计",
+        "客户交流"
+      ],
+      "confidence": 0.92
+    },
+    {
+      "standard_job_id": "JOB_007",
+      "standard_name": "自然语言处理工程师",
+      "aliases": [
+        "自然语言处理工程师"
+      ],
+      "job_family": "人工智能/NLP",
+      "definition": "负责文本分类、情感分析、语义分析等自然语言处理模型设计、实现和优化",
+      "distinguishing_skills": [
+        "自然语言处理",
+        "语义分析",
+        "文本分类",
+        "TensorFlow",
+        "PyTorch"
+      ],
+      "confidence": 0.94
+    },
+    {
+      "standard_job_id": "JOB_008",
+      "standard_name": "搜索算法工程师",
+      "aliases": [
+        "搜索算法工程师",
+        "搜索算法专家"
+      ],
+      "job_family": "人工智能/搜索算法",
+      "definition": "负责搜索语义相关性、向量召回、倒排索引补充召回等搜索算法模块",
+      "distinguishing_skills": [
+        "NLP",
+        "Bert",
+        "GPT",
+        "向量召回",
+        "搜索相关性"
+      ],
+      "confidence": 0.92
+    },
+    {
+      "standard_job_id": "JOB_009",
+      "standard_name": "推荐算法工程师",
+      "aliases": [
+        "推荐算法工程师"
+      ],
+      "job_family": "人工智能/推荐算法",
+      "definition": "负责推荐业务中的召回、排序、冷启动、多目标融合和推荐策略优化",
+      "distinguishing_skills": [
+        "推荐算法",
+        "召回",
+        "排序",
+        "冷启动",
+        "多目标融合"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "standard_job_id": "JOB_010",
+      "standard_name": "计算机视觉算法工程师",
+      "aliases": [
+        "计算机视觉算法工程师",
+        "计算机视觉 深度学习算法工程师",
+        "图像算法工程师",
+        "计算机视觉工程师岗",
+        "算法主任工程师（X光）",
+        "isp算法工程师"
+      ],
+      "job_family": "人工智能/计算机视觉",
+      "definition": "负责图像、视觉、目标检测、图像识别或X光/ISP相关视觉算法研发",
+      "distinguishing_skills": [
+        "计算机视觉",
+        "图像处理",
+        "目标检测",
+        "深度学习",
+        "PyTorch"
+      ],
+      "confidence": 0.88
+    },
+    {
+      "standard_job_id": "JOB_011",
+      "standard_name": "机器视觉软件架构工程师",
+      "aliases": [
+        "机器视觉软件架构工程师"
+      ],
+      "job_family": "人工智能/机器视觉工程",
+      "definition": "负责机器视觉软件系统架构、框架代码、视觉算法工程化和AI前后处理",
+      "distinguishing_skills": [
+        "机器视觉",
+        "OpenCV",
+        "CUDA",
+        "视觉算法",
+        "性能调优"
+      ],
+      "confidence": 0.93
+    },
+    {
+      "standard_job_id": "JOB_012",
+      "standard_name": "语音/音频算法工程师",
+      "aliases": [
+        "语音/音频算法工程师",
+        "AI工程师(语音识别)",
+        "音频算法工程师（24届校招，硕博）(J11304)",
+        "智能化客服系统程序开发专才"
+      ],
+      "job_family": "人工智能/语音音频",
+      "definition": "负责语音识别、语音处理、语音增强、语音合成或智能客服语音系统开发",
+      "distinguishing_skills": [
+        "语音识别",
+        "语音处理",
+        "语音增强",
+        "语音合成",
+        "深度学习"
+      ],
+      "confidence": 0.87
+    },
+    {
+      "standard_job_id": "JOB_013",
+      "standard_name": "运筹优化算法工程师",
+      "aliases": [
+        "运筹优化算法工程师",
+        "运筹优化算法工程师 (MJ011144)"
+      ],
+      "job_family": "算法/运筹优化",
+      "definition": "负责运筹优化、凸优化、整数规划、智能优化算法及调度、线路规划等决策优化场景",
+      "distinguishing_skills": [
+        "运筹优化",
+        "凸优化",
+        "整数规划",
+        "智能优化算法",
+        "调度优化"
+      ],
+      "confidence": 0.96
+    },
+    {
+      "standard_job_id": "JOB_014",
+      "standard_name": "路径规划算法工程师",
+      "aliases": [
+        "路径规划算法工程师"
+      ],
+      "job_family": "算法/机器人与自动驾驶",
+      "definition": "负责无人机、机器人或施工场景下路径规划算法研究、实现、测试与优化",
+      "distinguishing_skills": [
+        "路径规划",
+        "C++",
+        "Python",
+        "机器人",
+        "自动化施工"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "standard_job_id": "JOB_015",
+      "standard_name": "SLAM算法工程师",
+      "aliases": [
+        "SLAM算法工程师",
+        "Lidar SLAM算法工程师（室内机器人）"
+      ],
+      "job_family": "算法/机器人与自动驾驶",
+      "definition": "负责多传感器、激光雷达或视觉SLAM定位、建图与导航算法",
+      "distinguishing_skills": [
+        "SLAM",
+        "Lidar",
+        "定位",
+        "地图重建",
+        "传感器融合"
+      ],
+      "confidence": 0.94
+    },
+    {
+      "standard_job_id": "JOB_016",
+      "standard_name": "自动驾驶控制算法工程师",
+      "aliases": [
+        "自动驾驶控制算法工程师"
+      ],
+      "job_family": "算法/自动驾驶",
+      "definition": "负责自动驾驶车辆控制系统和控制算法的设计与研发",
+      "distinguishing_skills": [
+        "自动驾驶",
+        "控制算法",
+        "建模",
+        "C++",
+        "Linux"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "standard_job_id": "JOB_017",
+      "standard_name": "Python开发工程师",
+      "aliases": [
+        "Python开发工程师"
+      ],
+      "job_family": "软件开发/后端",
+      "definition": "负责Python应用程序设计、开发、测试和维护",
+      "distinguishing_skills": [
+        "Python",
+        "Django",
+        "Flask",
+        "MySQL",
+        "Redis"
+      ],
+      "confidence": 0.92
+    },
+    {
+      "standard_job_id": "JOB_018",
+      "standard_name": "Python爬虫/数据采集工程师",
+      "aliases": [
+        "Python爬虫/数据采集工程师",
+        "Python开发工程师（中高级）",
+        "爬虫Python开发工程师",
+        "python开发实习生(爬虫方向)"
+      ],
+      "job_family": "数据工程/采集",
+      "definition": "负责爬虫、数据采集、网页抓取、数据清洗、去重、入库与服务化",
+      "distinguishing_skills": [
+        "Python",
+        "爬虫",
+        "数据采集",
+        "数据清洗",
+        "Django"
+      ],
+      "confidence": 0.88
+    },
+    {
+      "standard_job_id": "JOB_019",
+      "standard_name": "Java后端开发工程师",
+      "aliases": [
+        "Java后端开发工程师",
+        "Java高级开发工程师",
+        "Java开发工程师（高级）",
+        "java开发工程师",
+        "java开发",
+        "Java开发工程师（中级/高级/Lead）",
+        "中级开发工程师 (MJ000695)"
+      ],
+      "job_family": "软件开发/后端",
+      "definition": "负责Java后端系统设计、开发、核心模块编码、数据库设计和性能优化",
+      "distinguishing_skills": [
+        "Java",
+        "Spring",
+        "SpringBoot",
+        "SpringCloud",
+        "MyBatis",
+        "MySQL",
+        "Redis"
+      ],
+      "confidence": 0.89
+    },
+    {
+      "standard_job_id": "JOB_020",
+      "standard_name": "AI应用后端开发工程师",
+      "aliases": [
+        "AI应用后端开发工程师",
+        "Java开发工程师（智能客服方向）(J20877)",
+        "Java开发工程师(J20110)",
+        "AI人工智能技术工程师（Java）"
+      ],
+      "job_family": "软件开发/AI应用后端",
+      "definition": "负责Java/Python后端与AI应用结合的系统开发，如智能客服、数据智能、AI模型应用或POC交付",
+      "distinguishing_skills": [
+        "Java",
+        "Python",
+        "Spring AI",
+        "LangChain",
+        "智能客服",
+        "AI模型"
+      ],
+      "confidence": 0.78
+    },
+    {
+      "standard_job_id": "JOB_021",
+      "standard_name": "Golang后端开发工程师",
+      "aliases": [
+        "Golang后端开发工程师"
+      ],
+      "job_family": "软件开发/后端",
+      "definition": "负责Go语言后端微服务、API接口、资源调度或公有云平台服务开发",
+      "distinguishing_skills": [
+        "Go",
+        "Golang",
+        "微服务",
+        "分布式",
+        "Kubernetes",
+        "Docker"
+      ],
+      "confidence": 0.94
+    },
+    {
+      "standard_job_id": "JOB_022",
+      "standard_name": "全栈开发工程师",
+      "aliases": [
+        "全栈开发工程师",
+        "全栈工程师",
+        "IT全栈工程师 IT - Full Stack Enginner",
+        "应用与平台开发工程师（全栈）"
+      ],
+      "job_family": "软件开发/全栈",
+      "definition": "负责前端页面、后端接口、部署联调和全栈业务系统开发",
+      "distinguishing_skills": [
+        "JavaScript",
+        "Java",
+        "Python",
+        "DevOps",
+        "CI/CD"
+      ],
+      "confidence": 0.83
+    },
+    {
+      "standard_job_id": "JOB_023",
+      "standard_name": "全栈架构师",
+      "aliases": [
+        "全栈架构师"
+      ],
+      "job_family": "软件开发/架构",
+      "definition": "负责医疗软件开发团队、技术战略和全栈架构管理，并结合大模型/智能体推动业务发展",
+      "distinguishing_skills": [
+        "大模型",
+        "智能体",
+        "医疗软件",
+        "团队管理"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "standard_job_id": "JOB_024",
+      "standard_name": "C++应用软件开发工程师",
+      "aliases": [
+        "C++应用软件开发工程师",
+        "（华为）软件开发工程师RMB多多",
+        "软件工程师",
+        "互联网软件工程师"
+      ],
+      "job_family": "软件开发/客户端与系统软件",
+      "definition": "负责C++或多语言应用软件、通用软件系统开发",
+      "distinguishing_skills": [
+        "C++",
+        "C/C++",
+        "Python",
+        "Java",
+        "软件开发"
+      ],
+      "confidence": 0.72
+    },
+    {
+      "standard_job_id": "JOB_025",
+      "standard_name": "大数据开发工程师",
+      "aliases": [
+        "大数据开发工程师",
+        "数据开发（省联社）",
+        "AI中心-大数据开发工程师(J10183)",
+        "大数据云服务开发工程师",
+        "大数据技术工程师",
+        "Flink开发工程师（Java方向）"
+      ],
+      "job_family": "数据工程/大数据",
+      "definition": "负责大数据平台、离线/实时数据开发、Flink/Spark/Hadoop链路开发与交付",
+      "distinguishing_skills": [
+        "Hadoop",
+        "Hive",
+        "Spark",
+        "Flink",
+        "SQL",
+        "Java",
+        "Python"
+      ],
+      "confidence": 0.91
+    },
+    {
+      "standard_job_id": "JOB_026",
+      "standard_name": "ETL/数据集成工程师",
+      "aliases": [
+        "ETL/数据集成工程师",
+        "etl开发项目经理",
+        "INFOR WMS开发技术工程师"
+      ],
+      "job_family": "数据工程/数据集成",
+      "definition": "负责ETL、WMS或企业系统数据开发、集成和项目交付管理",
+      "distinguishing_skills": [
+        "ETL",
+        "WMS",
+        "SQL",
+        "数据集成",
+        "项目交付"
+      ],
+      "confidence": 0.72
+    },
+    {
+      "standard_job_id": "JOB_027",
+      "standard_name": "数据分析师",
+      "aliases": [
+        "数据分析师",
+        "数据分析",
+        "高级数据分析员",
+        "数据分析实习生",
+        "数据分析（数据挖掘及建模应用方向）",
+        "医疗大数据分析师",
+        "活动策划与会员数据管理（深圳）",
+        "营销数据分析-北京(J13377)",
+        "财务数据专家",
+        "市场分析专员"
+      ],
+      "job_family": "数据分析/商业分析",
+      "definition": "负责业务数据整理、统计分析、建模、指标看板、趋势洞察或经营决策支持",
+      "distinguishing_skills": [
+        "数据分析",
+        "SQL",
+        "Python",
+        "Excel",
+        "数据建模",
+        "指标看板"
+      ],
+      "confidence": 0.84
+    },
+    {
+      "standard_job_id": "JOB_028",
+      "standard_name": "数据挖掘工程师",
+      "aliases": [
+        "数据挖掘工程师"
+      ],
+      "job_family": "数据分析/数据挖掘",
+      "definition": "负责业务数据采集、清洗、转化、分析及数据挖掘工具开发",
+      "distinguishing_skills": [
+        "Python",
+        "机器学习",
+        "SQL",
+        "Linux",
+        "数据挖掘"
+      ],
+      "confidence": 0.93
+    },
+    {
+      "standard_job_id": "JOB_029",
+      "standard_name": "风控策略分析师",
+      "aliases": [
+        "风控策略分析师"
+      ],
+      "job_family": "数据分析/风控",
+      "definition": "负责风控策略、信用风险或相关业务数据分析",
+      "distinguishing_skills": [
+        "风控策略",
+        "数据分析",
+        "策略分析"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "standard_job_id": "JOB_030",
+      "standard_name": "行情/市场分析师",
+      "aliases": [
+        "行情/市场分析师",
+        "行情分析师 (MJ011153)",
+        "市场分析专员"
+      ],
+      "job_family": "数据分析/市场研究",
+      "definition": "负责行情研判、市场/行业趋势分析、销售策略或经营决策支持",
+      "distinguishing_skills": [
+        "市场分析",
+        "行业趋势",
+        "销售策略",
+        "金融"
+      ],
+      "confidence": 0.74
+    },
+    {
+      "standard_job_id": "JOB_031",
+      "standard_name": "需求分析师",
+      "aliases": [
+        "需求分析师"
+      ],
+      "job_family": "产品/需求分析",
+      "definition": "负责需求调研、整合、原型设计、指标口径和数据平台需求推进",
+      "distinguishing_skills": [
+        "需求分析",
+        "产品原型",
+        "SQL",
+        "Python",
+        "BI",
+        "数据治理"
+      ],
+      "confidence": 0.93
+    },
+    {
+      "standard_job_id": "JOB_032",
+      "standard_name": "AI产品经理",
+      "aliases": [
+        "AI产品经理",
+        "商业AIGC产品经理（营销BOT方向）",
+        "机器人AI产品经理",
+        "产品智能化"
+      ],
+      "job_family": "产品/AI产品",
+      "definition": "负责AI、大模型、AIGC或机器人AI产品规划、需求设计、产品化落地和跨团队协同",
+      "distinguishing_skills": [
+        "AI产品",
+        "大模型",
+        "智能体",
+        "AIGC",
+        "需求规划"
+      ],
+      "confidence": 0.88
+    },
+    {
+      "standard_job_id": "JOB_033",
+      "standard_name": "产品经理",
+      "aliases": [
+        "产品经理",
+        "产品经理（雄安新区）",
+        "产品经理 (MJ044265)",
+        "产品经理(A141862)",
+        "产品经理（英语流利 类外企）",
+        "产品经理-智慧金融",
+        "产品规划经理",
+        "产品专员",
+        "产品实习生",
+        "欧拉汽车-车联网项目经理（APP产品）",
+        "产品经理（智能硬件）"
+      ],
+      "job_family": "产品/通用产品",
+      "definition": "负责产品规划、需求调研、PRD、原型设计、产品迭代和跨部门推进",
+      "distinguishing_skills": [
+        "PRD",
+        "Axure",
+        "需求分析",
+        "产品规划",
+        "产品原型"
+      ],
+      "confidence": 0.83
+    },
+    {
+      "standard_job_id": "JOB_034",
+      "standard_name": "解决方案/售前工程师",
+      "aliases": [
+        "解决方案/售前工程师",
+        "售前工程师",
+        "高级解决方案工程师",
+        "解决方案经理（工业互联网方向）",
+        "解决方案经理（哈密）",
+        "解决方案经理（塔城）",
+        "项目交付工程师（通化梅河口）",
+        "技术支持工程师",
+        "审计业务技术支持工程师",
+        "前置仓解决方案"
+      ],
+      "job_family": "解决方案/售前交付",
+      "definition": "负责客户交流、需求分析、解决方案设计、售前支持、投标或项目交付支撑",
+      "distinguishing_skills": [
+        "解决方案",
+        "售前支持",
+        "方案设计",
+        "技术交流",
+        "投标"
+      ],
+      "confidence": 0.81
+    },
+    {
+      "standard_job_id": "JOB_035",
+      "standard_name": "系统/软件架构师",
+      "aliases": [
+        "系统/软件架构师",
+        "系统架构师",
+        "系统架构师—北方星辰",
+        "Java架构师",
+        "架构师",
+        "软件架构设计师",
+        "研发副总监/架构师",
+        "软件技术总监"
+      ],
+      "job_family": "软件开发/架构",
+      "definition": "负责系统总体架构设计、技术选型、技术规范、核心模块规划和技术难题攻关",
+      "distinguishing_skills": [
+        "架构设计",
+        "分布式",
+        "微服务",
+        "云原生",
+        "高可用"
+      ],
+      "confidence": 0.86
+    },
+    {
+      "standard_job_id": "JOB_036",
+      "standard_name": "研发管理岗",
+      "aliases": [
+        "研发管理岗",
+        "研发经理",
+        "研发总监",
+        "软件总监",
+        "技术项目经理",
+        "研发项目管理岗"
+      ],
+      "job_family": "技术管理/研发管理",
+      "definition": "负责研发团队管理、技术规划、项目进度、流程规范或研发成果推进",
+      "distinguishing_skills": [
+        "研发管理",
+        "技术规划",
+        "项目管理",
+        "流程规范"
+      ],
+      "confidence": 0.76
+    },
+    {
+      "standard_job_id": "JOB_037",
+      "standard_name": "云计算/PaaS平台工程师",
+      "aliases": [
+        "云计算/PaaS平台工程师",
+        "paas服务工程师/paas架构师",
+        "字节-计算平台研发工程师",
+        "大数据sre工程师",
+        "云网工程师（昌都）",
+        "IT云计算/数通讲师",
+        "云计算电话销售（CRM)",
+        "云客户经理"
+      ],
+      "job_family": "云计算/平台",
+      "definition": "负责PaaS、云原生、计算平台、SRE、云网或云服务相关规划、开发、运维、交付或支撑",
+      "distinguishing_skills": [
+        "PaaS",
+        "Kubernetes",
+        "DevOps",
+        "云计算",
+        "SRE",
+        "Serverless"
+      ],
+      "confidence": 0.76
+    },
+    {
+      "standard_job_id": "JOB_038",
+      "standard_name": "IT运维工程师",
+      "aliases": [
+        "IT运维工程师",
+        "IT专员",
+        "网络维护工程师（阜阳）",
+        "通信网络工程师",
+        "计算机通信类岗（三亚）"
+      ],
+      "job_family": "运维/网络",
+      "definition": "负责软硬件、服务器、网络、安全设备、通信网络或系统运维管理",
+      "distinguishing_skills": [
+        "Linux",
+        "阿里云",
+        "网络维护",
+        "安全运维",
+        "通信网络"
+      ],
+      "confidence": 0.78
+    },
+    {
+      "standard_job_id": "JOB_039",
+      "standard_name": "数据库/数据运维工程师",
+      "aliases": [
+        "数据库/数据运维工程师",
+        "DBA工程师",
+        "数据组长",
+        "数据维护专员 (MJ000203)",
+        "财务运维"
+      ],
+      "job_family": "数据工程/数据运维",
+      "definition": "负责数据库、数据运维、数据建模、数据采集更新、系统数据维护或财务系统运维",
+      "distinguishing_skills": [
+        "Oracle",
+        "MySQL",
+        "SQL",
+        "数据建模",
+        "数据运维"
+      ],
+      "confidence": 0.78
+    },
+    {
+      "standard_job_id": "JOB_040",
+      "standard_name": "测试/质量工程师",
+      "aliases": [
+        "测试/质量工程师",
+        "QA主管",
+        "蚂蚁金服-高级测试开发工程师-国际事业群",
+        "测试中心负责人",
+        "IT软件质量管理工程师"
+      ],
+      "job_family": "测试/质量",
+      "definition": "负责测试、测试开发、质量管理、测试计划、自动化或软件质量流程建设",
+      "distinguishing_skills": [
+        "测试",
+        "自动化测试",
+        "SQL",
+        "质量管理",
+        "测试用例"
+      ],
+      "confidence": 0.84
+    },
+    {
+      "standard_job_id": "JOB_041",
+      "standard_name": "嵌入式/硬件工程师",
+      "aliases": [
+        "嵌入式/硬件工程师",
+        "硬件工程师",
+        "电子技术研发工程师",
+        "初级硬件工程师",
+        "单片机软件工程师",
+        "传感器IO-LINK开发工程师",
+        "储能变流器控制与软件研发专家"
+      ],
+      "job_family": "硬件/嵌入式",
+      "definition": "负责硬件、单片机、传感器、IO-LINK、储能控制或嵌入式软件研发",
+      "distinguishing_skills": [
+        "C语言",
+        "C/C++",
+        "嵌入式",
+        "传感器",
+        "IO-LINK"
+      ],
+      "confidence": 0.84
+    },
+    {
+      "standard_job_id": "JOB_042",
+      "standard_name": "FAE现场应用工程师",
+      "aliases": [
+        "FAE现场应用工程师",
+        "机器视觉解决方案工程师"
+      ],
+      "job_family": "技术支持/现场应用",
+      "definition": "负责客户现场技术支持、应用场景方案、软硬件联调或机器视觉系统方案沟通",
+      "distinguishing_skills": [
+        "FAE",
+        "软硬件联调",
+        "Wireshark",
+        "机器视觉",
+        "方案设计"
+      ],
+      "confidence": 0.74
+    },
+    {
+      "standard_job_id": "JOB_043",
+      "standard_name": "数据标注员",
+      "aliases": [
+        "数据标注员",
+        "数据标注",
+        "AI人工智能项目"
+      ],
+      "job_family": "数据服务/标注",
+      "definition": "负责语音、图像、文本、语义分割、3D人脸打点或视频等AI数据标注项目",
+      "distinguishing_skills": [
+        "数据标注",
+        "图像框选",
+        "语义分割",
+        "视频标注"
+      ],
+      "confidence": 0.89
+    },
+    {
+      "standard_job_id": "JOB_044",
+      "standard_name": "工业/智能制造工程师",
+      "aliases": [
+        "工业/智能制造工程师",
+        "半导体设备工艺工程师",
+        "APC工程师",
+        "工业工程",
+        "计算机工程师",
+        "充电桩IE/PE",
+        "机械工程师",
+        "机械工程师（非标自动化方向）",
+        "电气工程师外协",
+        "电池测试高级工程师"
+      ],
+      "job_family": "工业制造/工程",
+      "definition": "负责设备工艺、工业工程、自动化、机械电气、测试或智能制造相关工程技术工作",
+      "distinguishing_skills": [
+        "工业工程",
+        "自动化",
+        "机器学习",
+        "设备工艺",
+        "测试"
+      ],
+      "confidence": 0.68
+    },
+    {
+      "standard_job_id": "JOB_045",
+      "standard_name": "AI培训项目经理",
+      "aliases": [
+        "AI培训项目经理",
+        "教育技术助理",
+        "大数据讲师"
+      ],
+      "job_family": "教育培训/AI课程",
+      "definition": "负责AI、大数据或教育技术相关课程、培训项目规划、实施、教学辅助或课程开发",
+      "distinguishing_skills": [
+        "AI培训",
+        "课程开发",
+        "大数据",
+        "机器学习"
+      ],
+      "confidence": 0.75
+    },
+    {
+      "standard_job_id": "JOB_046",
+      "standard_name": "AI/智能产品销售经理",
+      "aliases": [
+        "AI/智能产品销售经理",
+        "产品销售经理(安徽区域_宿州)",
+        "销售经理(人工智能方向)",
+        "有点累 但真的赚钱–AI软件销售",
+        "医院AI智能导诊产品销售合伙人",
+        "口腔门诊智能工牌销售合伙人",
+        "医美行业智能工牌销售合伙人"
+      ],
+      "job_family": "销售/AI产品",
+      "definition": "负责AI、智能导诊、智能工牌或AI软件产品的市场推广、销售、客户开发和回款",
+      "distinguishing_skills": [
+        "AI产品销售",
+        "智能导诊",
+        "大模型",
+        "智能客服",
+        "客户开发"
+      ],
+      "confidence": 0.79
+    },
+    {
+      "standard_job_id": "JOB_047",
+      "standard_name": "智能硬件/AI市场经理",
+      "aliases": [
+        "智能硬件/AI市场经理",
+        "智能硬件市场拓展经理",
+        "AI终端市场经理",
+        "AI平台市场经理",
+        "市场经理/工程师"
+      ],
+      "job_family": "市场/AI硬件与平台",
+      "definition": "负责AI终端、AI平台或智能硬件的市场策略、品牌推广、生态合作和客户拓展",
+      "distinguishing_skills": [
+        "AI平台",
+        "AI终端",
+        "智能硬件",
+        "市场推广",
+        "生态合作"
+      ],
+      "confidence": 0.82
+    }
+  ],
+  "raw_job_mappings": [
+    {
+      "raw_name": "AI算法工程师",
+      "standard_job_id": "JOB_001",
+      "standard_name": "AI算法工程师",
+      "confidence": 0.82
+    },
+    {
+      "raw_name": "AI算法工程师（先进材料院）",
+      "standard_job_id": "JOB_001",
+      "standard_name": "AI算法工程师",
+      "confidence": 0.82
+    },
+    {
+      "raw_name": "高级算法工程师",
+      "standard_job_id": "JOB_001",
+      "standard_name": "AI算法工程师",
+      "confidence": 0.82
+    },
+    {
+      "raw_name": "算法工程师",
+      "standard_job_id": "JOB_001",
+      "standard_name": "AI算法工程师",
+      "confidence": 0.82
+    },
+    {
+      "raw_name": "算法工程师(J10595)",
+      "standard_job_id": "JOB_001",
+      "standard_name": "AI算法工程师",
+      "confidence": 0.82
+    },
+    {
+      "raw_name": "大数据算法工程师",
+      "standard_job_id": "JOB_001",
+      "standard_name": "AI算法工程师",
+      "confidence": 0.82
+    },
+    {
+      "raw_name": "AI软件开发工程师",
+      "standard_job_id": "JOB_001",
+      "standard_name": "AI算法工程师",
+      "confidence": 0.82
+    },
+    {
+      "raw_name": "人工智能实习生",
+      "standard_job_id": "JOB_001",
+      "standard_name": "AI算法工程师",
+      "confidence": 0.82
+    },
+    {
+      "raw_name": "大模型算法工程师",
+      "standard_job_id": "JOB_002",
+      "standard_name": "大模型算法工程师",
+      "confidence": 0.78
+    },
+    {
+      "raw_name": "AI应用工程师",
+      "standard_job_id": "JOB_002",
+      "standard_name": "大模型算法工程师",
+      "confidence": 0.78
+    },
+    {
+      "raw_name": "大模型应用/Agent工程师",
+      "standard_job_id": "JOB_003",
+      "standard_name": "大模型应用/Agent工程师",
+      "confidence": 0.86
+    },
+    {
+      "raw_name": "Python算法工程师",
+      "standard_job_id": "JOB_003",
+      "standard_name": "大模型应用/Agent工程师",
+      "confidence": 0.86
+    },
+    {
+      "raw_name": "AI平台研发",
+      "standard_job_id": "JOB_003",
+      "standard_name": "大模型应用/Agent工程师",
+      "confidence": 0.86
+    },
+    {
+      "raw_name": "AI人工智能专家",
+      "standard_job_id": "JOB_003",
+      "standard_name": "大模型应用/Agent工程师",
+      "confidence": 0.86
+    },
+    {
+      "raw_name": "大模型平台/底座架构工程师",
+      "standard_job_id": "JOB_004",
+      "standard_name": "大模型平台/底座架构工程师",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "大模型架构岗(J20154)",
+      "standard_job_id": "JOB_004",
+      "standard_name": "大模型平台/底座架构工程师",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "首席数据架构师",
+      "standard_job_id": "JOB_004",
+      "standard_name": "大模型平台/底座架构工程师",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "AI架构师",
+      "standard_job_id": "JOB_005",
+      "standard_name": "AI架构师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "AI架构师（泛半导体行业）",
+      "standard_job_id": "JOB_005",
+      "standard_name": "AI架构师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "AI解决方案架构师",
+      "standard_job_id": "JOB_006",
+      "standard_name": "AI解决方案架构师",
+      "confidence": 0.92
+    },
+    {
+      "raw_name": "自然语言处理工程师",
+      "standard_job_id": "JOB_007",
+      "standard_name": "自然语言处理工程师",
+      "confidence": 0.94
+    },
+    {
+      "raw_name": "搜索算法工程师",
+      "standard_job_id": "JOB_008",
+      "standard_name": "搜索算法工程师",
+      "confidence": 0.92
+    },
+    {
+      "raw_name": "搜索算法专家",
+      "standard_job_id": "JOB_008",
+      "standard_name": "搜索算法工程师",
+      "confidence": 0.92
+    },
+    {
+      "raw_name": "推荐算法工程师",
+      "standard_job_id": "JOB_009",
+      "standard_name": "推荐算法工程师",
+      "confidence": 0.95
+    },
+    {
+      "raw_name": "计算机视觉算法工程师",
+      "standard_job_id": "JOB_010",
+      "standard_name": "计算机视觉算法工程师",
+      "confidence": 0.88
+    },
+    {
+      "raw_name": "计算机视觉 深度学习算法工程师",
+      "standard_job_id": "JOB_010",
+      "standard_name": "计算机视觉算法工程师",
+      "confidence": 0.88
+    },
+    {
+      "raw_name": "图像算法工程师",
+      "standard_job_id": "JOB_010",
+      "standard_name": "计算机视觉算法工程师",
+      "confidence": 0.88
+    },
+    {
+      "raw_name": "计算机视觉工程师岗",
+      "standard_job_id": "JOB_010",
+      "standard_name": "计算机视觉算法工程师",
+      "confidence": 0.88
+    },
+    {
+      "raw_name": "算法主任工程师（X光）",
+      "standard_job_id": "JOB_010",
+      "standard_name": "计算机视觉算法工程师",
+      "confidence": 0.88
+    },
+    {
+      "raw_name": "isp算法工程师",
+      "standard_job_id": "JOB_010",
+      "standard_name": "计算机视觉算法工程师",
+      "confidence": 0.88
+    },
+    {
+      "raw_name": "机器视觉软件架构工程师",
+      "standard_job_id": "JOB_011",
+      "standard_name": "机器视觉软件架构工程师",
+      "confidence": 0.93
+    },
+    {
+      "raw_name": "语音/音频算法工程师",
+      "standard_job_id": "JOB_012",
+      "standard_name": "语音/音频算法工程师",
+      "confidence": 0.87
+    },
+    {
+      "raw_name": "AI工程师(语音识别)",
+      "standard_job_id": "JOB_012",
+      "standard_name": "语音/音频算法工程师",
+      "confidence": 0.87
+    },
+    {
+      "raw_name": "音频算法工程师（24届校招，硕博）(J11304)",
+      "standard_job_id": "JOB_012",
+      "standard_name": "语音/音频算法工程师",
+      "confidence": 0.87
+    },
+    {
+      "raw_name": "智能化客服系统程序开发专才",
+      "standard_job_id": "JOB_012",
+      "standard_name": "语音/音频算法工程师",
+      "confidence": 0.87
+    },
+    {
+      "raw_name": "运筹优化算法工程师",
+      "standard_job_id": "JOB_013",
+      "standard_name": "运筹优化算法工程师",
+      "confidence": 0.96
+    },
+    {
+      "raw_name": "运筹优化算法工程师 (MJ011144)",
+      "standard_job_id": "JOB_013",
+      "standard_name": "运筹优化算法工程师",
+      "confidence": 0.96
+    },
+    {
+      "raw_name": "路径规划算法工程师",
+      "standard_job_id": "JOB_014",
+      "standard_name": "路径规划算法工程师",
+      "confidence": 0.9
+    },
+    {
+      "raw_name": "SLAM算法工程师",
+      "standard_job_id": "JOB_015",
+      "standard_name": "SLAM算法工程师",
+      "confidence": 0.94
+    },
+    {
+      "raw_name": "Lidar SLAM算法工程师（室内机器人）",
+      "standard_job_id": "JOB_015",
+      "standard_name": "SLAM算法工程师",
+      "confidence": 0.94
+    },
+    {
+      "raw_name": "自动驾驶控制算法工程师",
+      "standard_job_id": "JOB_016",
+      "standard_name": "自动驾驶控制算法工程师",
+      "confidence": 0.95
+    },
+    {
+      "raw_name": "Python开发工程师",
+      "standard_job_id": "JOB_017",
+      "standard_name": "Python开发工程师",
+      "confidence": 0.92
+    },
+    {
+      "raw_name": "Python爬虫/数据采集工程师",
+      "standard_job_id": "JOB_018",
+      "standard_name": "Python爬虫/数据采集工程师",
+      "confidence": 0.88
+    },
+    {
+      "raw_name": "Python开发工程师（中高级）",
+      "standard_job_id": "JOB_018",
+      "standard_name": "Python爬虫/数据采集工程师",
+      "confidence": 0.88
+    },
+    {
+      "raw_name": "爬虫Python开发工程师",
+      "standard_job_id": "JOB_018",
+      "standard_name": "Python爬虫/数据采集工程师",
+      "confidence": 0.88
+    },
+    {
+      "raw_name": "python开发实习生(爬虫方向)",
+      "standard_job_id": "JOB_018",
+      "standard_name": "Python爬虫/数据采集工程师",
+      "confidence": 0.88
+    },
+    {
+      "raw_name": "Java后端开发工程师",
+      "standard_job_id": "JOB_019",
+      "standard_name": "Java后端开发工程师",
+      "confidence": 0.89
+    },
+    {
+      "raw_name": "Java高级开发工程师",
+      "standard_job_id": "JOB_019",
+      "standard_name": "Java后端开发工程师",
+      "confidence": 0.89
+    },
+    {
+      "raw_name": "Java开发工程师（高级）",
+      "standard_job_id": "JOB_019",
+      "standard_name": "Java后端开发工程师",
+      "confidence": 0.89
+    },
+    {
+      "raw_name": "java开发工程师",
+      "standard_job_id": "JOB_019",
+      "standard_name": "Java后端开发工程师",
+      "confidence": 0.89
+    },
+    {
+      "raw_name": "java开发",
+      "standard_job_id": "JOB_019",
+      "standard_name": "Java后端开发工程师",
+      "confidence": 0.89
+    },
+    {
+      "raw_name": "Java开发工程师（中级/高级/Lead）",
+      "standard_job_id": "JOB_019",
+      "standard_name": "Java后端开发工程师",
+      "confidence": 0.89
+    },
+    {
+      "raw_name": "中级开发工程师 (MJ000695)",
+      "standard_job_id": "JOB_019",
+      "standard_name": "Java后端开发工程师",
+      "confidence": 0.89
+    },
+    {
+      "raw_name": "AI应用后端开发工程师",
+      "standard_job_id": "JOB_020",
+      "standard_name": "AI应用后端开发工程师",
+      "confidence": 0.78
+    },
+    {
+      "raw_name": "Java开发工程师（智能客服方向）(J20877)",
+      "standard_job_id": "JOB_020",
+      "standard_name": "AI应用后端开发工程师",
+      "confidence": 0.78
+    },
+    {
+      "raw_name": "Java开发工程师(J20110)",
+      "standard_job_id": "JOB_020",
+      "standard_name": "AI应用后端开发工程师",
+      "confidence": 0.78
+    },
+    {
+      "raw_name": "AI人工智能技术工程师（Java）",
+      "standard_job_id": "JOB_020",
+      "standard_name": "AI应用后端开发工程师",
+      "confidence": 0.78
+    },
+    {
+      "raw_name": "Golang后端开发工程师",
+      "standard_job_id": "JOB_021",
+      "standard_name": "Golang后端开发工程师",
+      "confidence": 0.94
+    },
+    {
+      "raw_name": "全栈开发工程师",
+      "standard_job_id": "JOB_022",
+      "standard_name": "全栈开发工程师",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "全栈工程师",
+      "standard_job_id": "JOB_022",
+      "standard_name": "全栈开发工程师",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "IT全栈工程师 IT - Full Stack Enginner",
+      "standard_job_id": "JOB_022",
+      "standard_name": "全栈开发工程师",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "应用与平台开发工程师（全栈）",
+      "standard_job_id": "JOB_022",
+      "standard_name": "全栈开发工程师",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "全栈架构师",
+      "standard_job_id": "JOB_023",
+      "standard_name": "全栈架构师",
+      "confidence": 0.8
+    },
+    {
+      "raw_name": "C++应用软件开发工程师",
+      "standard_job_id": "JOB_024",
+      "standard_name": "C++应用软件开发工程师",
+      "confidence": 0.72
+    },
+    {
+      "raw_name": "（华为）软件开发工程师RMB多多",
+      "standard_job_id": "JOB_024",
+      "standard_name": "C++应用软件开发工程师",
+      "confidence": 0.72
+    },
+    {
+      "raw_name": "软件工程师",
+      "standard_job_id": "JOB_024",
+      "standard_name": "C++应用软件开发工程师",
+      "confidence": 0.72
+    },
+    {
+      "raw_name": "互联网软件工程师",
+      "standard_job_id": "JOB_024",
+      "standard_name": "C++应用软件开发工程师",
+      "confidence": 0.72
+    },
+    {
+      "raw_name": "大数据开发工程师",
+      "standard_job_id": "JOB_025",
+      "standard_name": "大数据开发工程师",
+      "confidence": 0.91
+    },
+    {
+      "raw_name": "数据开发（省联社）",
+      "standard_job_id": "JOB_025",
+      "standard_name": "大数据开发工程师",
+      "confidence": 0.91
+    },
+    {
+      "raw_name": "AI中心-大数据开发工程师(J10183)",
+      "standard_job_id": "JOB_025",
+      "standard_name": "大数据开发工程师",
+      "confidence": 0.91
+    },
+    {
+      "raw_name": "大数据云服务开发工程师",
+      "standard_job_id": "JOB_025",
+      "standard_name": "大数据开发工程师",
+      "confidence": 0.91
+    },
+    {
+      "raw_name": "大数据技术工程师",
+      "standard_job_id": "JOB_025",
+      "standard_name": "大数据开发工程师",
+      "confidence": 0.91
+    },
+    {
+      "raw_name": "Flink开发工程师（Java方向）",
+      "standard_job_id": "JOB_025",
+      "standard_name": "大数据开发工程师",
+      "confidence": 0.91
+    },
+    {
+      "raw_name": "ETL/数据集成工程师",
+      "standard_job_id": "JOB_026",
+      "standard_name": "ETL/数据集成工程师",
+      "confidence": 0.72
+    },
+    {
+      "raw_name": "etl开发项目经理",
+      "standard_job_id": "JOB_026",
+      "standard_name": "ETL/数据集成工程师",
+      "confidence": 0.72
+    },
+    {
+      "raw_name": "INFOR WMS开发技术工程师",
+      "standard_job_id": "JOB_026",
+      "standard_name": "ETL/数据集成工程师",
+      "confidence": 0.72
+    },
+    {
+      "raw_name": "数据分析师",
+      "standard_job_id": "JOB_027",
+      "standard_name": "数据分析师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "数据分析",
+      "standard_job_id": "JOB_027",
+      "standard_name": "数据分析师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "高级数据分析员",
+      "standard_job_id": "JOB_027",
+      "standard_name": "数据分析师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "数据分析实习生",
+      "standard_job_id": "JOB_027",
+      "standard_name": "数据分析师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "数据分析（数据挖掘及建模应用方向）",
+      "standard_job_id": "JOB_027",
+      "standard_name": "数据分析师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "医疗大数据分析师",
+      "standard_job_id": "JOB_027",
+      "standard_name": "数据分析师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "活动策划与会员数据管理（深圳）",
+      "standard_job_id": "JOB_027",
+      "standard_name": "数据分析师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "营销数据分析-北京(J13377)",
+      "standard_job_id": "JOB_027",
+      "standard_name": "数据分析师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "财务数据专家",
+      "standard_job_id": "JOB_027",
+      "standard_name": "数据分析师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "市场分析专员",
+      "standard_job_id": "JOB_027",
+      "standard_name": "数据分析师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "数据挖掘工程师",
+      "standard_job_id": "JOB_028",
+      "standard_name": "数据挖掘工程师",
+      "confidence": 0.93
+    },
+    {
+      "raw_name": "风控策略分析师",
+      "standard_job_id": "JOB_029",
+      "standard_name": "风控策略分析师",
+      "confidence": 0.8
+    },
+    {
+      "raw_name": "行情/市场分析师",
+      "standard_job_id": "JOB_030",
+      "standard_name": "行情/市场分析师",
+      "confidence": 0.74
+    },
+    {
+      "raw_name": "行情分析师 (MJ011153)",
+      "standard_job_id": "JOB_030",
+      "standard_name": "行情/市场分析师",
+      "confidence": 0.74
+    },
+    {
+      "raw_name": "市场分析专员",
+      "standard_job_id": "JOB_030",
+      "standard_name": "行情/市场分析师",
+      "confidence": 0.74
+    },
+    {
+      "raw_name": "需求分析师",
+      "standard_job_id": "JOB_031",
+      "standard_name": "需求分析师",
+      "confidence": 0.93
+    },
+    {
+      "raw_name": "AI产品经理",
+      "standard_job_id": "JOB_032",
+      "standard_name": "AI产品经理",
+      "confidence": 0.88
+    },
+    {
+      "raw_name": "商业AIGC产品经理（营销BOT方向）",
+      "standard_job_id": "JOB_032",
+      "standard_name": "AI产品经理",
+      "confidence": 0.88
+    },
+    {
+      "raw_name": "机器人AI产品经理",
+      "standard_job_id": "JOB_032",
+      "standard_name": "AI产品经理",
+      "confidence": 0.88
+    },
+    {
+      "raw_name": "产品智能化",
+      "standard_job_id": "JOB_032",
+      "standard_name": "AI产品经理",
+      "confidence": 0.88
+    },
+    {
+      "raw_name": "产品经理",
+      "standard_job_id": "JOB_033",
+      "standard_name": "产品经理",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "产品经理（雄安新区）",
+      "standard_job_id": "JOB_033",
+      "standard_name": "产品经理",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "产品经理 (MJ044265)",
+      "standard_job_id": "JOB_033",
+      "standard_name": "产品经理",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "产品经理(A141862)",
+      "standard_job_id": "JOB_033",
+      "standard_name": "产品经理",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "产品经理（英语流利 类外企）",
+      "standard_job_id": "JOB_033",
+      "standard_name": "产品经理",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "产品经理-智慧金融",
+      "standard_job_id": "JOB_033",
+      "standard_name": "产品经理",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "产品规划经理",
+      "standard_job_id": "JOB_033",
+      "standard_name": "产品经理",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "产品专员",
+      "standard_job_id": "JOB_033",
+      "standard_name": "产品经理",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "产品实习生",
+      "standard_job_id": "JOB_033",
+      "standard_name": "产品经理",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "欧拉汽车-车联网项目经理（APP产品）",
+      "standard_job_id": "JOB_033",
+      "standard_name": "产品经理",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "产品经理（智能硬件）",
+      "standard_job_id": "JOB_033",
+      "standard_name": "产品经理",
+      "confidence": 0.83
+    },
+    {
+      "raw_name": "解决方案/售前工程师",
+      "standard_job_id": "JOB_034",
+      "standard_name": "解决方案/售前工程师",
+      "confidence": 0.81
+    },
+    {
+      "raw_name": "售前工程师",
+      "standard_job_id": "JOB_034",
+      "standard_name": "解决方案/售前工程师",
+      "confidence": 0.81
+    },
+    {
+      "raw_name": "高级解决方案工程师",
+      "standard_job_id": "JOB_034",
+      "standard_name": "解决方案/售前工程师",
+      "confidence": 0.81
+    },
+    {
+      "raw_name": "解决方案经理（工业互联网方向）",
+      "standard_job_id": "JOB_034",
+      "standard_name": "解决方案/售前工程师",
+      "confidence": 0.81
+    },
+    {
+      "raw_name": "解决方案经理（哈密）",
+      "standard_job_id": "JOB_034",
+      "standard_name": "解决方案/售前工程师",
+      "confidence": 0.81
+    },
+    {
+      "raw_name": "解决方案经理（塔城）",
+      "standard_job_id": "JOB_034",
+      "standard_name": "解决方案/售前工程师",
+      "confidence": 0.81
+    },
+    {
+      "raw_name": "项目交付工程师（通化梅河口）",
+      "standard_job_id": "JOB_034",
+      "standard_name": "解决方案/售前工程师",
+      "confidence": 0.81
+    },
+    {
+      "raw_name": "技术支持工程师",
+      "standard_job_id": "JOB_034",
+      "standard_name": "解决方案/售前工程师",
+      "confidence": 0.81
+    },
+    {
+      "raw_name": "审计业务技术支持工程师",
+      "standard_job_id": "JOB_034",
+      "standard_name": "解决方案/售前工程师",
+      "confidence": 0.81
+    },
+    {
+      "raw_name": "前置仓解决方案",
+      "standard_job_id": "JOB_034",
+      "standard_name": "解决方案/售前工程师",
+      "confidence": 0.81
+    },
+    {
+      "raw_name": "系统/软件架构师",
+      "standard_job_id": "JOB_035",
+      "standard_name": "系统/软件架构师",
+      "confidence": 0.86
+    },
+    {
+      "raw_name": "系统架构师",
+      "standard_job_id": "JOB_035",
+      "standard_name": "系统/软件架构师",
+      "confidence": 0.86
+    },
+    {
+      "raw_name": "系统架构师—北方星辰",
+      "standard_job_id": "JOB_035",
+      "standard_name": "系统/软件架构师",
+      "confidence": 0.86
+    },
+    {
+      "raw_name": "Java架构师",
+      "standard_job_id": "JOB_035",
+      "standard_name": "系统/软件架构师",
+      "confidence": 0.86
+    },
+    {
+      "raw_name": "架构师",
+      "standard_job_id": "JOB_035",
+      "standard_name": "系统/软件架构师",
+      "confidence": 0.86
+    },
+    {
+      "raw_name": "软件架构设计师",
+      "standard_job_id": "JOB_035",
+      "standard_name": "系统/软件架构师",
+      "confidence": 0.86
+    },
+    {
+      "raw_name": "研发副总监/架构师",
+      "standard_job_id": "JOB_035",
+      "standard_name": "系统/软件架构师",
+      "confidence": 0.86
+    },
+    {
+      "raw_name": "软件技术总监",
+      "standard_job_id": "JOB_035",
+      "standard_name": "系统/软件架构师",
+      "confidence": 0.86
+    },
+    {
+      "raw_name": "研发管理岗",
+      "standard_job_id": "JOB_036",
+      "standard_name": "研发管理岗",
+      "confidence": 0.76
+    },
+    {
+      "raw_name": "研发经理",
+      "standard_job_id": "JOB_036",
+      "standard_name": "研发管理岗",
+      "confidence": 0.76
+    },
+    {
+      "raw_name": "研发总监",
+      "standard_job_id": "JOB_036",
+      "standard_name": "研发管理岗",
+      "confidence": 0.76
+    },
+    {
+      "raw_name": "软件总监",
+      "standard_job_id": "JOB_036",
+      "standard_name": "研发管理岗",
+      "confidence": 0.76
+    },
+    {
+      "raw_name": "技术项目经理",
+      "standard_job_id": "JOB_036",
+      "standard_name": "研发管理岗",
+      "confidence": 0.76
+    },
+    {
+      "raw_name": "研发项目管理岗",
+      "standard_job_id": "JOB_036",
+      "standard_name": "研发管理岗",
+      "confidence": 0.76
+    },
+    {
+      "raw_name": "云计算/PaaS平台工程师",
+      "standard_job_id": "JOB_037",
+      "standard_name": "云计算/PaaS平台工程师",
+      "confidence": 0.76
+    },
+    {
+      "raw_name": "paas服务工程师/paas架构师",
+      "standard_job_id": "JOB_037",
+      "standard_name": "云计算/PaaS平台工程师",
+      "confidence": 0.76
+    },
+    {
+      "raw_name": "字节-计算平台研发工程师",
+      "standard_job_id": "JOB_037",
+      "standard_name": "云计算/PaaS平台工程师",
+      "confidence": 0.76
+    },
+    {
+      "raw_name": "大数据sre工程师",
+      "standard_job_id": "JOB_037",
+      "standard_name": "云计算/PaaS平台工程师",
+      "confidence": 0.76
+    },
+    {
+      "raw_name": "云网工程师（昌都）",
+      "standard_job_id": "JOB_037",
+      "standard_name": "云计算/PaaS平台工程师",
+      "confidence": 0.76
+    },
+    {
+      "raw_name": "IT云计算/数通讲师",
+      "standard_job_id": "JOB_037",
+      "standard_name": "云计算/PaaS平台工程师",
+      "confidence": 0.76
+    },
+    {
+      "raw_name": "云计算电话销售（CRM)",
+      "standard_job_id": "JOB_037",
+      "standard_name": "云计算/PaaS平台工程师",
+      "confidence": 0.76
+    },
+    {
+      "raw_name": "云客户经理",
+      "standard_job_id": "JOB_037",
+      "standard_name": "云计算/PaaS平台工程师",
+      "confidence": 0.76
+    },
+    {
+      "raw_name": "IT运维工程师",
+      "standard_job_id": "JOB_038",
+      "standard_name": "IT运维工程师",
+      "confidence": 0.78
+    },
+    {
+      "raw_name": "IT专员",
+      "standard_job_id": "JOB_038",
+      "standard_name": "IT运维工程师",
+      "confidence": 0.78
+    },
+    {
+      "raw_name": "网络维护工程师（阜阳）",
+      "standard_job_id": "JOB_038",
+      "standard_name": "IT运维工程师",
+      "confidence": 0.78
+    },
+    {
+      "raw_name": "通信网络工程师",
+      "standard_job_id": "JOB_038",
+      "standard_name": "IT运维工程师",
+      "confidence": 0.78
+    },
+    {
+      "raw_name": "计算机通信类岗（三亚）",
+      "standard_job_id": "JOB_038",
+      "standard_name": "IT运维工程师",
+      "confidence": 0.78
+    },
+    {
+      "raw_name": "数据库/数据运维工程师",
+      "standard_job_id": "JOB_039",
+      "standard_name": "数据库/数据运维工程师",
+      "confidence": 0.78
+    },
+    {
+      "raw_name": "DBA工程师",
+      "standard_job_id": "JOB_039",
+      "standard_name": "数据库/数据运维工程师",
+      "confidence": 0.78
+    },
+    {
+      "raw_name": "数据组长",
+      "standard_job_id": "JOB_039",
+      "standard_name": "数据库/数据运维工程师",
+      "confidence": 0.78
+    },
+    {
+      "raw_name": "数据维护专员 (MJ000203)",
+      "standard_job_id": "JOB_039",
+      "standard_name": "数据库/数据运维工程师",
+      "confidence": 0.78
+    },
+    {
+      "raw_name": "财务运维",
+      "standard_job_id": "JOB_039",
+      "standard_name": "数据库/数据运维工程师",
+      "confidence": 0.78
+    },
+    {
+      "raw_name": "测试/质量工程师",
+      "standard_job_id": "JOB_040",
+      "standard_name": "测试/质量工程师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "QA主管",
+      "standard_job_id": "JOB_040",
+      "standard_name": "测试/质量工程师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "蚂蚁金服-高级测试开发工程师-国际事业群",
+      "standard_job_id": "JOB_040",
+      "standard_name": "测试/质量工程师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "测试中心负责人",
+      "standard_job_id": "JOB_040",
+      "standard_name": "测试/质量工程师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "IT软件质量管理工程师",
+      "standard_job_id": "JOB_040",
+      "standard_name": "测试/质量工程师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "嵌入式/硬件工程师",
+      "standard_job_id": "JOB_041",
+      "standard_name": "嵌入式/硬件工程师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "硬件工程师",
+      "standard_job_id": "JOB_041",
+      "standard_name": "嵌入式/硬件工程师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "电子技术研发工程师",
+      "standard_job_id": "JOB_041",
+      "standard_name": "嵌入式/硬件工程师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "初级硬件工程师",
+      "standard_job_id": "JOB_041",
+      "standard_name": "嵌入式/硬件工程师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "单片机软件工程师",
+      "standard_job_id": "JOB_041",
+      "standard_name": "嵌入式/硬件工程师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "传感器IO-LINK开发工程师",
+      "standard_job_id": "JOB_041",
+      "standard_name": "嵌入式/硬件工程师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "储能变流器控制与软件研发专家",
+      "standard_job_id": "JOB_041",
+      "standard_name": "嵌入式/硬件工程师",
+      "confidence": 0.84
+    },
+    {
+      "raw_name": "FAE现场应用工程师",
+      "standard_job_id": "JOB_042",
+      "standard_name": "FAE现场应用工程师",
+      "confidence": 0.74
+    },
+    {
+      "raw_name": "机器视觉解决方案工程师",
+      "standard_job_id": "JOB_042",
+      "standard_name": "FAE现场应用工程师",
+      "confidence": 0.74
+    },
+    {
+      "raw_name": "数据标注员",
+      "standard_job_id": "JOB_043",
+      "standard_name": "数据标注员",
+      "confidence": 0.89
+    },
+    {
+      "raw_name": "数据标注",
+      "standard_job_id": "JOB_043",
+      "standard_name": "数据标注员",
+      "confidence": 0.89
+    },
+    {
+      "raw_name": "AI人工智能项目",
+      "standard_job_id": "JOB_043",
+      "standard_name": "数据标注员",
+      "confidence": 0.89
+    },
+    {
+      "raw_name": "工业/智能制造工程师",
+      "standard_job_id": "JOB_044",
+      "standard_name": "工业/智能制造工程师",
+      "confidence": 0.68
+    },
+    {
+      "raw_name": "半导体设备工艺工程师",
+      "standard_job_id": "JOB_044",
+      "standard_name": "工业/智能制造工程师",
+      "confidence": 0.68
+    },
+    {
+      "raw_name": "APC工程师",
+      "standard_job_id": "JOB_044",
+      "standard_name": "工业/智能制造工程师",
+      "confidence": 0.68
+    },
+    {
+      "raw_name": "工业工程",
+      "standard_job_id": "JOB_044",
+      "standard_name": "工业/智能制造工程师",
+      "confidence": 0.68
+    },
+    {
+      "raw_name": "计算机工程师",
+      "standard_job_id": "JOB_044",
+      "standard_name": "工业/智能制造工程师",
+      "confidence": 0.68
+    },
+    {
+      "raw_name": "充电桩IE/PE",
+      "standard_job_id": "JOB_044",
+      "standard_name": "工业/智能制造工程师",
+      "confidence": 0.68
+    },
+    {
+      "raw_name": "机械工程师",
+      "standard_job_id": "JOB_044",
+      "standard_name": "工业/智能制造工程师",
+      "confidence": 0.68
+    },
+    {
+      "raw_name": "机械工程师（非标自动化方向）",
+      "standard_job_id": "JOB_044",
+      "standard_name": "工业/智能制造工程师",
+      "confidence": 0.68
+    },
+    {
+      "raw_name": "电气工程师外协",
+      "standard_job_id": "JOB_044",
+      "standard_name": "工业/智能制造工程师",
+      "confidence": 0.68
+    },
+    {
+      "raw_name": "电池测试高级工程师",
+      "standard_job_id": "JOB_044",
+      "standard_name": "工业/智能制造工程师",
+      "confidence": 0.68
+    },
+    {
+      "raw_name": "AI培训项目经理",
+      "standard_job_id": "JOB_045",
+      "standard_name": "AI培训项目经理",
+      "confidence": 0.75
+    },
+    {
+      "raw_name": "教育技术助理",
+      "standard_job_id": "JOB_045",
+      "standard_name": "AI培训项目经理",
+      "confidence": 0.75
+    },
+    {
+      "raw_name": "大数据讲师",
+      "standard_job_id": "JOB_045",
+      "standard_name": "AI培训项目经理",
+      "confidence": 0.75
+    },
+    {
+      "raw_name": "AI/智能产品销售经理",
+      "standard_job_id": "JOB_046",
+      "standard_name": "AI/智能产品销售经理",
+      "confidence": 0.79
+    },
+    {
+      "raw_name": "产品销售经理(安徽区域_宿州)",
+      "standard_job_id": "JOB_046",
+      "standard_name": "AI/智能产品销售经理",
+      "confidence": 0.79
+    },
+    {
+      "raw_name": "销售经理(人工智能方向)",
+      "standard_job_id": "JOB_046",
+      "standard_name": "AI/智能产品销售经理",
+      "confidence": 0.79
+    },
+    {
+      "raw_name": "有点累 但真的赚钱–AI软件销售",
+      "standard_job_id": "JOB_046",
+      "standard_name": "AI/智能产品销售经理",
+      "confidence": 0.79
+    },
+    {
+      "raw_name": "医院AI智能导诊产品销售合伙人",
+      "standard_job_id": "JOB_046",
+      "standard_name": "AI/智能产品销售经理",
+      "confidence": 0.79
+    },
+    {
+      "raw_name": "口腔门诊智能工牌销售合伙人",
+      "standard_job_id": "JOB_046",
+      "standard_name": "AI/智能产品销售经理",
+      "confidence": 0.79
+    },
+    {
+      "raw_name": "医美行业智能工牌销售合伙人",
+      "standard_job_id": "JOB_046",
+      "standard_name": "AI/智能产品销售经理",
+      "confidence": 0.79
+    },
+    {
+      "raw_name": "智能硬件/AI市场经理",
+      "standard_job_id": "JOB_047",
+      "standard_name": "智能硬件/AI市场经理",
+      "confidence": 0.82
+    },
+    {
+      "raw_name": "智能硬件市场拓展经理",
+      "standard_job_id": "JOB_047",
+      "standard_name": "智能硬件/AI市场经理",
+      "confidence": 0.82
+    },
+    {
+      "raw_name": "AI终端市场经理",
+      "standard_job_id": "JOB_047",
+      "standard_name": "智能硬件/AI市场经理",
+      "confidence": 0.82
+    },
+    {
+      "raw_name": "AI平台市场经理",
+      "standard_job_id": "JOB_047",
+      "standard_name": "智能硬件/AI市场经理",
+      "confidence": 0.82
+    },
+    {
+      "raw_name": "市场经理/工程师",
+      "standard_job_id": "JOB_047",
+      "standard_name": "智能硬件/AI市场经理",
+      "confidence": 0.82
+    }
+  ],
+  "pending_review": [
+    {
+      "raw_name": "人工智能",
+      "possible_matches": [
+        "AI算法工程师"
+      ],
+      "reason": "名称过宽或更像技能/方向，不能稳定映射到唯一岗位",
+      "source_standard_job_id": "JOB_001"
+    },
+    {
+      "raw_name": "机器学习",
+      "possible_matches": [
+        "AI算法工程师"
+      ],
+      "reason": "名称过宽或更像技能/方向，不能稳定映射到唯一岗位",
+      "source_standard_job_id": "JOB_001"
+    },
+    {
+      "raw_name": "Python",
+      "possible_matches": [
+        "Python爬虫/数据采集工程师"
+      ],
+      "reason": "名称过宽或更像技能/方向，不能稳定映射到唯一岗位",
+      "source_standard_job_id": "JOB_018"
+    },
+    {
+      "raw_name": "Golang",
+      "possible_matches": [
+        "Golang后端开发工程师"
+      ],
+      "reason": "名称过宽或更像技能/方向，不能稳定映射到唯一岗位",
+      "source_standard_job_id": "JOB_021"
+    },
+    {
+      "raw_name": "蚌埠文员/福利多/晋升快",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "移动端开发工程师（APP开发）-南京",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "AI节能",
+      "possible_matches": [
+        "AI算法工程师",
+        "大模型应用/Agent工程师",
+        "AI产品经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "物流资深经理",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "销售储备干部",
+      "possible_matches": [
+        "AI/智能产品销售经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "北京链家集团 五百强企业 招聘统本毕业生 底薪+提成",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "数据开发/数据分析-双休-不加班",
+      "possible_matches": [
+        "数据分析师",
+        "大数据开发工程师"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "国企花都酒店项目公共区域主管",
+      "possible_matches": [
+        "解决方案/售前工程师",
+        "研发管理岗"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "区域负责人",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "软件项目经理（荆州）",
+      "possible_matches": [
+        "解决方案/售前工程师",
+        "研发管理岗"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "五险一金-课程顾问-上市公司",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "链家8000保障月薪*12个月诚聘销售储备干部",
+      "possible_matches": [
+        "AI/智能产品销售经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "行业销售总监",
+      "possible_matches": [
+        "AI/智能产品销售经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "管理培训生（总裁办）",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "土木建筑",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "政策研究经理",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "智能家居渠道销售",
+      "possible_matches": [
+        "AI/智能产品销售经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "双休+在线咨询顾问+提供住宿",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "项目执行",
+      "possible_matches": [
+        "解决方案/售前工程师",
+        "研发管理岗"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "工业设计",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "大客户代表",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "瓜子急聘二手车售后交付数名（惠州）",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "步行上班/住宿/房产中介/电话销售/底薪",
+      "possible_matches": [
+        "AI/智能产品销售经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "销售经理 双休+六险一金",
+      "possible_matches": [
+        "AI/智能产品销售经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "高级深度学习算法工程师",
+      "possible_matches": [
+        "AI算法工程师"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "商业化运营",
+      "possible_matches": [
+        "数据分析师",
+        "产品经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "饿了么-算法应用工程师-反作弊业务",
+      "possible_matches": [
+        "AI算法工程师"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "网络营销经理",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "履约-渠道经理-常州",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "2023届管培生",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "量化投资实习生",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "AI工程-推理优化专家",
+      "possible_matches": [
+        "AI算法工程师",
+        "大模型应用/Agent工程师",
+        "AI产品经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "运输流程控制高级主管 (MJ004138)",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "高级海外广告优化师",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "生产操作员",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "专业技术岗（信息化管理岗）",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "销售助理",
+      "possible_matches": [
+        "AI/智能产品销售经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "设计实习生（直播）",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "家居渠道经理",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "资本市场主管/专员（应届生）",
+      "possible_matches": [
+        "智能硬件/AI市场经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "行政出纳",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "全杭州，仅招3人，市场BD+月薪过万",
+      "possible_matches": [
+        "智能硬件/AI市场经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "电商技术总监(A93024)",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "客户经理",
+      "possible_matches": [
+        "AI/智能产品销售经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "分行信用卡客户经理",
+      "possible_matches": [
+        "AI/智能产品销售经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "Java（医疗大数据）",
+      "possible_matches": [
+        "数据分析师",
+        "大数据开发工程师",
+        "Java后端开发工程师"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "大众点评经理",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "天猫运营",
+      "possible_matches": [
+        "数据分析师",
+        "产品经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "商务经理（电子口岸）",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "私域运营",
+      "possible_matches": [
+        "数据分析师",
+        "产品经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "高薪招文案/编辑/撰稿—自媒体【接受应届生",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "技术管培生",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "华为鸿蒙智家设计师",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "投融资项目专员",
+      "possible_matches": [
+        "解决方案/售前工程师",
+        "研发管理岗"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "区域营销总监",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "盐城-招聘电工",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "项目运营专员",
+      "possible_matches": [
+        "解决方案/售前工程师",
+        "研发管理岗",
+        "数据分析师"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "化学类（十堰）",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "总经理助理",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "销售经理（电子元器件）",
+      "possible_matches": [
+        "AI/智能产品销售经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "绿色金融事业部副总经理",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "用户运营总监",
+      "possible_matches": [
+        "数据分析师",
+        "产品经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "产品策略运营",
+      "possible_matches": [
+        "产品经理",
+        "AI产品经理",
+        "数据分析师"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "财务总监",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "IT产品研发（平凉）",
+      "possible_matches": [
+        "产品经理",
+        "AI产品经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "销售（智能家居）",
+      "possible_matches": [
+        "AI/智能产品销售经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "质量检验员",
+      "possible_matches": [
+        "测试/质量工程师"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "市场营销总监",
+      "possible_matches": [
+        "智能硬件/AI市场经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "资深 java 开发工程师",
+      "possible_matches": [
+        "Java后端开发工程师"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "市场专员",
+      "possible_matches": [
+        "智能硬件/AI市场经理"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "品牌与营销研究实习生(J10251)",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "30万以上招炼化（LNG）方案专家",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "薪酬绩效高级主管/经理",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "项目总经理助理",
+      "possible_matches": [
+        "解决方案/售前工程师",
+        "研发管理岗"
+      ],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    },
+    {
+      "raw_name": "骑手传播负责人",
+      "possible_matches": [],
+      "reason": "岗位名称或JD摘要与已建标准岗位的职责/核心技能相似度不足，或更偏销售、运营、行政、生产、管理等非技术岗位；为避免仅凭关键词误合并，暂不归并"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "status": "candidate_waiting_blind_test",
+  "parent": "v4_candidate",
+  "method": "deepseek_v4_pro_automatic_update_on_legacy_development_sets",
+  "canonicalized_at": "2026-07-23",
+  "source_run": "outputs/dictionary_improvement_v4/pro_auto_update",
+  "approval_method": "deepseek_v4_pro_with_programmatic_safety_gates",
+  "blind_test_status": "pending_future_300",
+  "extractor_compatibility": "reviewed_dictionary_schema_v1",
+  "files": {
+    "position": {
+      "path": "data/dictionaries/versions/v4_pro_candidate/position_dict.reviewed.json",
+      "sha256": "4fee4518343950cc5676a6fa725bf533a440e301126f3a9e287bc9b6c73a6017",
+      "standard_count": 109,
+      "source_snapshot": "outputs/dictionary_improvement_v4/pro_auto_update/reviewed_dictionaries/position_dict.reviewed.json"
+    },
+    "skill": {
+      "path": "data/dictionaries/versions/v4_pro_candidate/skill_dict.reviewed.json",
+      "sha256": "fc6085602c6b7cc67e04ebd7729f96ca2aaaa2c5ef39dea1efeebcd1ab894472",
+      "standard_count": 228,
+      "source_snapshot": "outputs/dictionary_improvement_v4/pro_auto_update/reviewed_dictionaries/skill_dict.reviewed.json"
+    },
+    "responsibility": {
+      "path": "data/dictionaries/versions/v4_pro_candidate/responsibility_dict.reviewed.json",
+      "sha256": "cb1ebda5040b9a8350086ed51e8e7ea1b58976dc69a5834fb60c912e0c692c33",
+      "standard_count": 63,
+      "source_snapshot": "outputs/dictionary_improvement_v4/pro_auto_update/reviewed_dictionaries/responsibility_dict.reviewed.json"
+    },
+    "scenario": {
+      "path": "data/dictionaries/versions/v4_pro_candidate/scenario_dict.reviewed.json",
+      "sha256": "8fb9ceaaf3be48d766c7dafcd2a367dadf34deab359e06aa048907b5d541cb57",
+      "standard_count": 13,
+      "source_snapshot": "outputs/dictionary_improvement_v4/pro_auto_update/reviewed_dictionaries/scenario_dict.reviewed.json"
+    }
+  }
+}
