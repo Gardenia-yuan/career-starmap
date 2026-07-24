@@ -15,7 +15,16 @@ outputs/**
 !outputs/**/*.md
 
 # Archived source deliveries can contain large raw files or local secrets.
-archive/source_deliveries/
+archive/source_deliveries/*
+!archive/source_deliveries/teammate_tzb/
+archive/source_deliveries/teammate_tzb/.env
+archive/source_deliveries/teammate_tzb/.vscode/
+archive/source_deliveries/teammate_tzb/原始数据/
+!archive/source_deliveries/teammate_tzb/readme.md
+!archive/source_deliveries/teammate_tzb/代码/
+!archive/source_deliveries/teammate_tzb/代码/**
+!archive/source_deliveries/teammate_tzb/词典/
+!archive/source_deliveries/teammate_tzb/词典/**
 archive/legacy_workflows/
 
 # Local app/agent state
