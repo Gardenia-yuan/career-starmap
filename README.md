@@ -1,5 +1,7 @@
 # ChallengeCup TalentGraph2026
 
+Career StarMap is a multi-source data-driven platform for job-skill graph construction, capability evolution analysis, emerging job discovery, resume parsing, and talent-job matching.
+
 > 当前状态：2026-07-23 项目目录和字典版本已统一；2022—2026 全量正式流程已完成；V4 Pro 字典是待未来300条盲测的候选版，尚未替换第三版冻结成果。
 
 本项目从招聘 JD 构建岗位与能力图谱，已经完成统一字典下的技能趋势、岗位热度、新岗位发现和既有岗位能力更新。第一版不把跨年度能力簇轨迹作为前置条件；历史年度用于岗位能力基线和趋势统计。
