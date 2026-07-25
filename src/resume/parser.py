@@ -19,13 +19,18 @@ from xml.etree import ElementTree
 
 from src.common.dictionary_paths import dictionary_paths, resolve_version
 from src.preprocessing.prepare_cross_year_data import SkillMatcher
-
+from src.resume.extractors import (
+    DocumentExtractionError,
+    DocumentExtractor,
+)
 
 MAX_FILE_BYTES = 10 * 1024 * 1024
 MAX_DOCX_UNCOMPRESSED_BYTES = 30 * 1024 * 1024
 MAX_PDF_PAGES = 50
 MAX_TEXT_CHARS = 200_000
 SUPPORTED_SUFFIXES = {".txt", ".md", ".pdf", ".docx"}
+DocumentParserName = Literal["builtin", "mineru"]
+DocumentParserStatus = Literal["builtin", "enhanced", "fallback"]
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 PHONE_RE = re.compile(r"(?<!\d)(?:\+?86[- ]?)?1[3-9]\d{9}(?!\d)")
@@ -51,6 +56,10 @@ class ResumeParseError(ValueError):
     """A safe, user-facing error for unsupported or malformed files."""
 
 
+class ResumeServiceUnavailable(ResumeParseError):
+    """A required document parsing dependency is unavailable."""
+
+
 def _redact_pii(value: str) -> str:
     value = EMAIL_RE.sub("[邮箱已脱敏]", value)
     value = PHONE_RE.sub("[手机号已脱敏]", value)
@@ -74,7 +83,7 @@ class ResumeSkill:
 
 @dataclass(frozen=True)
 class ResumeProfile:
-    schema_version: str
+    schema_version: Literal["1.1"]
     profile_id: str
     source_type: Literal["text", "txt", "md", "pdf", "docx"]
     dictionary_version: str
@@ -82,6 +91,9 @@ class ResumeProfile:
     education_level: str | None
     experience_years: float | None
     parse_confidence: float
+    document_parser: DocumentParserName
+    document_parser_version: str | None
+    document_parser_status: DocumentParserStatus
     warnings: list[str]
 
     def to_dict(self) -> dict[str, Any]:
@@ -96,6 +108,8 @@ class ResumeParser:
         *,
         dictionary_version: str = "production",
         skill_dictionary_path: str | Path | None = None,
+        document_extractor: DocumentExtractor | None = None,
+        document_extractor_required: bool = False,
     ) -> None:
         self.dictionary_version = resolve_version(dictionary_version)
         skill_path = (
@@ -105,6 +119,14 @@ class ResumeParser:
         )
         skill_data = json.loads(skill_path.read_text(encoding="utf-8"))
         self.matcher = SkillMatcher(skill_data)
+        self.document_extractor = document_extractor
+        self.document_extractor_required = document_extractor_required
+
+    @property
+    def document_parser_name(self) -> str:
+        if self.document_extractor is None:
+            return "builtin"
+        return self.document_extractor.name
 
     def parse_path(self, path: str | Path) -> ResumeProfile:
         source = Path(path)
@@ -122,11 +144,32 @@ class ResumeParser:
             if suffix == ".doc":
                 raise ResumeParseError("旧版DOC请先另存为DOCX或PDF")
             raise ResumeParseError("仅支持PDF、DOCX、TXT和Markdown简历")
+        parser_name: DocumentParserName = "builtin"
+        parser_version: str | None = None
+        parser_status: DocumentParserStatus = "builtin"
+        parser_warnings: list[str] = []
         if suffix == ".pdf":
-            text = self._extract_pdf(payload)
+            builtin_text = self._extract_pdf(
+                payload,
+                tolerate_text_extraction_failure=self.document_extractor is not None,
+            )
+            text, parser_name, parser_version, parser_status, parser_warnings = (
+                self._enhance_document_text(
+                    payload,
+                    filename=filename,
+                    builtin_text=builtin_text,
+                )
+            )
             source_type = "pdf"
         elif suffix == ".docx":
-            text = self._extract_docx(payload)
+            builtin_text = self._extract_docx(payload)
+            text, parser_name, parser_version, parser_status, parser_warnings = (
+                self._enhance_document_text(
+                    payload,
+                    filename=filename,
+                    builtin_text=builtin_text,
+                )
+            )
             source_type = "docx"
         else:
             try:
@@ -134,16 +177,72 @@ class ResumeParser:
             except UnicodeDecodeError as exc:
                 raise ResumeParseError("文本简历必须使用UTF-8编码") from exc
             source_type = suffix.removeprefix(".")
-        return self.parse_text(text, source_type=source_type)
+        return self.parse_text(
+            text,
+            source_type=source_type,
+            document_parser=parser_name,
+            document_parser_version=parser_version,
+            document_parser_status=parser_status,
+            initial_warnings=parser_warnings,
+        )
+
+    def _enhance_document_text(
+        self,
+        payload: bytes,
+        *,
+        filename: str,
+        builtin_text: str,
+    ) -> tuple[
+        str,
+        DocumentParserName,
+        str | None,
+        DocumentParserStatus,
+        list[str],
+    ]:
+        if self.document_extractor is None:
+            return builtin_text, "builtin", None, "builtin", []
+        try:
+            extracted = self.document_extractor.extract(
+                payload,
+                filename=filename,
+                max_pages=MAX_PDF_PAGES,
+            )
+            normalized = self._normalize_text(extracted.text)
+            if len(normalized) < 3 or len(normalized) > MAX_TEXT_CHARS:
+                raise DocumentExtractionError(
+                    "enhanced document text is outside accepted bounds"
+                )
+            if extracted.parser != "mineru":
+                raise DocumentExtractionError("unsupported document parser identity")
+        except DocumentExtractionError as exc:
+            if self.document_extractor_required:
+                raise ResumeServiceUnavailable("增强文档解析服务不可用") from exc
+            return (
+                builtin_text,
+                "builtin",
+                None,
+                "fallback",
+                ["增强解析不可用，已回退到内置解析器"],
+            )
+        return extracted.text, "mineru", extracted.parser_version, "enhanced", []
 
     def parse_text(
         self,
         text: str,
         *,
         source_type: Literal["text", "txt", "md", "pdf", "docx"] = "text",
+        document_parser: DocumentParserName = "builtin",
+        document_parser_version: str | None = None,
+        document_parser_status: DocumentParserStatus = "builtin",
+        initial_warnings: list[str] | None = None,
     ) -> ResumeProfile:
-        normalized = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", text or "")
-        normalized = re.sub(r"[ \t]+", " ", normalized).strip()
+        if (document_parser, document_parser_status) not in {
+            ("builtin", "builtin"),
+            ("builtin", "fallback"),
+            ("mineru", "enhanced"),
+        }:
+            raise ResumeParseError("文档解析器状态无效")
+        normalized = self._normalize_text(text)
         if len(normalized) < 3:
             raise ResumeParseError("未能从简历中提取有效文本")
         if len(normalized) > MAX_TEXT_CHARS:
@@ -153,16 +252,20 @@ class ResumeParser:
         skills = [self._resume_skill(item, normalized) for item in matched]
         education = self._education(normalized)
         experience = self._experience(normalized)
-        warnings: list[str] = []
+        warnings = list(initial_warnings or [])
         if not skills:
             warnings.append("未识别到生产技能词典中的技能")
         if education is None:
             warnings.append("未识别到明确学历")
         if experience is None:
             warnings.append("未识别到明确工作年限")
-        components = [1.0 if skills else 0.2, 1.0 if education else 0.5, 1.0 if experience is not None else 0.5]
+        components = [
+            1.0 if skills else 0.2,
+            1.0 if education else 0.5,
+            1.0 if experience is not None else 0.5,
+        ]
         return ResumeProfile(
-            schema_version="1.0",
+            schema_version="1.1",
             profile_id=f"resume_{profile_hash[:20]}",
             source_type=source_type,
             dictionary_version=self.dictionary_version,
@@ -170,22 +273,35 @@ class ResumeParser:
             education_level=education,
             experience_years=experience,
             parse_confidence=round(sum(components) / len(components), 4),
+            document_parser=document_parser,
+            document_parser_version=document_parser_version,
+            document_parser_status=document_parser_status,
             warnings=warnings,
         )
+
+    @staticmethod
+    def _normalize_text(text: str) -> str:
+        normalized = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", text or "")
+        return re.sub(r"[ \t]+", " ", normalized).strip()
 
     @staticmethod
     def _resume_skill(item: dict[str, Any], source: str) -> ResumeSkill:
         raw = str(item.get("raw_skill") or item.get("standard_name") or "")
         match = re.search(re.escape(raw), source, flags=re.IGNORECASE)
         if match:
-            context = source[max(0, match.start() - 35):min(len(source), match.end() + 35)]
+            context = source[
+                max(0, match.start() - 35) : min(len(source), match.end() + 35)
+            ]
             # Skill levels only inherit wording from the same clause.  A broad
             # sentence window makes e.g. ``熟练掌握 Python，熟悉 Docker`` mark
             # Docker as proficient as well.
-            clause_start = max(
-                source.rfind(delimiter, 0, match.start())
-                for delimiter in ("\n", "。", "！", "？", "；", ";", "，", ",")
-            ) + 1
+            clause_start = (
+                max(
+                    source.rfind(delimiter, 0, match.start())
+                    for delimiter in ("\n", "。", "！", "？", "；", ";", "，", ",")
+                )
+                + 1
+            )
             following_boundaries = [
                 position
                 for delimiter in ("\n", "。", "！", "？", "；", ";", "，", ",")
@@ -200,7 +316,9 @@ class ResumeParser:
             level_context = context
             relative_start = 0
             relative_end = len(raw)
-        level: Literal["unknown", "basic", "familiar", "proficient", "expert"] = "unknown"
+        level: Literal["unknown", "basic", "familiar", "proficient", "expert"] = (
+            "unknown"
+        )
         cues: list[tuple[int, int, str]] = []
         for priority, (candidate, pattern) in enumerate(LEVEL_PATTERNS):
             for cue in pattern.finditer(level_context):
@@ -255,7 +373,11 @@ class ResumeParser:
         return None
 
     @staticmethod
-    def _extract_pdf(payload: bytes) -> str:
+    def _extract_pdf(
+        payload: bytes,
+        *,
+        tolerate_text_extraction_failure: bool = False,
+    ) -> str:
         try:
             from pypdf import PdfReader
         except ImportError as exc:
@@ -268,7 +390,12 @@ class ResumeParser:
             raise ResumeParseError("暂不支持加密PDF")
         if len(reader.pages) > MAX_PDF_PAGES:
             raise ResumeParseError(f"PDF超过{MAX_PDF_PAGES}页限制")
-        return "\n".join(page.extract_text() or "" for page in reader.pages)
+        try:
+            return "\n".join(page.extract_text() or "" for page in reader.pages)
+        except Exception as exc:
+            if tolerate_text_extraction_failure:
+                return ""
+            raise ResumeParseError("PDF正文无法提取") from exc
 
     @staticmethod
     def _extract_docx(payload: bytes) -> str:

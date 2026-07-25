@@ -2,19 +2,31 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 from src.integration.rag_adapter import rag_definition_to_graph_payload
 from src.integration.trust import assess_evidence_group
 from src.matching.service import MatchingService
 from src.recommendation.learning_path import LearningPathService
+from src.resume.extractors import MinerUDocumentExtractor, environment_flag
 from src.resume.parser import ResumeParser
 
 
 class PlatformService:
     def __init__(self, *, dictionary_version: str = "production") -> None:
-        self.resume_parser = ResumeParser(dictionary_version=dictionary_version)
+        document_extractor = MinerUDocumentExtractor.from_environment()
+        document_extractor_required = environment_flag("CAREER_MINERU_REQUIRED")
+        if document_extractor_required and document_extractor is None:
+            raise ValueError(
+                "CAREER_MINERU_REQUIRED=true requires CAREER_MINERU_API_URL"
+            )
+        self.resume_parser = ResumeParser(
+            dictionary_version=dictionary_version,
+            document_extractor=document_extractor,
+            document_extractor_required=document_extractor_required,
+        )
         self.matcher = MatchingService()
         self.learning_paths = LearningPathService()
 
@@ -47,19 +59,21 @@ class PlatformService:
     def graph_preview(job_definition: Mapping[str, Any]) -> dict[str, Any]:
         return rag_definition_to_graph_payload(job_definition)
 
-    @staticmethod
-    def health() -> dict[str, Any]:
+    def health(self) -> dict[str, Any]:
         root = Path(__file__).resolve().parents[2]
         services = {
             "acquisition": root / "services" / "jd-source-hub",
             "job_definition_rag": root / "services" / "rag-job-definition",
             "knowledge_graph": root / "services" / "knowledge-graph",
         }
+        parser_name = self.resume_parser.document_parser_name
         return {
             "status": "ok",
             "schema_version": "1.0",
             "layers": 7,
             "services": {name: path.is_dir() for name, path in services.items()},
             "resume_matching": True,
-            "dictionary_version": "production",
+            "resume_document_parser": parser_name,
+            "resume_document_parser_ready": True if parser_name == "builtin" else None,
+            "dictionary_version": self.resume_parser.dictionary_version,
         }

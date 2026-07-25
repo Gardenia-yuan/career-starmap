@@ -25,9 +25,9 @@
 | V4 候选字典核心技能 | Precision 61.50%，Recall 86.41%，F1 71.86% | 候选版开发评测，不是正式版盲测；全部层技能 F1 为 64.75% |
 | 简历提取准确率 | 尚无独立人工金标准结果 | **不得宣称达到 90%** |
 | 人岗匹配准确率 | 尚无独立人工金标准结果 | **不得宣称达到 90%** |
-| 自动化验证 | 根集成测试 60 项、Source Hub 离线测试 49 项、KG 测试 73 项、RAG 测试 15 项全部通过，共 **197 项自动化测试通过**；Source Hub 另有 2 项 live test 未运行 | 可以证明当前离线工程回归通过；live test 未运行，不能据此证明真实来源或生产环境已经验收 |
+| 自动化验证 | 根集成测试 65 项、Source Hub 离线测试 49 项、KG 测试 73 项、RAG 测试 15 项全部通过，共 **202 项自动化测试通过**；Source Hub 另有 2 项 live test 未运行 | 可以证明当前离线工程回归通过；MinerU 仅使用模拟 API 验证，live test 未运行，不能据此证明真实来源、真实 MinerU 或生产环境已经验收 |
 | 静态检查 | Source Hub `ruff` 通过，`mypy` 检查 63 个源文件通过 | 只代表 Source Hub 本次静态检查结果，不外推到其他服务 |
-| 新增接口层覆盖率 | 按当前根 `pyproject.toml` 的 source 范围，branch coverage 实测 **76%**，超过 60% | 该范围只覆盖新增接口/集成层；多服务覆盖率尚未合并，不等同于全部生产路径达到题目覆盖率要求 |
+| 新增接口层覆盖率 | 按当前根 `pyproject.toml` 的 source 范围，line **83%**、branch **63%**、coverage.py 综合 **79%**，line 与 branch 均超过 60% | 该范围只覆盖新增接口/集成层；多服务覆盖率尚未合并，不等同于全部生产路径达到题目覆盖率要求 |
 
 上述抽取指标来源：
 
@@ -47,11 +47,11 @@
 | 新岗位发现与完整定义 | 部分完成 | `src/discovery/` 支持能力簇、三分类、双模型裁决、证据校验；文档记录两个潜在岗位候选 | 正式提交包需包含至少一个候选的岗位名称、核心职责、必备技能、加分技能、典型场景、原始来源和输入输出；候选不得表述为官方新职业 |
 | 既有岗位能力动态更新 | 部分完成 | `src/analytics/job_ability_evolution.py` 输出新增候选、增强、弱化、持续核心及证据；`src/integration/knowledge_graph_adapter.py` 可生成时间关系 | 需选一个既有岗位形成提交级图谱和数据源；在 UI 中明确新增、删除、修改/增强/弱化；2026 不完整年度不得做完整同比或强删除结论 |
 | 岗位能力知识图谱 | 部分完成 | `services/knowledge-graph/`、`services/knowledge-graph/integration_import.py`、`src/integration/knowledge_graph_adapter.py`；契约位于 `contracts/graph_payload.schema.json`；KG 测试 73 项通过 | 完成主线正式产物到 Neo4j 的全量/样例联调；验证必备/加分技能、能力级别、年份、审核状态和 evidence_id 不丢失 |
-| 简历 PDF / Word 解析 | 部分完成 | `src/resume/parser.py` 支持 PDF、DOCX、TXT、Markdown，包含大小限制、PII 脱敏和技能/学历/经验抽取；API 为 `/api/v1/resumes/upload` | 尚无简历人工金标准；旧 `.doc`、扫描 PDF/OCR 不支持，需在界面和材料中明确范围并做失败测试 |
+| 简历 PDF / Word 解析 | 部分完成 | `src/resume/parser.py` 支持 PDF、DOCX、TXT、Markdown，包含大小限制、PII 脱敏和技能/学历/经验抽取；`src/resume/extractors.py` 可选连接私有 MinerU 服务增强扫描件、复杂版面和表格；画像 1.1 提供解析器与机器可读回退状态；API 为 `/api/v1/resumes/upload` | 尚无简历人工金标准；MinerU 真实服务、扫描 PDF 和复杂版面尚未完成提交级验收，旧 `.doc` 仍不支持；需分别报告内置/MinerU 指标及回退率 |
 | 多维人岗匹配与差距 | 部分完成 | `src/matching/service.py` 按必备、加分、级别、学历、经验评分，过滤未审核能力；API 为 `/api/v1/matches/diagnose` | 建立独立配对金标准并报告准确率、Macro-F1、缺失技能 F1；不得把示例运行成功当准确率证据 |
 | 针对性建议与学习路径 | 部分完成 | `src/recommendation/learning_path.py` 根据能力缺口和显式先修关系生成阶段化路径 | 人工检查路径相关性、安全性和可执行性；课程/资源推荐如未实现不得在材料中扩张表述 |
 | 人工优化与动态更新 | 部分完成 | `src/platform/review_store.py` 和 `/api/v1/reviews*` 提供创建、修改、状态流转、乐观锁及审计历史 | 当前 Dashboard 未提供完整审核工作台；还需证明“批准后进入图谱、驳回后不进入正式图谱”的发布闭环 |
-| 统一 API 与演示入口 | 部分完成 | `src/platform/api.py`、`src/platform/static/index.html` 和 `scripts/run_system_demo.py` 已串联简历、匹配、学习路径及图预览；根集成测试 60 项全部通过 | 离线 Demo 的 README 明确说它不是准确率证据；仍需演示多源进入、新岗位、既有岗位更新、图谱和个人诊断的同一条业务链 |
+| 统一 API 与演示入口 | 部分完成 | `src/platform/api.py`、`src/platform/static/index.html` 和 `scripts/run_system_demo.py` 已串联简历、匹配、学习路径及图预览；根集成测试 65 项全部通过 | 离线 Demo 的 README 明确说它不是准确率证据；仍需演示多源进入、新岗位、既有岗位更新、图谱和个人诊断的同一条业务链 |
 | 部署运行 | 部分完成 | 根目录 `Dockerfile`、`docker-compose.yml`、`Makefile`、`pyproject.toml` 已建立；full profile 编排采集、Neo4j 和图谱服务 | 保存 clean-machine 构建、健康检查、Demo 和关闭流程日志；确认各服务 Python/依赖版本及大数据挂载不会阻塞评审部署 |
 
 ### 完整性结论
@@ -102,7 +102,7 @@
 | 贴合真实岗位需求 | 部分完成 | 277,213 条跨年 JD、94 个正式岗位和新岗位/演化报告提供了数据基础 | 仍有 124,855 条原始标题未归一；提交案例需由业务专家审核并记录通过/驳回理由 |
 | 企业痛点闭环 | 部分完成 | 可展示证据岗位定义、能力差距、学习路径及人工审核 API | 至少设计招聘者和求职者两条任务，记录完成率、时间和主要错误，不得只展示开发者 JSON |
 | 可迁移性 | 部分完成 | 来源 Adapter、版本化字典和 JSON Schema 有利于扩展 | 用至少一个非当前主岗位族或新来源做零/少配置迁移测试，报告所需改动与失败边界 |
-| 单元测试覆盖率≥60% | 部分完成 | 共 197 项自动化测试通过；新增接口层按当前 `pyproject.toml` 范围的 branch coverage 实测 76%，超过该范围的 60% 门槛 | 多服务覆盖率尚未合并；最终仍需将主线算法、Source Hub、KG、RAG 和统一平台的全部生产路径纳入同一提交级 coverage 报告 |
+| 单元测试覆盖率≥60% | 部分完成 | 共 202 项自动化测试通过；新增接口层当前范围 line 83%、branch 63%、综合 79%，line 与 branch 均超过 60% | 多服务覆盖率尚未合并；最终仍需将主线算法、Source Hub、KG、RAG 和统一平台的全部生产路径纳入同一提交级 coverage 报告 |
 
 ## 6. 提交物清单
 
@@ -116,7 +116,7 @@
 | 源代码 / 评审权限 | 部分完成 | 集成改动需提交到新的主分支并确认评审可访问 |
 | 可执行程序（如有） | 可选 | 若不提供独立可执行文件，应以 Docker 一键部署作为主要运行方式 |
 | Dockerfile / 容器部署说明 | 部分完成 | 文件已出现，需补 clean-machine 实测记录、资源要求和故障排查 |
-| 单元测试与覆盖率≥60% | 部分完成 | 已有 197 项自动化测试通过，新增接口层当前范围 branch coverage 为 76%；仍需生成覆盖全部生产路径的多服务合并 HTML/XML/文本报告 |
+| 单元测试与覆盖率≥60% | 部分完成 | 已有 202 项自动化测试通过，新增接口层当前范围 line 83%、branch 63%、综合 79%；仍需生成覆盖全部生产路径的多服务合并 HTML/XML/文本报告 |
 | ≥100 条 JD 与测试用例 | 部分完成 | 200 条现有数据只作开发；正式盲测按 `TEST_PLAN.md` 执行 |
 | 1 个新岗位能力图谱及数据源、输入输出 | 缺失提交包 | 将证据、定义、审核状态、图 payload 和截图整理为便携案例 |
 | 1 个既有岗位能力图谱及数据源、输入输出 | 缺失提交包 | 包含基线年份、目标年份、变化类型、原文证据、审核状态和图谱截图 |

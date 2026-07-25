@@ -136,7 +136,10 @@ JD_Parse_Score = 0.30 * Skill_F1
 - 旧 `.doc`；
 - 超过文件大小或页数限制的文件。
 
-当前实现不支持旧 `.doc` 和扫描 PDF OCR，因此这些样本应作为明确的鲁棒性/失败处理测试，不能静默从报告中消失，也不能混入主指标后再不解释失败原因。
+内置解析器不支持旧 `.doc` 和扫描 PDF OCR；配置私有 MinerU 服务后可增强扫描 PDF，
+但旧 `.doc` 仍不支持。盲测必须联合记录 `document_parser=builtin/mineru` 与
+`document_parser_status=builtin/enhanced/fallback`，并把 MinerU 不可用、超时和回退
+作为鲁棒性测试，不能静默删掉失败样本或混淆两条解析路径。
 
 ### 5.2 标注字段
 

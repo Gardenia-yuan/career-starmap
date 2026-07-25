@@ -1,13 +1,16 @@
+import asyncio
 import json
 import tempfile
+import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
 from src.platform import api
 from src.platform.review_store import ReviewStore
-
+from src.resume.parser import ResumeServiceUnavailable
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,6 +29,8 @@ class PlatformApiTests(unittest.TestCase):
         health = self.client.get("/health")
         self.assertEqual(health.status_code, 200)
         self.assertEqual(health.json()["data"]["layers"], 7)
+        self.assertEqual(health.json()["data"]["resume_document_parser"], "builtin")
+        self.assertTrue(health.json()["data"]["resume_document_parser_ready"])
         self.assertTrue(all(health.json()["data"]["services"].values()))
 
         dashboard = self.client.get("/")
@@ -45,7 +50,11 @@ class PlatformApiTests(unittest.TestCase):
         )
         self.assertEqual(parsed_response.status_code, 200)
         profile = parsed_response.json()["data"]
+        self.assertEqual(profile["schema_version"], "1.1")
         self.assertEqual(profile["experience_years"], 4.0)
+        self.assertEqual(profile["document_parser"], "builtin")
+        self.assertIsNone(profile["document_parser_version"])
+        self.assertEqual(profile["document_parser_status"], "builtin")
         levels = {skill["name"]: skill["level"] for skill in profile["skills"]}
         self.assertEqual(levels["Python"], "proficient")
         self.assertEqual(levels["Docker"], "familiar")
@@ -138,13 +147,14 @@ class PlatformApiTests(unittest.TestCase):
             files={
                 "file": (
                     "resume.txt",
-                    "本科，3年Python开发经验。熟练掌握 Python。".encode("utf-8"),
+                    "本科，3年Python开发经验。熟练掌握 Python。".encode(),
                     "text/plain",
                 )
             },
         )
         self.assertEqual(supported.status_code, 200)
         self.assertEqual(supported.json()["data"]["experience_years"], 3.0)
+        self.assertEqual(supported.json()["data"]["document_parser"], "builtin")
 
         response = self.client.post(
             "/api/v1/resumes/upload",
@@ -152,6 +162,47 @@ class PlatformApiTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 422)
         self.assertIn("仅支持", response.json()["detail"])
+
+        with patch.object(
+            api.SERVICE,
+            "parse_resume_file",
+            side_effect=ResumeServiceUnavailable("增强文档解析服务不可用"),
+        ):
+            unavailable = self.client.post(
+                "/api/v1/resumes/upload",
+                files={"file": ("resume.pdf", b"%PDF-1.7", "application/pdf")},
+            )
+        self.assertEqual(unavailable.status_code, 503)
+        self.assertEqual(unavailable.json()["detail"], "增强文档解析服务不可用")
+
+        with (
+            patch.object(api, "RESUME_UPLOAD_LIMITER", asyncio.Semaphore(0)),
+            patch.object(api, "RESUME_UPLOAD_QUEUE_TIMEOUT_SECONDS", 0.001),
+        ):
+            busy = self.client.post(
+                "/api/v1/resumes/upload",
+                files={"file": ("resume.pdf", b"%PDF-1.7", "application/pdf")},
+            )
+        self.assertEqual(busy.status_code, 429)
+        self.assertEqual(busy.headers["retry-after"], "2")
+
+        timeout_limiter = asyncio.Semaphore(1)
+        with (
+            patch.object(api, "RESUME_UPLOAD_LIMITER", timeout_limiter),
+            patch.object(api, "RESUME_UPLOAD_TOTAL_TIMEOUT_SECONDS", 0.001),
+            patch.object(
+                api.SERVICE,
+                "parse_resume_file",
+                side_effect=lambda *_: time.sleep(0.02),
+            ),
+        ):
+            timed_out = self.client.post(
+                "/api/v1/resumes/upload",
+                files={"file": ("resume.pdf", b"%PDF-1.7", "application/pdf")},
+            )
+            time.sleep(0.03)
+        self.assertEqual(timed_out.status_code, 504)
+        self.assertFalse(timeout_limiter.locked())
 
 
 if __name__ == "__main__":

@@ -50,6 +50,10 @@ uv run uvicorn src.platform.api:app --host 0.0.0.0 --port 8080
 和图谱 payload 预览。示例输入位于 `examples/system_demo/`；它只证明接口闭环，不是
 准确率证据。
 
+PDF/DOCX 默认使用轻量内置解析器。可选的 MinerU 服务可以增强扫描 PDF、复杂多栏和
+表格简历的版面恢复，同时保留现有字段抽取与匹配算法；接入与隐私要求见
+[`docs/integrations/mineru.md`](docs/integrations/mineru.md)。
+
 根 API 的主要入口：
 
 - `POST /api/v1/resumes/parse-text`、`POST /api/v1/resumes/upload`；
@@ -113,13 +117,14 @@ crosswalk。
 
 2026-07-25 的本地验证结果：
 
-- 根主流程与新闭环 60 项通过；
+- 根主流程与新闭环 65 项通过（含 5 项 MinerU 接口、回退和隐私门禁测试）；
 - JD Source Hub 离线 49 项通过，2 项 live 测试未运行；Ruff 通过，mypy 检查 63 个文件通过；
 - 知识图谱 73 项通过；岗位定义 RAG 15 项通过；
-- 合计 **197 项自动化测试通过**；
-- 新增接口、简历、匹配、推荐和平台包的 branch coverage 为 **76%**。
+- 合计 **202 项自动化测试通过**；
+- 新增接口、简历、匹配、推荐和平台包的 line coverage 为 **83%**、branch coverage
+  为 **63%**，coverage.py 综合值为 **79%**。
 
-76% 是 `pyproject.toml` 当前限定范围的实测值，不等于三个服务和全部旧算法的合并
+这些值是 `pyproject.toml` 当前限定范围的实测结果，不等于三个服务和全部旧算法的合并
 覆盖率。题目最终提交仍应生成全生产路径覆盖率报告。完整命令与边界见
 [`docs/verification/2026-07-25.md`](docs/verification/2026-07-25.md)。
 

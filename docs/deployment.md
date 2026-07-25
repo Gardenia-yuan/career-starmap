@@ -234,6 +234,12 @@ uv run python -m rag.run_rag \
 | `CAREER_DICTIONARY_VERSION` | 平台解析使用的词典版本 | `production`；必须是 registry 中存在的版本 |
 | `CAREER_CORS_ORIGINS` | 平台允许的浏览器来源，逗号分隔 | `http://localhost:8080`；CORS 不是身份认证 |
 | `CAREER_REVIEW_DB` | 非容器运行时的 SQLite 审核库路径 | Compose 内固定为 `/data/runtime/reviews.db` |
+| `CAREER_MINERU_API_URL` | 可选 MinerU PDF/DOCX 解析服务 | 空值禁用；优先使用本地或私有服务 |
+| `CAREER_MINERU_BACKEND` | MinerU 解析后端 | 默认 `pipeline` |
+| `CAREER_MINERU_EFFORT` | Hybrid 解析强度 | 默认 `medium` |
+| `CAREER_MINERU_TIMEOUT_SECONDS` | 单文件请求超时 | 默认 `120` 秒 |
+| `CAREER_MINERU_REQUIRED` | MinerU 失败时是否禁止回退 | 默认 `false` |
+| `CAREER_MINERU_ALLOW_REMOTE` | 是否允许向公网 MinerU 主机发送简历 | 默认 `false`；启用前必须完成隐私审查 |
 | `CAREER_NEO4J_PASSWORD` | Neo4j 与图谱 API 的共享密码 | 示例值只适合本地 |
 | `MINIO_ACCESS_KEY` | MinIO 用户名与 Source Hub 访问键 | 示例值只适合本地 |
 | `MINIO_SECRET_KEY` | MinIO 密钥 | 示例值只适合本地 |
@@ -258,6 +264,10 @@ uv run python -m rag.run_rag \
 - Source Hub 只允许采集公开可访问或已获合法授权的数据。遇到登录、验证码、401/403 或访问控制必须停止，不能绕过。
 - 原始 JD/HTML 存入 MinIO 和持久卷，PostgreSQL 保存索引与版本。部署前应明确保留期限、备份、删除和访问审计策略。
 - 简历上传限制为 10 MB；PDF 最多 50 页，DOCX 解压上限 30 MB。解析器不主动持久化原文，但请求内容会进入进程内存。
+- 配置 `CAREER_MINERU_API_URL` 后，完整 PDF/DOCX 会发送给该 MinerU 实例。平台默认
+  禁止公网地址、环境代理和 HTTP 重定向，并在失败时回退；每个平台进程最多并发 4 个
+  文件解析，排队超时返回 429，解析墙钟超时返回 504。MinerU 同步 API 默认仍会把任务输出保留 24 小时，部署方须隔离输出目录并
+  设置其 retention/cleanup 环境变量。详见 [`integrations/mineru.md`](integrations/mineru.md)。
 - 返回证据会遮盖常见邮箱、中国大陆手机号和身份证号，但这不是完整 DLP。姓名、地址、项目机密等仍可能出现在输入或未覆盖字段。
 - `profile_id` 是规范化简历文本的确定性哈希前缀，仍具有可关联性，应按个人数据处理，避免写日志或跨场景复用。
 - 审核 API 可以保存任意 JSON；禁止把简历原文、身份证、联系方式或模型 API Key 放入 review payload。
@@ -274,6 +284,7 @@ uv run python -m rag.run_rag \
 | 图谱 API 正常但查询为空 | API 启动不会自动建图；执行统一 payload 导入或原生 CSV 构建 |
 | CSV 只有百余字节 | Git LFS 未拉取；检查首行是否为 LFS pointer |
 | 平台 `/health` 正常但下游不可用 | 平台健康检查不覆盖下游，分别请求 `8001` 和 `8002` 的健康端点 |
+| 返回 `增强解析不可用，已回退到内置解析器` | 检查 MinerU `/health`、`CAREER_MINERU_API_URL`、网络和超时；未设 `REQUIRED=true` 时业务仍可继续 |
 | RAG 依赖、Embedding 或模型加载失败 | 使用独立 Python 3.13+ 环境；先确认 Embedding 变量，再检查可选 LLM/重排变量和外部服务授权 |
 
 七层代码、契约和运行边界见 [`docs/architecture/INTEGRATED_SYSTEM.md`](architecture/INTEGRATED_SYSTEM.md)。

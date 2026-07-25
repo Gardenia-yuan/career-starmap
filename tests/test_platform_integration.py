@@ -449,6 +449,24 @@ class ReviewContractAndDatasetTests(unittest.TestCase):
                 self.assertEqual(value["type"], "object")
                 self.assertIsInstance(value.get("required"), list)
                 self.assertTrue(value["required"])
+                if name == "resume_profile.schema.json":
+                    profile = (
+                        ResumeParser().parse_text("本科，3年Python开发经验。").to_dict()
+                    )
+                    self.assertEqual(
+                        profile["schema_version"],
+                        value["properties"]["schema_version"]["const"],
+                    )
+                    self.assertTrue(set(value["required"]).issubset(profile))
+                    self.assertTrue(set(profile).issubset(value["properties"]))
+                    self.assertIn(
+                        profile["document_parser"],
+                        value["properties"]["document_parser"]["enum"],
+                    )
+                    self.assertIn(
+                        profile["document_parser_status"],
+                        value["properties"]["document_parser_status"]["enum"],
+                    )
 
     def test_development_evaluation_set_contains_at_least_one_hundred_rows(self) -> None:
         manifest = json.loads(

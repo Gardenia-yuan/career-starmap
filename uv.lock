@@ -39,6 +39,7 @@ version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
+    { name = "httpx" },
     { name = "pydantic" },
     { name = "pypdf" },
     { name = "python-multipart" },
@@ -48,14 +49,13 @@ dependencies = [
 [package.optional-dependencies]
 test = [
     { name = "coverage" },
-    { name = "httpx" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "coverage", marker = "extra == 'test'", specifier = ">=7.6,<8.0" },
     { name = "fastapi", specifier = ">=0.115,<1.0" },
-    { name = "httpx", marker = "extra == 'test'", specifier = ">=0.28,<0.29" },
+    { name = "httpx", specifier = ">=0.28,<0.29" },
     { name = "pydantic", specifier = ">=2.10,<3.0" },
     { name = "pypdf", specifier = ">=6.0,<7.0" },
     { name = "python-multipart", specifier = ">=0.0.20,<1.0" },

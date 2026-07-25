@@ -2,28 +2,60 @@
 
 from __future__ import annotations
 
+import asyncio
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any
 
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
+from starlette.concurrency import run_in_threadpool
 
 from src.platform.review_store import ReviewConflict, ReviewNotFound, ReviewStore
 from src.platform.service import PlatformService
 from src.recommendation.learning_path import LearningPathService
-from src.resume.parser import MAX_FILE_BYTES, ResumeParseError
-
+from src.resume.parser import (
+    MAX_FILE_BYTES,
+    ResumeParseError,
+    ResumeServiceUnavailable,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 STATIC_INDEX = Path(__file__).resolve().parent / "static" / "index.html"
-SERVICE = PlatformService(dictionary_version=os.getenv("CAREER_DICTIONARY_VERSION", "production"))
+SERVICE = PlatformService(
+    dictionary_version=os.getenv("CAREER_DICTIONARY_VERSION", "production")
+)
 REVIEW_STORE = ReviewStore(
     os.getenv("CAREER_REVIEW_DB", str(ROOT / "data" / "runtime" / "reviews.db"))
 )
+RESUME_UPLOAD_LIMITER = asyncio.Semaphore(4)
+RESUME_UPLOAD_QUEUE_TIMEOUT_SECONDS = 1.0
+RESUME_UPLOAD_TOTAL_TIMEOUT_SECONDS = max(
+    40.0,
+    float(
+        getattr(
+            SERVICE.resume_parser.document_extractor,
+            "timeout_seconds",
+            30.0,
+        )
+    )
+    + 10.0,
+)
+
+
+def _release_resume_slot(
+    task: asyncio.Task[Any],
+    limiter: asyncio.Semaphore,
+) -> None:
+    try:
+        task.exception()
+    except asyncio.CancelledError:
+        pass
+    finally:
+        limiter.release()
 
 
 def response(data: Any, *, message: str = "success", code: int = 200) -> dict[str, Any]:
@@ -31,7 +63,7 @@ def response(data: Any, *, message: str = "success", code: int = 200) -> dict[st
         "code": code,
         "message": message,
         "data": data,
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": datetime.now(UTC).isoformat(),
     }
 
 
@@ -110,13 +142,63 @@ def parse_resume_text(request: ResumeTextRequest) -> dict[str, Any]:
 
 
 @app.post("/api/v1/resumes/upload")
-async def parse_resume_upload(file: UploadFile = File(...)) -> dict[str, Any]:
+async def parse_resume_upload(
+    file: Annotated[UploadFile, File(...)],
+) -> dict[str, Any]:
+    limiter = RESUME_UPLOAD_LIMITER
+    acquired = False
+    release_deferred = False
+    parse_task: asyncio.Task[dict[str, Any]] | None = None
     try:
+        try:
+            await asyncio.wait_for(
+                limiter.acquire(),
+                timeout=RESUME_UPLOAD_QUEUE_TIMEOUT_SECONDS,
+            )
+        except TimeoutError as exc:
+            raise HTTPException(
+                status_code=429,
+                detail="简历解析繁忙，请稍后重试",
+                headers={"Retry-After": "2"},
+            ) from exc
+        acquired = True
         payload = await file.read(MAX_FILE_BYTES + 1)
-        return response(SERVICE.parse_resume_file(payload, file.filename or "resume"))
+        parse_task = asyncio.create_task(
+            run_in_threadpool(
+                SERVICE.parse_resume_file,
+                payload,
+                file.filename or "resume",
+            )
+        )
+        try:
+            parsed = await asyncio.wait_for(
+                asyncio.shield(parse_task),
+                timeout=RESUME_UPLOAD_TOTAL_TIMEOUT_SECONDS,
+            )
+        except TimeoutError as exc:
+            release_deferred = True
+            parse_task.add_done_callback(
+                lambda completed: _release_resume_slot(completed, limiter)
+            )
+            raise HTTPException(
+                status_code=504,
+                detail="简历解析超时，请稍后重试",
+            ) from exc
+        return response(parsed)
+    except asyncio.CancelledError:
+        if acquired and parse_task is not None and not parse_task.done():
+            release_deferred = True
+            parse_task.add_done_callback(
+                lambda completed: _release_resume_slot(completed, limiter)
+            )
+        raise
+    except ResumeServiceUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     except ResumeParseError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     finally:
+        if acquired and not release_deferred:
+            limiter.release()
         await file.close()
 
 
@@ -176,7 +258,9 @@ def list_reviews(
     limit: int = Query(default=100, ge=1, le=500),
 ) -> dict[str, Any]:
     try:
-        return response(REVIEW_STORE.list(item_type=item_type, status=status, limit=limit))
+        return response(
+            REVIEW_STORE.list(item_type=item_type, status=status, limit=limit)
+        )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 

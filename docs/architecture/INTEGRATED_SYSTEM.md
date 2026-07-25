@@ -23,7 +23,7 @@ flowchart LR
 | 3. 岗位与能力抽取层 | `src/preprocessing/prepare_cross_year_data.py`、`services/rag-job-definition/rag/` | 清洗 JD → 标准岗位、标准技能、岗位定义与证据 | 主线为规则优先离线流程；RAG 为独立 CLI，不在根 Compose 中常驻 |
 | 4. 新岗位发现与既有岗位能力更新层 | `src/discovery/`、`src/analytics/`、`src/evaluation/` | 跨年岗位/能力统计 → 新岗位候选、热度、能力变化与回测产物 | 离线批处理与评测脚本；待审核变化不直接成为图谱事实 |
 | 5. 岗位能力知识图谱层 | `src/integration/knowledge_graph_adapter.py`、`services/knowledge-graph/` | 规范化 JD、RAG 岗位定义、能力变化 → `graph_payload` → Neo4j | `full` profile：Neo4j 与知识图谱 API；数据需另行构建或导入 |
-| 6. 简历解析与人岗匹配层 | `src/resume/`、`src/matching/` | PDF/DOCX/TXT/Markdown → `resume_profile` → 可审计匹配诊断 | 统一平台 API，端口 `8080` |
+| 6. 简历解析与人岗匹配层 | `src/resume/`、`src/matching/` | 内置解析或可选 MinerU → PDF/DOCX/TXT/Markdown → `resume_profile` → 可审计匹配诊断 | 统一平台 API，端口 `8080`；MinerU 独立部署 |
 | 7. 可视化展示与学习路径推荐层 | `src/platform/static/`、`src/visualization/`、`src/recommendation/` | 匹配缺口与图谱查询 → 仪表盘、趋势图、先修关系学习路径 | 平台仪表盘 `8080`；图谱仪表盘 `8001/dashboard` |
 
 RAG 横跨第 3 至第 5 层：它从同一批 JD 证据生成岗位定义，把不足证据的技能标为待审核，再由适配器转成候选图关系。它不是简历问答服务，也不会自动接收简历原文。
@@ -39,6 +39,7 @@ RAG 横跨第 3 至第 5 层：它从同一批 JD 证据生成岗位定义，把
 | MinIO S3 / Console | 9000 / 9001 | 9000 / 9001 | 原始载荷对象存储与管理界面 |
 | PostgreSQL / Redis | 不暴露 | 5432 / 6379 | 采集元数据、版本、Outbox、Celery 与 Redis Streams |
 | 岗位定义 RAG | 无 | 无 | 独立 CLI；根 Compose 不启动常驻服务 |
+| MinerU（可选） | 自定义 | 8000 | 独立文档解析 API；平台默认不启用、不随根镜像安装 |
 
 `platform-api` 是薄门面，不代理知识图谱或采集 API；前端需要按上述入口分别访问。它的 `/health` 只确认平台进程、目录和本地能力，不代表 Neo4j、Source Hub 或对象存储已经就绪。下游状态必须分别检查各组件的健康端点。
 
@@ -53,7 +54,9 @@ RAG 横跨第 3 至第 5 层：它从同一批 JD 证据生成岗位定义，把
 | `graph_payload.schema.json` | 图节点与关系的增量交换格式；标签和关系类型受限 |
 | `resume_profile.schema.json` | 不包含简历原文的结构化画像 |
 
-所有契约当前使用 `schema_version: "1.0"`。适配器允许各模块继续使用原生模型，但跨边界前应校验对应 Schema，不能用岗位展示名称替换稳定 ID。
+除新增解析来源状态的 `resume_profile` 使用 `schema_version: "1.1"` 外，其余契约
+当前使用 `1.0`。适配器允许各模块继续使用原生模型，但跨边界前应校验对应 Schema，
+不能用岗位展示名称替换稳定 ID。
 
 ```text
 raw_job_id
@@ -111,7 +114,7 @@ Source Adapter
 | 岗位发现与演化 | 既有新岗位发现、聚类/合并、热度与能力时序指标、历史遮罩回测 | 把结果转换为带年份、证据和审核状态的图关系 |
 | 岗位定义 RAG | 同一证据集内的混合检索、岗位定义生成、双 Agent/语义验证和不足证据降级 | 统一证据 ID，并将未验证声明保留为候选关系 |
 | 知识图谱 | 既有 Neo4j Schema、构建器、查询模板和可视化 API | 使用受控 `graph_payload` 及 `integration_key` 幂等导入 |
-| 简历与匹配 | 复用生产 `SkillMatcher`；确定性维度加权和缺口诊断 | 接收统一岗位定义，过滤待审核能力 |
+| 简历与匹配 | 复用生产 `SkillMatcher`；确定性维度加权和缺口诊断 | 可选调用 MinerU 恢复正文结构；接收统一岗位定义，过滤待审核能力 |
 | 学习路径 | 显式先修关系 DAG、缺口优先排序和可验收学习目标 | 保留目标岗位证据 ID，不虚构外部课程 |
 
 这样做的原因不是把多个仓库简单拼接，而是让每个模块继续拥有自己的算法和数据模型，契约只承担“翻译、版本、追溯、审核”四项职责。算法升级可以在模块内部独立评测，接口升级则通过 `schema_version` 管理。
