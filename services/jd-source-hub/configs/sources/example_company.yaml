@@ -1,0 +1,16 @@
+source_name: example_company
+source_type: html
+list_page:
+  url: https://example.test/jobs
+  job_link_selectors: [".job-list a"]
+pagination:
+  next_page_selectors: ["a.next"]
+  max_pages: 10
+detail_page:
+  title: ["h1.job-title", "[data-testid='job-title']"]
+  company: [".company-name"]
+  location: [".job-location"]
+  salary: [".salary"]
+  publish_time: ["time"]
+  description: [".job-description", "#job-detail"]
+remove: ["nav", "footer", ".recommendation", ".login-modal"]
