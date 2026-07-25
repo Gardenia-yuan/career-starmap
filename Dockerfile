@@ -10,6 +10,8 @@ COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --frozen --no-dev --no-install-project
 COPY src ./src
 COPY data/dictionaries ./data/dictionaries
+COPY data/evaluation/development/manifest.json ./data/evaluation/development/manifest.json
+COPY data/manifests ./data/manifests
 RUN uv sync --frozen --no-dev
 
 ENV PATH="/app/.venv/bin:$PATH"

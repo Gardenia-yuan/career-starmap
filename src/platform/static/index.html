@@ -3,159 +3,275 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>职海星图 · 人岗差距诊断</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --ink: #f5f7ff;
-      --muted: #9ca9c7;
-      --panel: rgba(13, 20, 42, .82);
-      --line: rgba(126, 150, 205, .2);
-      --cyan: #66e7ff;
-      --violet: #a98cff;
-      --green: #7fffb2;
-      --danger: #ff8d9d;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; color: var(--ink);
-      font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(57, 189, 248, .2), transparent 28rem),
-        radial-gradient(circle at 86% 22%, rgba(139, 92, 246, .2), transparent 28rem),
-        #050817;
-    }
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .3;
-      background-image: radial-gradient(circle, rgba(255,255,255,.7) 0 1px, transparent 1.4px);
-      background-size: 54px 54px;
-    }
-    header, main { width: min(1180px, calc(100% - 32px)); margin: auto; position: relative; }
-    header { padding: 58px 0 26px; display: flex; justify-content: space-between; gap: 24px; align-items: end; }
-    .eyebrow { color: var(--cyan); letter-spacing: .18em; text-transform: uppercase; font-size: 12px; }
-    h1 { font-size: clamp(34px, 6vw, 68px); margin: 9px 0; line-height: 1; letter-spacing: -.04em; }
-    .subtitle { max-width: 720px; color: var(--muted); line-height: 1.7; margin: 0; }
-    .links { display: flex; gap: 10px; flex-wrap: wrap; }
-    .link { color: var(--ink); text-decoration: none; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; }
-    .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; padding-bottom: 64px; }
-    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 22px; backdrop-filter: blur(18px); box-shadow: 0 22px 60px rgba(0,0,0,.24); }
-    .panel h2 { margin: 0 0 6px; font-size: 18px; }
-    .hint { color: var(--muted); font-size: 13px; line-height: 1.55; margin-bottom: 16px; }
-    label { display: block; color: #cbd5ef; font-size: 13px; margin: 15px 0 7px; }
-    textarea {
-      width: 100%; min-height: 190px; resize: vertical; color: var(--ink); background: rgba(2,6,23,.72);
-      border: 1px solid var(--line); border-radius: 14px; padding: 14px; line-height: 1.55; outline: none;
-    }
-    textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(102,231,255,.1); }
-    input[type="file"] {
-      width: 100%; color: var(--muted); padding: 11px; border: 1px dashed var(--line);
-      border-radius: 12px; background: rgba(2,6,23,.5);
-    }
-    input[type="file"]::file-selector-button {
-      border: 0; border-radius: 8px; padding: 8px 11px; margin-right: 10px;
-      color: #03101c; font-weight: 700; background: var(--cyan); cursor: pointer;
-    }
-    button {
-      width: 100%; margin-top: 16px; border: 0; border-radius: 14px; padding: 14px 18px; cursor: pointer;
-      color: #03101c; font-weight: 800; background: linear-gradient(120deg, var(--cyan), var(--green));
-    }
-    button:disabled { cursor: wait; filter: grayscale(.7); opacity: .65; }
-    .empty { min-height: 390px; display: grid; place-items: center; text-align: center; color: var(--muted); }
-    .score-row { display: flex; align-items: center; gap: 22px; margin: 16px 0 22px; }
-    .score {
-      width: 116px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto;
-      background: conic-gradient(var(--cyan) calc(var(--score) * 1%), rgba(255,255,255,.08) 0);
-      position: relative;
-    }
-    .score::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: #0a1025; }
-    .score strong { z-index: 1; font-size: 28px; }
-    .decision { font-size: 22px; font-weight: 700; }
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-    .chip { padding: 7px 10px; border-radius: 999px; background: rgba(102,231,255,.1); color: var(--cyan); font-size: 12px; }
-    .chip.missing { background: rgba(255,141,157,.1); color: var(--danger); }
-    .section-title { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin: 18px 0 10px; }
-    .step { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
-    .step-index { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: rgba(169,140,255,.16); color: var(--violet); }
-    .step strong { display: block; margin-bottom: 4px; }
-    .step small { color: var(--muted); line-height: 1.5; }
-    .error { color: var(--danger); border: 1px solid rgba(255,141,157,.3); padding: 12px; border-radius: 12px; }
-    @media (max-width: 860px) { header { align-items: start; flex-direction: column; } .grid { grid-template-columns: 1fr; } }
-  </style>
+  <meta name="description" content="职海星图：多源岗位证据、能力图谱、人岗诊断与人工审核的一体化演示平台。">
+  <title>职海星图 · 岗位能力图谱与人岗诊断</title>
+  <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-  <header>
-    <div>
-      <div class="eyebrow">Career StarMap · Evidence First</div>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="brand-block">
+      <p class="eyebrow">Career StarMap · Evidence First</p>
       <h1>职海星图</h1>
-      <p class="subtitle">从岗位证据到个人能力差距：仅使用已验证能力评分，待审核能力不计入结论，并给出可验收的学习路径。</p>
+      <p class="subtitle">把多源岗位证据、能力演化、人岗差距和人工复核连成一条可解释、可追溯的链路。</p>
     </div>
-    <div class="links"><a class="link" href="/docs">API 文档</a><a class="link" href="http://localhost:8001/dashboard">岗位全景图谱</a></div>
+    <nav class="external-links" aria-label="外部资源">
+      <a class="pill-link" href="/docs">API 文档</a>
+      <a class="pill-link" id="kg-link" href="#" hidden>岗位全景图谱</a>
+    </nav>
   </header>
-  <main class="grid">
-    <section class="panel">
-      <h2>输入简历与目标岗位</h2>
-      <div class="hint">默认仅由当前服务内存解析；管理员启用增强解析时，PDF/DOCX 会发送到其配置的 MinerU 服务。API 不保存简历原文，返回证据片段会脱敏。</div>
-      <label for="resume">简历文本</label>
-      <textarea id="resume">本科，4年人工智能应用开发经验。熟练掌握 Python、FastAPI，熟悉 Docker、SQL 和 Git；参与企业知识库项目，使用 RAG 与向量数据库完成检索增强。</textarea>
-      <label for="resume-file">或上传简历文件（选中文件后优先使用文件）</label>
-      <input id="resume-file" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown">
-      <label for="target">岗位定义 JSON</label>
-      <textarea id="target">{
-  "role_name": "企业知识库智能应用工程师",
-  "minimum_education": "本科",
-  "minimum_experience_years": 3,
-  "required_skills": [
-    {"skill": "Python", "status": "已验证", "confidence": 0.94, "evidence_ids": ["JD_DEMO_01"]},
-    {"skill": "RAG", "status": "已验证", "confidence": 0.91, "evidence_ids": ["JD_DEMO_02"]},
-    {"skill": "LangChain", "status": "已验证", "confidence": 0.86, "evidence_ids": ["JD_DEMO_03"]},
-    {"skill": "Kubernetes", "status": "待审核", "confidence": 0.45, "evidence_ids": ["JD_DEMO_04"]}
-  ],
-  "bonus_skills": [{"skill": "Docker", "status": "已验证", "confidence": 0.82}]
-}</textarea>
-      <button id="run">解析并诊断</button>
-    </section>
-    <section class="panel" id="result" aria-live="polite"><div class="empty"><div>✦<br><br>运行诊断后，这里会展示匹配度、能力差距和学习路径。</div></div></section>
-  </main>
-  <script>
-    const run = document.querySelector('#run');
-    const result = document.querySelector('#result');
-    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
-    const chips = (items, missing = false) => items.length ? `<div class="chips">${items.map(x => `<span class="chip ${missing ? 'missing' : ''}">${esc(x)}</span>`).join('')}</div>` : '<span class="hint">无</span>';
-    run.addEventListener('click', async () => {
-      run.disabled = true; run.textContent = '正在生成星图…';
-      try {
-        const target = JSON.parse(document.querySelector('#target').value);
-        const resumeFile = document.querySelector('#resume-file').files[0];
-        let parsedResponse;
-        if (resumeFile) {
-          const form = new FormData(); form.append('file', resumeFile);
-          parsedResponse = await fetch('/api/v1/resumes/upload', {method:'POST', body:form});
-        } else {
-          parsedResponse = await fetch('/api/v1/resumes/parse-text', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text:document.querySelector('#resume').value})});
-        }
-        const parsed = await parsedResponse.json();
-        if (!parsedResponse.ok) throw new Error(parsed.detail || '简历解析失败');
-        const diagnosisResponse = await fetch('/api/v1/matches/diagnose', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({resume_profile:parsed.data,target_role:target})});
-        const diagnosis = await diagnosisResponse.json();
-        if (!diagnosisResponse.ok) throw new Error(diagnosis.detail || '匹配失败');
-        const match = diagnosis.data.match, path = diagnosis.data.learning_path;
-        result.innerHTML = `
-          <h2>${esc(match.role_name)}</h2><div class="hint">结果置信度 ${Math.round(match.confidence * 100)}% · ${esc(match.explanation)}</div>
-          <div class="score-row"><div class="score" style="--score:${match.score}"><strong>${match.score}</strong></div><div><div class="decision">${esc(match.decision)}</div><div class="hint">综合匹配分 / 100</div></div></div>
-          <div class="section-title">已匹配必备技能</div>${chips(match.matched_required_skills)}
-          <div class="section-title">已匹配加分技能</div>${chips(match.matched_bonus_skills)}
-          <div class="section-title">待补能力</div>${chips(match.missing_required_skills, true)}
-          <div class="section-title">未计分的待审核能力</div>${chips(match.excluded_pending_skills, true)}
-          ${(match.level_gaps.length || match.education_gap || match.experience_gap !== null) ? `<div class="section-title">其他差距</div>${chips([
-            ...match.level_gaps.map(gap => `${gap.skill}: ${gap.current} → ${gap.required}`),
-            ...(match.education_gap ? [match.education_gap] : []),
-            ...(match.experience_gap !== null ? [`相关经验仍差 ${match.experience_gap} 年`] : [])
-          ], true)}` : ''}
-          <div class="section-title">个性化学习路径</div>
-          ${path.steps.length ? path.steps.map(step => `<div class="step"><div class="step-index">${step.order}</div><div><strong>${esc(step.skill)} · ${esc(step.phase)}</strong><small>${esc(step.acceptance_criteria)}</small></div></div>`).join('') : '<div class="hint">当前没有必备技能缺口。</div>'}`;
-      } catch (error) { result.innerHTML = `<div class="error">${esc(error.message)}</div>`; }
-      finally { run.disabled = false; run.textContent = '解析并诊断'; }
-    });
-  </script>
+
+  <div class="app-shell">
+    <nav class="tab-list" role="tablist" aria-label="平台功能">
+      <button class="tab-button" id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="panel-overview" tabindex="0">
+        <span aria-hidden="true">01</span> 总览
+      </button>
+      <button class="tab-button" id="tab-diagnosis" type="button" role="tab" aria-selected="false" aria-controls="panel-diagnosis" tabindex="-1">
+        <span aria-hidden="true">02</span> 人岗诊断
+      </button>
+      <button class="tab-button" id="tab-evidence" type="button" role="tab" aria-selected="false" aria-controls="panel-evidence" tabindex="-1">
+        <span aria-hidden="true">03</span> 证据与图谱
+      </button>
+      <button class="tab-button" id="tab-review" type="button" role="tab" aria-selected="false" aria-controls="panel-review" tabindex="-1">
+        <span aria-hidden="true">04</span> 人工审核
+      </button>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <div class="global-status" id="app-status" role="status" aria-live="polite" aria-atomic="true">正在加载平台信息…</div>
+
+      <section class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="hero-panel panel">
+          <div>
+            <p class="kicker">统一演示入口</p>
+            <h2>从数据证据到个人成长建议</h2>
+            <p>平台只让已验证能力进入正式评分，待核验结论保留证据并进入人工审核，避免把模型推断直接当成事实。</p>
+            <div class="hero-actions">
+              <button class="primary-action action-auto" id="start-demo" type="button">使用演示数据开始诊断</button>
+              <button class="secondary-action action-auto" id="refresh-overview" type="button">刷新运行状态</button>
+            </div>
+          </div>
+          <div class="hero-orbit" aria-hidden="true">
+            <span class="orbit-core">岗位</span>
+            <span class="orbit-dot dot-one">证据</span>
+            <span class="orbit-dot dot-two">能力</span>
+            <span class="orbit-dot dot-three">人才</span>
+          </div>
+        </div>
+
+        <section aria-labelledby="overview-metrics-title">
+          <div class="section-heading">
+            <div><p class="kicker">Live Overview</p><h2 id="overview-metrics-title">平台运行概况</h2></div>
+            <span class="status-badge" id="overview-health">读取中</span>
+          </div>
+          <div class="metric-grid" id="overview-metrics" aria-live="polite">
+            <div class="metric-card skeleton-card"><span>加载中</span><strong>—</strong></div>
+            <div class="metric-card skeleton-card"><span>加载中</span><strong>—</strong></div>
+            <div class="metric-card skeleton-card"><span>加载中</span><strong>—</strong></div>
+            <div class="metric-card skeleton-card"><span>加载中</span><strong>—</strong></div>
+          </div>
+        </section>
+
+        <section class="panel pipeline-panel" aria-labelledby="pipeline-title">
+          <div class="section-heading compact-heading">
+            <div><p class="kicker">Seven Layers</p><h2 id="pipeline-title">七层闭环</h2></div>
+          </div>
+          <ol class="pipeline-list" id="pipeline-list">
+            <li><span>1</span><strong>多源数据</strong><small>岗位与行业证据</small></li>
+            <li><span>2</span><strong>清洗与可信度</strong><small>去重、溯源与评估</small></li>
+            <li><span>3</span><strong>岗位能力抽取</strong><small>实体、关系与证据</small></li>
+            <li><span>4</span><strong>动态演化</strong><small>新岗位与能力变化</small></li>
+            <li><span>5</span><strong>知识图谱</strong><small>已验证与候选分层</small></li>
+            <li><span>6</span><strong>简历与匹配</strong><small>差距诊断与解释</small></li>
+            <li><span>7</span><strong>可视化推荐</strong><small>学习路径与复核</small></li>
+          </ol>
+        </section>
+
+        <section class="panel demo-ready" aria-labelledby="demo-ready-title">
+          <div>
+            <p class="kicker">Demo Dataset</p>
+            <h2 id="demo-ready-title">演示数据准备状态</h2>
+            <p id="demo-ready-copy">正在从后端读取演示简历、目标岗位和可信度样例。</p>
+          </div>
+          <span class="status-badge" id="demo-ready-badge">读取中</span>
+        </section>
+
+        <section class="panel" aria-labelledby="overview-boundaries-title">
+          <div class="section-heading compact-heading">
+            <div><p class="kicker">Evidence Boundaries</p><h2 id="overview-boundaries-title">演示与证据边界</h2></div>
+          </div>
+          <p class="muted-copy" id="overview-positioning">正在读取平台当前可演示范围。</p>
+          <ul class="boundary-list" id="overview-boundaries"></ul>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="panel-diagnosis" role="tabpanel" aria-labelledby="tab-diagnosis" hidden>
+        <div class="section-heading page-heading">
+          <div><p class="kicker">Person–Job Fit</p><h2>人岗诊断</h2><p>先核对简历画像，再查看分维度匹配结果和可验收学习路径。</p></div>
+        </div>
+
+        <form class="panel form-panel" id="diagnosis-form" data-upload-endpoint="/api/v1/resumes/upload" novalidate>
+          <fieldset>
+            <legend><span>1</span> 输入简历</legend>
+            <p class="field-help" id="resume-privacy-help">文本只在当前页面内存中使用，不写入 localStorage 或 sessionStorage；上传文件由后端按配置解析。</p>
+            <label for="resume-text">简历文本</label>
+            <textarea id="resume-text" rows="8" minlength="3" maxlength="200000" aria-describedby="resume-privacy-help" placeholder="粘贴简历文本；如选择文件，将优先解析文件。"></textarea>
+            <label for="resume-file">或上传简历文件</label>
+            <input id="resume-file" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" aria-describedby="resume-file-help">
+            <p class="field-help" id="resume-file-help">支持 PDF、DOCX、TXT、Markdown；最大 10 MB，PDF 最多 50 页。</p>
+          </fieldset>
+
+          <fieldset>
+            <legend><span>2</span> 设置目标岗位</legend>
+            <div class="form-grid three-columns">
+              <div>
+                <label for="target-role-name">岗位名称</label>
+                <input id="target-role-name" type="text" required maxlength="120" autocomplete="off">
+              </div>
+              <div>
+                <label for="target-education">最低学历</label>
+                <select id="target-education">
+                  <option value="">不限</option><option value="大专">大专</option><option value="本科">本科</option><option value="硕士">硕士</option><option value="博士">博士</option>
+                </select>
+              </div>
+              <div>
+                <label for="target-experience">最低经验（年）</label>
+                <input id="target-experience" type="number" min="0" max="60" step="0.5" inputmode="decimal">
+              </div>
+            </div>
+
+            <div class="skill-editor-heading">
+              <div><h3>必备技能</h3><p class="field-help">只有“已验证”技能进入正式评分。</p></div>
+              <button class="tertiary-action action-auto" id="add-required-skill" type="button">新增必备技能</button>
+            </div>
+            <div class="skill-editor" id="required-skill-editor"></div>
+
+            <div class="skill-editor-heading">
+              <div><h3>加分技能</h3></div>
+              <button class="tertiary-action action-auto" id="add-bonus-skill" type="button">新增加分技能</button>
+            </div>
+            <div class="skill-editor" id="bonus-skill-editor"></div>
+          </fieldset>
+
+          <button class="primary-action" id="run-diagnosis" type="submit">解析简历并生成诊断</button>
+        </form>
+
+        <section class="result-stack" id="diagnosis-results" aria-labelledby="diagnosis-results-title" hidden>
+          <div class="section-heading"><div><p class="kicker">Explainable Result</p><h2 id="diagnosis-results-title">可解释诊断结果</h2></div></div>
+          <article class="panel" id="profile-result"></article>
+          <article class="panel" id="match-result"></article>
+          <article class="panel" id="learning-result"></article>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="panel-evidence" role="tabpanel" aria-labelledby="tab-evidence" hidden>
+        <div class="section-heading page-heading">
+          <div><p class="kicker">Evidence & Graph</p><h2>证据与图谱</h2><p>检查多源证据可信度，并预览正式关系与待审核候选关系。</p></div>
+        </div>
+
+        <div class="split-grid">
+          <form class="panel form-panel" id="trust-form" novalidate>
+            <fieldset>
+              <legend>多源证据可信度</legend>
+              <label for="trust-records">证据记录 JSON 数组</label>
+              <textarea class="code-editor" id="trust-records" rows="14" required spellcheck="false" aria-describedby="trust-records-help"></textarea>
+              <p class="field-help" id="trust-records-help">每条记录建议包含来源、企业、发布时间和岗位正文。演示数据由总览接口预载。</p>
+            </fieldset>
+            <button class="primary-action" id="assess-trust" type="submit">评估证据可信度</button>
+          </form>
+          <section class="panel result-placeholder" id="trust-result" aria-labelledby="trust-result-title">
+            <div><p class="kicker">Trust Assessment</p><h2 id="trust-result-title">可信度结果</h2><p>提交多源记录后展示完整性、时效性、来源多样性和交叉印证。</p></div>
+          </section>
+        </div>
+
+        <form class="panel form-panel graph-form" id="graph-form" novalidate>
+          <fieldset>
+            <legend>图谱预览来源</legend>
+            <div class="segmented-control" role="radiogroup" aria-label="图谱数据来源">
+              <label><input type="radio" name="graph-source" value="target" checked><span>当前目标岗位</span></label>
+              <label><input type="radio" name="graph-source" value="normalized-jds"><span>标准化 JD</span></label>
+              <label><input type="radio" name="graph-source" value="ability-changes"><span>能力变化</span></label>
+            </div>
+            <div class="graph-source-editor" id="normalized-jds-fields" hidden>
+              <label for="normalized-jds-input">标准化 JD JSON 数组</label>
+              <textarea class="code-editor" id="normalized-jds-input" rows="10" spellcheck="false">[]</textarea>
+            </div>
+            <div class="graph-source-editor" id="ability-changes-fields" hidden>
+              <label for="ability-changes-input">能力变化 JSON 数组</label>
+              <textarea class="code-editor" id="ability-changes-input" rows="10" spellcheck="false">[]</textarea>
+            </div>
+          </fieldset>
+          <button class="primary-action" id="preview-graph" type="submit">生成图谱预览</button>
+        </form>
+
+        <section class="panel graph-result result-placeholder" id="graph-result" aria-labelledby="graph-result-title">
+          <div><p class="kicker">Graph Preview</p><h2 id="graph-result-title">岗位能力关系预览</h2><p>选择数据来源后，节点和关系将在这里展示。候选关系不会混入正式关系。</p></div>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="panel-review" role="tabpanel" aria-labelledby="tab-review" hidden>
+        <div class="section-heading page-heading">
+          <div><p class="kicker">Human in the Loop</p><h2>人工审核</h2><p>对岗位定义和能力变化进行版本化复核，保留批准、驳回和冲突记录。</p></div>
+        </div>
+
+        <details class="panel review-settings">
+          <summary>审核访问设置</summary>
+          <label for="review-token">X-Review-Token（可选）</label>
+          <input id="review-token" type="password" autocomplete="off" aria-describedby="review-token-help">
+          <p class="field-help" id="review-token-help">仅保存在当前页面内存中，请勿在共享设备上保留页面。留空时不发送该请求头。</p>
+        </details>
+
+        <div class="review-layout">
+          <div class="review-sidebar">
+            <form class="panel form-panel" id="review-create-form" novalidate>
+              <fieldset>
+                <legend>新建待审核项</legend>
+                <label for="review-item-type">类型</label>
+                <select id="review-item-type"><option value="job_definition">岗位定义</option><option value="ability_change">能力变化</option></select>
+                <label for="review-payload-source">内容来源</label>
+                <select id="review-payload-source"><option value="target">当前目标岗位</option><option value="custom">自定义 JSON</option></select>
+                <div id="review-custom-payload-fields" hidden>
+                  <label for="review-custom-payload">自定义内容 JSON</label>
+                  <textarea class="code-editor" id="review-custom-payload" rows="8" spellcheck="false">{}</textarea>
+                </div>
+                <label for="review-create-note">提交说明</label>
+                <textarea id="review-create-note" rows="3" maxlength="2000" placeholder="说明需要复核的原因和证据。"></textarea>
+              </fieldset>
+              <button class="primary-action" id="create-review" type="submit">提交为 pending</button>
+            </form>
+
+            <section class="panel" aria-labelledby="review-list-title">
+              <div class="section-heading compact-heading"><div><h2 id="review-list-title">审核队列</h2></div><button class="tertiary-action action-auto" id="refresh-reviews" type="button">刷新</button></div>
+              <form class="filter-row" id="review-filter-form">
+                <label><span>类型</span><select id="review-filter-type"><option value="">全部</option><option value="job_definition">岗位定义</option><option value="ability_change">能力变化</option></select></label>
+                <label><span>状态</span><select id="review-filter-status"><option value="pending">待审核</option><option value="">全部</option><option value="draft">草稿</option><option value="approved">已批准</option><option value="rejected">已驳回</option></select></label>
+                <button class="secondary-action action-auto" type="submit">筛选</button>
+              </form>
+              <div class="review-list" id="review-list"><p class="muted-copy">进入本页后自动加载审核队列。</p></div>
+            </section>
+          </div>
+
+          <section class="panel review-detail result-placeholder" id="review-detail" aria-labelledby="review-detail-title">
+            <div><p class="kicker">Review Detail</p><h2 id="review-detail-title">选择一条审核记录</h2><p>这里将展示当前版本、负载、审计时间线和发布预览。</p></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="skill-row-template">
+    <div class="skill-row">
+      <div><label>技能名称<input class="skill-name" type="text" required maxlength="80"></label></div>
+      <div><label>状态<select class="skill-status"><option value="已验证">已验证</option><option value="待审核">待审核</option><option value="rejected">已驳回</option></select></label></div>
+      <div><label>最低等级<select class="skill-level"><option value="unknown">未指定</option><option value="basic">基础</option><option value="familiar">熟悉</option><option value="proficient">熟练</option><option value="expert">专家</option></select></label></div>
+      <div><label>置信度<input class="skill-confidence" type="number" min="0" max="1" step="0.01" value="1" inputmode="decimal"></label></div>
+      <div class="skill-evidence-field"><label>证据 ID（逗号分隔）<input class="skill-evidence" type="text" maxlength="500"></label></div>
+      <button class="icon-action remove-skill" type="button" aria-label="移除此技能">移除</button>
+    </div>
+  </template>
+
+  <noscript><p class="noscript-message">此交互式演示需要启用 JavaScript。API 文档仍可通过 <a href="/docs">/docs</a> 访问。</p></noscript>
+  <script src="/static/app.js" defer></script>
 </body>
 </html>

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "career-starmap-platform"
-version = "1.0.0"
+version = "1.1.0"
 description = "Unified competition facade for Career StarMap"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -28,7 +28,7 @@ include = ["src*"]
 namespaces = true
 
 [tool.setuptools.package-data]
-"src.platform" = ["static/*.html"]
+"src.platform" = ["static/*"]
 
 [tool.coverage.run]
 branch = true

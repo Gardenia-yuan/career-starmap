@@ -6,9 +6,15 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
+from src.integration.knowledge_graph_adapter import (
+    ability_changes_to_graph_payload,
+    merge_graph_payloads,
+    normalized_jd_to_graph_payload,
+)
 from src.integration.rag_adapter import rag_definition_to_graph_payload
 from src.integration.trust import assess_evidence_group
 from src.matching.service import MatchingService
+from src.platform.catalog import build_platform_overview
 from src.recommendation.learning_path import LearningPathService
 from src.resume.extractors import MinerUDocumentExtractor, environment_flag
 from src.resume.parser import ResumeParser
@@ -29,6 +35,7 @@ class PlatformService:
         )
         self.matcher = MatchingService()
         self.learning_paths = LearningPathService()
+        self.dictionary_version = dictionary_version
 
     def parse_resume_text(self, text: str) -> dict[str, Any]:
         return self.resume_parser.parse_text(text).to_dict()
@@ -43,11 +50,16 @@ class PlatformService:
         target_role: Mapping[str, Any],
     ) -> dict[str, Any]:
         result = self.matcher.match(resume_profile, target_role)
-        known = [
-            str(item.get("name") or item.get("skill") or "")
-            for item in resume_profile.get("skills") or []
-            if isinstance(item, Mapping)
-        ]
+        known = []
+        for item in resume_profile.get("skills") or []:
+            if isinstance(item, str):
+                name = item.strip()
+            elif isinstance(item, Mapping):
+                name = str(item.get("name") or item.get("skill") or "").strip()
+            else:
+                name = ""
+            if name:
+                known.append(name)
         path = self.learning_paths.build(result, known_skills=known)
         return {"match": result.to_dict(), "learning_path": path.to_dict()}
 
@@ -58,6 +70,27 @@ class PlatformService:
     @staticmethod
     def graph_preview(job_definition: Mapping[str, Any]) -> dict[str, Any]:
         return rag_definition_to_graph_payload(job_definition)
+
+    @staticmethod
+    def normalized_jd_graph_preview(
+        records: list[Mapping[str, Any]],
+    ) -> dict[str, Any]:
+        return merge_graph_payloads(
+            normalized_jd_to_graph_payload(record) for record in records
+        )
+
+    @staticmethod
+    def ability_changes_graph_preview(
+        changes: list[Mapping[str, Any]],
+    ) -> dict[str, Any]:
+        return ability_changes_to_graph_payload(changes)
+
+    def overview(self) -> dict[str, Any]:
+        root = Path(__file__).resolve().parents[2]
+        return build_platform_overview(
+            root,
+            dictionary_version=self.dictionary_version,
+        )
 
     def health(self) -> dict[str, Any]:
         root = Path(__file__).resolve().parents[2]
@@ -72,6 +105,8 @@ class PlatformService:
             "schema_version": "1.0",
             "layers": 7,
             "services": {name: path.is_dir() for name, path in services.items()},
+            "service_status_semantics": "code_present_not_runtime_ready",
+            "external_readiness_checked": False,
             "resume_matching": True,
             "resume_document_parser": parser_name,
             "resume_document_parser_ready": True if parser_name == "builtin" else None,

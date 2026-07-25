@@ -14,7 +14,7 @@ demo:
 	uv run python scripts/run_system_demo.py
 
 serve:
-	uv run uvicorn src.platform.api:app --host 0.0.0.0 --port 8080 --reload
+	uv run uvicorn src.platform.api:app --host 127.0.0.1 --port 8080 --reload
 
 compose-check:
 	docker compose config --quiet

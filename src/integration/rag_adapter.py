@@ -8,7 +8,7 @@ from .contracts import canonical_normalized_jd
 from .lineage import LineageCrosswalk, stable_lineage_id
 
 
-VERIFIED_STATUSES = {"已验证", "verified", "approved", "supported"}
+VERIFIED_STATUSES = {"已验证", "已批准", "verified", "approved", "supported"}
 
 
 def _is_verified(value: Any) -> bool:

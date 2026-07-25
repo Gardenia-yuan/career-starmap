@@ -8,7 +8,7 @@ from typing import Any, Iterable, Mapping
 from src.resume.parser import ResumeProfile
 
 
-VERIFIED = {"已验证", "verified", "approved", "supported"}
+VERIFIED = {"已验证", "已批准", "verified", "approved", "supported"}
 LEVEL_RANK = {"unknown": 0, "basic": 1, "familiar": 2, "proficient": 3, "expert": 4}
 EDUCATION_RANK = {None: 0, "高中": 1, "中专": 1, "大专": 2, "专科": 2, "本科": 3, "硕士": 4, "研究生": 4, "博士": 5}
 ALIASES = {

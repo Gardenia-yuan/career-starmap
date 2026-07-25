@@ -5,14 +5,22 @@ from __future__ import annotations
 import json
 import sqlite3
 import uuid
+from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Iterator, Mapping
-
+from typing import Any
 
 ITEM_TYPES = {"job_definition", "ability_change"}
 STATUSES = {"draft", "pending", "approved", "rejected"}
+STATUS_TRANSITIONS = {
+    "draft": {"draft", "pending"},
+    "pending": {"pending", "approved", "rejected"},
+    "rejected": {"rejected", "draft", "pending"},
+    "approved": {"approved", "pending"},
+}
+MAX_REVIEW_PAYLOAD_BYTES = 1_000_000
+MAX_REVIEW_NOTE_CHARS = 2_000
 
 
 class ReviewConflict(RuntimeError):
@@ -24,7 +32,24 @@ class ReviewNotFound(KeyError):
 
 
 def _now() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
+
+
+def _serialize_payload(payload: Mapping[str, Any]) -> str:
+    try:
+        serialized = json.dumps(dict(payload), ensure_ascii=False, sort_keys=True)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("review payload must be JSON serializable") from exc
+    if len(serialized.encode("utf-8")) > MAX_REVIEW_PAYLOAD_BYTES:
+        raise ValueError("review payload exceeds 1000000 bytes")
+    return serialized
+
+
+def _review_note(value: str) -> str:
+    normalized = str(value).strip()
+    if len(normalized) > MAX_REVIEW_NOTE_CHARS:
+        raise ValueError("reviewer_note exceeds 2000 characters")
+    return normalized
 
 
 class ReviewStore:
@@ -104,9 +129,12 @@ class ReviewStore:
             raise ValueError(f"unsupported review item_type: {item_type}")
         if status not in STATUSES:
             raise ValueError(f"unsupported review status: {status}")
+        if status not in {"draft", "pending"}:
+            raise ValueError("review items can only be created as draft or pending")
         item_id = f"review_{uuid.uuid4().hex}"
         timestamp = _now()
-        serialized = json.dumps(dict(payload), ensure_ascii=False, sort_keys=True)
+        normalized_note = _review_note(reviewer_note)
+        serialized = _serialize_payload(payload)
         with self._connection() as connection:
             connection.execute(
                 """
@@ -115,7 +143,15 @@ class ReviewStore:
                      reviewer_note, created_at, updated_at)
                 VALUES (?, ?, ?, 1, ?, ?, ?, ?)
                 """,
-                (item_id, item_type, status, serialized, reviewer_note, timestamp, timestamp),
+                (
+                    item_id,
+                    item_type,
+                    status,
+                    serialized,
+                    normalized_note,
+                    timestamp,
+                    timestamp,
+                ),
             )
             connection.execute(
                 """
@@ -124,7 +160,7 @@ class ReviewStore:
                      reviewer_note, payload_json, created_at)
                 VALUES (?, NULL, ?, NULL, 1, ?, ?, ?)
                 """,
-                (item_id, status, reviewer_note, serialized, timestamp),
+                (item_id, status, normalized_note, serialized, timestamp),
             )
         return self.get(item_id)
 
@@ -165,6 +201,34 @@ class ReviewStore:
             ).fetchall()
         return [self._row(row) for row in rows]
 
+    def stats(self) -> dict[str, Any]:
+        by_status = {
+            "draft": 0,
+            "pending": 0,
+            "approved": 0,
+            "rejected": 0,
+        }
+        by_item_type = {"job_definition": 0, "ability_change": 0}
+        with self._connection() as connection:
+            total = int(
+                connection.execute("SELECT COUNT(*) FROM review_items").fetchone()[0]
+            )
+            status_rows = connection.execute(
+                "SELECT status, COUNT(*) AS count FROM review_items GROUP BY status"
+            ).fetchall()
+            item_type_rows = connection.execute(
+                "SELECT item_type, COUNT(*) AS count FROM review_items GROUP BY item_type"
+            ).fetchall()
+        for row in status_rows:
+            by_status[row["status"]] = int(row["count"])
+        for row in item_type_rows:
+            by_item_type[row["item_type"]] = int(row["count"])
+        return {
+            "total": total,
+            "by_status": by_status,
+            "by_item_type": by_item_type,
+        }
+
     def revise(
         self,
         item_id: str,
@@ -187,10 +251,20 @@ class ReviewStore:
                 raise ReviewConflict(
                     f"version conflict: expected={expected_version} actual={row['version']}"
                 )
+            current_status = str(row["status"])
+            if status not in STATUS_TRANSITIONS[current_status]:
+                raise ValueError(
+                    f"unsupported review transition: {current_status} -> {status}"
+                )
+            normalized_note = _review_note(reviewer_note)
+            if status in {"approved", "rejected"} and not normalized_note:
+                raise ValueError(
+                    f"reviewer_note is required when transitioning to {status}"
+                )
             payload = json.loads(row["payload_json"])
             if payload_patch:
                 payload.update(dict(payload_patch))
-            serialized = json.dumps(payload, ensure_ascii=False, sort_keys=True)
+            serialized = _serialize_payload(payload)
             new_version = int(row["version"]) + 1
             timestamp = _now()
             connection.execute(
@@ -199,7 +273,7 @@ class ReviewStore:
                 SET status = ?, version = ?, payload_json = ?, reviewer_note = ?, updated_at = ?
                 WHERE item_id = ?
                 """,
-                (status, new_version, serialized, reviewer_note, timestamp, item_id),
+                (status, new_version, serialized, normalized_note, timestamp, item_id),
             )
             connection.execute(
                 """
@@ -214,7 +288,7 @@ class ReviewStore:
                     status,
                     row["version"],
                     new_version,
-                    reviewer_note,
+                    normalized_note,
                     serialized,
                     timestamp,
                 ),

@@ -1,0 +1,73 @@
+from __future__ import annotations
+
+import re
+import unittest
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+STATIC = ROOT / "src" / "platform" / "static"
+
+
+class _IdCollector(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.ids: list[str] = []
+
+    def handle_starttag(
+        self,
+        tag: str,
+        attrs: list[tuple[str, str | None]],
+    ) -> None:
+        del tag
+        attributes = dict(attrs)
+        if attributes.get("id"):
+            self.ids.append(str(attributes["id"]))
+
+
+class PlatformStaticContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.html = (STATIC / "index.html").read_text(encoding="utf-8")
+        cls.script = (STATIC / "app.js").read_text(encoding="utf-8")
+        cls.styles = (STATIC / "styles.css").read_text(encoding="utf-8")
+
+    def test_javascript_id_references_exist_and_html_ids_are_unique(self) -> None:
+        collector = _IdCollector()
+        collector.feed(self.html)
+        counts = Counter(collector.ids)
+        duplicates = sorted(item_id for item_id, count in counts.items() if count > 1)
+        referenced_ids = set(re.findall(r'q\("#([A-Za-z0-9_-]+)"', self.script))
+
+        self.assertEqual(duplicates, [])
+        self.assertEqual(sorted(referenced_ids - set(collector.ids)), [])
+
+    def test_static_console_keeps_routes_privacy_and_accessibility_contracts(
+        self,
+    ) -> None:
+        required_routes = {
+            "/api/v1/platform/overview",
+            "/api/v1/resumes/upload",
+            "/api/v1/matches/diagnose",
+            "/api/v1/learning-paths",
+            "/api/v1/trust/assess",
+            "/api/v1/graph/preview/normalized-jds",
+            "/api/v1/graph/preview/ability-changes",
+            "/api/v1/reviews",
+        }
+        self.assertEqual(
+            sorted(route for route in required_routes if route not in self.script),
+            [],
+        )
+        self.assertNotIn("innerHTML", self.script)
+        self.assertNotIn("localStorage", self.script)
+        self.assertNotIn("sessionStorage", self.script)
+        self.assertIn('role="tablist"', self.html)
+        self.assertIn('aria-live="polite"', self.html)
+        self.assertIn(":focus-visible", self.styles)
+        self.assertIn("prefers-reduced-motion", self.styles)
+
+
+if __name__ == "__main__":
+    unittest.main()

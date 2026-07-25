@@ -6,14 +6,24 @@ import asyncio
 import os
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
-from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
+from starlette.staticfiles import StaticFiles
 
+from src.platform.publication import build_publication_preview
+from src.platform.request_models import (
+    AbilityChangesGraphPreviewRequest,
+    DiagnoseRequest,
+    GraphPreviewRequest,
+    LearningPathRequest,
+    NormalizedJDGraphPreviewRequest,
+)
+from src.platform.review_auth import require_review_token, review_auth_required
 from src.platform.review_store import ReviewConflict, ReviewNotFound, ReviewStore
 from src.platform.service import PlatformService
 from src.recommendation.learning_path import LearningPathService
@@ -71,42 +81,31 @@ class ResumeTextRequest(BaseModel):
     text: str = Field(min_length=3, max_length=200_000)
 
 
-class DiagnoseRequest(BaseModel):
-    resume_profile: dict[str, Any]
-    target_role: dict[str, Any]
-
-
-class LearningPathRequest(BaseModel):
-    match_result: dict[str, Any]
-    known_skills: list[str] = Field(default_factory=list)
-
-
 class TrustRequest(BaseModel):
     records: list[dict[str, Any]] = Field(min_length=1, max_length=500)
 
 
-class GraphPreviewRequest(BaseModel):
-    job_definition: dict[str, Any]
-
-
 class ReviewCreateRequest(BaseModel):
-    item_type: str
+    item_type: Literal["job_definition", "ability_change"]
     payload: dict[str, Any]
-    status: str = "pending"
+    status: Literal["draft", "pending"] = "pending"
     reviewer_note: str = Field(default="", max_length=2000)
 
 
 class ReviewUpdateRequest(BaseModel):
     expected_version: int = Field(ge=1)
-    status: str
+    status: Literal["draft", "pending", "approved", "rejected"]
     reviewer_note: str = Field(default="", max_length=2000)
     payload_patch: dict[str, Any] = Field(default_factory=dict)
 
 
 app = FastAPI(
     title="职海星图统一平台 API",
-    version="1.0.0",
-    description="七层系统的薄接口：简历解析、人岗匹配、学习路径、可信度和人工审核。",
+    version="1.1.0",
+    description=(
+        "七层系统的统一演示接口：简历解析、人岗匹配、学习路径、可信度、"
+        "图谱预览和人工审核。"
+    ),
 )
 
 origins = [
@@ -119,7 +118,12 @@ app.add_middleware(
     allow_origins=origins,
     allow_credentials=False,
     allow_methods=["GET", "POST", "PATCH"],
-    allow_headers=["Content-Type"],
+    allow_headers=["Content-Type", "X-Review-Token"],
+)
+app.mount(
+    "/static",
+    StaticFiles(directory=STATIC_INDEX.parent),
+    name="static",
 )
 
 
@@ -131,6 +135,14 @@ def dashboard() -> str:
 @app.get("/health")
 def health() -> dict[str, Any]:
     return response(SERVICE.health())
+
+
+@app.get("/api/v1/platform/overview")
+def platform_overview() -> dict[str, Any]:
+    overview = SERVICE.overview()
+    overview["review_stats"] = REVIEW_STORE.stats()
+    overview["review_auth_required"] = review_auth_required()
+    return response(overview)
 
 
 @app.post("/api/v1/resumes/parse-text")
@@ -207,18 +219,18 @@ def diagnose(request: DiagnoseRequest) -> dict[str, Any]:
     try:
         return response(
             SERVICE.diagnose(
-                resume_profile=request.resume_profile,
-                target_role=request.target_role,
+                resume_profile=request.resume_profile.to_payload(),
+                target_role=request.target_role.to_payload(),
             )
         )
-    except ValueError as exc:
+    except (TypeError, ValueError) as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 @app.post("/api/v1/learning-paths")
 def learning_path(request: LearningPathRequest) -> dict[str, Any]:
     path = LearningPathService().build(
-        request.match_result,
+        request.match_result.to_payload(),
         known_skills=request.known_skills,
     )
     return response(path.to_dict())
@@ -232,12 +244,38 @@ def assess_trust(request: TrustRequest) -> dict[str, Any]:
 @app.post("/api/v1/graph/preview")
 def graph_preview(request: GraphPreviewRequest) -> dict[str, Any]:
     try:
-        return response(SERVICE.graph_preview(request.job_definition))
-    except ValueError as exc:
+        return response(SERVICE.graph_preview(request.job_definition.to_payload()))
+    except (TypeError, ValueError) as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
-@app.post("/api/v1/reviews", status_code=201)
+@app.post("/api/v1/graph/preview/normalized-jds")
+def normalized_jd_graph_preview(
+    request: NormalizedJDGraphPreviewRequest,
+) -> dict[str, Any]:
+    try:
+        records = [record.to_payload() for record in request.records]
+        return response(SERVICE.normalized_jd_graph_preview(records))
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.post("/api/v1/graph/preview/ability-changes")
+def ability_changes_graph_preview(
+    request: AbilityChangesGraphPreviewRequest,
+) -> dict[str, Any]:
+    try:
+        changes = [change.to_payload() for change in request.changes]
+        return response(SERVICE.ability_changes_graph_preview(changes))
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.post(
+    "/api/v1/reviews",
+    status_code=201,
+    dependencies=[Depends(require_review_token)],
+)
 def create_review(request: ReviewCreateRequest) -> dict[str, Any]:
     try:
         item = REVIEW_STORE.create(
@@ -251,7 +289,10 @@ def create_review(request: ReviewCreateRequest) -> dict[str, Any]:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
-@app.get("/api/v1/reviews")
+@app.get(
+    "/api/v1/reviews",
+    dependencies=[Depends(require_review_token)],
+)
 def list_reviews(
     item_type: str | None = None,
     status: str | None = None,
@@ -265,7 +306,10 @@ def list_reviews(
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
-@app.get("/api/v1/reviews/{item_id}")
+@app.get(
+    "/api/v1/reviews/{item_id}",
+    dependencies=[Depends(require_review_token)],
+)
 def get_review(item_id: str) -> dict[str, Any]:
     try:
         return response(REVIEW_STORE.get(item_id))
@@ -273,7 +317,10 @@ def get_review(item_id: str) -> dict[str, Any]:
         raise HTTPException(status_code=404, detail="review item not found") from exc
 
 
-@app.patch("/api/v1/reviews/{item_id}")
+@app.patch(
+    "/api/v1/reviews/{item_id}",
+    dependencies=[Depends(require_review_token)],
+)
 def update_review(item_id: str, request: ReviewUpdateRequest) -> dict[str, Any]:
     try:
         item = REVIEW_STORE.revise(
@@ -292,9 +339,31 @@ def update_review(item_id: str, request: ReviewUpdateRequest) -> dict[str, Any]:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
-@app.get("/api/v1/reviews/{item_id}/audit")
+@app.get(
+    "/api/v1/reviews/{item_id}/audit",
+    dependencies=[Depends(require_review_token)],
+)
 def review_audit(item_id: str) -> dict[str, Any]:
     try:
         return response(REVIEW_STORE.audit(item_id))
     except ReviewNotFound as exc:
         raise HTTPException(status_code=404, detail="review item not found") from exc
+
+
+@app.get(
+    "/api/v1/reviews/{item_id}/publication-preview",
+    dependencies=[Depends(require_review_token)],
+)
+def review_publication_preview(item_id: str) -> dict[str, Any]:
+    try:
+        item = REVIEW_STORE.get(item_id)
+        if item["status"] != "approved":
+            raise HTTPException(
+                status_code=409,
+                detail="review item must be approved before publication preview",
+            )
+        return response(build_publication_preview(item))
+    except ReviewNotFound as exc:
+        raise HTTPException(status_code=404, detail="review item not found") from exc
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc

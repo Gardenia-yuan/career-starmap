@@ -37,7 +37,11 @@ class PlatformApiTests(unittest.TestCase):
         self.assertEqual(dashboard.status_code, 200)
         self.assertIn("职海星图", dashboard.text)
         self.assertIn('type="file"', dashboard.text)
-        self.assertIn("/api/v1/resumes/upload", dashboard.text)
+        self.assertIn("/static/app.js", dashboard.text)
+
+        script = self.client.get("/static/app.js")
+        self.assertEqual(script.status_code, 200)
+        self.assertIn("/api/v1/resumes/upload", script.text)
 
     def test_resume_match_learning_path_closed_loop(self) -> None:
         resume = (
