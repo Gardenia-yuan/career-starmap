@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "career-starmap-platform"
+version = "1.0.0"
+description = "Unified competition facade for Career StarMap"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "pydantic>=2.10,<3.0",
+  "pypdf>=6.0,<7.0",
+  "python-multipart>=0.0.20,<1.0",
+  "uvicorn[standard]>=0.34,<1.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "coverage>=7.6,<8.0",
+  "httpx>=0.28,<0.29",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"src.platform" = ["static/*.html"]
+
+[tool.coverage.run]
+branch = true
+source = [
+  "src/integration",
+  "src/resume",
+  "src/matching",
+  "src/recommendation",
+  "src/platform",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 60

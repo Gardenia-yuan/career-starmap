@@ -4,18 +4,52 @@ import base64
 import asyncio
 import json
 import re
+from dataclasses import dataclass
 from typing import Any, Iterable, Optional
-from langchain_openai import ChatOpenAI
-from langchain_openai import OpenAIEmbeddings
-from dotenv import load_dotenv, find_dotenv
-from langchain_core.messages import HumanMessage, SystemMessage
-from tenacity import (
-    retry,
-    stop_after_attempt,
-    wait_random_exponential,
-    retry_if_exception_type,
-    before_sleep_log
-)
+try:
+    from langchain_openai import ChatOpenAI
+    from langchain_openai import OpenAIEmbeddings
+    from dotenv import load_dotenv, find_dotenv
+    from langchain_core.messages import HumanMessage, SystemMessage
+except ImportError:
+    ChatOpenAI = None
+    OpenAIEmbeddings = None
+
+    def load_dotenv(*_args, **_kwargs):
+        return False
+
+    def find_dotenv(*_args, **_kwargs):
+        return ""
+
+    @dataclass
+    class _Message:
+        content: str
+
+    HumanMessage = _Message
+    SystemMessage = _Message
+try:
+    from tenacity import (
+        retry,
+        stop_after_attempt,
+        wait_random_exponential,
+        retry_if_exception_type,
+        before_sleep_log,
+    )
+except ImportError:
+    def retry(*_args, **_kwargs):
+        return lambda function: function
+
+    def stop_after_attempt(*_args, **_kwargs):
+        return None
+
+    def wait_random_exponential(*_args, **_kwargs):
+        return None
+
+    def retry_if_exception_type(*_args, **_kwargs):
+        return None
+
+    def before_sleep_log(*_args, **_kwargs):
+        return None
 import logging
 from pathlib import Path
 
@@ -45,6 +79,8 @@ class LLMClient:
         max_tokens: int = 32768,
         enable_thinking: bool = True,  # 是否启用思考模式
     ):
+        if ChatOpenAI is None or OpenAIEmbeddings is None:
+            raise RuntimeError("LLM模式依赖未安装；离线模式不需要这些依赖")
         endpoint = os.getenv("MODELSCOPE_BASE_URL", "")
         access_key = os.getenv("MODELSCOPE_API_KEY", "")
         if not endpoint:

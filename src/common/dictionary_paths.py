@@ -20,6 +20,23 @@ REGISTRY_PATH = DICTIONARY_ROOT / "registry.json"
 KINDS = ("position", "skill", "responsibility", "scenario")
 
 
+def artifact_sha256(path: Path, mode: str = "raw") -> str:
+    """Calculate a reproducible artifact digest.
+
+    Git may check text files out with CRLF or LF depending on the platform.  A
+    registry that hashes checkout-specific bytes therefore fails even when the
+    JSON content is unchanged.  ``text_lf_v1`` makes line endings canonical
+    before hashing while retaining the old raw-byte mode for older registries.
+    """
+
+    payload = path.read_bytes()
+    if mode == "text_lf_v1":
+        payload = payload.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    elif mode != "raw":
+        raise ValueError(f"未知制品哈希模式：{mode}")
+    return hashlib.sha256(payload).hexdigest()
+
+
 def load_registry(path: Path = REGISTRY_PATH) -> dict:
     if not path.exists():
         raise FileNotFoundError(
@@ -47,6 +64,7 @@ def dictionary_paths(
     registry = load_registry(registry_path)
     version = resolve_version(version_or_alias, registry_path)
     entry = registry["versions"][version]
+    hash_mode = str(registry.get("hash_mode") or "raw")
     files = entry.get("files") or {}
     result: Dict[str, Path] = {}
     root_resolved = ROOT.resolve()
@@ -63,7 +81,7 @@ def dictionary_paths(
     mismatched = []
     for kind, path in result.items():
         expected = str(files[kind].get("sha256") or "")
-        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        actual = artifact_sha256(path, hash_mode)
         if expected and actual != expected:
             mismatched.append(f"{kind}: expected={expected}, actual={actual}, path={path}")
     if mismatched:

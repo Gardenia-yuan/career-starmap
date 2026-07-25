@@ -1,8 +1,11 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, asdict
-from typing import Any
-from langchain_core.documents import Document
+import json
+from dataclasses import dataclass, asdict, field
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from langchain_core.documents import Document
 
 @dataclass(frozen=True)
 class JobRecord:
@@ -17,6 +20,7 @@ class JobRecord:
     source_file: str = ""
     source_row: int = 0
     source_type: str = "JD"
+    lineage: dict[str, Any] = field(default_factory=dict)
 
     @property
     def text(self) -> str:
@@ -43,6 +47,7 @@ class JobRecord:
             "source_file": self.source_file,
             "source_row": self.source_row,
             "source_type": self.source_type,
+            "lineage": dict(self.lineage),
         }
 
     def to_document_metadata(self) -> dict[str, Any]:
@@ -59,6 +64,9 @@ class JobRecord:
             "provider": self.provider,
             "source_type": self.source_type,
             "published_at": self.published_at,
+            "lineage_json": json.dumps(
+                self.lineage, ensure_ascii=False, sort_keys=True
+            ),
         }
 
     @classmethod
@@ -67,6 +75,11 @@ class JobRecord:
         metadata: dict[str, Any],
         page_content: str = "",
     ) -> JobRecord:
+        raw_lineage = metadata.get("lineage_json") or "{}"
+        try:
+            lineage = json.loads(raw_lineage) if isinstance(raw_lineage, str) else {}
+        except json.JSONDecodeError:
+            lineage = {}
         return cls(
             evidence_id=metadata.get("chunk_id", ""),
             title=metadata.get("title", ""),
@@ -78,10 +91,16 @@ class JobRecord:
             provider=metadata.get("provider", ""),
             source_file=metadata.get("filename", ""),
             source_row=metadata.get("source_row", 0),
-            source_type=metadata.get("source_type", "JD")
+            source_type=metadata.get("source_type", "JD"),
+            lineage=lineage if isinstance(lineage, dict) else {},
         )
 
     def to_document(self) -> "Document":
+        try:
+            from langchain_core.documents import Document
+        except ImportError:
+            from .lightweight_document import Document
+
         return Document(page_content=self.text, metadata=self.to_document_metadata())
 
 @dataclass

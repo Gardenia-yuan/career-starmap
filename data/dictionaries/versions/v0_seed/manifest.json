@@ -32,5 +32,6 @@
       "standard_count": 12,
       "source_snapshot": "data/dictionaries/sample_2022_2026/应用场景归一化字典_2022-2026小样本.json"
     }
-  }
+  },
+  "hash_mode": "text_lf_v1"
 }

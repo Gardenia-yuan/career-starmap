@@ -1,132 +1,165 @@
-# ChallengeCup TalentGraph2026
+# 职海星图 Career StarMap
 
-Career StarMap is a multi-source data-driven platform for job-skill graph construction, capability evolution analysis, emerging job discovery, resume parsing, and talent-job matching.
+面向挑战杯题目 XH-202621 的“多源异构数据驱动岗位和能力图谱构建与动态演化分析”系统。
+仓库现已把原先分散在多个分支的采集、主线抽取、新岗位发现、能力演化、岗位定义
+RAG 和 Neo4j 图谱模块整合到同一主线，并补齐简历解析、人岗匹配、差距分析、学习
+路径、人工审核、统一 API 和容器编排。
 
-> 当前状态：2026-07-23 项目目录和字典版本已统一；2022—2026 全量正式流程已完成；V4 Pro 字典是待未来300条盲测的候选版，尚未替换第三版冻结成果。
+集成遵循一个原则：保留各模块已形成的核心方法，只在边界增加数据契约、ID 血缘、
+状态门禁和服务适配器。模型生成但证据不足的能力只进入候选区，不进入正式图谱、
+匹配分或必修学习路径。
 
-本项目从招聘 JD 构建岗位与能力图谱，已经完成统一字典下的技能趋势、岗位热度、新岗位发现和既有岗位能力更新。第一版不把跨年度能力簇轨迹作为前置条件；历史年度用于岗位能力基线和趋势统计。
-
-## 一句话结论
-
-项目当前已经从早期的 2026 单窗口演示，升级为 2022—2026 五年正式全量流程。正式成果使用第三版冻结字典从头重跑 277,213 条去重 JD；第四版字典目前只是候选验证版，不能与正式结果混用。
-
-## 已完成结果
-
-- 2022—2026 原始记录 309,437 条，精确去重后 277,213 条；
-- 三轮字典自举，每轮按年度均衡抽取 10,000 条；
-- Flash 审核高风险 JD 和字典候选，Pro 复核影响全局字典的候选；
-- 冻结字典：94 个岗位、182 个技能、63 类职责、13 类场景；
-- 170,329 条 JD 命中至少一个标准技能，覆盖率 61.44%；
-- 岗位热度覆盖 94 个正式岗位，2026 为不完整年度；
-- 2026 目标窗口发现 15 个能力簇：7 个行业普遍趋势、6 个既有岗位能力更新、2 个潜在独立岗位候选；
-- 既有岗位能力更新产生 275 条观察性变化和 790 条证据；
-- 自动化测试覆盖字典版本解析、当前字典重评、大小写/否定上下文消歧、显式技能层级推断、Agent 语义消歧、历史快照、超大社区拆分、能力涌现识别和严格遮罩回测。
-
-第四版候选字典新增中文方法能力与具体技术，清理了重复/歧义技能、泛化岗位和场景长句别名。在150条现有人工标注上，岗位大类准确率保持92.67%，核心技术技能F1由69.52%升至71.86%；该版本仍需职责/场景人工抽样后才可冻结。
-
-在此基础上，DeepSeek V4 Pro 使用现有150+50条开发集完成自动审核，生成
-109岗位、228技能、63职责、13场景的 `v4_pro_candidate`。它没有使用未来
-300条盲测集。该候选版已经完成277,213条全量实验重跑，形成4个去重后的候选
-岗位族，但当前仍不能替换V3正式版。
-
-潜在独立岗位候选为“智能驾驶系统工程师”和“机器人系统工程师”。它们已经完成 Pro 定义生成与证据引用校验，但仍应表述为候选，不等于行业正式认定的新岗位。
-
-## 正式流程
+## 七层闭环
 
 ```text
-2022—2026 原始 JD
-  → 规则优先归一化与置信度分级
-  → Flash 均衡抽样审核高风险 JD
-  → Flash 初审字典候选
-  → Pro 复审影响全局字典的候选
-  → 仅发布双模型高置信一致且程序校验通过的词条
-  → 三轮后冻结统一字典
-  → 全量 277,213 条 JD 从头重跑
-  → 技能趋势 / 岗位热度 / 能力簇 / 新岗位三分类 / 既有岗位能力更新
-  → Pro 生成潜在岗位定义并校验证据
+多源数据层
+  → 数据清洗与可信度评估层
+  → 岗位与能力抽取层
+  → 新岗位发现与既有岗位能力更新层
+  → 岗位能力知识图谱层
+  → 简历解析与人岗匹配层
+  → 可视化展示与学习路径推荐层
 ```
 
-## 主要目录
+| 层 | 当前实现 |
+|---|---|
+| 多源数据 | `services/jd-source-hub/`：合规 Adapter、不可变版本、Outbox、Redis Streams、任务与死信 |
+| 清洗与可信度 | `src/preprocessing/`、`src/integration/trust.py`：规则清洗、版本字典、来源多样性、时效、交叉印证与重复风险 |
+| 岗位与能力抽取 | 原主线规则抽取 + `services/rag-job-definition/` 的证据约束岗位定义 |
+| 新岗位与能力更新 | `src/discovery/`、`src/analytics/`、`src/evaluation/`：能力簇、三分类、演化和历史遮罩回测 |
+| 知识图谱 | `services/knowledge-graph/`、`src/integration/knowledge_graph_adapter.py`：统一 payload、候选/正式关系、Neo4j 查询与 Dashboard |
+| 简历与匹配 | `src/resume/`、`src/matching/`：PDF/DOCX/TXT/Markdown、技能/学历/经验、多维可解释匹配 |
+| 展示与推荐 | `src/platform/`、`src/recommendation/`：统一 Web/API、差距展示、先修关系学习路径和人工审核审计 |
+
+完整边界、端口和 lineage 见
+[`docs/architecture/INTEGRATED_SYSTEM.md`](docs/architecture/INTEGRATED_SYSTEM.md)。
+
+## 快速体验
+
+要求 Python 3.12+ 和 [uv](https://docs.astral.sh/uv/)。离线示例不访问外部网站、
+Neo4j 或大模型服务。
+
+```bash
+uv sync --extra test
+uv run python scripts/verify_artifacts.py
+uv run python scripts/run_system_demo.py
+uv run uvicorn src.platform.api:app --host 0.0.0.0 --port 8080
+```
+
+打开 <http://localhost:8080>，即可体验简历文本解析、岗位定义、匹配差距、学习路径
+和图谱 payload 预览。示例输入位于 `examples/system_demo/`；它只证明接口闭环，不是
+准确率证据。
+
+根 API 的主要入口：
+
+- `POST /api/v1/resumes/parse-text`、`POST /api/v1/resumes/upload`；
+- `POST /api/v1/matches/diagnose`、`POST /api/v1/learning-paths`；
+- `POST /api/v1/trust/assess`、`POST /api/v1/graph/preview`；
+- `/api/v1/reviews*`：岗位定义和能力变化的创建、审核、版本冲突与审计历史。
+
+## Docker
+
+只启动统一平台：
+
+```bash
+docker compose up --build
+```
+
+启动采集基础设施、采集 API/worker/scheduler、Neo4j 和知识图谱 API：
+
+```bash
+docker compose --profile full up --build
+```
+
+| 服务 | 地址 |
+|---|---|
+| 统一平台与主 Dashboard | <http://localhost:8080> |
+| 知识图谱 API / Dashboard | <http://localhost:8001/docs> / <http://localhost:8001/dashboard> |
+| JD Source Hub | <http://localhost:8002/docs> |
+| Neo4j Browser | <http://localhost:7474> |
+| MinIO Console | <http://localhost:9001> |
+
+先复制并修改 `.env.example` 中的本地密码。当前只完成 Compose 静态解析和离线测试，
+不能据此宣称全栈镜像已经在干净机器验收。详细步骤和隐私边界见
+[`docs/deployment.md`](docs/deployment.md)。
+
+## 跨模块契约
+
+`contracts/` 定义四个版本化 JSON Schema：
+
+- `normalized_jd.schema.json`：规范化 JD 及原始记录血缘；
+- `job_definition.schema.json`：必备/加分能力、证据和审核状态；
+- `graph_payload.schema.json`：受控节点与关系增量；
+- `resume_profile.schema.json`：不持久化简历原文的结构化画像。
+
+统一血缘保留 `raw_job_id → raw_job_version_id → normalized_jd_id → evidence_id →
+graph_job_key`。各服务内部原有哈希和 ID 规则没有被替换，由 `src/integration/` 维护
+crosswalk。
+
+## 核心算法保持不变
+
+这次集成没有重写以下核心方法：
+
+- 主线的规则优先标准化、否定语境技能匹配、三轮字典冻结和低置信复核；
+- 新岗位发现的共现簇、社区拆分、六维评分、双模型裁决与历史遮罩；
+- 既有岗位能力年度画像与新增/增强/弱化/持续核心判定；
+- Source Hub 的 Adapter/Fetcher、身份与内容哈希、Outbox 同事务和可靠事件；
+- RAG 的单次证据范围、技能验证门禁和 400/64 滑窗回退；
+- 图谱模块的参数化 Cypher、稳定 posting key、批量写入与查询模板。
+
+新增代码主要承担字段翻译、血缘、候选状态、简历闭环和统一展示。
+
+## 验证状态
+
+2026-07-25 的本地验证结果：
+
+- 根主流程与新闭环 60 项通过；
+- JD Source Hub 离线 49 项通过，2 项 live 测试未运行；Ruff 通过，mypy 检查 63 个文件通过；
+- 知识图谱 73 项通过；岗位定义 RAG 15 项通过；
+- 合计 **197 项自动化测试通过**；
+- 新增接口、简历、匹配、推荐和平台包的 branch coverage 为 **76%**。
+
+76% 是 `pyproject.toml` 当前限定范围的实测值，不等于三个服务和全部旧算法的合并
+覆盖率。题目最终提交仍应生成全生产路径覆盖率报告。完整命令与边界见
+[`docs/verification/2026-07-25.md`](docs/verification/2026-07-25.md)。
+
+## 研究结果与准确率边界
+
+历史正式运行文档记录：2022—2026 原始记录 309,437 条，精确去重后 277,213 条；
+V3 冻结字典含 94 个岗位、182 个技能、63 类职责和 13 类场景；发现“智能驾驶系统
+工程师”和“机器人系统工程师”两个潜在独立岗位候选，并形成既有岗位能力变化候选。
+
+但原始数据和正式全量输出没有完整提交到普通 Git；知识图谱的七个年度 CSV 在当前
+检出中也是 Git LFS pointer。新克隆不能仅凭上述数字复现全量结论，数据可用性与授权
+缺口已登记在 `data/manifests/raw_sources.json`。
+
+当前可以诚实引用的开发指标是：
+
+- V3 岗位大类准确率 92.67%；
+- V3 核心技能 F1 69.52%；
+- V4 候选核心技能 F1 71.86%；
+- 简历提取和人岗匹配尚无独立金标准结果。
+
+`data/evaluation/development/` 的 150+50 条共 200 条数据已经参与开发，不是盲测。
+因此目前不得宣称 JD 解析、简历提取或人岗匹配达到题目要求的 90%。评分逐项问题见
+[`docs/competition/2026-07-25_scorecard.md`](docs/competition/2026-07-25_scorecard.md)，
+独立标注与防泄漏方案见 [`docs/competition/TEST_PLAN.md`](docs/competition/TEST_PLAN.md)。
+
+## 目录导航
 
 | 路径 | 内容 |
 |---|---|
-| `data/raw/` | 2020—2026 原始数据；本次正式窗口使用 2022—2026 |
-| `data/processed/cross_year_2022_2026_final/` | 冻结字典重跑后的 277,213 条统一 JSONL |
-| `data/dictionaries/registry.json` | 唯一字典版本登记；`production`=V3，`candidate`=V4 Pro |
-| `data/dictionaries/versions/` | V0、V1、V2、V3、V4、V4 Pro 六个完整版本快照 |
-| `data/evaluation/development/` | 现有150+50条开发/更新数据 |
-| `data/evaluation/blind/` | 未来300条盲测隔离区；当前不含数据 |
-| `data/processed/historical_snapshot_2024_v2/` | 2022—2023基线、2024 OOV检测并冻结的改进版无未来信息快照 |
-| `data/processed/historical_snapshot_2023_v2/` | 仅用2022建基线、2023检测、2024验证的改进版滚动历史快照 |
-| `outputs/dictionary_bootstrap_2022_2026/` | 三轮 Flash/Pro 字典自举、共识和版本审计 |
-| `outputs/full_2022_2026/skill_trends/` | 技能和技能组合年度趋势 |
-| `outputs/full_2022_2026/job_heat/` | 94 个标准岗位热度 |
-| `outputs/full_2022_2026/new_job_discovery/` | 能力簇、三分类、证据、潜在岗位定义 |
-| `outputs/full_2022_2026/job_evolution/` | 既有岗位能力画像、变化和证据 |
-| `outputs/full_2022_2026_v4_pro_candidate/` | V4 Pro候选版独立全量实验、岗位族定义和V3对照 |
-| `outputs/evaluation/current_extraction/` | 当前冻结字典在150条人工标注上的重新评测 |
-| `outputs/evaluation/agent_mask_2024/` | 2024检测、2025—2026揭示的Agent历史遮罩回放 |
-| `outputs/evaluation/agent_mask_2024_strict/` | 不使用2025—2026词表或岗位信息的严格Agent回测 |
-| `outputs/evaluation/rolling_multi_target_mask/` | 排除Agent目标、包含负对照与随机基线的多时间起点汇总 |
-| `outputs/dictionary_improvement_v4/` | 第四版候选字典、v3/v4同样本、评测和审计报告 |
-| `docs/project_docs/README.md` | 当前文档入口、阅读顺序和口径优先级 |
-| `docs/project_docs/current/01_2022-2026全量正式运行报告.md` | 本次全量成果说明 |
-| `docs/project_docs/current/05_评测改进与Agent历史遮罩回放.md` | 最新评测口径、算法改进和边界 |
-| `docs/project_docs/current/06_第四版字典与抽取改进.md` | v4改动、对照指标、使用边界与冻结条件 |
-| `docs/project_docs/current/07_多目标滚动历史遮罩实验.md` | 其他岗位遮罩、负对照、成功与失败时间切分 |
-| `docs/project_docs/current/09_项目目录重构与字典版本规范.md` | 新目录结构、六版字典谱系和盲测隔离规范 |
-| `docs/project_docs/current/10_V4Pro候选字典全量运行报告.md` | V4 Pro候选字典全量实验、岗位更新和新岗位候选 |
-| `archive/source_deliveries/` | 原 `2026/`、`tzb/`、`tzb2026try/` 来源交付 |
-| `archive/legacy_workflows/` | 原 `历史数据/`，已退出当前主流程 |
-| `archive/legacy_code/` | 从 `src/` 移出的旧实验代码 |
-| `docs/project_docs/archive/development_notes/` | 已归档的开发纪要 |
+| `src/preprocessing/` | 字典自举、JD 清洗、规则抽取和受控 LLM 复核 |
+| `src/discovery/`、`src/analytics/` | 新岗位发现、热度和既有岗位能力演化 |
+| `src/integration/` | Source Hub、RAG、KG、可信度与 lineage 适配 |
+| `src/resume/`、`src/matching/`、`src/recommendation/` | 简历—匹配—学习路径闭环 |
+| `src/platform/` | FastAPI、静态 Dashboard 和人工审核库 |
+| `services/jd-source-hub/` | 多源采集服务 |
+| `services/rag-job-definition/` | 证据约束岗位定义 RAG |
+| `services/knowledge-graph/` | Neo4j 构建、导入、查询与 Dashboard |
+| `contracts/` | 跨模块 JSON Schema |
+| `data/dictionaries/registry.json` | 唯一字典版本登记；`production` 为 V3 |
+| `docs/project_docs/current/` | 原主线正式运行、评测和历史回测报告 |
 
-## 核心代码
-
-- `src/preprocessing/iterative_dictionary_bootstrap.py`：三轮字典迭代和最终冻结重跑；
-- `src/common/dictionary_paths.py`：统一解析字典版本并验证四类文件哈希；
-- `src/preprocessing/deepseek_low_confidence_workflow.py`：Flash 高风险 JD 联合抽取；
-- `src/preprocessing/dictionary_update_workflow.py`：四类字典候选审核和版本发布；
-- `src/preprocessing/compare_dictionary_reviews.py`：Flash/Pro 双模型共识；
-- `src/analytics/skill_trend_metrics.py`：技能与组合趋势；
-- `src/analytics/job_heat_metrics.py`：正式岗位热度；
-- `src/discovery/new_job_discovery.py`：技能共现图、Louvain社区、超大社区递归拆分、新兴种子局部簇、三分类和六维评分；
-- `src/discovery/merge_dual_model_decisions.py`：Flash/Pro 三分类合并和 Pro 仲裁；
-- `src/discovery/validate_role_definitions.py`：岗位定义证据校验；
-- `src/analytics/job_ability_evolution.py`：既有岗位能力更新。
-- `src/evaluation/evaluate_current_extraction.py`：重新运行当前字典评测150条人工标注；
-- `src/evaluation/build_historical_snapshot.py`：构建2022—2023基础词表、2024检测词表和审计哈希；
-- `src/evaluation/historical_mask_backtest.py`：严格分离候选发现与未来揭示的历史回测。
-- `src/evaluation/multi_target_mask_backtest.py`：区分能力组合涌现与仅标题增长，并计算Hit@K、负对照和随机基线；
-- `src/evaluation/aggregate_mask_backtests.py`：汇总多个检测年份，并保留改进前诊断基线。
-- `src/preprocessing/build_dictionary_v4.py`：从v3可重复生成不覆盖正式版的v4候选字典；
-- `src/evaluation/compare_dictionary_versions.py`：生成v3/v4字典、标注集与同样本对照报告。
-
-## 验证
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -q
-```
-
-API Key 只从 Windows 用户环境变量 `DEEPSEEK_API_KEY` 读取，不写入项目文件。全量 JD 不逐条调用大模型；大模型只处理抽样高风险记录、字典候选和少量语义模糊能力簇。
-
-## 文档导航
-
-- 文档入口：`docs/project_docs/README.md`
-- 当前真实口径：`docs/project_docs/current/00_当前项目状态与结论.md`
-- 完整正式报告：`docs/project_docs/current/01_2022-2026全量正式运行报告.md`
-- 项目理解地图：`docs/project_docs/current/02_项目全景理解地图.md`
-- 逐文件说明：`docs/project_docs/current/03_逐文件角色说明.md`
-- CSV 字段字典：`docs/project_docs/current/04_CSV表字段说明.md`
-- Agent严格回测：`docs/project_docs/current/05_评测改进与Agent历史遮罩回放.md`
-- v4字典改进：`docs/project_docs/current/06_第四版字典与抽取改进.md`
-- 多目标滚动遮罩：`docs/project_docs/current/07_多目标滚动历史遮罩实验.md`
-- 目录与字典版本规范：`docs/project_docs/current/09_项目目录重构与字典版本规范.md`
-- V4 Pro候选全量运行：`docs/project_docs/current/10_V4Pro候选字典全量运行报告.md`
-- 开发纪要归档：`docs/project_docs/archive/development_notes/2026-07-19_本窗口开发纪要_从同学新文件到严格遮罩改进.md`
-
-## 2026-07-23 整理说明
-
-- `docs/project_docs/current/` 保留当前口径、正式报告、评测报告和版本规范；过程纪要已归档。
-- `src/` 保留当前主流程和兼容入口；旧跨窗口能力簇轨迹实验已归档到 `archive/legacy_code/`。
-- 项目内 Python 运行缓存已删除；`.venv` 依赖缓存未清理。
+项目的 API Key 和密码只从环境变量读取。简历原文默认只在请求内存中处理，返回的
+证据片段会脱敏；当前审核 API 没有认证和租户隔离，只适合受信任的本地演示环境。

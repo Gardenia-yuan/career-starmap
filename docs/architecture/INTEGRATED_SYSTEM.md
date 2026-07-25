@@ -1,0 +1,128 @@
+# 职海星图七层集成架构
+
+本文描述当前仓库中的实际集成边界。集成原则是：保留各分支已经形成的采集、规则抽取、岗位发现、RAG 和图谱算法，只在模块边界增加版本化契约、ID 交叉引用、人工审核和薄 API。
+
+> 校验边界：根目录基础与 `full` profile 的 Docker Compose 配置已通过静态解析；本文不据此宣称镜像已拉取、容器已实际启动、图谱已导入或端到端效果指标已验证。算法效果应以正式评测产物为准。
+
+## 1. 七层与代码映射
+
+```mermaid
+flowchart LR
+    L1[1 多源数据] --> L2[2 清洗与可信度]
+    L2 --> L3[3 岗位与能力抽取]
+    L3 --> L4[4 新岗位发现与能力更新]
+    L4 --> L5[5 岗位能力知识图谱]
+    L5 --> L6[6 简历解析与人岗匹配]
+    L6 --> L7[7 可视化与学习路径]
+```
+
+| 层 | 当前实现位置 | 主要输入/输出 | 运行形态 |
+|---|---|---|---|
+| 1. 多源数据层 | `services/jd-source-hub/app/adapters/`、`services/`、`workers/` | 公开或授权来源 → `RawJDCandidate`、原始对象、不可变版本与 Outbox 事件 | `full` profile：API、Celery worker、Celery beat、PostgreSQL、Redis、MinIO |
+| 2. 数据清洗与可信度评估层 | `src/preprocessing/`、`src/integration/trust.py` | 采集候选 → 规范化 JD；证据组 → 可解释可信度分项与风险标记 | 主流程脚本；统一平台提供 `/api/v1/trust/assess` |
+| 3. 岗位与能力抽取层 | `src/preprocessing/prepare_cross_year_data.py`、`services/rag-job-definition/rag/` | 清洗 JD → 标准岗位、标准技能、岗位定义与证据 | 主线为规则优先离线流程；RAG 为独立 CLI，不在根 Compose 中常驻 |
+| 4. 新岗位发现与既有岗位能力更新层 | `src/discovery/`、`src/analytics/`、`src/evaluation/` | 跨年岗位/能力统计 → 新岗位候选、热度、能力变化与回测产物 | 离线批处理与评测脚本；待审核变化不直接成为图谱事实 |
+| 5. 岗位能力知识图谱层 | `src/integration/knowledge_graph_adapter.py`、`services/knowledge-graph/` | 规范化 JD、RAG 岗位定义、能力变化 → `graph_payload` → Neo4j | `full` profile：Neo4j 与知识图谱 API；数据需另行构建或导入 |
+| 6. 简历解析与人岗匹配层 | `src/resume/`、`src/matching/` | PDF/DOCX/TXT/Markdown → `resume_profile` → 可审计匹配诊断 | 统一平台 API，端口 `8080` |
+| 7. 可视化展示与学习路径推荐层 | `src/platform/static/`、`src/visualization/`、`src/recommendation/` | 匹配缺口与图谱查询 → 仪表盘、趋势图、先修关系学习路径 | 平台仪表盘 `8080`；图谱仪表盘 `8001/dashboard` |
+
+RAG 横跨第 3 至第 5 层：它从同一批 JD 证据生成岗位定义，把不足证据的技能标为待审核，再由适配器转成候选图关系。它不是简历问答服务，也不会自动接收简历原文。
+
+## 2. 运行单元与端口
+
+| 入口 | 宿主端口 | 容器端口 | 用途 |
+|---|---:|---:|---|
+| 统一平台 `platform-api` | 8080 | 8080 | 简历解析、匹配、学习路径、可信度、图谱预览、人工审核与主仪表盘 |
+| 知识图谱 `knowledge-graph-api` | 8001 | 8000 | Neo4j 查询 API、Swagger 与图谱仪表盘 |
+| 数据采集 `jd-source-hub` | 8002 | 8000 | 来源、批次、任务、原始岗位、事件、死信与 Agent API |
+| Neo4j Browser / Bolt | 7474 / 7687 | 7474 / 7687 | 图数据库管理界面与驱动连接 |
+| MinIO S3 / Console | 9000 / 9001 | 9000 / 9001 | 原始载荷对象存储与管理界面 |
+| PostgreSQL / Redis | 不暴露 | 5432 / 6379 | 采集元数据、版本、Outbox、Celery 与 Redis Streams |
+| 岗位定义 RAG | 无 | 无 | 独立 CLI；根 Compose 不启动常驻服务 |
+
+`platform-api` 是薄门面，不代理知识图谱或采集 API；前端需要按上述入口分别访问。它的 `/health` 只确认平台进程、目录和本地能力，不代表 Neo4j、Source Hub 或对象存储已经就绪。下游状态必须分别检查各组件的健康端点。
+
+## 3. 统一契约与 lineage
+
+跨模块 JSON Schema 位于 `contracts/`：
+
+| 契约 | 作用 |
+|---|---|
+| `normalized_jd.schema.json` | 主线规范化后的 JD 封装，带技能和 lineage |
+| `job_definition.schema.json` | 证据约束的岗位定义，区分必备/加分技能及审核状态 |
+| `graph_payload.schema.json` | 图节点与关系的增量交换格式；标签和关系类型受限 |
+| `resume_profile.schema.json` | 不包含简历原文的结构化画像 |
+
+所有契约当前使用 `schema_version: "1.0"`。适配器允许各模块继续使用原生模型，但跨边界前应校验对应 Schema，不能用岗位展示名称替换稳定 ID。
+
+```text
+raw_job_id
+  └─ raw_job_version_id
+       └─ normalized_jd_id
+            ├─ evidence_id
+            └─ graph_job_key
+```
+
+`src/integration/lineage.py` 中的 `LineageCrosswalk` 同时保存：
+
+- `raw_job_id`：来源中同一招聘记录的逻辑身份；
+- `raw_job_version_id`：内容变更后的不可变版本；
+- `source_identity_hash` / `source_content_hash`：来源身份与内容指纹；
+- `normalized_jd_id`：主线清洗归一化记录 ID；
+- `evidence_id`：RAG、审核和图关系引用的证据 ID；
+- `graph_job_key`：图谱中的岗位发布实例键。
+
+缺少上游持久化 ID 时，适配器会根据已有稳定字段计算 SHA-256 派生 ID；这是兼容兜底，不会覆盖以后补回的原生 ID。展示名可变化，lineage 才是追溯、幂等和审计的连接依据。
+
+### 3.1 主数据通路
+
+```text
+Source Adapter
+  → RawJDCandidate + raw payload URI
+  → version/outbox + LineageCrosswalk
+  → candidate_to_normalization_envelope(...)
+  → 既有清洗、岗位标准化、技能抽取
+  → normalized_jd
+  ├→ normalized_jd_to_rag_record(...) → 岗位定义 RAG
+  ├→ normalized_jd_to_graph_payload(...)
+  └→ 新岗位发现、热度与能力演化
+       → ability_changes_to_graph_payload(...)
+  → merge_graph_payloads(...)
+  → GraphPayloadImporter → Neo4j
+```
+
+`candidate_to_normalization_envelope` 已实现代码级衔接，但根 Compose 当前没有部署消费 `jd.raw.events` 并自动调用主线清洗流程的消费者。因此，采集到主线清洗仍需显式导出/调用；不能把“接口已存在”写成“实时流水线已贯通”。
+
+### 3.2 候选事实与人工审核
+
+- RAG 中非 `已验证 / verified / approved / supported` 的技能会生成 `CANDIDATE_REQUIRES` 或 `CANDIDATE_BONUS_SKILL`。
+- 能力演化结果只有审核通过才生成 `ABILITY_*`，否则生成 `CANDIDATE_ABILITY_*`。
+- 人岗匹配只使用已验证的岗位能力；待审核技能会在结果中列出，但不参与评分和必修学习路径。
+- `src/platform/review_store.py` 使用 SQLite 保存 `job_definition`、`ability_change` 的版本、状态和审计日志，并以 `expected_version` 做乐观并发控制。
+
+这套边界避免“模型生成内容直接进入事实图谱”。但审核 API 当前没有认证、租户隔离或授权策略，只适合受信任的本地演示环境。
+
+## 4. 为什么保留各模块核心算法
+
+| 模块 | 保留的核心方法 | 集成层只负责 |
+|---|---|---|
+| JD Source Hub | 来源 Adapter、限速/重试、原始对象保存、身份/内容哈希、版本事务、Outbox 与 Redis Streams | 将 `RawJDCandidate` 映射为主线可读封装并补充 lineage |
+| 主线清洗与抽取 | 生产词典、规则优先标准化、技能匹配、字典自举和低置信度复核流程 | 定义规范化契约，不重写抽取策略 |
+| 岗位发现与演化 | 既有新岗位发现、聚类/合并、热度与能力时序指标、历史遮罩回测 | 把结果转换为带年份、证据和审核状态的图关系 |
+| 岗位定义 RAG | 同一证据集内的混合检索、岗位定义生成、双 Agent/语义验证和不足证据降级 | 统一证据 ID，并将未验证声明保留为候选关系 |
+| 知识图谱 | 既有 Neo4j Schema、构建器、查询模板和可视化 API | 使用受控 `graph_payload` 及 `integration_key` 幂等导入 |
+| 简历与匹配 | 复用生产 `SkillMatcher`；确定性维度加权和缺口诊断 | 接收统一岗位定义，过滤待审核能力 |
+| 学习路径 | 显式先修关系 DAG、缺口优先排序和可验收学习目标 | 保留目标岗位证据 ID，不虚构外部课程 |
+
+这样做的原因不是把多个仓库简单拼接，而是让每个模块继续拥有自己的算法和数据模型，契约只承担“翻译、版本、追溯、审核”四项职责。算法升级可以在模块内部独立评测，接口升级则通过 `schema_version` 管理。
+
+## 5. 当前实现边界
+
+- Source Hub 的 `DataAcquisitionAgent` 已实现；`CleaningTrustAgent`、`JobSkillExtractionAgent`、`JobEvolutionAgent` 目前是明确返回 `not_implemented` 的契约桩。实际第 2 至第 4 层由根目录离线模块承担。
+- 根 `full` profile 会启动采集 API、worker 和 scheduler，并由 `minio-init` 幂等创建 bucket；它不会自动导入来源配置，也不会自动把采集事件消费进主线清洗模块。
+- 岗位定义 RAG 需要独立 Python 环境，不随根镜像安装。生成 LLM 是可选项，但当前 CLI 的混合检索仍要求 Embedding 接口；只有由库调用显式注入本地 retriever 时才可完全离线。
+- 知识图谱 API 启动不等于图中已有数据。必须先运行原生 CSV 构建流程，或导出并导入统一 `graph_payload`。
+- `graph/preview` 只返回预览 payload，不写入 Neo4j。
+- 离线系统 Demo 证明接口可串联，不代表比赛数据规模、准确率、召回率或评分标准已经达标。
+
+部署、LFS、环境变量、健康检查和隐私要求见 [`docs/deployment.md`](../deployment.md)。

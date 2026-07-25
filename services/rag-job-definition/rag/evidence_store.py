@@ -107,7 +107,6 @@ class EvidenceStore:
             # 可信度采用饱和证据强度 + 多源熵近似 + 跨公司表述一致性。
             # 这样同一来源堆叠的 JD 不会线性抬高分数，且两条偶发证据不足以直接通过。
             evidence_strength = 1 - math.exp(-0.55 * count)
-            provider_diversity = len(providers) / max(count, 1)
             company_diversity = len(companies) / max(count, 1)
             source_diversity = len(source_types) / max(count, 1)
             confidence = (
@@ -194,7 +193,6 @@ class EvidenceStore:
             count = len(cited)
             # 元数据可靠性不依赖词重叠；由独立证据规模和来源多样性组成。
             evidence_strength = 1 - math.exp(-0.7 * count)
-            provider_diversity = len(providers) / max(count, 1)
             company_diversity = len(companies) / max(count, 1)
             source_diversity = len(source_types) / max(count, 1)
             metadata_reliability = (

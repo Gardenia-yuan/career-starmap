@@ -10,27 +10,28 @@
   "files": {
     "position": {
       "path": "data/dictionaries/versions/v3_frozen/position_dict.reviewed.json",
-      "sha256": "3c85b126a247e2451b748edd07d749ad7c67c2413af701e47a1a532ce861bd03",
+      "sha256": "13d3b14bc41f62e8d6dcaec3b0f31b0f1cd45ccde456582f75f58f847d0afc23",
       "standard_count": 94,
       "source_snapshot": "outputs/dictionary_bootstrap_2022_2026/iteration_03/reviewed_dictionaries/position_dict.reviewed.json"
     },
     "skill": {
       "path": "data/dictionaries/versions/v3_frozen/skill_dict.reviewed.json",
-      "sha256": "7535a5315f7974b309b300f53f9b3435d22d081035150fd92339aeb00dc72245",
+      "sha256": "06d7214970269b1603c05ac1b36f698b416d2cad9e7da0ffbd72f51bb808fa00",
       "standard_count": 182,
       "source_snapshot": "outputs/dictionary_bootstrap_2022_2026/iteration_03/reviewed_dictionaries/skill_dict.reviewed.json"
     },
     "responsibility": {
       "path": "data/dictionaries/versions/v3_frozen/responsibility_dict.reviewed.json",
-      "sha256": "45d424ed329e88b8fbed8aa4429480b20423ef4aa7bd29d6e110a73571e28a18",
+      "sha256": "9592a2e6d45ae53b0f2d5e14998c2de0530a45110422286d668ee025c95faa77",
       "standard_count": 63,
       "source_snapshot": "outputs/dictionary_bootstrap_2022_2026/iteration_03/reviewed_dictionaries/responsibility_dict.reviewed.json"
     },
     "scenario": {
       "path": "data/dictionaries/versions/v3_frozen/scenario_dict.reviewed.json",
-      "sha256": "8d8dcccb28998f5995b44fac57e9bb929eabd0652dfff049e6ece8b6e7ded0ba",
+      "sha256": "8c33d86a0817b5de8bc7c3556fd589a2747ce53864d11f97205cbd4b25a61678",
       "standard_count": 13,
       "source_snapshot": "outputs/dictionary_bootstrap_2022_2026/iteration_03/reviewed_dictionaries/scenario_dict.reviewed.json"
     }
-  }
+  },
+  "hash_mode": "text_lf_v1"
 }

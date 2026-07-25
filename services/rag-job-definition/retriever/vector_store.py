@@ -22,16 +22,24 @@ class ChromaRetriever:
         persist_directory: str = "./data/chroma_db",
         collection_name: str = "text_memory",
         model_name: str = "BAAI/bge-m3", 
-        api_base: str = "https://api.siliconflow.cn/v1/",
-        api_key: str = os.getenv("OPENAI_API_KEY", ""),
+        api_base: Optional[str] = None,
+        api_key: Optional[str] = None,
     ):
         self.persist_directory = persist_directory
         self.collection_name = collection_name
 
+        resolved_base = api_base or os.getenv("EMBEDDING_API_BASE") or os.getenv("OPENAI_API_BASE")
+        resolved_key = api_key or os.getenv("EMBEDDING_API_KEY") or os.getenv("OPENAI_API_KEY")
+        if not resolved_base or not resolved_key:
+            raise RuntimeError(
+                "向量检索需要显式设置 EMBEDDING_API_BASE 和 EMBEDDING_API_KEY；"
+                "离线流程请注入本地 retriever"
+            )
+
         embeddings_client = OpenAIEmbeddings(
             model=model_name,
-            openai_api_base=api_base,
-            openai_api_key=api_key,  
+            openai_api_base=resolved_base,
+            openai_api_key=resolved_key,
             chunk_size=50, # 限制并发，防止 429
             check_embedding_ctx_length=False 
         )

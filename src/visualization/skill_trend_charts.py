@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
+r"""
 JD 岗位技能趋势结果可视化脚本
 
 输入：calculate_jd_metrics.py 生成的 5 个 CSV：

@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "role_name": "企业知识库智能应用工程师",
+  "minimum_education": "本科",
+  "minimum_experience_years": 3,
+  "core_responsibilities": [
+    {
+      "text": "构建企业知识库检索增强服务",
+      "status": "已验证",
+      "evidence_ids": ["JD_DEMO_01"]
+    }
+  ],
+  "required_skills": [
+    {
+      "skill": "Python",
+      "status": "已验证",
+      "confidence": 0.94,
+      "evidence_ids": ["JD_DEMO_01", "JD_DEMO_02"],
+      "snippets": ["熟练掌握Python", "具备Python开发经验"]
+    },
+    {
+      "skill": "RAG",
+      "status": "已验证",
+      "confidence": 0.91,
+      "evidence_ids": ["JD_DEMO_01", "JD_DEMO_02"],
+      "snippets": ["构建RAG检索服务", "掌握RAG"]
+    },
+    {
+      "skill": "LangChain",
+      "status": "已验证",
+      "confidence": 0.86,
+      "evidence_ids": ["JD_DEMO_03"],
+      "snippets": ["使用LangChain开发应用"]
+    },
+    {
+      "skill": "Kubernetes",
+      "status": "待审核",
+      "confidence": 0.45,
+      "evidence_ids": ["JD_DEMO_04"],
+      "snippets": ["了解Kubernetes优先"]
+    }
+  ],
+  "bonus_skills": [
+    {
+      "skill": "Docker",
+      "status": "已验证",
+      "confidence": 0.82,
+      "evidence_ids": ["JD_DEMO_02"]
+    }
+  ],
+  "typical_scenarios": [
+    {
+      "text": "企业内部知识库问答",
+      "status": "已验证",
+      "evidence_ids": ["JD_DEMO_01"]
+    }
+  ],
+  "evidence_summary": {
+    "retrieved_jd_count": 4,
+    "note": "DEMO数据仅用于离线流程演示，不作为竞赛准确率证据。"
+  },
+  "generation_mode": "offline_demo",
+  "validation_policy": "仅已验证技能进入正式匹配；待审核技能不计分。"
+}

@@ -10,27 +10,28 @@
   "files": {
     "position": {
       "path": "data/dictionaries/versions/v4_candidate/position_dict.reviewed.json",
-      "sha256": "9ab2c8d3b23f67648f798b67bb8b1ee4baf3976e0a793fad29e3dec0d1f6aca7",
+      "sha256": "52e523ffb04a30435c085c5dc4ea107c9b7247b0874520c1e569c109f6e733b1",
       "standard_count": 109,
       "source_snapshot": "outputs/dictionary_improvement_v4/reviewed_dictionaries/position_dict.reviewed.json"
     },
     "skill": {
       "path": "data/dictionaries/versions/v4_candidate/skill_dict.reviewed.json",
-      "sha256": "010f4ec4ee7769bb137d40e7706adf4bf550072aedba3aa13a93c94d410df939",
+      "sha256": "09caf034c2c78cc3669cd6efb09c5eec4576c535efc551eb528607efe4ab69ce",
       "standard_count": 209,
       "source_snapshot": "outputs/dictionary_improvement_v4/reviewed_dictionaries/skill_dict.reviewed.json"
     },
     "responsibility": {
       "path": "data/dictionaries/versions/v4_candidate/responsibility_dict.reviewed.json",
-      "sha256": "bb8382995c41662e6cb84dee85ac00cb836544ecf9bed034ee474ae6459f87b0",
+      "sha256": "7e3915735286e4b1099d41fbaf7ea2fe58ca4851f6a0a3700d1427d024652ea9",
       "standard_count": 63,
       "source_snapshot": "outputs/dictionary_improvement_v4/reviewed_dictionaries/responsibility_dict.reviewed.json"
     },
     "scenario": {
       "path": "data/dictionaries/versions/v4_candidate/scenario_dict.reviewed.json",
-      "sha256": "25ada977328d5ed45bf2ae419f51f17c4377e702f2defbdc9ca9496c96d7cf88",
+      "sha256": "8d2e6685b2ee8e3f3429f111109e865515c8e0764f6dd19dd9076eecc7ccaeaf",
       "standard_count": 13,
       "source_snapshot": "outputs/dictionary_improvement_v4/reviewed_dictionaries/scenario_dict.reviewed.json"
     }
-  }
+  },
+  "hash_mode": "text_lf_v1"
 }

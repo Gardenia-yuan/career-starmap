@@ -1,0 +1,158 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from src.platform import api
+from src.platform.review_store import ReviewStore
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class PlatformApiTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.client = TestClient(api.app)
+        cls.target = json.loads(
+            (ROOT / "examples" / "system_demo" / "target_role.json").read_text(
+                encoding="utf-8"
+            )
+        )
+
+    def test_health_and_dashboard_are_available(self) -> None:
+        health = self.client.get("/health")
+        self.assertEqual(health.status_code, 200)
+        self.assertEqual(health.json()["data"]["layers"], 7)
+        self.assertTrue(all(health.json()["data"]["services"].values()))
+
+        dashboard = self.client.get("/")
+        self.assertEqual(dashboard.status_code, 200)
+        self.assertIn("职海星图", dashboard.text)
+        self.assertIn('type="file"', dashboard.text)
+        self.assertIn("/api/v1/resumes/upload", dashboard.text)
+
+    def test_resume_match_learning_path_closed_loop(self) -> None:
+        resume = (
+            "本科，4年人工智能应用开发经验。\n"
+            "熟练掌握 Python 和 FastAPI，熟悉 Docker、SQL 与 Git。\n"
+            "使用 RAG 构建企业知识库。"
+        )
+        parsed_response = self.client.post(
+            "/api/v1/resumes/parse-text", json={"text": resume}
+        )
+        self.assertEqual(parsed_response.status_code, 200)
+        profile = parsed_response.json()["data"]
+        self.assertEqual(profile["experience_years"], 4.0)
+        levels = {skill["name"]: skill["level"] for skill in profile["skills"]}
+        self.assertEqual(levels["Python"], "proficient")
+        self.assertEqual(levels["Docker"], "familiar")
+
+        diagnosed = self.client.post(
+            "/api/v1/matches/diagnose",
+            json={"resume_profile": profile, "target_role": self.target},
+        )
+        self.assertEqual(diagnosed.status_code, 200)
+        result = diagnosed.json()["data"]
+        self.assertIn("LangChain", result["match"]["missing_required_skills"])
+        self.assertIn("Kubernetes", result["match"]["excluded_pending_skills"])
+        self.assertEqual(result["learning_path"]["steps"][-1]["skill"], "LangChain")
+
+    def test_graph_and_trust_endpoints_preserve_evidence_policy(self) -> None:
+        graph = self.client.post(
+            "/api/v1/graph/preview", json={"job_definition": self.target}
+        )
+        self.assertEqual(graph.status_code, 200)
+        relationships = graph.json()["data"]["relationships"]
+        pending = [
+            relation
+            for relation in relationships
+            if relation["properties"].get("status") == "待审核"
+        ]
+        self.assertTrue(pending)
+        self.assertTrue(all(item["type"] == "CANDIDATE_REQUIRES" for item in pending))
+
+        records = [
+            {
+                "source_platform": "平台A",
+                "company": "甲公司",
+                "published_at": "2026-07-01",
+                "description": "熟练掌握Python并具有RAG开发经验",
+            },
+            {
+                "source_platform": "平台B",
+                "company": "乙公司",
+                "published_at": "2026-07-02",
+                "description": "掌握Python，具备RAG项目经验",
+            },
+        ]
+        trust = self.client.post("/api/v1/trust/assess", json={"records": records})
+        self.assertEqual(trust.status_code, 200)
+        self.assertGreaterEqual(trust.json()["data"]["source_diversity"], 0.5)
+
+    def test_review_workflow_exposes_version_conflict_and_audit(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            previous = api.REVIEW_STORE
+            api.REVIEW_STORE = ReviewStore(Path(directory) / "review.db")
+            try:
+                created = self.client.post(
+                    "/api/v1/reviews",
+                    json={
+                        "item_type": "job_definition",
+                        "payload": {"role_name": "知识库工程师"},
+                    },
+                )
+                self.assertEqual(created.status_code, 201)
+                item = created.json()["data"]
+                updated = self.client.patch(
+                    f"/api/v1/reviews/{item['item_id']}",
+                    json={
+                        "expected_version": 1,
+                        "status": "approved",
+                        "reviewer_note": "证据已复核",
+                        "payload_patch": {"approved_by": "reviewer"},
+                    },
+                )
+                self.assertEqual(updated.status_code, 200)
+                self.assertEqual(updated.json()["data"]["version"], 2)
+
+                conflict = self.client.patch(
+                    f"/api/v1/reviews/{item['item_id']}",
+                    json={
+                        "expected_version": 1,
+                        "status": "rejected",
+                        "reviewer_note": "过期提交",
+                    },
+                )
+                self.assertEqual(conflict.status_code, 409)
+                audit = self.client.get(f"/api/v1/reviews/{item['item_id']}/audit")
+                self.assertEqual(len(audit.json()["data"]), 2)
+            finally:
+                api.REVIEW_STORE = previous
+
+    def test_unsupported_resume_upload_returns_safe_validation_error(self) -> None:
+        supported = self.client.post(
+            "/api/v1/resumes/upload",
+            files={
+                "file": (
+                    "resume.txt",
+                    "本科，3年Python开发经验。熟练掌握 Python。".encode("utf-8"),
+                    "text/plain",
+                )
+            },
+        )
+        self.assertEqual(supported.status_code, 200)
+        self.assertEqual(supported.json()["data"]["experience_years"], 3.0)
+
+        response = self.client.post(
+            "/api/v1/resumes/upload",
+            files={"file": ("resume.exe", b"not-a-resume", "application/octet-stream")},
+        )
+        self.assertEqual(response.status_code, 422)
+        self.assertIn("仅支持", response.json()["detail"])
+
+
+if __name__ == "__main__":
+    unittest.main()

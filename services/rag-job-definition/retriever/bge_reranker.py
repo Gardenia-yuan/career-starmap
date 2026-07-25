@@ -1,10 +1,16 @@
-from FlagEmbedding import FlagReranker
+import os
 
 
 class Reranker:
-    def __init__(self):
-        # 初始化 BGE-Reranker 模型
-        self.reranker = FlagReranker(r"E:\code\models\bge-reranker-large", use_fp16=True)
+    def __init__(self, model_name_or_path: str | None = None, *, use_fp16: bool | None = None):
+        from FlagEmbedding import FlagReranker
+
+        model = model_name_or_path or os.getenv("BGE_RERANKER_MODEL", "").strip()
+        if not model:
+            raise RuntimeError("启用重排时必须设置 BGE_RERANKER_MODEL 或显式传入模型路径")
+        if use_fp16 is None:
+            use_fp16 = os.getenv("BGE_RERANKER_USE_FP16", "false").lower() == "true"
+        self.reranker = FlagReranker(model, use_fp16=use_fp16)
     def rerank(self, query, documents, k=5):
         # 将查询和文档对组合成输入
         query_pairs = [(query, document.page_content) for document in documents]

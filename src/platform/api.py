@@ -1,0 +1,216 @@
+"""Unified FastAPI facade for resume diagnosis, review and graph previews."""
+
+from __future__ import annotations
+
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
+from pydantic import BaseModel, Field
+
+from src.platform.review_store import ReviewConflict, ReviewNotFound, ReviewStore
+from src.platform.service import PlatformService
+from src.recommendation.learning_path import LearningPathService
+from src.resume.parser import MAX_FILE_BYTES, ResumeParseError
+
+
+ROOT = Path(__file__).resolve().parents[2]
+STATIC_INDEX = Path(__file__).resolve().parent / "static" / "index.html"
+SERVICE = PlatformService(dictionary_version=os.getenv("CAREER_DICTIONARY_VERSION", "production"))
+REVIEW_STORE = ReviewStore(
+    os.getenv("CAREER_REVIEW_DB", str(ROOT / "data" / "runtime" / "reviews.db"))
+)
+
+
+def response(data: Any, *, message: str = "success", code: int = 200) -> dict[str, Any]:
+    return {
+        "code": code,
+        "message": message,
+        "data": data,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+class ResumeTextRequest(BaseModel):
+    text: str = Field(min_length=3, max_length=200_000)
+
+
+class DiagnoseRequest(BaseModel):
+    resume_profile: dict[str, Any]
+    target_role: dict[str, Any]
+
+
+class LearningPathRequest(BaseModel):
+    match_result: dict[str, Any]
+    known_skills: list[str] = Field(default_factory=list)
+
+
+class TrustRequest(BaseModel):
+    records: list[dict[str, Any]] = Field(min_length=1, max_length=500)
+
+
+class GraphPreviewRequest(BaseModel):
+    job_definition: dict[str, Any]
+
+
+class ReviewCreateRequest(BaseModel):
+    item_type: str
+    payload: dict[str, Any]
+    status: str = "pending"
+    reviewer_note: str = Field(default="", max_length=2000)
+
+
+class ReviewUpdateRequest(BaseModel):
+    expected_version: int = Field(ge=1)
+    status: str
+    reviewer_note: str = Field(default="", max_length=2000)
+    payload_patch: dict[str, Any] = Field(default_factory=dict)
+
+
+app = FastAPI(
+    title="职海星图统一平台 API",
+    version="1.0.0",
+    description="七层系统的薄接口：简历解析、人岗匹配、学习路径、可信度和人工审核。",
+)
+
+origins = [
+    value.strip()
+    for value in os.getenv("CAREER_CORS_ORIGINS", "http://localhost:8080").split(",")
+    if value.strip()
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PATCH"],
+    allow_headers=["Content-Type"],
+)
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def dashboard() -> str:
+    return STATIC_INDEX.read_text(encoding="utf-8")
+
+
+@app.get("/health")
+def health() -> dict[str, Any]:
+    return response(SERVICE.health())
+
+
+@app.post("/api/v1/resumes/parse-text")
+def parse_resume_text(request: ResumeTextRequest) -> dict[str, Any]:
+    try:
+        return response(SERVICE.parse_resume_text(request.text))
+    except ResumeParseError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.post("/api/v1/resumes/upload")
+async def parse_resume_upload(file: UploadFile = File(...)) -> dict[str, Any]:
+    try:
+        payload = await file.read(MAX_FILE_BYTES + 1)
+        return response(SERVICE.parse_resume_file(payload, file.filename or "resume"))
+    except ResumeParseError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    finally:
+        await file.close()
+
+
+@app.post("/api/v1/matches/diagnose")
+def diagnose(request: DiagnoseRequest) -> dict[str, Any]:
+    try:
+        return response(
+            SERVICE.diagnose(
+                resume_profile=request.resume_profile,
+                target_role=request.target_role,
+            )
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.post("/api/v1/learning-paths")
+def learning_path(request: LearningPathRequest) -> dict[str, Any]:
+    path = LearningPathService().build(
+        request.match_result,
+        known_skills=request.known_skills,
+    )
+    return response(path.to_dict())
+
+
+@app.post("/api/v1/trust/assess")
+def assess_trust(request: TrustRequest) -> dict[str, Any]:
+    return response(SERVICE.assess_trust(request.records))
+
+
+@app.post("/api/v1/graph/preview")
+def graph_preview(request: GraphPreviewRequest) -> dict[str, Any]:
+    try:
+        return response(SERVICE.graph_preview(request.job_definition))
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.post("/api/v1/reviews", status_code=201)
+def create_review(request: ReviewCreateRequest) -> dict[str, Any]:
+    try:
+        item = REVIEW_STORE.create(
+            item_type=request.item_type,
+            payload=request.payload,
+            status=request.status,
+            reviewer_note=request.reviewer_note,
+        )
+        return response(item, message="created", code=201)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/reviews")
+def list_reviews(
+    item_type: str | None = None,
+    status: str | None = None,
+    limit: int = Query(default=100, ge=1, le=500),
+) -> dict[str, Any]:
+    try:
+        return response(REVIEW_STORE.list(item_type=item_type, status=status, limit=limit))
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/reviews/{item_id}")
+def get_review(item_id: str) -> dict[str, Any]:
+    try:
+        return response(REVIEW_STORE.get(item_id))
+    except ReviewNotFound as exc:
+        raise HTTPException(status_code=404, detail="review item not found") from exc
+
+
+@app.patch("/api/v1/reviews/{item_id}")
+def update_review(item_id: str, request: ReviewUpdateRequest) -> dict[str, Any]:
+    try:
+        item = REVIEW_STORE.revise(
+            item_id,
+            expected_version=request.expected_version,
+            status=request.status,
+            reviewer_note=request.reviewer_note,
+            payload_patch=request.payload_patch,
+        )
+        return response(item)
+    except ReviewNotFound as exc:
+        raise HTTPException(status_code=404, detail="review item not found") from exc
+    except ReviewConflict as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/reviews/{item_id}/audit")
+def review_audit(item_id: str) -> dict[str, Any]:
+    try:
+        return response(REVIEW_STORE.audit(item_id))
+    except ReviewNotFound as exc:
+        raise HTTPException(status_code=404, detail="review item not found") from exc

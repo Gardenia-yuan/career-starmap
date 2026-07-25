@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://career-starmap.local/contracts/normalized_jd.schema.json",
+  "title": "Career StarMap Normalized JD",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "normalized_jd_id",
+    "year",
+    "raw_job_title",
+    "standard_job_name",
+    "cleaned_description",
+    "skills",
+    "lineage"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "normalized_jd_id": {"type": "string", "minLength": 1},
+    "year": {"type": "integer", "minimum": 2020, "maximum": 2100},
+    "raw_job_title": {"type": "string"},
+    "standard_job_name": {"type": "string"},
+    "cleaned_description": {"type": "string"},
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["skill_id", "standard_name", "confidence"],
+        "properties": {
+          "skill_id": {"type": "string"},
+          "standard_name": {"type": "string"},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "evidence": {"type": "string"},
+          "source_type": {"type": ["string", "null"]},
+          "skill_level": {"type": ["string", "null"]},
+          "category": {"type": ["string", "null"]},
+          "layer": {"type": ["string", "null"]},
+          "is_pending": {"type": "boolean"}
+        }
+      }
+    },
+    "dictionary_version": {"type": "string"},
+    "pipeline_run_id": {"type": ["string", "null"]},
+    "company": {"type": ["string", "null"]},
+    "source_platform": {"type": ["string", "null"]},
+    "lineage": {"$ref": "#/$defs/lineage"}
+  },
+  "$defs": {
+    "lineage": {
+      "type": "object",
+      "required": ["normalized_jd_id", "evidence_id", "graph_job_key"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "raw_job_id": {"type": ["string", "null"]},
+        "raw_job_version_id": {"type": ["string", "null"]},
+        "source_identity_hash": {"type": ["string", "null"]},
+        "source_content_hash": {"type": ["string", "null"]},
+        "normalized_jd_id": {"type": "string"},
+        "evidence_id": {"type": "string"},
+        "graph_job_key": {"type": "string"}
+      }
+    }
+  }
+}

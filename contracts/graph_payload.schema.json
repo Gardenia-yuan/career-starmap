@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://career-starmap.local/contracts/graph_payload.schema.json",
+  "title": "Career StarMap Graph Import Payload",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema_version", "nodes", "relationships"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "key", "properties"],
+        "properties": {
+          "label": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*$"},
+          "key": {"type": "string", "minLength": 1},
+          "properties": {"type": "object"}
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "from", "to", "properties"],
+        "properties": {
+          "type": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+          "from": {"$ref": "#/$defs/endpoint"},
+          "to": {"$ref": "#/$defs/endpoint"},
+          "properties": {"type": "object"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "endpoint": {
+      "type": "object",
+      "required": ["label", "key"],
+      "properties": {
+        "label": {"type": "string"},
+        "key": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

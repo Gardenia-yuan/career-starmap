@@ -1,0 +1,279 @@
+# 部署与运行指南
+
+根目录提供两种 Docker Compose 运行方式：默认只启动统一平台，`full` profile 额外启动采集基础设施和知识图谱。岗位定义 RAG 仍是独立 CLI 模块，不在根 Compose 中。
+
+> 当前校验状态：`docker compose config --quiet` 与 `docker compose --profile full config --quiet` 已通过静态解析；尚未据此宣称镜像已拉取、容器已实际启动或端到端链路已验证。部署后必须执行本文的健康检查和数据初始化。
+
+## 1. 运行模式
+
+| 模式 | 启动内容 | 适用场景 |
+|---|---|---|
+| 本地离线 | 根 Python 环境、系统 Demo 或平台 API | 接口联调、简历匹配、学习路径和单元测试 |
+| 默认 Compose | `platform-api` | 一条命令展示统一平台，端口 `8080` |
+| Compose `full` | 平台、Neo4j、知识图谱 API、Source Hub API/worker/scheduler、PostgreSQL、Redis、MinIO/建桶任务 | 本地全组件联调 |
+| 独立 RAG | `services/rag-job-definition` 的 CLI | 通过混合检索从招聘 CSV 生成带证据的岗位定义 |
+
+`full` 表示进程和基础设施齐全，不表示已有采集来源、规范化 JD 或 Neo4j 图数据。
+
+## 2. 前置条件
+
+- 根 Python 项目：Python 3.12+、[`uv`](https://docs.astral.sh/uv/)；
+- 容器运行：Docker Engine/Desktop 与 Docker Compose v2；
+- 原生知识图谱 CSV：Git LFS 和足够磁盘空间；
+- 独立 RAG：Python 3.13+ 和当前 CLI 所需的 Embedding 接口；建议使用它自己的 `uv` 环境，不与根 Python 3.12 环境混装。
+
+所有命令除特别说明外都在仓库根目录执行。
+
+## 3. 本地快速启动
+
+安装根项目与测试依赖：
+
+```bash
+uv sync --extra test
+```
+
+先做可重复产物检查，再运行离线接口 Demo：
+
+```bash
+uv run python scripts/verify_artifacts.py
+uv run python scripts/run_system_demo.py
+```
+
+`verify_artifacts.py` 只核对词典及 200 行 development 评测集的哈希/行数；它不验证 LFS 原始数据、模型效果或外部服务。`run_system_demo.py` 演示“简历解析 → 匹配 → 学习路径 → 图谱 payload 预览”，不访问外部服务，也不能替代比赛准确率评测。
+
+运行测试和覆盖率：
+
+```bash
+make test
+make coverage
+```
+
+本机仅访问时，建议只绑定回环地址：
+
+```bash
+uv run uvicorn src.platform.api:app --host 127.0.0.1 --port 8080
+```
+
+打开：
+
+- 平台仪表盘：`http://localhost:8080/`
+- 平台 API 文档：`http://localhost:8080/docs`
+- 健康端点：`http://localhost:8080/health`
+
+根 Python 应用不会自动读取根 `.env`；本地覆盖配置时应在启动进程的环境中显式设置变量。Docker Compose 则会自动读取根 `.env`。
+
+## 4. Docker Compose
+
+### 4.1 环境文件
+
+为本地 Compose 创建未跟踪的配置：
+
+```bash
+cp .env.example .env
+```
+
+提交前确认 `.env` 仍被 Git 忽略。示例密码只用于单机开发；在局域网、答辩网络或云主机上启动前，至少更换 Neo4j 和 MinIO 密钥。
+
+静态校验：
+
+```bash
+docker compose config --quiet
+docker compose --profile full config --quiet
+```
+
+### 4.2 只启动统一平台
+
+```bash
+docker compose up --build platform-api
+```
+
+平台镜像只包含根 Python 包、前端静态页和词典目录，不包含三个服务仓库、原始 CSV、脚本或评测数据。
+
+### 4.3 启动 `full` profile
+
+```bash
+docker compose --profile full up --build -d
+docker compose --profile full ps
+```
+
+`full` profile 会：
+
+- 等待 Neo4j 能通过 `cypher-shell` 执行查询后启动图谱 API；
+- 等待 PostgreSQL、Redis 和 MinIO 健康；
+- 由一次性 `minio-init` 幂等创建 `${MINIO_BUCKET:-raw-data}`；
+- 启动 Source Hub 前执行 Alembic migration；
+- 启动 Celery worker 与 beat scheduler。
+
+它不会自动添加招聘来源、执行正式采集、运行根清洗/发现流程、运行 RAG 或向 Neo4j 导入数据。
+
+### 4.4 健康检查
+
+```bash
+curl -fsS http://localhost:8080/health
+curl -fsS http://localhost:8002/health/live
+curl -fsS http://localhost:8002/health/ready
+curl -fsS http://localhost:8001/health
+docker compose --profile full ps
+```
+
+判断标准：
+
+- Source Hub `/health/ready` 必须同时显示 PostgreSQL、Redis、对象存储就绪；
+- 知识图谱 `/health` 的 JSON 应显示数据库已连接，HTTP 200 本身不足以排除 `degraded`；
+- 平台 `/health` 不探测下游网络，只能证明平台自身可响应。
+
+排错日志：
+
+```bash
+docker compose --profile full logs -f platform-api knowledge-graph-api jd-source-hub jd-worker jd-scheduler minio-init
+```
+
+停止容器并保留数据卷：
+
+```bash
+docker compose --profile full down
+```
+
+`docker compose --profile full down -v` 会删除 Neo4j、PostgreSQL、Redis、MinIO、审核库和原始数据卷，只能在确认无需恢复时使用。
+
+## 5. `full` profile 的端口和持久化
+
+| 组件 | 宿主入口 | 持久化卷 |
+|---|---|---|
+| 统一平台 | `8080` | `platform-runtime`（SQLite 审核库） |
+| 知识图谱 API | `8001` | 通过 Neo4j 持久化 |
+| Neo4j Browser / Bolt | `7474` / `7687` | `neo4j-data` |
+| Source Hub API | `8002` | PostgreSQL、MinIO/`raw-data` |
+| MinIO S3 / Console | `9000` / `9001` | `minio-data` |
+| PostgreSQL、Redis | 仅容器网络 | `postgres-data`、`redis-data` |
+| worker、scheduler、minio-init | 无宿主端口 | 使用上述共享卷/服务 |
+
+知识图谱仪表盘位于 `http://localhost:8001/dashboard`，Source Hub API 文档位于 `http://localhost:8002/docs`，Neo4j Browser 位于 `http://localhost:7474`，MinIO Console 位于 `http://localhost:9001`。
+
+## 6. 数据初始化与图谱导入
+
+### 6.1 Git LFS 原始 CSV
+
+`services/knowledge-graph/.gitattributes` 将 `data/raw/*.csv` 交给 Git LFS。普通 `git clone` 后若看到约百字节的文本文件，实际只是指针，不是数据集。
+
+```bash
+git lfs install
+git lfs pull --include="services/knowledge-graph/data/raw/*.csv"
+git lfs ls-files
+head -n 1 services/knowledge-graph/data/raw/2026_ai_jobs.csv
+```
+
+如果最后一条命令仍输出 `version https://git-lfs.github.com/spec/v1`，说明 LFS 没有拉取成功。应先解决权限、网络或磁盘空间问题，再构建知识图谱镜像；Docker 不会把 LFS 指针自动还原成 CSV。
+
+仅启动空图谱 API 不依赖这些 CSV；运行原生 2020–2026 CSV 构建流程时必须先完成 LFS 拉取，并在拉取后重新构建 `knowledge-graph-api` 镜像。
+
+### 6.2 导入统一 `graph_payload`
+
+仓库级导出脚本可合并规范化 JD JSONL、RAG 岗位定义和能力变化。三个输入至少提供一个：
+
+```bash
+uv run python scripts/export_graph_payload.py \
+  --normalized-jsonl path/to/normalized_jd.jsonl \
+  --job-definition path/to/job_definition.json \
+  --ability-changes path/to/ability_changes.json \
+  --output outputs/graph_payload.json
+```
+
+该命令只生成 JSON，不写 Neo4j。`full` profile 启动后，可把 payload 复制进图谱容器并调用受控导入器：
+
+```bash
+docker compose --profile full cp outputs/graph_payload.json knowledge-graph-api:/tmp/graph_payload.json
+docker compose --profile full exec knowledge-graph-api sh -lc \
+  'python integration_import.py /tmp/graph_payload.json --uri "$NEO4J_URI" --username "$NEO4J_USERNAME" --password "$NEO4J_PASSWORD" --database "$NEO4J_DATABASE"'
+```
+
+导入器仅接受允许列表中的节点标签和关系类型，并用 `integration_key` 做 `MERGE`。它不会清空已有图；导入前仍应备份重要数据库并检查 payload。
+
+### 6.3 使用知识图谱原生 CSV 构建器
+
+先完成 LFS 拉取并重建镜像，然后在运行中的图谱容器内执行：
+
+```bash
+docker compose --profile full build knowledge-graph-api
+docker compose --profile full up -d knowledge-graph-api
+docker compose --profile full exec knowledge-graph-api sh -lc \
+  'python main.py --mode build --data-dir data/raw --uri "$NEO4J_URI" --username "$NEO4J_USERNAME" --password "$NEO4J_PASSWORD" --database "$NEO4J_DATABASE"'
+```
+
+原生构建器使用知识图谱分支已有的清洗、实体映射、关系抽取和批量写入逻辑。大数据运行前先备份 Neo4j，并确认未传入 `--clear-db`；该参数会扩大写入影响范围。
+
+## 7. 独立运行岗位定义 RAG
+
+RAG 的 `pyproject.toml` 要求 Python 3.13+，依赖较重，建议在服务目录单独同步：
+
+```bash
+cd services/rag-job-definition
+uv sync
+uv run python -m rag.run_rag --help
+uv run python -m rag.run_rag \
+  --input path/to/jobs.csv \
+  --requirement "目标岗位要求描述" \
+  --role-name "目标岗位名称" \
+  --max-rows 5000 \
+  --output data/job_definition.json \
+  --skills-csv data/skill_evidence.csv
+```
+
+当前 CLI 即使不传 `--use-llm`，也会初始化 `ChromaRetriever`，因此必须设置 `EMBEDDING_API_BASE` 与 `EMBEDDING_API_KEY`；此模式只表示不调用岗位定义生成 LLM，并非完全离线。库调用和单元测试可以向 `EvidenceStore` 注入本地 retriever，但当前 CLI 没有暴露这个选项。
+
+启用 `--use-llm` 前，还要按当前实现设置 `MODELSCOPE_BASE_URL` 与 `MODELSCOPE_API_KEY`。可选重排模型路径使用 `BGE_RERANKER_MODEL`。这些变量属于 RAG 的独立环境，不应加入根 `.env.example` 或提交到仓库。
+
+启用远程模型或嵌入接口时，选中的 JD 文本/片段可能发送到外部服务。部署方必须确认数据授权、服务商条款和跨境/留存要求；不要把简历原文接入该流程。
+
+## 8. 环境变量
+
+### 8.1 根平台与 Compose
+
+| 变量 | 当前用途 | 本地默认/说明 |
+|---|---|---|
+| `CAREER_DICTIONARY_VERSION` | 平台解析使用的词典版本 | `production`；必须是 registry 中存在的版本 |
+| `CAREER_CORS_ORIGINS` | 平台允许的浏览器来源，逗号分隔 | `http://localhost:8080`；CORS 不是身份认证 |
+| `CAREER_REVIEW_DB` | 非容器运行时的 SQLite 审核库路径 | Compose 内固定为 `/data/runtime/reviews.db` |
+| `CAREER_NEO4J_PASSWORD` | Neo4j 与图谱 API 的共享密码 | 示例值只适合本地 |
+| `MINIO_ACCESS_KEY` | MinIO 用户名与 Source Hub 访问键 | 示例值只适合本地 |
+| `MINIO_SECRET_KEY` | MinIO 密钥 | 示例值只适合本地 |
+| `MINIO_BUCKET` | Source Hub bucket 与 init 目标 | 可选，Compose 默认 `raw-data` |
+
+`DATABASE_URL`、`REDIS_URL`、Celery 和 Neo4j 连接变量由根 Compose 注入容器。根 Compose 中 PostgreSQL 口令目前是固定的开发值，且多个管理端口直接发布到宿主机，因此 `full` profile 是本地联调配置，不是可直接暴露到互联网的生产模板。
+
+### 8.2 RAG 可选变量
+
+| 变量 | 用途 |
+|---|---|
+| `MODELSCOPE_BASE_URL` / `MODELSCOPE_API_KEY` | `--use-llm` 的岗位定义与验证模型 |
+| `EMBEDDING_API_BASE` / `EMBEDDING_API_KEY` | 向量检索或语义验证接口 |
+| `BGE_RERANKER_MODEL` | 本地 BGE 重排模型路径 |
+| `BGE_RERANKER_USE_FP16` | 是否使用 FP16，默认 `false` |
+| `RAG_DEBUG_LOG_DIR` | 可选调试输出目录；可能包含证据片段 |
+
+密钥必须通过本地 `.env`、部署平台 Secret 或进程环境注入；不得写进代码、日志、截图、评测产物或 Git 历史。
+
+## 9. 隐私与安全边界
+
+- Source Hub 只允许采集公开可访问或已获合法授权的数据。遇到登录、验证码、401/403 或访问控制必须停止，不能绕过。
+- 原始 JD/HTML 存入 MinIO 和持久卷，PostgreSQL 保存索引与版本。部署前应明确保留期限、备份、删除和访问审计策略。
+- 简历上传限制为 10 MB；PDF 最多 50 页，DOCX 解压上限 30 MB。解析器不主动持久化原文，但请求内容会进入进程内存。
+- 返回证据会遮盖常见邮箱、中国大陆手机号和身份证号，但这不是完整 DLP。姓名、地址、项目机密等仍可能出现在输入或未覆盖字段。
+- `profile_id` 是规范化简历文本的确定性哈希前缀，仍具有可关联性，应按个人数据处理，避免写日志或跨场景复用。
+- 审核 API 可以保存任意 JSON；禁止把简历原文、身份证、联系方式或模型 API Key 放入 review payload。
+- 当前平台、Source Hub 和知识图谱 API 没有统一认证、租户隔离或 TLS。只应绑定回环/受信任内网，正式部署需在反向代理或 API Gateway 层增加 HTTPS、认证、授权、限流和审计。
+- CORS 仅限制浏览器跨域请求，不能阻止 curl、脚本或同网段直接访问。
+- Docker 卷会在容器停止后保留；销毁、迁移或提交机器前应按数据分级安全清理。
+
+## 10. 常见问题
+
+| 现象 | 检查项 |
+|---|---|
+| Source Hub `/health/ready` 返回 503 | 查看 `minio-init`、PostgreSQL、Redis 日志，确认 bucket 名和密钥一致 |
+| 图谱 `/health` 为 `degraded` | 确认 Neo4j healthcheck、URI、用户名/密码和数据库名；再看图谱 API 日志 |
+| 图谱 API 正常但查询为空 | API 启动不会自动建图；执行统一 payload 导入或原生 CSV 构建 |
+| CSV 只有百余字节 | Git LFS 未拉取；检查首行是否为 LFS pointer |
+| 平台 `/health` 正常但下游不可用 | 平台健康检查不覆盖下游，分别请求 `8001` 和 `8002` 的健康端点 |
+| RAG 依赖、Embedding 或模型加载失败 | 使用独立 Python 3.13+ 环境；先确认 Embedding 变量，再检查可选 LLM/重排变量和外部服务授权 |
+
+七层代码、契约和运行边界见 [`docs/architecture/INTEGRATED_SYSTEM.md`](architecture/INTEGRATED_SYSTEM.md)。

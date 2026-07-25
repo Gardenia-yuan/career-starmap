@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-07-25",
+  "policy": {
+    "implicit_download": false,
+    "redistribute_unverified_data": false,
+    "development_data_is_blind": false
+  },
+  "datasets": [
+    {
+      "dataset_id": "main-cross-year-2022-2026",
+      "purpose": "冻结V3字典的跨年正式研究流程",
+      "path": "data/raw/",
+      "storage": "local_ignored",
+      "availability": "local_not_committed",
+      "reported_raw_rows": 309437,
+      "reported_deduplicated_rows": 277213,
+      "content_sha256": null,
+      "source_url": null,
+      "license_status": "unverified",
+      "note": "数量来自项目运行文档；当前克隆不含原始数据，不能仅凭该记录复现或验收。"
+    },
+    {
+      "dataset_id": "development-evaluation-200",
+      "purpose": "规则、字典和接口开发回归",
+      "path": "data/evaluation/development/manifest.json",
+      "storage": "git",
+      "availability": "tracked",
+      "rows": 200,
+      "blind_test": false,
+      "license_status": "internal_research_review_required",
+      "note": "150+50条开发数据；已参与诊断，不得包装为独立盲测。"
+    },
+    {
+      "dataset_id": "kg-raw-2020",
+      "purpose": "知识图谱分支原始岗位数据",
+      "path": "services/knowledge-graph/data/raw/2020_ai_jobs.csv",
+      "storage": "git_lfs",
+      "availability": "pointer_only",
+      "lfs_oid_sha256": "74b3a7f424b17565573e667d193fcfec6ccabb0aa7d66773f47c3bfd5640e954",
+      "expected_bytes": 299318272,
+      "source_url": null,
+      "license_status": "unverified"
+    },
+    {
+      "dataset_id": "kg-raw-2021",
+      "purpose": "知识图谱分支原始岗位数据",
+      "path": "services/knowledge-graph/data/raw/2021_ai_jobs.csv",
+      "storage": "git_lfs",
+      "availability": "pointer_only",
+      "lfs_oid_sha256": "75084cc1e9f61046bd4b5900a7f76209244f3a34580260c76fe5d70fbe901c12",
+      "expected_bytes": 293932939,
+      "source_url": null,
+      "license_status": "unverified"
+    },
+    {
+      "dataset_id": "kg-raw-2022",
+      "purpose": "知识图谱分支原始岗位数据",
+      "path": "services/knowledge-graph/data/raw/2022_ai_jobs.csv",
+      "storage": "git_lfs",
+      "availability": "pointer_only",
+      "lfs_oid_sha256": "b2a5b67ba1e0a7fd0ac59c45832138026b275335071dcba4dc523f7895e2ebe8",
+      "expected_bytes": 71625527,
+      "source_url": null,
+      "license_status": "unverified"
+    },
+    {
+      "dataset_id": "kg-raw-2023",
+      "purpose": "知识图谱分支原始岗位数据",
+      "path": "services/knowledge-graph/data/raw/2023_ai_jobs.csv",
+      "storage": "git_lfs",
+      "availability": "pointer_only",
+      "lfs_oid_sha256": "471ccc55e9c166404451959d89e333ebd93b200905ff8cea8168fd0c940e6da3",
+      "expected_bytes": 98766228,
+      "source_url": null,
+      "license_status": "unverified"
+    },
+    {
+      "dataset_id": "kg-raw-2024",
+      "purpose": "知识图谱分支原始岗位数据",
+      "path": "services/knowledge-graph/data/raw/2024_ai_jobs.csv",
+      "storage": "git_lfs",
+      "availability": "pointer_only",
+      "lfs_oid_sha256": "c4dbded48b8ad934212898097645e25ec21f00bc7a636824efa8d52bf3c5d1cd",
+      "expected_bytes": 117263309,
+      "source_url": null,
+      "license_status": "unverified"
+    },
+    {
+      "dataset_id": "kg-raw-2025",
+      "purpose": "知识图谱分支原始岗位数据",
+      "path": "services/knowledge-graph/data/raw/2025_ai_jobs.csv",
+      "storage": "git_lfs",
+      "availability": "pointer_only",
+      "lfs_oid_sha256": "b6fe29538d682d4d7ef1704bded6e613ffe943215995e8d929f4221242eea489",
+      "expected_bytes": 197106035,
+      "source_url": null,
+      "license_status": "unverified"
+    },
+    {
+      "dataset_id": "kg-raw-2026",
+      "purpose": "知识图谱分支原始岗位数据",
+      "path": "services/knowledge-graph/data/raw/2026_ai_jobs.csv",
+      "storage": "git_lfs",
+      "availability": "pointer_only",
+      "lfs_oid_sha256": "a9be22bd1a6c022d0114fa3d9d8a94a5d1176556cb5ff61611e299fbacd8da89",
+      "expected_bytes": 23775651,
+      "source_url": null,
+      "license_status": "unverified"
+    }
+  ]
+}

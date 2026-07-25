@@ -37,6 +37,28 @@ class ProjectRegressionTests(unittest.TestCase):
         self.assertEqual(config.api_port, 8000)
         self.assertEqual(config.data_dir, "./data")
 
+    def test_container_environment_seeds_neo4j_config(self):
+        namespace = main.argparse.Namespace(
+            config=None, uri=None, username=None, password=None, database=None,
+            data_dir=None, output_dir=None, host=None, port=None, workers=None,
+            reload=None, clear_db=None, skip_cleaning=None, skip_mapping=None,
+            skip_extraction=None, skip_nodes=None, skip_relations=None,
+            verbose=None, dry_run=None,
+        )
+        environment = {
+            "NEO4J_URI": "bolt://neo4j:7687",
+            "NEO4J_USERNAME": "compose-user",
+            "NEO4J_PASSWORD": "compose-password",
+            "NEO4J_DATABASE": "compose-db",
+        }
+        with patch.dict(main.os.environ, environment, clear=True):
+            config = main.create_config_from_args(namespace)
+
+        self.assertEqual(config.neo4j_uri, "bolt://neo4j:7687")
+        self.assertEqual(config.neo4j_username, "compose-user")
+        self.assertEqual(config.neo4j_password, "compose-password")
+        self.assertEqual(config.neo4j_database, "compose-db")
+
     def test_config_file_output_dir_redirects_derived_artifacts(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             output = Path(tmpdir) / "build"

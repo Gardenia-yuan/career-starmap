@@ -1,0 +1,13 @@
+.git
+.venv
+__pycache__
+*.pyc
+.coverage
+htmlcov
+data/raw
+data/processed
+data/runtime
+outputs
+archive
+services
+tests

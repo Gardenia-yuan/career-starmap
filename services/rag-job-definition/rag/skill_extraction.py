@@ -7,7 +7,19 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import Sequence
 
-import jieba
+try:
+    import jieba
+except ImportError:
+    class _FallbackJieba:
+        @staticmethod
+        def add_word(_word: str) -> None:
+            return None
+
+        @staticmethod
+        def lcut(text: str) -> list[str]:
+            return re.findall(r"[\u4e00-\u9fff]{2,}|[A-Za-z][A-Za-z0-9+.#-]*", text)
+
+    jieba = _FallbackJieba()
 
 from .config import SKILL_PATTERNS
 from .models import JobRecord
@@ -90,7 +102,6 @@ def _extract_skills_cached(
     """纯函数缓存层：分词和词表扫描只为同一 JD 执行一次。"""
 
     text = f"岗位：{title}\n职位描述：{description}"
-    chinese_tokens = set(jieba.lcut(text))
     mentions: dict[str, SkillMention] = {}
 
     def add(skill: str, term: str) -> None:
@@ -113,7 +124,6 @@ def _extract_skills_cached(
                 add(skill, alias)
                 break
 
-    '''
     # 词表外候选只从岗位要求语境中获取。Java 不再被停用；若词表没有它仍可被保留。
     in_skill_section = False
     for sentence in re.split(r"[。；;\n]", text):
@@ -129,7 +139,6 @@ def _extract_skills_cached(
         for term in CHINESE_TECH_TERM.findall(sentence):
             if known_skill_for_term(term) is None:
                 add(term, term)
-    '''
 
     return tuple(
         (skill, tuple(mention.snippets), tuple(mention.companies), mention.required)
@@ -164,7 +173,16 @@ def canonical_skill_name(skill: str) -> str:
 def content_tokens(text: str) -> set[str]:
     english = {token.lower() for token in ENGLISH_TERM.findall(text)}
     chinese = {token for token in jieba.lcut(text) if len(token) >= 2 and token not in REQUIREMENT_CUES}
-    return english | chinese
+    # Keep the verifier usable when jieba is intentionally absent from the
+    # lightweight integration environment.  Character bigrams also make a
+    # short Chinese paraphrase robust to punctuation or an inserted term such
+    # as ``RAG`` without accepting unrelated claims.
+    bigrams = {
+        run[index : index + 2]
+        for run in re.findall(r"[\u4e00-\u9fff]{2,}", text)
+        for index in range(len(run) - 1)
+    }
+    return english | chinese | bigrams
 
 
 def snippet_matches_source(snippet: str, source: str, threshold: float = 0.40) -> bool:

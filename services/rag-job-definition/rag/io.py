@@ -4,14 +4,29 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 from pathlib import Path
-from typing import Any, Iterable, Sequence
+from typing import TYPE_CHECKING, Any, Iterable, Sequence
 
 from .models import JobDefinition
+
+if TYPE_CHECKING:
+    from .evidence_store import EvidenceStore
 
 from datetime import datetime
 
 import re
+
+
+def _debug_log_path(filename: str) -> Path | None:
+    """Return an explicitly configured debug path; logging is off by default."""
+
+    directory = os.getenv("RAG_DEBUG_LOG_DIR", "").strip()
+    if not directory:
+        return None
+    path = Path(directory).expanduser().resolve() / filename
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
 
 
 def build_evidence_store_from_csv(
@@ -73,8 +88,9 @@ def write_chain_log(agent_name: str, input_data: dict[str, Any], model_raw: str)
     :param input_data: 当前方法入参
     :param model_raw: 大模型原始返回文本
     """
-    save_path = Path(r"D:\BUAA\MyCodeFiles\python\挑战杯\PJF_Baseline\data\output\chain_008.json")
-    save_path.parent.mkdir(exist_ok=True)
+    save_path = _debug_log_path("chain.json")
+    if save_path is None:
+        return
 
     # 读取已有日志，不存在则空列表
     logs = []
@@ -124,8 +140,9 @@ def write_agent_log(agent_name: str, model_raw: str):
     :param agent_name: 智能体名称
     :param model_raw: 大模型原始返回文本
     """
-    save_path = Path(r"D:\BUAA\MyCodeFiles\python\挑战杯\PJF_Baseline\data\output\agent_008.txt")
-    save_path.parent.mkdir(exist_ok=True)
+    save_path = _debug_log_path("agent.txt")
+    if save_path is None:
+        return
 
     existing_content = ""
     if save_path.exists():

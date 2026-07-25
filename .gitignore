@@ -1,7 +1,11 @@
 __pycache__/
 *.py[cod]
+*.egg-info/
 .venv/
 .cache/
+.coverage
+coverage.xml
+htmlcov/
 .env
 .env.*
 !*.env.example
@@ -10,6 +14,7 @@ __pycache__/
 data/raw/
 data/processed/
 data/samples/
+data/runtime/
 outputs/**
 !outputs/README.md
 !outputs/**/*.md

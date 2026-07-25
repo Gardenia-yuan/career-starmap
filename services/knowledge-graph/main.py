@@ -1327,8 +1327,19 @@ def _validate_build_config(config: BuildConfig) -> BuildConfig:
 
 
 def create_config_from_args(args: argparse.Namespace) -> BuildConfig:
-    """从命令行参数创建配置"""
+    """从环境、配置文件和命令行创建配置（后者优先）。"""
     config = BuildConfig()
+    # Container deployments pass database settings through the environment.
+    # Seed defaults here so ``run_serve`` does not overwrite a valid Compose
+    # configuration with localhost/empty-password values.
+    for environment_name, field_name in {
+        "NEO4J_URI": "neo4j_uri",
+        "NEO4J_USERNAME": "neo4j_username",
+        "NEO4J_PASSWORD": "neo4j_password",
+        "NEO4J_DATABASE": "neo4j_database",
+    }.items():
+        if environment_name in os.environ:
+            setattr(config, field_name, os.environ[environment_name])
     file_config: Dict[str, Any] = {}
     config_path = getattr(args, "config", None)
     

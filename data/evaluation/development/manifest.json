@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-07-23",
+  "updated_at": "2026-07-25",
   "role": "development_update_and_evaluation",
   "blind_test": false,
   "total_unique_target_rows": 200,
@@ -8,7 +8,7 @@
     {
       "path": "data/evaluation/development/legacy_2026_150.csv",
       "rows": 150,
-      "sha256": "3e8a7ff073c3439f890067b8b590df859d3d5e4627bf07532d730d4a9fba36e5",
+      "sha256": "3699a542c6dc2275df48befa67a81e58083ce598a57d3573e0b93d1f0f679604",
       "source_snapshot": "archive/source_deliveries/legacy_2026/人工标注测试集_2026.csv"
     },
     {
@@ -18,5 +18,6 @@
       "source_snapshot": "archive/source_deliveries/teammate_tzb/代码/人工标注测试集.csv"
     }
   ],
-  "duplicate_note": "teammate_tzb2026try中的5条测试记录属于旧记录子集，只保留在来源归档中，不重复计权。"
+  "duplicate_note": "teammate_tzb2026try中的5条测试记录属于旧记录子集，只保留在来源归档中，不重复计权。",
+  "hash_mode": "text_lf_v1"
 }
