@@ -1,0 +1,90 @@
+import pytest
+from sqlalchemy import func, select
+
+from app.adapters.common import make_candidate
+from app.models import DataSource, OutboxEvent, RawJob, RawJobVersion
+from app.services.versioning import VersioningService
+
+
+def candidate(text="Original description"):
+    return make_candidate(
+        source_name="demo",
+        source_type="html",
+        batch_id="b",
+        adapter_version="1",
+        source_job_id="1",
+        source_url="https://example.test/1",
+        raw_payload_uri="local://payload",
+        title="Engineer",
+        company="ACME",
+        location="Remote",
+        full_text=text,
+    )
+
+
+@pytest.mark.asyncio
+async def test_created_duplicate_updated_history_and_outbox(session):
+    source = DataSource(
+        source_name="demo", display_name="Demo", source_type="html", adapter_name="generic"
+    )
+    session.add(source)
+    await session.flush()
+    service = VersioningService()
+    created = await service.persist(session, source.id, candidate())
+    await session.commit()
+    assert created.operation == "created" and created.version_number == 1
+    duplicate = await service.persist(session, source.id, candidate())
+    await session.commit()
+    assert duplicate.operation == "duplicate"
+    updated = await service.persist(session, source.id, candidate("Changed description"))
+    await session.commit()
+    assert updated.operation == "updated" and updated.previous_version_id == created.version_id
+    assert await session.scalar(select(func.count()).select_from(RawJob)) == 1
+    assert await session.scalar(select(func.count()).select_from(RawJobVersion)) == 2
+    assert await session.scalar(select(func.count()).select_from(OutboxEvent)) == 4
+    history = list(
+        (await session.scalars(select(RawJobVersion).order_by(RawJobVersion.version_number))).all()
+    )
+    assert [item.full_text for item in history] == ["Original description", "Changed description"]
+
+
+@pytest.mark.asyncio
+async def test_version_transaction_rollback_rolls_back_outbox(session):
+    source = DataSource(
+        source_name="rollback", display_name="Rollback", source_type="html", adapter_name="generic"
+    )
+    session.add(source)
+    await session.commit()
+    await VersioningService().persist(session, source.id, candidate())
+    await session.rollback()
+    assert await session.scalar(select(func.count()).select_from(RawJobVersion)) == 0
+    assert await session.scalar(select(func.count()).select_from(OutboxEvent)) == 0
+
+
+class FakeRedis:
+    def __init__(self):
+        self.messages = []
+
+    async def xadd(self, stream, fields):
+        self.messages.append((stream, fields))
+        return "1-0"
+
+
+@pytest.mark.asyncio
+async def test_redis_stream_publisher(session):
+    from app.services.outbox import RedisStreamPublisher
+
+    event = OutboxEvent(
+        event_type="raw_job.created",
+        aggregate_type="raw_job",
+        aggregate_id="j",
+        payload={"raw_job_id": "j"},
+    )
+    session.add(event)
+    await session.commit()
+    redis = FakeRedis()
+    assert await RedisStreamPublisher(redis).publish_pending(session) == 1
+    await session.commit()
+    assert event.status == "published"
+    assert redis.messages[0][0] == "jd.raw.events"
+    assert redis.messages[0][1]["outbox_event_id"] == event.id

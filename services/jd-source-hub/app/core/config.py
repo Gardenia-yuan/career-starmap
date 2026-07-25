@@ -1,0 +1,44 @@
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import Field, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", case_sensitive=False)
+
+    app_env: str = "development"
+    app_host: str = "0.0.0.0"
+    app_port: int = 8000
+    log_level: str = "INFO"
+    database_url: str = "sqlite+aiosqlite:///./jd_source_hub.db"
+    redis_url: str = "redis://localhost:6379/0"
+    celery_broker_url: str = "redis://localhost:6379/0"
+    celery_result_backend: str = "redis://localhost:6379/1"
+    redis_event_stream: str = "jd.raw.events"
+    redis_cleaning_consumer_group: str = "cleaning-trust-group"
+    object_storage_backend: str = "local"
+    minio_endpoint: str = "localhost:9000"
+    minio_access_key: SecretStr = Field(default=SecretStr("minioadmin"), repr=False)
+    minio_secret_key: SecretStr = Field(default=SecretStr("minioadmin"), repr=False)
+    minio_bucket: str = "raw-data"
+    minio_secure: bool = False
+    local_storage_path: Path = Path("./data/raw")
+    default_request_timeout: float = 30
+    default_max_response_bytes: int = 10_485_760
+    default_rate_limit_per_minute: int = 20
+    default_max_concurrency: int = 2
+    default_max_retries: int = 3
+    default_missing_offline_threshold: int = 3
+    playwright_headless: bool = True
+    enable_boss_live: bool = False
+    run_live_boss_tests: bool = False
+    run_live_source_tests: bool = False
+    live_public_api_url: str = ""
+    live_public_html_list_url: str = ""
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
