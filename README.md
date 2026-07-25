@@ -1,8 +1,8 @@
 # 人岗匹配：岗位定义 RAG 与证据增强
 
-本仓库在通用混合检索 baseline 的基础上，新增了可直接用于挑战杯交付的岗位定义与能力项证据链模块。它面向大型招聘 CSV 流式建库，默认可离线运行，不会把模型生成内容当作事实写入图谱。
+本仓库在通用混合检索 baseline 的基础上，新增了岗位定义与能力项证据链模块。它面向大型招聘 CSV 流式建库，默认可离线运行，不会把模型生成内容当作事实写入图谱。
 
-## 本次新增交付
+## 本次新增模块
 
 - `loader/csv_loader.py`：流式读取招聘 CSV、去除复制 JD、建立候选证据集。
 - `rag/evidence_store.py`：JD 检索、规则词表聚合及验证智能体结果落库。
@@ -152,29 +152,22 @@ print(response.content)
 
 ## 3. 核心模块实现说明
 
-### 3.1 数据加载与切分 (`data_loader.py`)
-*   **Markdown 标题切分**：使用 `MarkdownHeaderTextSplitter` 识别文档层级。
-*   **稳定 ID 生成**：基于文件名哈希生成 `chunk_id`，防止重复入库导致的数据污染。
-
-### 3.2 混合检索系统 (`hybrid_retriever.py`)
+### 3.1 混合检索系统 (`hybrid_retriever.py`)
 *   **语义理解 (Vector)**：通过向量相似度捕捉意思相近但表达不同的内容。
 *   **精确匹配 (BM25)**：通过词频统计捕捉特定的专有名词。
 *   **RRF 算法**：将两者的排名进行融合，取长补短。
 
-### 3.3 精排重排序 (`bge_reranker.py`)
+### 3.2 精排重排序 (`bge_reranker.py`)
 *   使用本地加载的 `BGE-Reranker-Large` 模型对初步筛选出的文档进行打分，确保交给 LLM 的上下文是最相关的。
 
-### 3.4 问答 Pipeline (`rag_pipeline.py`)
+### 3.3 问答 Pipeline (`rag_pipeline.py`)
 *   **Prompt 模板**：引导模型仅根据上下文回答，避免幻觉。
 
 ---
 
 ## 4. 快速运行指南
 
-### 步骤 A：预处理数据
-如果你有大量的 Markdown 文档，可以运行 `md_process.py` 进行预处理，生成 `processed_chunks.json`。
-
-### 步骤 B：执行问答
+### 步骤 A：执行问答
 创建或运行 `run_rag.py` 脚本
 
 ---
@@ -188,3 +181,7 @@ print(response.content)
     *   可能没有检索到问题相关问答，尝试提高检索精度
 3.  **运行速度慢？**
     *   精排 Reranker 会占用一定 CPU/GPU。如果机器配置较低，可以在 `RAGPipeline` 初始化时设置 `use_reranker=False`。
+
+## 团队技术文档
+
+面向岗位能力图谱、匹配与前端模块的架构说明、接入示例、输出契约和排错指南见：[RAG 系统技术使用指南](docs/RAG_SYSTEM_TECHNICAL_GUIDE.md)。

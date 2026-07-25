@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 import re
+import json
 from typing import Any, Iterable, Sequence
 
 from .models import JobRecord
@@ -126,7 +127,7 @@ class SlidingWindowSemanticVerifier:
                 "overlap_tokens": self.overlap_tokens,
                 "threshold": self.threshold,
             },
-            model_raw=results
+            model_raw=json.dumps(results, ensure_ascii=False, indent=2)
         )
         return results
 

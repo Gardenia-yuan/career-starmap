@@ -73,7 +73,7 @@ def write_chain_log(agent_name: str, input_data: dict[str, Any], model_raw: str)
     :param input_data: 当前方法入参
     :param model_raw: 大模型原始返回文本
     """
-    save_path = Path(r"D:\BUAA\MyCodeFiles\python\挑战杯\PJF_Baseline\data\output\chain_007.json")
+    save_path = Path(r"D:\BUAA\MyCodeFiles\python\挑战杯\PJF_Baseline\data\output\chain_008.json")
     save_path.parent.mkdir(exist_ok=True)
 
     # 读取已有日志，不存在则空列表
@@ -124,7 +124,7 @@ def write_agent_log(agent_name: str, model_raw: str):
     :param agent_name: 智能体名称
     :param model_raw: 大模型原始返回文本
     """
-    save_path = Path(r"D:\BUAA\MyCodeFiles\python\挑战杯\PJF_Baseline\data\output\agent_007.txt")
+    save_path = Path(r"D:\BUAA\MyCodeFiles\python\挑战杯\PJF_Baseline\data\output\agent_008.txt")
     save_path.parent.mkdir(exist_ok=True)
 
     existing_content = ""

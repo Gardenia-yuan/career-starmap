@@ -12,6 +12,7 @@ from loader.csv_loader import CSVJobLoader
 from rag.rag_pipeline import EvidenceStore, JobDefinitionGenerator, LLMJobDefinitionGenerator, export_definition, RAGPipeline
 
 def main1() -> None:
+    print("main1()")
     parser = argparse.ArgumentParser(description="基于一次 JD 检索生成岗位定义和技能证据表。")
     parser.add_argument("--input", nargs="+", required=True, help="招聘 CSV 路径")
     parser.add_argument("--requirement", required=True, help="用户输入的岗位名称或较长岗位描述")
@@ -50,6 +51,9 @@ def main2():
         requirement="我需要搭建一套企业级RAG（检索增强生成）系统，要求有知识库管理、多路召回、重排序和LLM生成能力。请帮我定义这个岗位。",
     )
 
+    # 可选：导出生成的岗位定义和技能证据
+    export_definition(definition, "data/job_definition.json", "data/skill_evidence.csv")
+
 
 if __name__ == "__main__":
-    main2()
+    main1()

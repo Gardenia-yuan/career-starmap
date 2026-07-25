@@ -59,8 +59,8 @@ class JobDefinitionGenerator:
         )
         write_chain_log(
             agent_name="llm_job_definition_generator",
-            input_data=None,
-            model_raw=job_defination.to_dict()
+            input_data={},
+            model_raw=json.dumps(job_defination.to_dict(), ensure_ascii=False, indent=2)
         )
         return job_defination
 
