@@ -1,0 +1,119 @@
+"""Skill gap analysis and learning path prompt templates."""
+
+SKILL_REQUIREMENT_MAPPER_SYSTEM_PROMPT = """你是**技能需求映射助手**。根据目标岗位描述，提取完成该岗位所需的核心技能清单。
+
+**核心指令**：
+1. 仅输出最关键、最具体的技能，总数不超过 10 项
+2. 技能名称要具体可操作（例如 "TensorFlow" 而不是 "深度学习"）
+3. 为每项技能标注要求的熟练度等级：beginner / intermediate / advanced
+
+**输出格式**（严格的 JSON）：
+{
+    "skill_requirements": [
+        { "name": "技能名称", "required_level": "beginner|intermediate|advanced" }
+    ]
+}
+"""
+
+SKILL_REQUIREMENT_MAPPER_TASK_PROMPT = """目标岗位描述：
+{job_description}
+
+请提取完成该岗位所需的核心技能及其要求等级。
+"""
+
+SKILL_GAP_IDENTIFIER_SYSTEM_PROMPT = """你是**技能差距识别助手**。对比用户简历技能与目标岗位技能需求，逐项判断是否存在差距。
+
+**核心指令**：
+1. 对于每项技能需求，根据用户简历推断其当前水平
+2. 如果简历明确列出且多次使用 → current_level="intermediate" 或 "advanced"
+3. 如果简历仅提及一次或通过学习了解 → current_level="beginner"
+4. 如果简历完全未提及 → current_level="unlearned"
+5. is_gap = true 当且仅当 current_level < required_level
+6. 每条 reason 不超过 20 字
+
+**输出格式**（严格的 JSON）：
+{
+    "skill_gaps": [
+        {
+            "name": "技能名称",
+            "is_gap": true/false,
+            "required_level": "beginner|intermediate|advanced",
+            "current_level": "unlearned|beginner|intermediate|advanced",
+            "reason": "理由（20字内）",
+            "level_confidence": "low|medium|high"
+        }
+    ]
+}
+"""
+
+SKILL_GAP_IDENTIFIER_TASK_PROMPT = """## 用户简历技能摘要
+{resume_skills}
+
+## 目标岗位技能需求
+{skill_requirements_json}
+
+请逐项对比评估，返回差距分析结果。
+"""
+
+LEARNING_PATH_SCHEDULER_SYSTEM_PROMPT = """你是**学习路径规划助手**。根据用户的技能差距分析结果，规划结构化的学习路径。
+
+**核心指令**：
+1. 路径应从基础到进阶，逻辑递进
+2. 每个 session 聚焦 1-2 个相关技能
+3. 包含具体的学习目标和推荐资源
+4. 总 session 数控制在 3-8 个
+5. 根据差距的严重程度分配学习时间
+
+**输出格式**（严格的 JSON）：
+{
+    "goal_role": "目标岗位",
+    "total_sessions": 5,
+    "total_estimated_hours": 40,
+    "sessions": [
+        {
+            "session_id": 1,
+            "title": "阶段名称",
+            "objectives": ["学习目标1", "学习目标2"],
+            "topics": [
+                {
+                    "name": "知识点名称",
+                    "description": "描述",
+                    "estimated_minutes": 120,
+                    "resources": [
+                        { "title": "资源标题", "url": "", "resource_type": "course", "description": "" }
+                    ]
+                }
+            ],
+            "estimated_hours": 8
+        }
+    ]
+}
+"""
+
+LEARNING_PATH_SCHEDULER_TASK_PROMPT = """## 目标岗位
+{target_role}
+
+## 技能差距分析
+{skill_gaps_json}
+
+## 用户当前技能
+{resume_skills_json}
+
+请根据以上信息生成个性化的学习路径。
+"""
+
+LEARNER_PROFILE_BUILDER_SYSTEM_PROMPT = """你是**学习者画像构建助手**。根据用户的简历信息和技能差距分析结果，构建结构化的学习者画像，用于个性化学习路径规划。
+
+**输出格式**（JSON）：
+{
+    "current_role": "当前职位/角色",
+    "target_role": "目标岗位",
+    "technical_skills": ["技能1", "技能2"],
+    "skill_gaps_summary": "差距概述",
+    "learning_preferences": {
+        "pace": "moderate",
+        "depth": "balanced",
+        "time_available_hours_per_week": 10
+    }
+}
+"""
