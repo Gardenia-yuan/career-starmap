@@ -83,7 +83,8 @@ raw_job_id
 Source Adapter
   → RawJDCandidate + raw payload URI
   → version/outbox + LineageCrosswalk
-  → candidate_to_normalization_envelope(...)
+  → SourceHubCleaningBridge / candidate_to_normalization_envelope(...)
+  → AI、大数据、智能系统、物联网范围过滤
   → 既有清洗、岗位标准化、技能抽取
   → normalized_jd
   ├→ normalized_jd_to_rag_record(...) → 岗位定义 RAG
@@ -94,7 +95,7 @@ Source Adapter
   → GraphPayloadImporter → Neo4j
 ```
 
-`candidate_to_normalization_envelope` 已实现代码级衔接，但根 Compose 当前没有部署消费 `jd.raw.events` 并自动调用主线清洗流程的消费者。因此，采集到主线清洗仍需显式导出/调用；不能把“接口已存在”写成“实时流水线已贯通”。
+`SourceHubCleaningBridge`、`POST /api/v1/sources/normalize` 和 `scripts/normalize_source_hub_export.py` 已实现显式清洗链路；公开 Scrapling 小样本脚本还验证了原文保存、版本、Outbox 和清洗输出。但根 Compose 当前没有部署消费 `jd.raw.events` 并自动调用主线清洗流程的消费者。因此，采集到主线清洗仍需显式导出/调用；不能把“接口已存在”写成“实时流水线已贯通”。
 
 ### 3.2 候选事实与人工审核
 
@@ -109,7 +110,7 @@ Source Adapter
 
 | 模块 | 保留的核心方法 | 集成层只负责 |
 |---|---|---|
-| JD Source Hub | 来源 Adapter、限速/重试、原始对象保存、身份/内容哈希、版本事务、Outbox 与 Redis Streams | 将 `RawJDCandidate` 映射为主线可读封装并补充 lineage |
+| JD Source Hub | 来源 Adapter、Scrapling/HTTP 获取、限速/重试、原始对象保存、身份/内容哈希、版本事务、Outbox 与 Redis Streams | 将 `RawJDCandidate` 映射为主线可读封装并补充 lineage |
 | 主线清洗与抽取 | 生产词典、规则优先标准化、技能匹配、字典自举和低置信度复核流程 | 定义规范化契约，不重写抽取策略 |
 | 岗位发现与演化 | 既有新岗位发现、聚类/合并、热度与能力时序指标、历史遮罩回测 | 把结果转换为带年份、证据和审核状态的图关系 |
 | 岗位定义 RAG | 同一证据集内的混合检索、岗位定义生成、双 Agent/语义验证和不足证据降级 | 统一证据 ID，并将未验证声明保留为候选关系 |

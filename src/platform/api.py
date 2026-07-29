@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import os
 from datetime import UTC, datetime
+from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
@@ -15,6 +16,7 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 from starlette.staticfiles import StaticFiles
 
+from src.integration.source_hub_cleaning import SourceHubCleaningBridge
 from src.platform.publication import build_publication_preview
 from src.platform.request_models import (
     AbilityChangesGraphPreviewRequest,
@@ -83,6 +85,16 @@ class ResumeTextRequest(BaseModel):
 
 class TrustRequest(BaseModel):
     records: list[dict[str, Any]] = Field(min_length=1, max_length=500)
+
+
+class SourceHubNormalizeRequest(BaseModel):
+    records: list[dict[str, Any]] = Field(min_length=1, max_length=500)
+    dictionary_version: str = Field(default="production", min_length=1, max_length=64)
+
+
+@lru_cache(maxsize=4)
+def source_hub_cleaning_bridge(dictionary_version: str) -> SourceHubCleaningBridge:
+    return SourceHubCleaningBridge(dictionary_version)
 
 
 class ReviewCreateRequest(BaseModel):
@@ -239,6 +251,19 @@ def learning_path(request: LearningPathRequest) -> dict[str, Any]:
 @app.post("/api/v1/trust/assess")
 def assess_trust(request: TrustRequest) -> dict[str, Any]:
     return response(SERVICE.assess_trust(request.records))
+
+
+@app.post("/api/v1/sources/normalize")
+def normalize_source_hub_records(
+    request: SourceHubNormalizeRequest,
+) -> dict[str, Any]:
+    """Run acquired JD candidates through scope filtering and existing cleaning."""
+
+    try:
+        bridge = source_hub_cleaning_bridge(request.dictionary_version)
+    except (KeyError, ValueError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return response(bridge.normalize_batch(request.records))
 
 
 @app.post("/api/v1/graph/preview")

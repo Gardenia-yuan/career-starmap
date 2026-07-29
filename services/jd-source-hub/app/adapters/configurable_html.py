@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, Literal
 from urllib.parse import urljoin
 
 import yaml
@@ -31,6 +31,8 @@ class DetailPageConfig(BaseModel):
 class HTMLAdapterConfig(BaseModel):
     source_name: str = Field(pattern=r"^[a-zA-Z0-9_-]+$")
     source_type: str = "html"
+    fetcher_type: Literal["http", "scrapling"] = "http"
+    default_company: str | None = None
     list_page: ListPageConfig
     pagination: PaginationConfig = Field(default_factory=PaginationConfig)
     detail_page: DetailPageConfig
@@ -57,6 +59,7 @@ class ConfigurableHTMLAdapter(SourceAdapter):
 
     def __init__(self, config: HTMLAdapterConfig) -> None:
         self.config, self.source_name = config, config.source_name
+        self.fetcher_type = config.fetcher_type
 
     async def discover(self, context: dict[str, Any]) -> list[DiscoveredTarget]:
         pages = context.get("pages") or [(str(self.config.list_page.url), context.get("html", ""))]
@@ -69,7 +72,10 @@ class ConfigurableHTMLAdapter(SourceAdapter):
                     href = node.get("href")
                     if href:
                         absolute = urljoin(page_url, str(href))
-                        targets[absolute] = DiscoveredTarget(target=absolute)
+                        targets[absolute] = DiscoveredTarget(
+                            target=absolute,
+                            metadata={"listing_title": node.get_text(" ", strip=True)},
+                        )
         return list(targets.values())
 
     def discover_next_page(self, page_url: str, html: str) -> str | None:
@@ -79,7 +85,11 @@ class ConfigurableHTMLAdapter(SourceAdapter):
         return urljoin(page_url, str(node.get("href"))) if node and node.get("href") else None
 
     def build_fetch_request(self, target: DiscoveredTarget) -> FetchRequest:
-        return FetchRequest(url=target.target, fetcher_type="http")
+        return FetchRequest(
+            url=target.target,
+            fetcher_type=self.fetcher_type,
+            metadata=target.metadata,
+        )
 
     async def transform(
         self, target: DiscoveredTarget, result: FetchResult, batch_id: str, raw_payload_uri: str
@@ -104,7 +114,7 @@ class ConfigurableHTMLAdapter(SourceAdapter):
             source_url=target.target,
             raw_payload_uri=raw_payload_uri,
             title=get_text(detail.title),
-            company=get_text(detail.company),
+            company=get_text(detail.company) or self.config.default_company,
             location=get_text(detail.location),
             salary=get_text(detail.salary),
             publish_time=get_text(detail.publish_time),

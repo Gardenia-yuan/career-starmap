@@ -78,7 +78,7 @@ flowchart TB
 
 ## 技术栈与数据流
 
-Python 3.12+、FastAPI、Pydantic v2、SQLAlchemy Async、PostgreSQL、Alembic、Redis Streams、Celery、MinIO/S3、httpx、BeautifulSoup、Playwright、LangGraph、pytest、Ruff、mypy、uv。
+Python 3.12+、FastAPI、Pydantic v2、SQLAlchemy Async、PostgreSQL、Alembic、Redis Streams、Celery、MinIO/S3、httpx、Scrapling、BeautifulSoup、Playwright、LangGraph、pytest、Ruff、mypy、uv。
 
 确定性数据流为：来源 → Agent → Adapter.discover → Fetcher → 原始对象存储 → Adapter.transform → `RawJDCandidate` → 采集校验 → identity/content hash → 版本事务与 Outbox → Redis Stream。消息只携带 ID、事件类型、Schema 版本和少量元数据，不携带完整 HTML/JSON。
 
@@ -87,7 +87,7 @@ Python 3.12+、FastAPI、Pydantic v2、SQLAlchemy Async、PostgreSQL、Alembic�
 ```bash
 cp .env.example .env
 # 本地无基础设施时，将 DATABASE_URL 改为 sqlite+aiosqlite:///./jd_source_hub.db，OBJECT_STORAGE_BACKEND 改为 local
-uv sync --all-groups
+uv sync --all-groups --extra scrapling
 uv run alembic upgrade head
 uv run uvicorn app.main:app --reload
 ```
@@ -117,7 +117,20 @@ uv run mypy app
 
 ## 扩展来源
 
-普通来源实现 `SourceAdapter.discover/build_fetch_request/transform` 后注册到 `AdapterRegistry` 或 factory；通用 HTTP 请求必须留在 Fetcher。YAML HTML 来源复制 `configs/sources/example_company.yaml`，填写公开列表页、备用选择器、分页与移除 DOM 配置，配置由 Pydantic 校验。
+普通来源实现 `SourceAdapter.discover/build_fetch_request/transform` 后注册到 `AdapterRegistry` 或 factory；通用 HTTP 请求必须留在 Fetcher。YAML HTML 来源复制 `configs/sources/example_company.yaml`，填写公开列表页、备用选择器、分页与移除 DOM 配置，配置由 Pydantic 校验。`fetcher_type: scrapling` 会使用 Scrapling 静态抓取，但项目包装层固定关闭 stealth headers 和浏览器指纹模拟，使用可识别 User-Agent、`safe` 重定向、robots.txt、频率/并发/响应大小限制；遇到登录、验证码、401/403 立即停止。
+
+15 类候选来源、数据用途和接入状态集中在 `configs/source_catalog.yaml`。其中只有 `data_kind: jd` 会进入 JD 清洗；职业标准进入词典基线，论文/GitHub/版本记录进入趋势分析，课程和认证进入学习路径，不能把它们混成招聘 JD。Greenhouse/Lever 优先使用公开 API；Sitemap、JSON-LD 和经逐站审查的公开 HTML 才使用 Scrapling。商业招聘平台默认标记为 `authorization_required`，不会由种子脚本启用。
+
+采集候选接入根清洗模块可调用统一平台 `POST /api/v1/sources/normalize`，或在仓库根目录执行：
+
+```bash
+uv run python scripts/normalize_source_hub_export.py \
+  data/runtime/source_hub/candidates.jsonl \
+  data/processed/source_hub/normalized_jds.jsonl \
+  --rejected data/processed/source_hub/rejected.jsonl
+```
+
+该桥接层只做字段转换、四领域范围过滤和血缘附加，继续调用原有岗位、技能、职责和场景标准化方法，不重写核心算法。
 
 候选模型示例：
 

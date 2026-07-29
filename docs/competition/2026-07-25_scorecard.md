@@ -41,7 +41,7 @@
 
 | 验收点 | 状态 | 当前证据 | 尚缺内容 / 验收动作 |
 |---|---|---|---|
-| 多源 JD 采集 | 部分完成 | `services/jd-source-hub/` 提供来源 Adapter、版本、检查点、死信、Outbox、API 与 Docker 部署；`src/integration/source_hub_adapter.py` 提供边界适配；离线 pytest 49 项通过、2 项 live test 未运行，`ruff` 与 63 文件 `mypy` 检查通过 | 用至少两个合法来源跑一条可复核链路；保存来源、抓取时间、哈希和批次；不得把离线 fixture 冒充真实多源采集结果 |
+| 多源 JD 采集 | 部分完成 | Source Hub 新增 Scrapling 合规抓取器与 15 类来源目录；2026-07-29 用 Shield AI 公开 Lever 页面实际发现 429 条并抓取/保存/清洗 3 条，生成原文哈希、版本与 Outbox；离线 pytest 53 项通过、2 项 live test 未运行 | 当前实证仍只有单企业来源；至少再完成一个 Greenhouse 官方 API 和一个合法国内公开来源的同级证据包，不得把受限平台当作已授权数据源 |
 | 数据清洗与可信度评估 | 部分完成 | `src/preprocessing/` 有规则优先清洗和精确去重；`src/integration/trust.py` 输出完整性、时效性、来源多样性、交叉印证和重复独立性 | 增加近重复/模板抄袭检测与人工验证；证明可信度分影响了候选发布或审核，而不只是展示字段 |
 | 岗位与能力抽取 | 部分完成 | `src/preprocessing/prepare_cross_year_data.py`、版本化字典和 2022—2026 运行文档 | 当前核心技能 F1 仅 69.52%（V3）/71.86%（V4候选）；职责、场景和综合 JD 解析仍缺独立盲测 |
 | 新岗位发现与完整定义 | 部分完成 | `src/discovery/` 支持能力簇、三分类、双模型裁决、证据校验；文档记录两个潜在岗位候选 | 正式提交包需包含至少一个候选的岗位名称、核心职责、必备技能、加分技能、典型场景、原始来源和输入输出；候选不得表述为官方新职业 |
@@ -51,7 +51,7 @@
 | 多维人岗匹配与差距 | 部分完成 | `src/matching/service.py` 按必备、加分、级别、学历、经验评分，过滤未审核能力；API 为 `/api/v1/matches/diagnose` | 建立独立配对金标准并报告准确率、Macro-F1、缺失技能 F1；不得把示例运行成功当准确率证据 |
 | 针对性建议与学习路径 | 部分完成 | `src/recommendation/learning_path.py` 根据能力缺口和显式先修关系生成阶段化路径 | 人工检查路径相关性、安全性和可执行性；课程/资源推荐如未实现不得在材料中扩张表述 |
 | 人工优化与动态更新 | 部分完成 | `src/platform/review_store.py`、统一审核工作台和 `/api/v1/reviews*` 提供队列、状态机、乐观锁、审计历史和证据门禁发布预览 | 当前发布预览明确不写 Neo4j；仍需接入有权限、幂等、可回滚的正式发布任务 |
-| 统一 API 与演示入口 | 部分完成 | `src/platform/api.py`、`src/platform/static/` 和 `scripts/run_system_demo.py` 已串联总览、简历、匹配、学习路径、可信度、三类图预览及审核；根集成测试 86 项全部通过 | 页面可演示个人与人工复核闭环；多源采集事件仍未自动进入根清洗/抽取/演化/Neo4j 生产流水线 |
+| 统一 API 与演示入口 | 部分完成 | `src/platform/api.py`、`src/platform/static/` 和 `scripts/run_system_demo.py` 已串联总览、简历、匹配、学习路径、可信度、采集候选显式清洗、三类图预览及审核；根测试 90 项全部通过 | 页面可演示个人与人工复核闭环；多源采集事件仍未自动进入根清洗/抽取/演化/Neo4j 生产流水线 |
 | 部署运行 | 部分完成 | 根目录 `Dockerfile`、`docker-compose.yml`、`Makefile`、`pyproject.toml` 已建立；full profile 编排采集、Neo4j 和图谱服务 | 保存 clean-machine 构建、健康检查、Demo 和关闭流程日志；确认各服务 Python/依赖版本及大数据挂载不会阻塞评审部署 |
 
 ### 完整性结论

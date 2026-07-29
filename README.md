@@ -28,7 +28,8 @@ Neo4j 知识图谱、简历解析、人岗匹配和学习路径等模块整合�
 
 | 层 / 能力 | 实现状态 | 当前验证 | 明确边界 |
 |---|---|---|---|
-| 多源数据 | 部分实现 | Source Hub 的 Adapter、版本、检查点、Outbox、Redis Streams、任务和死信已有离线测试 | 尚未用多个合法真实来源完成提交级链路；采集后的事件不会自动进入根清洗流程；下游清洗、抽取、演化 Agent 仍是 `not_implemented` 契约桩 |
+| 多源数据 | 部分实现 | Source Hub 的 Adapter、Scrapling 合规抓取、15 类来源目录、版本、检查点、Outbox、Redis Streams、任务和死信已有离线测试 | 尚未用多个合法真实来源完成提交级链路；受限商业平台仍需正式授权；下游 Agent 仍有 `not_implemented` 契约桩 |
+| 采集到清洗 | 已有显式链路 | `/api/v1/sources/normalize` 与 `scripts/normalize_source_hub_export.py` 会执行四领域过滤、原有标准化方法和全链路 ID 关联 | Redis `cleaning.requested` 自动消费者尚未部署，当前需显式 API/命令行触发 |
 | 清洗与可信度 | 已实现离线模块 | 规则清洗、版本字典、精确去重和多源可信度接口可回归 | 尚未作为 Source Hub 常驻消费者运行；近重复、模板抄袭和可信度门禁效果仍待量化 |
 | 岗位与能力抽取 | 已实现离线模块 | 岗位、技能、职责、场景抽取和开发集评估已有产物 | 当前开发集不是独立盲测；RAG 是独立 CLI，不在根 API/Compose 中，当前 CLI 还依赖外部 Embedding 服务 |
 | 新岗位与能力演化 | 已实现离线模块 | 能力簇、三分类、跨年画像、能力变化和历史遮罩代码可运行 | 尚未由实时采集事件自动触发；候选结果必须经人工复核，不能称为官方认定的新职业 |
@@ -90,6 +91,23 @@ uv run uvicorn src.platform.api:app --host 127.0.0.1 --port 8080
 
 `verify_artifacts.py` 只检查已跟踪词典和开发集的哈希/行数；`run_system_demo.py` 只证明
 简历、匹配、学习路径和图谱预览的接口闭环。二者都不是准确率或生产就绪证明。
+
+### 1.1 公开 JD 抓取到清洗小样本（需要联网）
+
+先安装 Source Hub 的 Scrapling 可选依赖，再运行最多 3 条的合规小样本：
+
+```bash
+cd services/jd-source-hub
+uv sync --extra scrapling --group dev
+cd ../..
+services/jd-source-hub/.venv/bin/python \
+  scripts/run_scrapling_cleaning_pilot.py --limit 3 --rate-limit 30
+```
+
+输出位于 `data/runtime/source_pilot/`，包含原始 HTML 与 SHA-256 元数据、采集候选、
+规范化 JD、拒绝记录和运行清单。该目录不会提交 Git；可复核结果与已知问题见
+[`docs/verification/2026-07-29_scrapling_pilot.md`](docs/verification/2026-07-29_scrapling_pilot.md)。
+脚本只读取公开页面并尊重 robots.txt，不应用于需要登录、验证码或未获授权的平台。
 
 根 Python 应用不会自动读取 `.env`。本地需要覆盖配置时，请在启动进程的环境中显式
 设置变量；Docker Compose 会自动读取根 `.env`。
@@ -168,6 +186,7 @@ approved → approved | pending
 | `POST /api/v1/resumes/upload` | 解析 PDF/DOCX/TXT/Markdown | 限制大小、页数、并发与超时；不支持旧 `.doc` |
 | `POST /api/v1/matches/diagnose` | 多维匹配和能力差距 | 只有已验证能力进入正式分数 |
 | `POST /api/v1/learning-paths` | 根据缺口和显式先修关系生成路径 | 不虚构外部课程或认证 |
+| `POST /api/v1/sources/normalize` | Source Hub 候选四领域过滤与标准化 | 显式触发；不是 Redis 常驻消费者 |
 | `POST /api/v1/trust/assess` | 多源证据可信度分项 | 当前是规则评分，不代表来源真实性已人工确认 |
 | `POST /api/v1/graph/preview` | 岗位定义图谱预览 | 不写 Neo4j |
 | `POST /api/v1/graph/preview/normalized-jds` | 规范化 JD 图谱预览 | 不写 Neo4j |
@@ -230,6 +249,7 @@ commit、测试总数或覆盖率；以最终验证命令输出和
 - 可信度评估以及三类图谱 payload 可以从统一页面/API 生成预览。
 - 岗位定义和能力变化具备 SQLite 审核队列、状态机、乐观锁、审计历史和发布预览。
 - Source Hub、知识图谱服务及其基础设施已进入根 Compose 的 `full` profile。
+- Source Hub 已接入受约束的 Scrapling 抓取、15 类来源目录和显式清洗桥，并用 3 条公开岗位完成一次可复核小样本。
 - 内置解析器具备大小、页数和 DOCX 解压边界；MinerU 适配器具备回退、超时、并发和网络门禁。
 - 自动化测试、开发集产物检查和离线系统 Demo 均有可重复命令；具体数字以最终冻结版本为准。
 

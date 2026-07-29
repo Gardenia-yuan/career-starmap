@@ -13,7 +13,8 @@ from app.adapters.factory import build_adapter
 from app.core.config import get_settings
 from app.core.database import SessionFactory
 from app.domain.errors import AcquisitionError, AdapterParseError, SourceDisabledError
-from app.fetchers import BrowserFetcher, FileFetcher, HTTPFetcher
+from app.fetchers import BrowserFetcher, FileFetcher, HTTPFetcher, ScraplingFetcher
+from app.fetchers.base import Fetcher
 from app.models import CrawlBatch, CrawlTask, DataSource, DeadLetter, ParserDiagnostic
 from app.services.batch_finalizer import BatchFinalizer
 from app.services.collection import CollectionService
@@ -112,20 +113,29 @@ async def _discover_source_targets(batch_id: str) -> dict[str, str]:
         )
         context: dict[str, Any] = dict(source.config)
         if (
-            adapter.fetcher_type in {"http", "browser"}
+            adapter.fetcher_type in {"http", "browser", "scrapling"}
             and source.base_url
             and not context.get("urls")
         ):
-            fetcher = (
-                BrowserFetcher()
-                if adapter.fetcher_type == "browser"
-                else HTTPFetcher(
+            fetcher: Fetcher
+            if adapter.fetcher_type == "browser":
+                fetcher = BrowserFetcher()
+            elif adapter.fetcher_type == "scrapling":
+                fetcher = ScraplingFetcher(
                     rate_limit_per_minute=source.rate_limit_per_minute,
                     max_concurrency=source.max_concurrency,
                 )
-            )
+            else:
+                fetcher = HTTPFetcher(
+                    rate_limit_per_minute=source.rate_limit_per_minute,
+                    max_concurrency=source.max_concurrency,
+                )
             listing = await fetcher.fetch(
-                FetchRequest(url=source.base_url, fetcher_type=adapter.fetcher_type)
+                FetchRequest(
+                    url=source.base_url,
+                    fetcher_type=adapter.fetcher_type,
+                    metadata={"robots_policy": source.robots_policy},
+                )
             )
             if "json" in (listing.content_type or ""):
                 context["discovery_data"] = json.loads(listing.body)
@@ -186,13 +196,17 @@ async def _fetch_and_process_target(task_id: str) -> dict[str, str]:
                 max_concurrency=source.max_concurrency,
             ),
             "browser": BrowserFetcher(),
+            "scrapling": ScraplingFetcher(
+                rate_limit_per_minute=source.rate_limit_per_minute,
+                max_concurrency=source.max_concurrency,
+            ),
             "file": FileFetcher(Path(source.config.get("allowed_root", "."))),
         }
         service = CollectionService(build_object_storage(settings), fetchers)
         target = DiscoveredTarget(
             target=task.target,
             source_job_id=task.task_metadata.get("source_job_id"),
-            metadata=task.task_metadata,
+            metadata={"robots_policy": source.robots_policy, **task.task_metadata},
         )
         try:
             async with session.begin():

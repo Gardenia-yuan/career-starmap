@@ -31,6 +31,33 @@ SOURCES = [
         config={},
     ),
     dict(
+        source_name="shield_ai_public",
+        display_name="Shield AI public careers (disabled)",
+        source_type="html",
+        base_url="https://jobs.lever.co/shieldai",
+        adapter_name="configurable_html",
+        enabled=False,
+        robots_policy="respect",
+        rate_limit_per_minute=30,
+        max_concurrency=1,
+        config={
+            "fetcher_type": "scrapling",
+            "default_company": "Shield AI",
+            "list_page": {
+                "url": "https://jobs.lever.co/shieldai",
+                "job_link_selectors": ["a.posting-title"],
+            },
+            "pagination": {"max_pages": 1},
+            "detail_page": {
+                "title": [".posting-headline h2", "h2"],
+                "location": [".posting-categories .location"],
+                "salary": [".salary-range"],
+                "description": [".posting-page .content", ".posting"],
+            },
+            "remove": [".postings-btn-wrapper", ".application-form"],
+        },
+    ),
+    dict(
         source_name="generic_json_ld_demo",
         display_name="JSON-LD Fixture Demo",
         source_type="html",
