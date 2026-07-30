@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     openai_base_url: str = ""
     chat_model: str = "deepseek-ai/DeepSeek-V4-Flash"
     embedding_model: str = "BAAI/bge-m3"
+    # MinerU cloud API for high-accuracy PDF parsing
+    mineru_api_key: str = ""
+    mineru_base_url: str = ""
 
     host: str = "127.0.0.1"
     port: int = 8000
@@ -36,6 +39,8 @@ class Settings(BaseSettings):
 
     rag_jobs_jsonl: Path = data_dir / "jobs.jsonl"
     rag_evidence_csv: Path = data_dir / "skill_evidence.csv"
+
+    resume_upload_dir: Path = data_dir / "resume_uploads"
 
 
 settings = Settings()

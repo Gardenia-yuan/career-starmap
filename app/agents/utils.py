@@ -1,4 +1,7 @@
-"""LLM output pre-processing utilities."""
+"""LLM response preprocessing utilities.
+
+Adapted from gen-mentor backend utils.py to work with LangChain v1 output format.
+"""
 
 from __future__ import annotations
 
@@ -8,7 +11,7 @@ from typing import Any
 
 
 def extract_text_from_response(response: dict[str, Any] | str) -> str:
-    """Extract text content from a LangChain agent response."""
+    """Extract plain text from a LangChain agent response (dict or string)."""
     if isinstance(response, str):
         return response
     if isinstance(response, dict):
@@ -28,7 +31,7 @@ def extract_text_from_response(response: dict[str, Any] | str) -> str:
 
 
 def extract_think_and_result(text: str) -> tuple[str, str]:
-    """Separate thinking tags from main content."""
+    """Separate thinking content from final result in LLM output."""
     think_match = re.search(
         r"<thinking>(.*?)</thinking>", text, re.DOTALL
     ) or re.search(r"<Thought>(.*?)</Thought>", text, re.DOTALL)
@@ -43,8 +46,10 @@ def extract_think_and_result(text: str) -> tuple[str, str]:
 
 
 def convert_json_output(output: str) -> dict[str, Any]:
-    """Convert raw LLM output to structured JSON."""
+    """Parse JSON from LLM output, handling markdown code fences and partial JSON."""
     output = output.strip()
+
+    # Remove markdown code fences
     if output.startswith("```json"):
         output = output[7:].strip()
     if output.startswith("```"):
@@ -52,11 +57,13 @@ def convert_json_output(output: str) -> dict[str, Any]:
     if output.endswith("```"):
         output = output[:-3].strip()
 
+    # Try direct parse
     try:
         return json.loads(output)
     except json.JSONDecodeError:
         pass
 
+    # Try extracting first { ... } block
     start = output.find("{")
     end = output.rfind("}")
     if start != -1 and end > start:
@@ -65,6 +72,7 @@ def convert_json_output(output: str) -> dict[str, Any]:
         except json.JSONDecodeError:
             pass
 
+    # Try extracting first [ ... ] block
     start = output.find("[")
     end = output.rfind("]")
     if start != -1 and end > start:
@@ -83,14 +91,24 @@ def preprocess_response(
     exclude_think: bool = False,
     json_output: bool = False,
 ) -> Any:
-    """Process raw agent response into usable format."""
+    """Preprocess LangChain response: text extraction, think removal, JSON parsing."""
     if only_text or exclude_think or json_output:
         response = extract_text_from_response(response)
 
     if exclude_think:
         _, response = extract_think_and_result(response)
+    elif isinstance(response, str):
+        response = response.strip()
 
     if json_output:
         response = convert_json_output(response)
 
     return response
+
+
+__all__ = [
+    "preprocess_response",
+    "extract_text_from_response",
+    "extract_think_and_result",
+    "convert_json_output",
+]

@@ -1,30 +1,22 @@
-"""Base Agent wrapper with JSON output and validation.
+"""Base Agent wrapper with JSON output support for LangChain v1.
 
-Adapted from gen-mentor backend base_agent.py.
+Adapted from gen-mentor backend base_agent.py to work with LangChain v1 API.
 """
 
 from __future__ import annotations
 
 from typing import Any, Optional
 
-from langchain.agents import create_react_agent
+from langchain.agents import create_agent
 from langchain_core.language_models import BaseChatModel
-from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
+from langchain_core.messages import BaseMessage
 from langchain_core.tools import BaseTool
 
 from .utils import preprocess_response
 
-_VALID_AGENT_KWARGS = frozenset({
-    "max_iterations",
-    "early_stopping_method",
-    "handle_parsing_errors",
-    "return_intermediate_steps",
-    "verbose",
-})
-
 
 class BaseAgent:
-    """ReAct agent with structured JSON output and Pydantic validation."""
+    """Agent wrapper using LangChain's create_agent with JSON output support."""
 
     def __init__(
         self,
@@ -36,22 +28,17 @@ class BaseAgent:
         self._model = model
         self._system_prompt = system_prompt
         self._tools = tools or []
-        self._agent_kwargs = {k: v for k, v in kwargs.items() if k in _VALID_AGENT_KWARGS}
+        self._agent_kwargs = kwargs
         self._task_prompt: Optional[str] = None
         self._exclude_think = kwargs.get("exclude_think", True)
         self._json_output = kwargs.get("json_output", True)
         self._agent = self._build_agent()
 
     def _build_agent(self):
-        prompt = ChatPromptTemplate.from_messages([
-            ("system", self._system_prompt or ""),
-            ("human", "{input}"),
-            MessagesPlaceholder(variable_name="agent_scratchpad", optional=True),
-        ])
-        return create_react_agent(
-            llm=self._model,
-            tools=self._tools,
-            prompt=prompt,
+        return create_agent(
+            model=self._model,
+            tools=self._tools if self._tools else None,
+            system_prompt=self._system_prompt,
         )
 
     def set_prompts(
@@ -71,13 +58,27 @@ class BaseAgent:
             formatted_input = str(input_dict)
 
         full_input = {
-            "input": formatted_input,
+            "messages": [{"role": "user", "content": formatted_input}],
         }
 
         raw_output = self._agent.invoke(full_input)
 
+        # Extract text from the last BaseMessage in the result
         if isinstance(raw_output, dict):
-            output_text = raw_output.get("output", "")
+            messages = raw_output.get("messages", [])
+        elif hasattr(raw_output, "messages"):
+            messages = list(raw_output.messages)
+        else:
+            messages = []
+
+        if messages:
+            last_msg = messages[-1]
+            if isinstance(last_msg, BaseMessage):
+                output_text = last_msg.content
+            elif isinstance(last_msg, dict):
+                output_text = last_msg.get("content", "")
+            else:
+                output_text = str(last_msg)
         else:
             output_text = str(raw_output)
 
