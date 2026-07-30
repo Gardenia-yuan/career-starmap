@@ -54,7 +54,9 @@ services:
       minio-init: {condition: service_completed_successfully}
     ports: ["8000:8000"]
     volumes: ["raw-data:/data/raw"]
-    command: ["/bin/sh", "-c", "uv run alembic upgrade head && uv run uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    environment:
+      ENABLE_PUBLIC_SOURCES: ${ENABLE_PUBLIC_SOURCES:-false}
+    command: ["/bin/sh", "-c", "uv run alembic upgrade head && uv run python scripts/seed_sources.py && uv run uvicorn app.main:app --host 0.0.0.0 --port 8000"]
   worker:
     <<: *app
     ports: []

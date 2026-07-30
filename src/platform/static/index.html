@@ -36,6 +36,9 @@
       <button class="tab-button" id="tab-review" type="button" role="tab" aria-selected="false" aria-controls="panel-review" tabindex="-1">
         <span aria-hidden="true">04</span> 人工审核
       </button>
+      <button class="tab-button" id="tab-pipeline" type="button" role="tab" aria-selected="false" aria-controls="panel-pipeline" tabindex="-1">
+        <span aria-hidden="true">05</span> 数据管道
+      </button>
     </nav>
 
     <main id="main-content" tabindex="-1">
@@ -104,6 +107,56 @@
           <p class="muted-copy" id="overview-positioning">正在读取平台当前可演示范围。</p>
           <ul class="boundary-list" id="overview-boundaries"></ul>
         </section>
+      </section>
+
+      <section class="tab-panel" id="panel-pipeline" role="tabpanel" aria-labelledby="tab-pipeline" hidden>
+        <div class="section-heading page-heading">
+          <div><p class="kicker">Continuous Ingestion</p><h2>持续采集与自动清洗</h2><p>管理公开或已授权来源，观察 Redis 消费、规范化结果、重试和死信状态。</p></div>
+          <button class="secondary-action action-auto" id="refresh-pipeline" type="button">刷新管道</button>
+        </div>
+
+        <details class="panel review-settings">
+          <summary>来源控制访问设置</summary>
+          <label for="pipeline-token">X-Review-Token（启用、停用和立即运行时使用）</label>
+          <input id="pipeline-token" type="password" autocomplete="off" aria-describedby="pipeline-token-help">
+          <p class="field-help" id="pipeline-token-help">仅保存在页面内存。若服务端未配置管理 Token，可留空。</p>
+        </details>
+
+        <section aria-labelledby="pipeline-metrics-title">
+          <div class="section-heading compact-heading">
+            <div><p class="kicker">Pipeline Health</p><h2 id="pipeline-metrics-title">自动消费者状态</h2></div>
+            <span class="status-badge" id="pipeline-health">读取中</span>
+          </div>
+          <div class="metric-grid" id="pipeline-metrics" aria-live="polite">
+            <div class="metric-card skeleton-card"><span>加载中</span><strong>—</strong></div>
+          </div>
+        </section>
+
+        <div class="split-grid pipeline-data-grid">
+          <section class="panel" aria-labelledby="source-registry-title">
+            <div class="section-heading compact-heading">
+              <div><p class="kicker">Sources</p><h2 id="source-registry-title">持续采集来源</h2></div>
+            </div>
+            <p class="field-help">调度器只运行“已启用”来源；立即运行会创建一个新批次，仍受限速、并发和目标上限保护。</p>
+            <div class="source-list" id="source-registry"><p class="muted-copy">正在读取来源列表。</p></div>
+          </section>
+
+          <section class="panel" aria-labelledby="normalized-jds-title">
+            <div class="section-heading compact-heading">
+              <div><p class="kicker">Normalized JD</p><h2 id="normalized-jds-title">最近自动清洗结果</h2></div>
+            </div>
+            <p class="field-help">这里展示持久化后的规范化结果；低置信度记录仍需人工复核，不能直接当作正式图谱事实。</p>
+            <div class="normalized-list" id="normalized-jds-list"><p class="muted-copy">正在读取规范化 JD。</p></div>
+          </section>
+
+          <section class="panel pipeline-events-panel" aria-labelledby="ingestion-events-title">
+            <div class="section-heading compact-heading">
+              <div><p class="kicker">Retry & Dead Letter</p><h2 id="ingestion-events-title">需要处理的消费事件</h2></div>
+            </div>
+            <p class="field-help">重试中的事件会自动再次认领；死信或范围拒绝记录可在修复规则后按原始版本重新清洗。</p>
+            <div class="ingestion-list" id="ingestion-events-list"><p class="muted-copy">正在读取重试和死信记录。</p></div>
+          </section>
+        </div>
       </section>
 
       <section class="tab-panel" id="panel-diagnosis" role="tabpanel" aria-labelledby="tab-diagnosis" hidden>

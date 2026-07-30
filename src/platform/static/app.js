@@ -12,6 +12,11 @@
     graphNormalizedJds: "/api/v1/graph/preview/normalized-jds",
     graphAbilityChanges: "/api/v1/graph/preview/ability-changes",
     reviews: "/api/v1/reviews",
+    pipelineStatus: "/api/v1/sources/pipeline/status",
+    sourceRegistry: "/api/v1/sources/registry",
+    normalizedJds: "/api/v1/sources/normalized-jds",
+    ingestionEvents: "/api/v1/sources/ingestion-events",
+    reprocessSource: "/api/v1/sources/reprocess",
   });
 
   const state = {
@@ -24,6 +29,7 @@
     selectedReview: null,
     reviewsLoaded: false,
     demoPreloaded: false,
+    pipelineLoaded: false,
   };
 
   const q = (selector, root = document) => root.querySelector(selector);
@@ -111,7 +117,7 @@
   }
 
   function reviewHeaders() {
-    const token = q("#review-token")?.value.trim();
+    const token = q("#pipeline-token")?.value.trim() || q("#review-token")?.value.trim();
     return token ? { "X-Review-Token": token } : {};
   }
 
@@ -249,6 +255,7 @@
       });
       if (focus) tab.focus();
       if (tab.id === "tab-review" && !state.reviewsLoaded) loadReviews();
+      if (tab.id === "tab-pipeline" && !state.pipelineLoaded) loadPipeline();
     }
     tabs.forEach((tab, index) => {
       tab.addEventListener("click", () => activate(tab));
@@ -465,6 +472,219 @@
       q("#demo-ready-badge").textContent = "需手工输入";
       q("#demo-ready-badge").classList.add("is-error");
       q("#demo-ready-copy").textContent = "无法读取演示数据，其他页面仍可手工输入并调用独立接口。";
+      announce(error.message, "error");
+    } finally {
+      setBusy(button, false);
+    }
+  }
+
+  function renderPipelineStatus(data) {
+    const store = data.normalized_store || {};
+    const statuses = store.events_by_status || {};
+    const consumers = Array.isArray(store.consumers) ? store.consumers : [];
+    const sourceHub = data.source_hub || {};
+    const heartbeatFresh = (item) => {
+      const seenAt = new Date(item.last_seen_at).getTime();
+      return Number.isFinite(seenAt) && Date.now() - seenAt < 30000;
+    };
+    const activeConsumer = consumers.some(
+      (item) => ["running", "idle", "starting"].includes(item.status) && heartbeatFresh(item),
+    );
+    const health = q("#pipeline-health");
+    health.textContent = sourceHub.reachable && activeConsumer ? "自动运行中" : sourceHub.reachable ? "等待消费者" : "采集服务未连接";
+    health.classList.toggle("is-ready", sourceHub.reachable && activeConsumer);
+    health.classList.toggle("is-error", !sourceHub.reachable);
+    const metrics = q("#pipeline-metrics");
+    clear(metrics);
+    metrics.append(
+      metricCard("规范化 JD", store.normalized_jds ?? 0, "按原始版本幂等保存"),
+      metricCard("处理成功", statuses.processed ?? 0, "已 ACK"),
+      metricCard("等待重试", statuses.retrying ?? 0, "暂不 ACK"),
+      metricCard("死信", statuses.dead_letter ?? 0, "达到重试上限"),
+    );
+  }
+
+  function sourceActionButton(source, action, label) {
+    const button = element("button", {
+      className: action === "disable" ? "tertiary-action action-auto" : "secondary-action action-auto",
+      text: label,
+      attrs: { type: "button" },
+    });
+    button.addEventListener("click", async () => {
+      setBusy(button, true, action === "run" ? "排队中…" : "更新中…");
+      try {
+        await apiFetch(`${ROUTES.sourceRegistry}/${source.id}/${action}`, {
+          method: "POST",
+          reviewAuth: true,
+          timeout: 15000,
+        });
+        announce(action === "run" ? `来源 ${source.source_name} 已加入采集队列。` : `来源 ${source.source_name} 状态已更新。`, "success");
+        await loadPipeline();
+      } catch (error) {
+        announce(error.message, "error");
+      } finally {
+        setBusy(button, false);
+      }
+    });
+    return button;
+  }
+
+  function renderSources(payload) {
+    const container = q("#source-registry");
+    clear(container);
+    const sources = Array.isArray(payload?.items) ? payload.items : [];
+    if (!sources.length) {
+      appendText(container, "p", "没有已注册来源。请先运行 Source Hub 种子脚本。", "muted-copy");
+      return;
+    }
+    for (const source of sources) {
+      const card = element("article", { className: "source-card" });
+      const top = element("div", { className: "source-card-top" });
+      const title = element("div");
+      appendText(title, "strong", source.display_name || source.source_name);
+      appendText(title, "small", `${source.source_name} · ${source.adapter_name}`, "muted-copy");
+      top.append(
+        title,
+        element("span", {
+          className: `tag ${source.enabled ? "approved" : "draft"}`,
+          text: source.enabled ? "已启用" : "已停用",
+        }),
+      );
+      const meta = element("p", {
+        className: "muted-copy source-meta",
+        text: `健康：${source.health_status || "unknown"} · 上次成功：${formatDate(source.last_success_at)} · 间隔：${Math.round((source.crawl_interval_seconds || 0) / 3600)} 小时`,
+      });
+      const actions = element("div", { className: "inline-actions" });
+      if (source.enabled) {
+        actions.append(
+          sourceActionButton(source, "run", "立即运行"),
+          sourceActionButton(source, "disable", "停用"),
+        );
+      } else {
+        actions.append(sourceActionButton(source, "enable", "启用"));
+      }
+      card.append(top, meta, actions);
+      container.append(card);
+    }
+  }
+
+  function renderNormalizedJds(payload) {
+    const container = q("#normalized-jds-list");
+    clear(container);
+    const items = Array.isArray(payload?.items) ? payload.items : [];
+    if (!items.length) {
+      appendText(container, "p", "尚无自动清洗结果。启用来源后等待首个采集批次。", "muted-copy");
+      return;
+    }
+    for (const item of items) {
+      const record = item.record || {};
+      const card = element("article", { className: "normalized-card" });
+      appendText(card, "strong", record.standard_job_name || record.raw_job_title || "未命名岗位");
+      appendText(card, "p", `${record.company || "未知企业"} · ${record.city || "地点未提供"} · ${item.source_name || "未知来源"}`, "muted-copy");
+      const skills = Array.isArray(record.unique_skill_names) ? record.unique_skill_names.slice(0, 8) : [];
+      if (skills.length) chipGroup(card, "技能", skills);
+      const footer = element("div", { className: "source-card-top" });
+      appendText(footer, "small", `清洗时间：${formatDate(item.updated_at)}`, "muted-copy");
+      footer.append(
+        element("span", {
+          className: `tag ${record.review_priority ? "pending" : "verified"}`,
+          text: record.review_priority ? `待复核 P${record.review_priority}` : "可用",
+        }),
+      );
+      card.append(footer);
+      container.append(card);
+    }
+  }
+
+  function ingestionStatus(value) {
+    return {
+      retrying: "等待自动重试",
+      dead_letter: "死信",
+      rejected: "范围/质量拒绝",
+    }[value] || value || "未知";
+  }
+
+  function reprocessEventButton(item) {
+    const button = element("button", {
+      className: "secondary-action action-auto",
+      text: "重新清洗",
+      attrs: { type: "button" },
+    });
+    button.addEventListener("click", async () => {
+      setBusy(button, true, "排队中…");
+      try {
+        await apiFetch(ROUTES.reprocessSource, {
+          method: "POST",
+          json: { raw_job_version_id: item.raw_job_version_id },
+          reviewAuth: true,
+        });
+        announce(`原始版本 ${item.raw_job_version_id} 已重新加入清洗队列。`, "success");
+        await loadPipeline();
+      } catch (error) {
+        announce(error.message, "error");
+      } finally {
+        setBusy(button, false);
+      }
+    });
+    return button;
+  }
+
+  function renderIngestionEvents(payload) {
+    const container = q("#ingestion-events-list");
+    clear(container);
+    const items = Array.isArray(payload?.items) ? payload.items : [];
+    if (!items.length) {
+      appendText(container, "p", "当前没有等待重试、死信或范围拒绝事件。", "muted-copy");
+      return;
+    }
+    for (const item of items) {
+      const card = element("article", { className: "ingestion-card" });
+      const top = element("div", { className: "source-card-top" });
+      const title = element("div");
+      appendText(title, "strong", item.source_name || "未知来源");
+      appendText(title, "small", `原始版本：${item.raw_job_version_id || "未提供"}`, "muted-copy");
+      top.append(
+        title,
+        element("span", {
+          className: `tag ${item.status === "retrying" ? "pending" : "rejected"}`,
+          text: ingestionStatus(item.status),
+        }),
+      );
+      card.append(top);
+      appendText(card, "p", `已尝试 ${item.attempt_count || 0} 次 · ${formatDate(item.updated_at)}`, "muted-copy");
+      if (item.error_message) appendText(card, "p", item.error_message, "field-help");
+      if (item.raw_job_version_id && item.status !== "retrying") {
+        const actions = element("div", { className: "inline-actions" });
+        actions.append(reprocessEventButton(item));
+        card.append(actions);
+      }
+      container.append(card);
+    }
+  }
+
+  async function loadPipeline() {
+    const button = q("#refresh-pipeline");
+    setBusy(button, true, "刷新中…");
+    try {
+      const [status, normalized, ingestionEvents] = await Promise.all([
+        apiFetch(ROUTES.pipelineStatus),
+        apiFetch(`${ROUTES.normalizedJds}?limit=20`),
+        apiFetch(`${ROUTES.ingestionEvents}?problem_only=true&limit=20`),
+      ]);
+      renderPipelineStatus(status || {});
+      renderNormalizedJds(normalized || {});
+      renderIngestionEvents(ingestionEvents || {});
+      try {
+        renderSources(await apiFetch(`${ROUTES.sourceRegistry}?limit=100`));
+      } catch (sourceError) {
+        const container = q("#source-registry");
+        showError(container, sourceError, "来源服务未连接");
+      }
+      state.pipelineLoaded = true;
+      announce("数据管道状态已刷新。", "success");
+    } catch (error) {
+      q("#pipeline-health").textContent = "读取失败";
+      q("#pipeline-health").classList.add("is-error");
       announce(error.message, "error");
     } finally {
       setBusy(button, false);
@@ -1318,6 +1538,7 @@
       announce("演示数据已载入人岗诊断表单。", "success");
     });
     q("#refresh-overview").addEventListener("click", () => loadOverview());
+    q("#refresh-pipeline").addEventListener("click", () => loadPipeline());
     q("#add-required-skill").addEventListener("click", () => addSkillRow(q("#required-skill-editor")));
     q("#add-bonus-skill").addEventListener("click", () => addSkillRow(q("#bonus-skill-editor")));
     q("#diagnosis-form").addEventListener("submit", runDiagnosis);

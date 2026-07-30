@@ -15,6 +15,7 @@ from app.models import DataSource, OutboxEvent, RawJobVersion
 from app.services.collection import CollectionService
 from app.storage.local import LocalObjectStorage
 from app.storage.minio import MinIOObjectStorage
+from app.workers.tasks import apply_discovery_policy
 
 
 class StaticFetcher(Fetcher):
@@ -136,3 +137,36 @@ def test_structured_logging_redacts_credentials():
     record.context = {"token": "secret", "source_name": "demo"}
     parsed = json.loads(JsonFormatter().format(record))
     assert parsed["token"] == "[REDACTED]" and parsed["source_name"] == "demo"
+
+
+def test_discovery_policy_filters_titles_and_enforces_target_limit():
+    targets = [
+        DiscoveredTarget(target="https://example.test/1", metadata={"listing_title": "AI"}),
+        DiscoveredTarget(
+            target="https://example.test/2",
+            metadata={"summary": {"text": "Robotics Engineer"}},
+        ),
+        DiscoveredTarget(
+            target="https://example.test/3",
+            metadata={"summary": {"title": "Finance Manager"}},
+        ),
+        DiscoveredTarget(
+            target="https://example.test/4",
+            metadata={"summary": {"title": "Retail Sales"}},
+        ),
+    ]
+    selected = apply_discovery_policy(
+        targets,
+        {
+            "discovery_include_terms": ["ai", "robot"],
+            "discovery_exclude_terms": ["manager"],
+            "max_targets_per_run": 1,
+        },
+    )
+    assert [target.target for target in selected] == ["https://example.test/1"]
+    ai_only = apply_discovery_policy(
+        targets,
+        {"discovery_include_terms": ["ai"], "max_targets_per_run": 10},
+    )
+    assert [target.target for target in ai_only] == ["https://example.test/1"]
+    assert apply_discovery_policy(targets, {"discovery_include_terms": "ai"}) == targets

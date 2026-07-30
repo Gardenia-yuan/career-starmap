@@ -5,6 +5,10 @@ services:
       CAREER_DICTIONARY_VERSION: ${CAREER_DICTIONARY_VERSION:-production}
       CAREER_CORS_ORIGINS: ${CAREER_CORS_ORIGINS:-http://localhost:8080}
       CAREER_REVIEW_DB: /data/runtime/reviews.db
+      CAREER_NORMALIZED_JD_DB: /data/runtime/normalized_jds.db
+      CAREER_SOURCE_HUB_URL: ${CAREER_SOURCE_HUB_URL:-http://jd-source-hub:8000}
+      CAREER_SOURCE_STREAM: ${CAREER_SOURCE_STREAM:-jd.raw.events}
+      CAREER_CLEANING_GROUP: ${CAREER_CLEANING_GROUP:-cleaning-trust-group}
       CAREER_REVIEW_ADMIN_TOKEN: ${CAREER_REVIEW_ADMIN_TOKEN:-}
       CAREER_KG_DASHBOARD_URL: ${CAREER_KG_DASHBOARD_URL:-}
       CAREER_MINERU_API_URL: ${CAREER_MINERU_API_URL:-}
@@ -113,11 +117,12 @@ services:
       MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin123}
       MINIO_BUCKET: ${MINIO_BUCKET:-raw-data}
       MINIO_SECURE: "false"
+      ENABLE_PUBLIC_SOURCES: ${CAREER_ENABLE_PUBLIC_SOURCES:-false}
     depends_on:
       postgres: {condition: service_healthy}
       redis: {condition: service_healthy}
       minio-init: {condition: service_completed_successfully}
-    command: ["/bin/sh", "-c", "uv run alembic upgrade head && uv run uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    command: ["/bin/sh", "-c", "uv run alembic upgrade head && uv run python scripts/seed_sources.py && uv run uvicorn app.main:app --host 0.0.0.0 --port 8000"]
     ports: ["8002:8000"]
     volumes: ["raw-data:/data/raw"]
 
@@ -162,6 +167,24 @@ services:
       minio-init: {condition: service_completed_successfully}
     command: ["uv", "run", "celery", "-A", "app.workers.celery_app:celery_app", "beat", "-l", "INFO"]
     volumes: ["raw-data:/data/raw"]
+
+  cleaning-worker:
+    profiles: ["full"]
+    build: .
+    environment:
+      CAREER_DICTIONARY_VERSION: ${CAREER_DICTIONARY_VERSION:-production}
+      CAREER_REDIS_URL: redis://redis:6379/0
+      CAREER_SOURCE_STREAM: ${CAREER_SOURCE_STREAM:-jd.raw.events}
+      CAREER_CLEANING_GROUP: ${CAREER_CLEANING_GROUP:-cleaning-trust-group}
+      CAREER_SOURCE_HUB_URL: http://jd-source-hub:8000
+      CAREER_NORMALIZED_JD_DB: /data/runtime/normalized_jds.db
+      CAREER_CLEANING_MAX_ATTEMPTS: ${CAREER_CLEANING_MAX_ATTEMPTS:-5}
+    depends_on:
+      redis: {condition: service_healthy}
+      jd-source-hub: {condition: service_started}
+    command: ["python", "-m", "src.integration.source_hub_consumer"]
+    restart: unless-stopped
+    volumes: ["platform-runtime:/data/runtime"]
 
 volumes:
   platform-runtime:

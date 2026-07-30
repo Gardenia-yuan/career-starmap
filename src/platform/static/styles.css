@@ -203,7 +203,7 @@ h3 {
   top: 10px;
   z-index: 20;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 8px;
   padding: 8px;
   margin-bottom: 20px;
@@ -508,6 +508,61 @@ h3 {
 .demo-ready p:last-child {
   margin-bottom: 0;
   color: var(--muted);
+}
+
+.pipeline-data-grid {
+  align-items: start;
+  margin-top: 20px;
+}
+
+.source-list,
+.normalized-list,
+.ingestion-list {
+  display: grid;
+  gap: 12px;
+  max-height: 720px;
+  overflow: auto;
+}
+
+.source-card,
+.normalized-card,
+.ingestion-card {
+  display: grid;
+  gap: 10px;
+  padding: 15px;
+  background: rgba(3, 9, 28, 0.48);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.pipeline-events-panel {
+  grid-column: 1 / -1;
+}
+
+.ingestion-list {
+  max-height: 420px;
+}
+
+.ingestion-card p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.source-card-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.source-card-top > div {
+  display: grid;
+  gap: 3px;
+}
+
+.source-meta,
+.normalized-card p {
+  margin: 0;
 }
 
 .boundary-list {

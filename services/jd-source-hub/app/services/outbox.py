@@ -9,8 +9,14 @@ from app.models import OutboxEvent
 
 
 class RedisStreamPublisher:
-    def __init__(self, redis_client: Any, stream: str = "jd.raw.events") -> None:
+    def __init__(
+        self,
+        redis_client: Any,
+        stream: str = "jd.raw.events",
+        cleaning_group: str = "cleaning-trust-group",
+    ) -> None:
         self.redis, self.stream = redis_client, stream
+        self.cleaning_group = cleaning_group
 
     async def publish_pending(self, session: AsyncSession, limit: int = 100) -> int:
         events = list(
@@ -46,9 +52,7 @@ class RedisStreamPublisher:
 
     async def ensure_cleaning_group(self) -> None:
         try:
-            await self.redis.xgroup_create(
-                self.stream, "cleaning-trust-group", id="0", mkstream=True
-            )
+            await self.redis.xgroup_create(self.stream, self.cleaning_group, id="0", mkstream=True)
         except Exception as exc:
             if "BUSYGROUP" not in str(exc):
                 raise

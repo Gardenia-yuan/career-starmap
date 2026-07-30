@@ -1,6 +1,7 @@
 import asyncio
 import hashlib
 import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -26,6 +27,51 @@ from app.workers.celery_app import celery_app
 
 def run_async(coro: Any) -> Any:
     return asyncio.run(coro)
+
+
+def _target_discovery_text(target: DiscoveredTarget) -> str:
+    summary = target.metadata.get("summary")
+    values = [target.metadata.get("listing_title")]
+    if isinstance(summary, dict):
+        values.extend((summary.get("title"), summary.get("text"), summary.get("name")))
+    return " ".join(str(value or "") for value in values).lower()
+
+
+def _discovery_terms(config: dict[str, Any], key: str) -> list[str]:
+    raw_terms = config.get(key, [])
+    if not isinstance(raw_terms, list):
+        return []
+    return [str(value).strip().lower() for value in raw_terms[:100] if str(value).strip()]
+
+
+def _term_matches(term: str, discovery_text: str) -> bool:
+    if term.isascii() and term.isalnum() and len(term) <= 3:
+        pattern = rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])"
+        return re.search(pattern, discovery_text) is not None
+    return term in discovery_text
+
+
+def apply_discovery_policy(
+    targets: list[DiscoveredTarget], config: dict[str, Any]
+) -> list[DiscoveredTarget]:
+    """Apply bounded, shallow title filtering before detail-page requests."""
+
+    include_terms = _discovery_terms(config, "discovery_include_terms")
+    exclude_terms = _discovery_terms(config, "discovery_exclude_terms")
+    selected: list[DiscoveredTarget] = []
+    for target in targets:
+        discovery_text = _target_discovery_text(target)
+        if include_terms and not any(_term_matches(term, discovery_text) for term in include_terms):
+            continue
+        if exclude_terms and any(_term_matches(term, discovery_text) for term in exclude_terms):
+            continue
+        selected.append(target)
+    raw_limit = config.get("max_targets_per_run", 2000)
+    try:
+        limit = max(1, min(int(raw_limit), 5000))
+    except (TypeError, ValueError):
+        limit = 2000
+    return selected[:limit]
 
 
 @celery_app.task(name="run_source_batch")
@@ -144,7 +190,7 @@ async def _discover_source_targets(batch_id: str) -> dict[str, str]:
                     html=listing.body.decode(errors="replace"),
                     url=listing.final_url or source.base_url,
                 )
-        targets = await adapter.discover(context)
+        targets = apply_discovery_policy(await adapter.discover(context), source.config)
         task_ids: list[str] = []
         for target in targets:
             key = hashlib.sha256(f"{batch.id}:{target.target}".encode()).hexdigest()
@@ -280,7 +326,11 @@ async def _publish_outbox_events() -> dict[str, str]:
     redis = from_url(settings.redis_url)
     try:
         async with SessionFactory() as session:
-            publisher = RedisStreamPublisher(redis, settings.redis_event_stream)
+            publisher = RedisStreamPublisher(
+                redis,
+                settings.redis_event_stream,
+                settings.redis_cleaning_consumer_group,
+            )
             await publisher.ensure_cleaning_group()
             count = await publisher.publish_pending(session)
             await session.commit()

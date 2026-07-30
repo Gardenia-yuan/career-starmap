@@ -7,9 +7,10 @@ Neo4j 知识图谱、简历解析、人岗匹配和学习路径等模块整合�
 既有的核心方法，新增内容主要是版本化契约、ID 血缘、状态门禁、服务适配器和统一演示页。
 
 > **当前定位**：七层代码边界已经整合；统一页面与 API 已实现个人诊断、证据可信度、
-> 图谱 payload 预览，以及人工审核与发布预览，并通过 API 与静态契约检查；真实浏览器
-> 视觉走查仍待验收。采集事件自动进入清洗、抽取、演化并写入 Neo4j 的生产流水线仍待
-> 部署联调。页面或接口“运行成功”不等于模型准确率、外部服务或生产部署已经验收。
+> 图谱 payload 预览、人工审核与发布预览。Source Hub 新版本会通过 Redis Streams 自动
+> 进入根项目既有清洗/抽取方法，并幂等保存规范化 JD；公开来源可由 Celery Beat 定时增量
+> 采集。自动触发岗位演化、RAG 和 Neo4j 正式写入仍待实现。页面或接口“运行成功”不等于
+> 模型准确率、外部服务或生产部署已经验收。
 
 ## 可以直接演示什么
 
@@ -28,22 +29,25 @@ Neo4j 知识图谱、简历解析、人岗匹配和学习路径等模块整合�
 
 | 层 / 能力 | 实现状态 | 当前验证 | 明确边界 |
 |---|---|---|---|
-| 多源数据 | 部分实现 | Source Hub 的 Adapter、Scrapling 合规抓取、15 类来源目录、版本、检查点、Outbox、Redis Streams、任务和死信已有离线测试 | 尚未用多个合法真实来源完成提交级链路；受限商业平台仍需正式授权；下游 Agent 仍有 `not_implemented` 契约桩 |
-| 采集到清洗 | 已有显式链路 | `/api/v1/sources/normalize` 与 `scripts/normalize_source_hub_export.py` 会执行四领域过滤、原有标准化方法和全链路 ID 关联 | Redis `cleaning.requested` 自动消费者尚未部署，当前需显式 API/命令行触发 |
-| 清洗与可信度 | 已实现离线模块 | 规则清洗、版本字典、精确去重和多源可信度接口可回归 | 尚未作为 Source Hub 常驻消费者运行；近重复、模板抄袭和可信度门禁效果仍待量化 |
+| 多源数据 | 部分实现 | Source Hub 的 Adapter、Scrapling 合规抓取、15 类来源目录、5 个可选公开种子、版本、检查点、Outbox、Redis Streams、任务和死信已有测试 | 公开种子数量仍小，不能称为万级数据集；受限商业平台仍需正式授权；趋势/课程/标准类 Adapter 多数待实现 |
+| 采集到清洗 | 自动链路已实现 | `cleaning-worker` 消费 `cleaning.requested`，调用原有四领域过滤与标准化，按事件/原始版本幂等落库，失败重试后进入本地死信 | 已通过离线集成测试和 Compose 静态检查；干净机器长时间运行与故障恢复仍待验收 |
+| 清洗与可信度 | 清洗已常驻，可信度部分实现 | 自动消费者复用生产词典、规则清洗和岗位/技能抽取；多源可信度另有统一 API | 逐条 JD 自动清洗不会自动完成跨来源可信度聚合；近重复、模板抄袭和可信度门禁效果仍待量化 |
 | 岗位与能力抽取 | 已实现离线模块 | 岗位、技能、职责、场景抽取和开发集评估已有产物 | 当前开发集不是独立盲测；RAG 是独立 CLI，不在根 API/Compose 中，当前 CLI 还依赖外部 Embedding 服务 |
 | 新岗位与能力演化 | 已实现离线模块 | 能力簇、三分类、跨年画像、能力变化和历史遮罩代码可运行 | 尚未由实时采集事件自动触发；候选结果必须经人工复核，不能称为官方认定的新职业 |
 | 岗位能力知识图谱 | 组件与适配器已实现 | 统一契约、候选/正式关系、受控导入器、Neo4j API 和独立 Dashboard 有组件测试 | 根平台只做预览；Neo4j 数据需显式导入；大 CSV 可能仍是 Git LFS pointer |
 | 简历与人岗匹配 | 本地演示可用 | PDF、DOCX、TXT、Markdown、技能/学历/经验解析、多维匹配和回退逻辑有自动化测试 | 旧 `.doc` 不支持；MinerU 目前只有模拟 HTTP 测试；简历提取和匹配没有独立金标准 |
 | 可视化、推荐与审核 | 本地演示可用 | 总览、诊断、可信度、图谱预览、学习路径、审核队列、乐观锁和审计记录已接入统一页 | 发布仍是预览；共享 Token 只是可选的本地保护，不是生产认证、授权或租户隔离 |
 
-当前最完整的是本地演示与模块接口，不是无人值守的生产数据管道。
+当前已形成“定时采集 → 版本/事件 → 自动清洗 → 持久化查询”的无人值守本地链路，但还不是
+“采集后自动完成跨年演化和图谱发布”的生产全链路。
 
 ## 七层架构
 
 ```mermaid
 flowchart TD
-    A[1 多源数据<br/>JD Source Hub] -. 待部署事件消费者 .-> B[2 清洗与可信度]
+    A[1 多源数据<br/>JD Source Hub] --> R[(Redis Streams)]
+    R --> W[自动清洗消费者]
+    W --> B[2 清洗与可信度]
     B --> C[3 岗位与能力抽取]
     C --> D[4 新岗位发现与能力演化]
     D --> E[5 岗位能力图谱 payload]
@@ -55,8 +59,8 @@ flowchart TD
     P -. 不自动写库 .-> N
 ```
 
-实线表示仓库中的数据转换关系，不代表这些步骤已经部署成一个常驻任务。两条关键的虚线
-——采集事件消费和 Neo4j 发布——目前都需要显式操作。
+采集到规范化 JD 已由 `full` Compose 常驻运行；岗位演化仍是离线批处理，Neo4j 发布仍需
+显式操作，因此后半段虚线不能宣传成实时生产链路。
 
 跨模块使用四个版本化 JSON Schema：
 
@@ -112,6 +116,27 @@ services/jd-source-hub/.venv/bin/python \
 根 Python 应用不会自动读取 `.env`。本地需要覆盖配置时，请在启动进程的环境中显式
 设置变量；Docker Compose 会自动读取根 `.env`。
 
+### 1.2 自动定时采集与清洗（推荐，需要 Docker 和联网）
+
+先复制配置，并明确打开内置公开来源。默认值是 `false`，所以误启动不会访问外部网站：
+
+```bash
+cp .env.example .env
+# 编辑 .env：CAREER_ENABLE_PUBLIC_SOURCES=true
+docker compose --profile full up --build -d
+docker compose --profile full ps
+```
+
+打开 <http://localhost:8080> 的“数据管道”页，可以查看消费者心跳、规范化数量、失败/死信、
+来源列表和最近 JD；可启用、停用或立即运行来源。若设置了
+`CAREER_REVIEW_ADMIN_TOKEN`，页面控制来源时需输入同一令牌。
+
+内置来源每天检查一次。只有首次出现或正文改变的岗位才创建不可变版本并发出清洗事件；
+完全相同的岗位只更新 `last_seen_at`，不会重复保存规范化记录。这是“持续增量采集”，不是
+无限频率循环，也不是自动保证几万条数据。完整操作、数据位置和排错方法见
+[`docs/integrations/continuous-ingestion.md`](docs/integrations/continuous-ingestion.md)，本次验证
+边界见 [`docs/verification/2026-07-30_continuous-ingestion.md`](docs/verification/2026-07-30_continuous-ingestion.md)。
+
 ### 2. Docker
 
 先创建本地配置，并在启动前修改示例密码：
@@ -137,20 +162,21 @@ docker compose --profile full ps
 
 | 服务 | 本地入口 | 说明 |
 |---|---|---|
-| 统一平台 | <http://localhost:8080> | 总览、个人诊断、可信度、图谱预览和人工审核 |
+| 统一平台 | <http://localhost:8080> | 总览、诊断、证据、审核及数据管道控制/结果 |
 | 知识图谱 API / Dashboard | <http://localhost:8001/docs> / <http://localhost:8001/dashboard> | 需要先向 Neo4j 导入数据 |
 | JD Source Hub | <http://localhost:8002/docs> | 启动服务不等于已经配置并运行真实来源 |
 | Neo4j Browser | <http://localhost:7474> | 数据库管理入口 |
 | MinIO Console | <http://localhost:9001> | 原始采集载荷对象存储 |
 
-`full` 只表示进程和基础设施被编排，不会自动添加来源、执行正式采集、消费事件、运行根
-清洗/发现脚本、运行 RAG 或导入图谱。本仓库目前也没有保存 clean-machine 完整镜像构建
-和端到端启动证据。健康检查、LFS 拉取、数据导入及关闭步骤见
+`full` 会种入来源定义、启动定时器和自动清洗消费者；只有
+`CAREER_ENABLE_PUBLIC_SOURCES=true` 时才启用 5 个内置公开来源。它不会自动运行跨年岗位
+发现/RAG，也不会向 Neo4j 发布。本仓库目前还没有保存 clean-machine 长时间运行和完整
+故障恢复证据。健康检查、LFS 拉取、数据导入及关闭步骤见
 [`docs/deployment.md`](docs/deployment.md)。
 
 ## 页面操作
 
-统一页面按四个标签组织：
+统一页面按五个标签组织：
 
 1. **总览**：读取已跟踪 manifest、字典摘要、审核统计和内置演示数据。这里的服务标记
    表示模块目录或本地能力存在，不表示外部数据库或下游 API 已经 ready。
@@ -160,6 +186,8 @@ docker compose --profile full ps
    规范化 JD 或能力变化生成节点/关系预览。候选关系不会混入正式关系。
 4. **人工审核**：创建岗位定义或能力变化审核项，按状态筛选，查看版本和审计时间线，
    修改后批准或驳回，并对已批准内容生成发布预览。
+5. **数据管道**：查看 Source Hub 是否可达、自动消费者心跳、成功/重试/死信计数、公开
+   来源状态和最近规范化 JD；支持启停来源与立即运行。
 
 审核项只能创建为 `draft` 或 `pending`。支持的流转是：
 
@@ -186,7 +214,14 @@ approved → approved | pending
 | `POST /api/v1/resumes/upload` | 解析 PDF/DOCX/TXT/Markdown | 限制大小、页数、并发与超时；不支持旧 `.doc` |
 | `POST /api/v1/matches/diagnose` | 多维匹配和能力差距 | 只有已验证能力进入正式分数 |
 | `POST /api/v1/learning-paths` | 根据缺口和显式先修关系生成路径 | 不虚构外部课程或认证 |
-| `POST /api/v1/sources/normalize` | Source Hub 候选四领域过滤与标准化 | 显式触发；不是 Redis 常驻消费者 |
+| `POST /api/v1/sources/normalize` | 手工提交 Source Hub 候选并同步标准化 | 调试/批量导出兼容入口；常驻链路使用 Redis 消费者 |
+| `GET /api/v1/sources/pipeline/status` | 消费者、规范化库和 Source Hub 实时摘要 | Source Hub 不可达时仍返回本地状态 |
+| `GET /api/v1/sources/registry` | 通过平台读取 Source Hub 来源目录 | 需要 `full` profile 中的 Source Hub |
+| `POST /api/v1/sources/registry/{id}/{action}` | 启用、停用或立即运行来源 | `action` 仅允许 `enable/disable/run`；可选审核 Token |
+| `GET /api/v1/sources/normalized-jds` | 分页查询自动清洗结果 | SQLite 按原始版本幂等保存；支持 `source_name` 筛选 |
+| `GET /api/v1/sources/normalized-jds/{version_id}` | 查询单个原始版本的规范化结果 | 不返回 MinIO 原始 HTML |
+| `GET /api/v1/sources/ingestion-events` | 查询消费、重试、拒绝和死信记录 | `problem_only=true` 只返回需要处理的事件 |
+| `POST /api/v1/sources/reprocess` | 为指定原始版本重新发送清洗事件 | 可选审核 Token；不会重新访问来源网站 |
 | `POST /api/v1/trust/assess` | 多源证据可信度分项 | 当前是规则评分，不代表来源真实性已人工确认 |
 | `POST /api/v1/graph/preview` | 岗位定义图谱预览 | 不写 Neo4j |
 | `POST /api/v1/graph/preview/normalized-jds` | 规范化 JD 图谱预览 | 不写 Neo4j |
@@ -204,6 +239,11 @@ approved → approved | pending
 | `CAREER_CORS_ORIGINS` | 默认 `http://localhost:8080`；CORS 不是身份认证 |
 | `CAREER_REVIEW_DB` | 审核 SQLite 路径 |
 | `CAREER_REVIEW_ADMIN_TOKEN` | 空值禁用审核 Token；设置后审核接口要求 `X-Review-Token` |
+| `CAREER_ENABLE_PUBLIC_SOURCES` | 默认 `false`；`true` 时启用 5 个经核验的内置公开来源 |
+| `CAREER_NORMALIZED_JD_DB` | 自动清洗结果、事件状态与消费者心跳 SQLite 路径 |
+| `CAREER_SOURCE_HUB_URL` | 平台/消费者访问 Source Hub 的服务地址 |
+| `CAREER_SOURCE_STREAM` / `CAREER_CLEANING_GROUP` | Redis Stream 与消费者组名称 |
+| `CAREER_CLEANING_MAX_ATTEMPTS` | 自动清洗最大尝试次数，默认 5，达到后记录死信并 ACK |
 | `CAREER_KG_DASHBOARD_URL` | 可选的知识图谱 Dashboard 地址；配置后统一页显示跳转入口 |
 | `CAREER_MINERU_API_URL` | 空值使用内置文档解析器；设置后调用独立 MinerU 服务 |
 | `CAREER_MINERU_BACKEND` | 默认 `pipeline` |
@@ -250,6 +290,10 @@ commit、测试总数或覆盖率；以最终验证命令输出和
 - 岗位定义和能力变化具备 SQLite 审核队列、状态机、乐观锁、审计历史和发布预览。
 - Source Hub、知识图谱服务及其基础设施已进入根 Compose 的 `full` profile。
 - Source Hub 已接入受约束的 Scrapling 抓取、15 类来源目录和显式清洗桥，并用 3 条公开岗位完成一次可复核小样本。
+- `full` profile 已增加 Celery Beat 定时增量采集、Redis Streams 自动清洗消费者、过期消息
+  认领、失败重试/死信、事件幂等和规范化 JD 持久化；统一页面可查看并控制数据管道。
+- 已配置 5 个默认关闭的公开招聘种子：Figure AI Greenhouse、RIVR/Field AI/Burro Lever
+  API 和 Shield AI Scrapling HTML；开启前仍应复核当前条款和 robots.txt。
 - 内置解析器具备大小、页数和 DOCX 解压边界；MinerU 适配器具备回退、超时、并发和网络门禁。
 - 自动化测试、开发集产物检查和离线系统 Demo 均有可重复命令；具体数字以最终冻结版本为准。
 
@@ -257,7 +301,10 @@ commit、测试总数或覆盖率；以最终验证命令输出和
 
 ### 生产功能与部署
 
-- 实现 Source Hub 事件消费者，自动衔接根清洗、抽取、发现和能力演化；替换下游 Agent 契约桩。
+- 将自动保存的规范化 JD 按时间窗口触发岗位发现与能力演化；当前消费者止于清洗/规则抽取
+  结果持久化，尚不会自动启动跨年分析。
+- 扩充经过逐站合规核验的公开/授权来源；当前 5 个种子不足以自然形成“几万条”中文 JD，
+  商业招聘平台不能在没有开放 API 或授权时强行接入。
 - 把 RAG 以受控服务或任务接入根 API/Compose，并处理其 Python 环境与外部 Embedding 依赖。
 - 将批准后的发布预览接入有权限、可回滚、可审计的 Neo4j 写入任务；连接证据仓核验
   evidence ID 的真实存在与归属，并验证幂等和往返一致性。

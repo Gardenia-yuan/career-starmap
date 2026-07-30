@@ -10,7 +10,7 @@
 |---|---|---|
 | 本地离线 | 根 Python 环境、系统 Demo 或平台 API | 接口联调、简历匹配、学习路径和单元测试 |
 | 默认 Compose | `platform-api` | 一条命令展示统一平台，端口 `8080` |
-| Compose `full` | 平台、Neo4j、知识图谱 API、Source Hub API/worker/scheduler、PostgreSQL、Redis、MinIO/建桶任务 | 本地全组件联调 |
+| Compose `full` | 平台、Neo4j、知识图谱 API、Source Hub API/worker/scheduler、自动清洗消费者、PostgreSQL、Redis、MinIO/建桶任务 | 本地持续采集与全组件联调 |
 | 独立 RAG | `services/rag-job-definition` 的 CLI | 通过混合检索从招聘 CSV 生成带证据的岗位定义 |
 
 `full` 表示进程和基础设施齐全，不表示已有采集来源、规范化 JD 或 Neo4j 图数据。
@@ -91,6 +91,14 @@ docker compose up --build platform-api
 
 ### 4.3 启动 `full` profile
 
+如需启用内置公开来源，先在 `.env` 中设置：
+
+```dotenv
+CAREER_ENABLE_PUBLIC_SOURCES=true
+```
+
+默认 `false`，表示只注册来源定义而不访问公网。
+
 ```bash
 docker compose --profile full up --build -d
 docker compose --profile full ps
@@ -101,10 +109,13 @@ docker compose --profile full ps
 - 等待 Neo4j 能通过 `cypher-shell` 执行查询后启动图谱 API；
 - 等待 PostgreSQL、Redis 和 MinIO 健康；
 - 由一次性 `minio-init` 幂等创建 `${MINIO_BUCKET:-raw-data}`；
-- 启动 Source Hub 前执行 Alembic migration；
-- 启动 Celery worker 与 beat scheduler。
+- 启动 Source Hub 前执行 Alembic migration 并幂等种入来源定义；
+- 启动 Celery worker 与 beat scheduler，每分钟检查哪些来源到期；
+- 启动 `cleaning-worker`，消费 Redis `cleaning.requested`，调用根项目既有清洗/抽取方法，
+  将结果幂等保存到共享 SQLite。
 
-它不会自动添加招聘来源、执行正式采集、运行根清洗/发现流程、运行 RAG 或向 Neo4j 导入数据。
+当 `CAREER_ENABLE_PUBLIC_SOURCES=true` 时，5 个内置来源按 24 小时周期增量采集；否则只可
+在页面/API 手工启用。它不会自动运行跨年岗位发现、RAG 或向 Neo4j 导入数据。
 
 ### 4.4 健康检查
 
@@ -113,6 +124,7 @@ curl -fsS http://localhost:8080/health
 curl -fsS http://localhost:8002/health/live
 curl -fsS http://localhost:8002/health/ready
 curl -fsS http://localhost:8001/health
+curl -fsS http://localhost:8080/api/v1/sources/pipeline/status
 docker compose --profile full ps
 ```
 
@@ -121,11 +133,13 @@ docker compose --profile full ps
 - Source Hub `/health/ready` 必须同时显示 PostgreSQL、Redis、对象存储就绪；
 - 知识图谱 `/health` 的 JSON 应显示数据库已连接，HTTP 200 本身不足以排除 `degraded`；
 - 平台 `/health` 不探测下游网络，只能证明平台自身可响应。
+- 管道状态中的 `source_hub.reachable=true` 表示采集 API 可达；`normalized_store.consumers`
+  中应出现状态为 `idle` 或 `running` 的消费者心跳。
 
 排错日志：
 
 ```bash
-docker compose --profile full logs -f platform-api knowledge-graph-api jd-source-hub jd-worker jd-scheduler minio-init
+docker compose --profile full logs -f platform-api jd-source-hub jd-worker jd-scheduler cleaning-worker
 ```
 
 停止容器并保留数据卷：
@@ -140,13 +154,13 @@ docker compose --profile full down
 
 | 组件 | 宿主入口 | 持久化卷 |
 |---|---|---|
-| 统一平台 | `8080` | `platform-runtime`（SQLite 审核库） |
+| 统一平台 | `8080` | `platform-runtime`（审核库、规范化 JD、消费事件和心跳） |
 | 知识图谱 API | `8001` | 通过 Neo4j 持久化 |
 | Neo4j Browser / Bolt | `7474` / `7687` | `neo4j-data` |
 | Source Hub API | `8002` | PostgreSQL、MinIO/`raw-data` |
 | MinIO S3 / Console | `9000` / `9001` | `minio-data` |
 | PostgreSQL、Redis | 仅容器网络 | `postgres-data`、`redis-data` |
-| worker、scheduler、minio-init | 无宿主端口 | 使用上述共享卷/服务 |
+| worker、scheduler、cleaning-worker、minio-init | 无宿主端口 | 使用上述共享卷/服务 |
 
 知识图谱仪表盘位于 `http://localhost:8001/dashboard`，Source Hub API 文档位于 `http://localhost:8002/docs`，Neo4j Browser 位于 `http://localhost:7474`，MinIO Console 位于 `http://localhost:9001`。
 
@@ -234,6 +248,12 @@ uv run python -m rag.run_rag \
 | `CAREER_DICTIONARY_VERSION` | 平台解析使用的词典版本 | `production`；必须是 registry 中存在的版本 |
 | `CAREER_CORS_ORIGINS` | 平台允许的浏览器来源，逗号分隔 | `http://localhost:8080`；CORS 不是身份认证 |
 | `CAREER_REVIEW_DB` | 非容器运行时的 SQLite 审核库路径 | Compose 内固定为 `/data/runtime/reviews.db` |
+| `CAREER_ENABLE_PUBLIC_SOURCES` | 是否在启动时启用 5 个内置公开来源 | 默认 `false`；联网持续采集需显式设为 `true` |
+| `CAREER_NORMALIZED_JD_DB` | 规范化 JD、消费事件状态和消费者心跳 | Compose 内固定为 `/data/runtime/normalized_jds.db` |
+| `CAREER_SOURCE_HUB_URL` | 平台/消费者访问采集 API 的地址 | Compose 内为 `http://jd-source-hub:8000` |
+| `CAREER_SOURCE_STREAM` | Source Hub 与消费者共享的 Redis Stream | 默认 `jd.raw.events` |
+| `CAREER_CLEANING_GROUP` | Redis 消费者组 | 默认 `cleaning-trust-group` |
+| `CAREER_CLEANING_MAX_ATTEMPTS` | 单个清洗事件最大尝试次数 | 默认 `5`；达到后记录死信并 ACK |
 | `CAREER_MINERU_API_URL` | 可选 MinerU PDF/DOCX 解析服务 | 空值禁用；优先使用本地或私有服务 |
 | `CAREER_MINERU_BACKEND` | MinerU 解析后端 | 默认 `pipeline` |
 | `CAREER_MINERU_EFFORT` | Hybrid 解析强度 | 默认 `medium` |
@@ -280,6 +300,10 @@ uv run python -m rag.run_rag \
 | 现象 | 检查项 |
 |---|---|
 | Source Hub `/health/ready` 返回 503 | 查看 `minio-init`、PostgreSQL、Redis 日志，确认 bucket 名和密钥一致 |
+| 数据管道一直显示“等待消费者” | 查看 `cleaning-worker` 日志；确认 Stream、消费者组和共享 SQLite 路径与 Compose 一致 |
+| 来源已启用但没有数据 | 先点“立即运行”，再查看 `jd-worker`；标题不在四领域范围、robots/访问拒绝或重复版本都可能使规范化数量不增长 |
+| `retrying` 持续增加 | Source Hub 读取或清洗失败；查看消费者日志中的错误类型，修复后 pending 消息会被自动认领重试 |
+| 出现 `dead_letter` | 已达到最大清洗尝试次数；修复原因后调用 `/api/v1/sources/reprocess` 为原始版本生成新事件 |
 | 图谱 `/health` 为 `degraded` | 确认 Neo4j healthcheck、URI、用户名/密码和数据库名；再看图谱 API 日志 |
 | 图谱 API 正常但查询为空 | API 启动不会自动建图；执行统一 payload 导入或原生 CSV 构建 |
 | CSV 只有百余字节 | Git LFS 未拉取；检查首行是否为 LFS pointer |

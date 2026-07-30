@@ -18,8 +18,8 @@ flowchart LR
 
 | 层 | 当前实现位置 | 主要输入/输出 | 运行形态 |
 |---|---|---|---|
-| 1. 多源数据层 | `services/jd-source-hub/app/adapters/`、`services/`、`workers/` | 公开或授权来源 → `RawJDCandidate`、原始对象、不可变版本与 Outbox 事件 | `full` profile：API、Celery worker、Celery beat、PostgreSQL、Redis、MinIO |
-| 2. 数据清洗与可信度评估层 | `src/preprocessing/`、`src/integration/trust.py` | 采集候选 → 规范化 JD；证据组 → 可解释可信度分项与风险标记 | 主流程脚本；统一平台提供 `/api/v1/trust/assess` |
+| 1. 多源数据层 | `services/jd-source-hub/app/adapters/`、`services/`、`workers/` | 公开或授权来源 → `RawJDCandidate`、原始对象、不可变版本与 Outbox 事件 | `full` profile：API、Celery worker/beat、PostgreSQL、Redis、MinIO；可选公开种子每天增量采集 |
+| 2. 数据清洗与可信度评估层 | `src/preprocessing/`、`src/integration/source_hub_consumer.py`、`src/integration/trust.py` | 采集候选 → 规范化 JD；证据组 → 可解释可信度分项与风险标记 | `cleaning-worker` 常驻消费和持久化；统一平台提供查询及 `/api/v1/trust/assess` |
 | 3. 岗位与能力抽取层 | `src/preprocessing/prepare_cross_year_data.py`、`services/rag-job-definition/rag/` | 清洗 JD → 标准岗位、标准技能、岗位定义与证据 | 主线为规则优先离线流程；RAG 为独立 CLI，不在根 Compose 中常驻 |
 | 4. 新岗位发现与既有岗位能力更新层 | `src/discovery/`、`src/analytics/`、`src/evaluation/` | 跨年岗位/能力统计 → 新岗位候选、热度、能力变化与回测产物 | 离线批处理与评测脚本；待审核变化不直接成为图谱事实 |
 | 5. 岗位能力知识图谱层 | `src/integration/knowledge_graph_adapter.py`、`services/knowledge-graph/` | 规范化 JD、RAG 岗位定义、能力变化 → `graph_payload` → Neo4j | `full` profile：Neo4j 与知识图谱 API；数据需另行构建或导入 |
@@ -35,13 +35,16 @@ RAG 横跨第 3 至第 5 层：它从同一批 JD 证据生成岗位定义，把
 | 统一平台 `platform-api` | 8080 | 8080 | 简历解析、匹配、学习路径、可信度、图谱预览、人工审核与主仪表盘 |
 | 知识图谱 `knowledge-graph-api` | 8001 | 8000 | Neo4j 查询 API、Swagger 与图谱仪表盘 |
 | 数据采集 `jd-source-hub` | 8002 | 8000 | 来源、批次、任务、原始岗位、事件、死信与 Agent API |
+| 自动清洗 `cleaning-worker` | 无 | 无 | 消费 Redis Stream、读取原始版本、调用原有清洗/抽取方法、幂等保存结果 |
 | Neo4j Browser / Bolt | 7474 / 7687 | 7474 / 7687 | 图数据库管理界面与驱动连接 |
 | MinIO S3 / Console | 9000 / 9001 | 9000 / 9001 | 原始载荷对象存储与管理界面 |
 | PostgreSQL / Redis | 不暴露 | 5432 / 6379 | 采集元数据、版本、Outbox、Celery 与 Redis Streams |
 | 岗位定义 RAG | 无 | 无 | 独立 CLI；根 Compose 不启动常驻服务 |
 | MinerU（可选） | 自定义 | 8000 | 独立文档解析 API；平台默认不启用、不随根镜像安装 |
 
-`platform-api` 是薄门面，不代理知识图谱或采集 API；前端需要按上述入口分别访问。它的 `/health` 只确认平台进程、目录和本地能力，不代表 Neo4j、Source Hub 或对象存储已经就绪。下游状态必须分别检查各组件的健康端点。
+`platform-api` 是薄门面：它代理 Source Hub 的来源列表/启停/立即运行和重新清洗接口，并读取
+共享的规范化 SQLite；知识图谱 API 仍是独立入口。平台 `/health` 只确认自身，数据管道状态
+应查看 `/api/v1/sources/pipeline/status`，Neo4j 仍检查自己的健康端点。
 
 ## 3. 统一契约与 lineage
 
@@ -83,10 +86,13 @@ raw_job_id
 Source Adapter
   → RawJDCandidate + raw payload URI
   → version/outbox + LineageCrosswalk
+  → Redis Streams cleaning.requested
+  → CleaningStreamConsumer（幂等、重试、死信、心跳）
+  → Source Hub normalization-record API
   → SourceHubCleaningBridge / candidate_to_normalization_envelope(...)
   → AI、大数据、智能系统、物联网范围过滤
   → 既有清洗、岗位标准化、技能抽取
-  → normalized_jd
+  → normalized_jd SQLite（按 raw_job_version_id 幂等）
   ├→ normalized_jd_to_rag_record(...) → 岗位定义 RAG
   ├→ normalized_jd_to_graph_payload(...)
   └→ 新岗位发现、热度与能力演化
@@ -95,7 +101,13 @@ Source Adapter
   → GraphPayloadImporter → Neo4j
 ```
 
-`SourceHubCleaningBridge`、`POST /api/v1/sources/normalize` 和 `scripts/normalize_source_hub_export.py` 已实现显式清洗链路；公开 Scrapling 小样本脚本还验证了原文保存、版本、Outbox 和清洗输出。但根 Compose 当前没有部署消费 `jd.raw.events` 并自动调用主线清洗流程的消费者。因此，采集到主线清洗仍需显式导出/调用；不能把“接口已存在”写成“实时流水线已贯通”。
+`full` Compose 已部署 `cleaning-worker`。新版本与 Outbox 在同一 PostgreSQL 事务中创建，
+发布器把轻量事件送入 Redis；消费者只凭版本 ID 从 Source Hub 读取持久化字段，成功保存后
+才 `XACK`。失败消息保留为 pending，空闲到期由 `XAUTOCLAIM` 认领；达到最大次数后写入
+本地死信状态并 ACK。`POST /api/v1/sources/normalize` 和导出脚本仍保留为显式调试入口。
+
+这条常驻链路的终点是规范化 JD，并不自动执行需要时间窗口/多源统计的岗位发现与能力演化，
+也不会自动写 Neo4j。因此可以说“采集到清洗自动贯通”，不能说“七层全自动实时贯通”。
 
 ### 3.2 候选事实与人工审核
 
@@ -122,8 +134,8 @@ Source Adapter
 
 ## 5. 当前实现边界
 
-- Source Hub 的 `DataAcquisitionAgent` 已实现；`CleaningTrustAgent`、`JobSkillExtractionAgent`、`JobEvolutionAgent` 目前是明确返回 `not_implemented` 的契约桩。实际第 2 至第 4 层由根目录离线模块承担。
-- 根 `full` profile 会启动采集 API、worker 和 scheduler，并由 `minio-init` 幂等创建 bucket；它不会自动导入来源配置，也不会自动把采集事件消费进主线清洗模块。
+- Source Hub 的 `DataAcquisitionAgent` 已实现；它自己的 `CleaningTrustAgent`、`JobSkillExtractionAgent`、`JobEvolutionAgent` 仍是 `not_implemented` 契约桩。第 2 层由根目录常驻消费者调用既有方法，第 3 至第 4 层其余批量分析仍由根离线模块承担。
+- 根 `full` profile 会创建 bucket、种入来源定义、启动采集 API/worker/scheduler 和自动清洗消费者。内置网络来源由 `CAREER_ENABLE_PUBLIC_SOURCES` 安全开关控制，默认不访问公网。
 - 岗位定义 RAG 需要独立 Python 环境，不随根镜像安装。生成 LLM 是可选项，但当前 CLI 的混合检索仍要求 Embedding 接口；只有由库调用显式注入本地 retriever 时才可完全离线。
 - 知识图谱 API 启动不等于图中已有数据。必须先运行原生 CSV 构建流程，或导出并导入统一 `graph_payload`。
 - `graph/preview` 只返回预览 payload，不写入 Neo4j。

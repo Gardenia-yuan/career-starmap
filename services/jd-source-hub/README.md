@@ -53,9 +53,10 @@ flowchart TD
 sequenceDiagram
  Versioning->>PostgreSQL: version + outbox，同事务
  Publisher->>Redis Streams: XADD jd.raw.events
- Redis Streams-->>Cleaning Group: cleaning-trust-group
- Publisher->>PostgreSQL: 标记 published
- Note over Redis Streams: Stub 当前不 ACK
+Redis Streams-->>Cleaning Group: cleaning-trust-group
+Cleaning Group-->>Root Consumer: 按版本 ID 读取并清洗
+Root Consumer->>Redis Streams: 持久化成功后 XACK
+Publisher->>PostgreSQL: 标记 published
 ```
 
 ```mermaid
@@ -101,6 +102,10 @@ docker compose up --build
 
 Docker API 启动时执行 migration，MinIO init 容器幂等创建 `raw-data` bucket。环境变量全集见 `.env.example`；密钥是 `SecretStr`，不要提交 `.env`。
 
+仓库根 `full` Compose 还会运行 `scripts/seed_sources.py` 和外部
+`cleaning-worker`。只有根 `.env` 中 `CAREER_ENABLE_PUBLIC_SOURCES=true` 时，内置的 5 个
+公开来源才会启用；Celery Beat 每分钟检查到期来源，每个来源默认 24 小时执行一次。
+
 ## 迁移、种子、Demo 与测试
 
 ```bash
@@ -120,6 +125,10 @@ uv run mypy app
 普通来源实现 `SourceAdapter.discover/build_fetch_request/transform` 后注册到 `AdapterRegistry` 或 factory；通用 HTTP 请求必须留在 Fetcher。YAML HTML 来源复制 `configs/sources/example_company.yaml`，填写公开列表页、备用选择器、分页与移除 DOM 配置，配置由 Pydantic 校验。`fetcher_type: scrapling` 会使用 Scrapling 静态抓取，但项目包装层固定关闭 stealth headers 和浏览器指纹模拟，使用可识别 User-Agent、`safe` 重定向、robots.txt、频率/并发/响应大小限制；遇到登录、验证码、401/403 立即停止。
 
 15 类候选来源、数据用途和接入状态集中在 `configs/source_catalog.yaml`。其中只有 `data_kind: jd` 会进入 JD 清洗；职业标准进入词典基线，论文/GitHub/版本记录进入趋势分析，课程和认证进入学习路径，不能把它们混成招聘 JD。Greenhouse/Lever 优先使用公开 API；Sitemap、JSON-LD 和经逐站审查的公开 HTML 才使用 Scrapling。商业招聘平台默认标记为 `authorization_required`，不会由种子脚本启用。
+
+内置公开种子包括 Figure AI Greenhouse、RIVR/Field AI/Burro Lever API 和 Shield AI
+Scrapling HTML。它们都有标题范围过滤、单次目标上限、低并发和频率限制，并默认关闭。
+种子只是可运行起点，不代表已经覆盖国内主流平台，也不能据此宣称拥有万级 JD。
 
 采集候选接入根清洗模块可调用统一平台 `POST /api/v1/sources/normalize`，或在仓库根目录执行：
 
@@ -160,6 +169,6 @@ Redis 字段包含 `outbox_event_id` 作为消费者幂等键。只有成功 XAD
 
 网络超时/5xx 可有限重试，429 使用 `Retry-After`；401/403、登录、验证码和访问拒绝会结构化终止，不绕过。来源有频率、并发、超时、大小和锁限制。BOSS Adapter 默认禁用，仅处理公开页面，不登录、不沟通、不采集招聘者个人信息、不反检测。
 
-只采集公开可访问或用户合法授权内容，必须尊重 robots.txt、服务条款与法律。禁止验证码绕过、访问控制绕过、账号池、凭据提取或个人信息采集。当前限制：Cleaning/Extraction/Evolution 尚未实现；真实来源需人工配置；生产数据保留/备份/告警策略由部署方确认；SQLite 仅用于开发测试。后续 Cleaning Agent 应创建 `cleaning-trust-group` 消费者，以 `outbox_event_id` 去重，成功处理后才 XACK，并仅通过 `raw_jd_id` 查询统一版本模型。
+只采集公开可访问或用户合法授权内容，必须尊重 robots.txt、服务条款与法律。禁止验证码绕过、访问控制绕过、账号池、凭据提取或个人信息采集。当前限制：本服务内部 Cleaning/Extraction/Evolution Agent 仍是契约桩；根项目已提供 `cleaning-trust-group` 消费者，但跨年演化仍是离线流程；更多真实来源需逐站配置；生产数据保留/备份/告警策略由部署方确认；根消费者的 SQLite 适合单机开发与比赛演示，不是分布式数据仓库。
 
 更多内容见 [架构](docs/architecture.md)、[Adapter](docs/adapters.md)、[版本](docs/versioning.md)、[部署](docs/deployment.md)、[合规](docs/compliance.md) 与 [API](docs/api.md)。

@@ -80,11 +80,16 @@ categories:
         adapter: greenhouse
         transport: http_api
         endpoint_pattern: https://boards-api.greenhouse.io/v1/boards/{board}/jobs
+        verified_seed: figure_ai_greenhouse_public
       - name: Lever
         status: executable
         adapter: lever
         transport: http_api
         endpoint_pattern: https://api.lever.co/v0/postings/{site}
+        verified_seeds:
+          - rivr_lever_public
+          - field_ai_lever_public
+          - burro_lever_public
       - {name: Ashby, status: adapter_required}
       - {name: SmartRecruiters, status: adapter_required}
       - {name: Workable, status: authorization_or_adapter_required}

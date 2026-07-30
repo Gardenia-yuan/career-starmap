@@ -2,6 +2,7 @@ import pytest
 from sqlalchemy import func, select
 
 from app.adapters.common import make_candidate
+from app.api.v1.raw_jobs import normalization_record, reprocess
 from app.models import DataSource, OutboxEvent, RawJob, RawJobVersion
 from app.services.versioning import VersioningService
 
@@ -59,6 +60,31 @@ async def test_version_transaction_rollback_rolls_back_outbox(session):
     await session.rollback()
     assert await session.scalar(select(func.count()).select_from(RawJobVersion)) == 0
     assert await session.scalar(select(func.count()).select_from(OutboxEvent)) == 0
+
+
+@pytest.mark.asyncio
+async def test_normalization_record_and_reprocess_event_are_real(session):
+    source = DataSource(
+        source_name="normalization",
+        display_name="Normalization",
+        source_type="html",
+        adapter_name="generic",
+    )
+    session.add(source)
+    await session.flush()
+    created = await VersioningService().persist(session, source.id, candidate())
+    await session.commit()
+
+    value = await normalization_record(str(created.version_id), session)
+    assert value["candidate"]["identity_hash"]
+    assert value["candidate"]["full_text"] == "Original description"
+    assert value["persisted"]["raw_job_id"] == created.raw_job_id
+
+    queued = await reprocess(str(created.version_id), session)
+    assert queued["status"] == "queued" and queued["outbox_event_id"]
+    events = list((await session.scalars(select(OutboxEvent))).all())
+    assert len(events) == 3
+    assert events[-1].payload["force"] is True
 
 
 class FakeRedis:

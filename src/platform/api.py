@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import asyncio
 import os
+import re
 from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
+import httpx
 from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
@@ -16,6 +18,7 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 from starlette.staticfiles import StaticFiles
 
+from src.integration.normalized_jd_store import NormalizedJDStore
 from src.integration.source_hub_cleaning import SourceHubCleaningBridge
 from src.platform.publication import build_publication_preview
 from src.platform.request_models import (
@@ -42,6 +45,12 @@ SERVICE = PlatformService(
 )
 REVIEW_STORE = ReviewStore(
     os.getenv("CAREER_REVIEW_DB", str(ROOT / "data" / "runtime" / "reviews.db"))
+)
+NORMALIZED_JD_STORE = NormalizedJDStore(
+    os.getenv(
+        "CAREER_NORMALIZED_JD_DB",
+        str(ROOT / "data" / "runtime" / "normalized_jds.db"),
+    )
 )
 RESUME_UPLOAD_LIMITER = asyncio.Semaphore(4)
 RESUME_UPLOAD_QUEUE_TIMEOUT_SECONDS = 1.0
@@ -92,9 +101,39 @@ class SourceHubNormalizeRequest(BaseModel):
     dictionary_version: str = Field(default="production", min_length=1, max_length=64)
 
 
+class SourceReprocessRequest(BaseModel):
+    raw_job_version_id: str = Field(
+        min_length=1,
+        max_length=128,
+        pattern=r"^[a-zA-Z0-9_-]+$",
+    )
+
+
 @lru_cache(maxsize=4)
 def source_hub_cleaning_bridge(dictionary_version: str) -> SourceHubCleaningBridge:
     return SourceHubCleaningBridge(dictionary_version)
+
+
+def configured_source_hub_url() -> str | None:
+    value = os.getenv("CAREER_SOURCE_HUB_URL", "").strip().rstrip("/")
+    return value or None
+
+
+async def source_hub_request(
+    method: str,
+    path: str,
+    *,
+    request_timeout: float = 5,
+) -> httpx.Response:
+    source_hub_url = configured_source_hub_url()
+    if not source_hub_url:
+        raise HTTPException(status_code=503, detail="Source Hub 尚未配置")
+    try:
+        async with httpx.AsyncClient(timeout=request_timeout) as client:
+            result = await client.request(method, f"{source_hub_url}{path}")
+    except httpx.HTTPError as exc:
+        raise HTTPException(status_code=503, detail="Source Hub 暂时不可用") from exc
+    return result
 
 
 class ReviewCreateRequest(BaseModel):
@@ -264,6 +303,129 @@ def normalize_source_hub_records(
     except (KeyError, ValueError) as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return response(bridge.normalize_batch(request.records))
+
+
+@app.get("/api/v1/sources/normalized-jds")
+def list_normalized_source_jds(
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=50, ge=1, le=500),
+    source_name: str | None = Query(default=None, min_length=1, max_length=128),
+) -> dict[str, Any]:
+    return response(
+        NORMALIZED_JD_STORE.list_normalized(
+            offset=offset,
+            limit=limit,
+            source_name=source_name,
+        )
+    )
+
+
+@app.get("/api/v1/sources/normalized-jds/{raw_job_version_id}")
+def normalized_source_jd(raw_job_version_id: str) -> dict[str, Any]:
+    record = NORMALIZED_JD_STORE.get_normalized(raw_job_version_id)
+    if record is None:
+        raise HTTPException(status_code=404, detail="规范化 JD 不存在")
+    return response(record)
+
+
+@app.get("/api/v1/sources/ingestion-events")
+def source_ingestion_events(
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=50, ge=1, le=500),
+    problem_only: bool = Query(default=False),
+) -> dict[str, Any]:
+    return response(
+        NORMALIZED_JD_STORE.list_events(
+            offset=offset,
+            limit=limit,
+            problem_only=problem_only,
+        )
+    )
+
+
+@app.get("/api/v1/sources/pipeline/status")
+async def source_pipeline_status() -> dict[str, Any]:
+    source_hub_url = configured_source_hub_url()
+    source_hub: dict[str, Any] = {
+        "configured": bool(source_hub_url),
+        "reachable": False,
+        "metrics": None,
+    }
+    if source_hub_url:
+        try:
+            async with httpx.AsyncClient(timeout=3) as client:
+                result = await client.get(f"{source_hub_url}/api/v1/metrics/summary")
+                result.raise_for_status()
+                source_hub.update(reachable=True, metrics=result.json())
+        except (httpx.HTTPError, ValueError):
+            pass
+    return response(
+        {
+            "normalized_store": NORMALIZED_JD_STORE.stats(),
+            "source_hub": source_hub,
+            "automatic_consumer": {
+                "stream": os.getenv("CAREER_SOURCE_STREAM", "jd.raw.events"),
+                "group": os.getenv("CAREER_CLEANING_GROUP", "cleaning-trust-group"),
+            },
+        }
+    )
+
+
+@app.get("/api/v1/sources/registry")
+async def source_registry(
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=100, ge=1, le=200),
+) -> dict[str, Any]:
+    result = await source_hub_request(
+        "GET", f"/api/v1/sources?offset={offset}&limit={limit}"
+    )
+    if result.is_error:
+        raise HTTPException(status_code=502, detail="Source Hub 来源列表读取失败")
+    return response(result.json())
+
+
+@app.post(
+    "/api/v1/sources/registry/{source_id}/{action}",
+    status_code=202,
+    dependencies=[Depends(require_review_token)],
+)
+async def control_source(
+    source_id: str,
+    action: Literal["enable", "disable", "run"],
+) -> dict[str, Any]:
+    if not re.fullmatch(r"[a-zA-Z0-9_-]{1,128}", source_id):
+        raise HTTPException(status_code=422, detail="来源 ID 格式无效")
+    result = await source_hub_request(
+        "POST", f"/api/v1/sources/{source_id}/{action}", request_timeout=10
+    )
+    if result.status_code == 404:
+        raise HTTPException(status_code=404, detail="来源不存在")
+    if result.status_code == 409:
+        raise HTTPException(status_code=409, detail="来源尚未启用")
+    if result.is_error:
+        raise HTTPException(status_code=502, detail="Source Hub 来源控制失败")
+    return response(
+        result.json(),
+        message="queued" if action == "run" else "success",
+        code=202,
+    )
+
+
+@app.post(
+    "/api/v1/sources/reprocess",
+    status_code=202,
+    dependencies=[Depends(require_review_token)],
+)
+async def reprocess_source_version(request: SourceReprocessRequest) -> dict[str, Any]:
+    result = await source_hub_request(
+        "POST",
+        f"/api/v1/raw-job-versions/{request.raw_job_version_id}/reprocess",
+    )
+    if result.status_code == 404:
+        raise HTTPException(status_code=404, detail="原始 JD 版本不存在")
+    if result.is_error:
+        raise HTTPException(status_code=502, detail="Source Hub 拒绝了重新清洗请求")
+    return response(result.json(), message="queued", code=202)
 
 
 @app.post("/api/v1/graph/preview")
