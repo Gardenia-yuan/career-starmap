@@ -164,3 +164,23 @@ app/services/mineru_client.py 已按此流程重写，并修复了初始化时�
 | pytest tests/test_resume_parser.py -q -m "not integration" | 14 passed，3 个 LLM 集成测试跳过 | 3.60s |
 
 本轮未调用真实 MinerU 云端，避免提交外部解析任务和消耗额度；给定 API Key 的实际连通性应在提供一个可公开访问的测试文件 URL 后验证。
+
+### MinerU 本地签名上传修正（2026-07-31）
+
+更新后的 mineru_api.md 提供了可直接上传本地文件的新接口，本节覆盖此前的 v4 URL 任务说明。
+
+实际流程：
+
+1. POST /api/v1/agent/parse/file，提交文件名、语言、表格、OCR、公式和可选页码范围。
+2. 服务返回 task_id 和 OSS 签名 file_url。
+3. 客户端 PUT 本地文件字节到 file_url。
+4. 客户端轮询 GET /api/v1/agent/parse/{task_id}。
+5. state 为 done 后下载 markdown_url。
+
+此接口按提供文档不要求 API Key。MinerUClient 已实现 submit_file、get_task、wait_for_task 和 extract；parser.py 也移除了“没有 API Key 就跳过”的旧条件。当前旧 v4 配置地址会自动映射到新的 v1 agent 上传端点：
+
+~~~text
+https://mineru.net/api/v1/agent/parse/file
+~~~
+
+本地文件上传、轮询、Markdown 下载、失败回退测试全部使用模拟 HTTP 验证，结果为 15 passed。未提交真实云端任务，因此没有消耗外部服务额度。

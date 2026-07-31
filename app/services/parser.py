@@ -112,9 +112,6 @@ def restore_dates_from_markdown(
 
 def _convert_via_mineru(file_path: Path) -> Optional[str]:
     """Convert PDF/Word to Markdown using MinerU cloud API."""
-    if not settings.mineru_api_key:
-        logger.info("MINERU_API_KEY not set, skipping MinerU")
-        return None
     try:
         from app.services.mineru_client import MinerUClient
         with MinerUClient() as client:

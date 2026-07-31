@@ -33,7 +33,7 @@ def test_mineru_v4_connection():
         # 3. 实例化客户端
         with MinerUClient() as client:
             # 4. 调用完整解析流程
-            md_content = client.extract(source=test_pdf_url)
+            md_content = client.extract(file_path=test_pdf_url, language="en")
 
         logger.info("✅ MinerU 云端解析成功！")
         logger.info("----- 提取的Markdown内容预览 -----")

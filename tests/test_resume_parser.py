@@ -160,61 +160,76 @@ class TestLLMExtraction:
 
 
 class TestMinerUClient:
-    """Test the MinerU v4 task API client with mocked HTTP."""
+    """Test the MinerU signed local-file upload API with mocked HTTP."""
 
-    def test_submit_url_uses_v4_task_endpoint(self):
+    def test_submit_file_creates_task_and_uploads_bytes(self, tmp_path):
         from app.services.mineru_client import MinerUClient
 
+        file_path = tmp_path / "resume.pdf"
+        file_path.write_bytes(b"%PDF-1.4 mock")
+
         class MockResponse:
+            def __init__(self, payload=None, status_code=200):
+                self.payload = payload
+                self.status_code = status_code
+
             def raise_for_status(self):
                 pass
 
-            @staticmethod
-            def json():
-                return {
-                    "code": 0,
-                    "data": {"task_id": "task_123", "state": "running"},
-                }
+            def json(self):
+                return self.payload
 
         class MockSession:
             def post(self, url, **kwargs):
-                assert url == "https://test.api/api/v4/extract/task"
+                assert url == "https://test.api/api/v1/agent/parse/file"
                 assert kwargs["json"] == {
-                    "url": "https://files.example/resume.pdf",
-                    "model_version": "vlm",
+                    "file_name": "resume.pdf",
+                    "language": "ch",
+                    "enable_table": True,
+                    "is_ocr": False,
+                    "enable_formula": True,
                 }
-                assert kwargs["headers"]["Authorization"] == "Bearer test-key-abc"
-                return MockResponse()
+                assert "Authorization" not in kwargs["headers"]
+                return MockResponse(
+                    {
+                        "code": 0,
+                        "data": {
+                            "task_id": "task_123",
+                            "file_url": "https://oss.example/upload",
+                        },
+                    }
+                )
 
-        client = MinerUClient(api_key="test-key-abc", base_url="https://test.api")
+            def put(self, url, **kwargs):
+                assert url == "https://oss.example/upload"
+                assert kwargs["data"].read() == b"%PDF-1.4 mock"
+                return MockResponse(status_code=200)
+
+        client = MinerUClient(base_url="https://test.api")
         client._session = MockSession()
-        task = client.submit_url("https://files.example/resume.pdf")
+        task = client.submit_file(file_path)
         assert task["task_id"] == "task_123"
 
-    def test_base_url_accepts_full_task_endpoint(self):
+    def test_base_url_accepts_legacy_v4_task_endpoint(self):
         from app.services.mineru_client import MinerUClient
 
         client = MinerUClient(
-            api_key="test-key-abc",
             base_url="https://mineru.net/api/v4/extract/task",
         )
-        assert client.base_url == "https://mineru.net/api/v4"
-        assert client._task_url == "https://mineru.net/api/v4/extract/task"
+        assert client.base_url == "https://mineru.net/api/v1/agent"
+        assert client._parse_file_url == "https://mineru.net/api/v1/agent/parse/file"
 
-    def test_extract_url_polls_and_reads_full_markdown(self):
-        from io import BytesIO
-        from zipfile import ZipFile
-
+    def test_extract_polls_and_downloads_markdown(self, tmp_path):
         from app.services.mineru_client import MinerUClient
 
-        archive = BytesIO()
-        with ZipFile(archive, "w") as zip_file:
-            zip_file.writestr("result/full.md", "# Resume\nPython engineer")
+        file_path = tmp_path / "resume.docx"
+        file_path.write_bytes(b"mock-docx")
 
         class MockResponse:
-            def __init__(self, payload=None, content=b""):
+            def __init__(self, payload=None, status_code=200, text=""):
                 self.payload = payload
-                self.content = content
+                self.status_code = status_code
+                self.text = text
 
             def raise_for_status(self):
                 pass
@@ -225,41 +240,55 @@ class TestMinerUClient:
         class MockSession:
             def post(self, *args, **kwargs):
                 return MockResponse(
-                    {"code": 0, "data": {"task_id": "task_123", "state": "running"}}
+                    {
+                        "code": 0,
+                        "data": {
+                            "task_id": "task_123",
+                            "file_url": "https://oss.example/upload",
+                        },
+                    }
                 )
 
+            def put(self, *args, **kwargs):
+                return MockResponse(status_code=201)
+
             def get(self, url, **kwargs):
-                if url.endswith("/task_123"):
+                if url.endswith("/parse/task_123"):
                     return MockResponse(
                         {
                             "code": 0,
                             "data": {
                                 "task_id": "task_123",
                                 "state": "done",
-                                "full_zip_url": "https://cdn.example/result.zip",
+                                "markdown_url": "https://cdn.example/resume.md",
                             },
                         }
                     )
-                assert url == "https://cdn.example/result.zip"
-                return MockResponse(content=archive.getvalue())
+                assert url == "https://cdn.example/resume.md"
+                return MockResponse(text="# Resume\nPython engineer")
 
         client = MinerUClient(
-            api_key="test-key-abc",
-            base_url="https://test.api/api/v4",
+            base_url="https://test.api/api/v1/agent",
             poll_interval=0,
         )
         client._session = MockSession()
-        assert client.extract_url("https://files.example/resume.pdf") == "# Resume\nPython engineer"
+        assert client.extract(file_path) == "# Resume\nPython engineer"
 
-    def test_local_file_falls_back_when_mineru_is_not_configured(self, monkeypatch):
+    def test_mineru_failure_falls_back_to_markitdown(self, monkeypatch, tmp_path):
         from app.services.parser import _convert_via_mineru
-        import tempfile
-        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as f:
-            f.write(b"%PDF-1.4")
-            tmp = f.name
-        try:
-            monkeypatch.setattr("app.services.parser.settings.mineru_api_key", "")
-            result = _convert_via_mineru(Path(tmp))
-            assert result is None
-        finally:
-            Path(tmp).unlink(missing_ok=True)
+
+        file_path = tmp_path / "resume.pdf"
+        file_path.write_bytes(b"%PDF-1.4")
+
+        class FailingClient:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                pass
+
+            def extract(self, path):
+                raise RuntimeError("network unavailable")
+
+        monkeypatch.setattr("app.services.mineru_client.MinerUClient", FailingClient)
+        assert _convert_via_mineru(file_path) is None

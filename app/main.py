@@ -32,7 +32,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     def load_matcher() -> JobMatcher:
         store = EvidenceStore()
         logger.info("EvidenceStore ready: %d JSONL records", len(store.records))
-        return JobMatcher(store)
+        return JobMatcher(evidence_store=store, use_llm=False)
 
     app.state.matcher = await asyncio.to_thread(load_matcher)
     logger.info("JobMatcher ready")

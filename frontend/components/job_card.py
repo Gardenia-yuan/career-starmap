@@ -24,8 +24,8 @@ def render_job_card(job: dict[str, Any], rank: int) -> None:
             st.metric("综合匹配度", f"{overall:.1f}")
 
         st.caption(
-            "LLM 语义分 "
-            f"{float(score.get('llm_score', 0.0)):.1f} | "
+            # "LLM 语义分 "
+            # f"{float(score.get('llm_score', 0.0)):.1f} | "
             "ATS 分 "
             f"{float(score.get('ats_score', 0.0)):.1f} | "
             "混合检索分 "
