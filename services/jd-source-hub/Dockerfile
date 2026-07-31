@@ -4,7 +4,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_LINK_MODE=copy
 WORKDIR /app
 RUN pip install --no-cache-dir uv
 COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen --no-dev --group browser
+RUN uv sync --frozen --no-dev --group browser --extra scrapling
 COPY . .
 RUN uv run playwright install --with-deps chromium
 RUN mkdir -p /data/raw

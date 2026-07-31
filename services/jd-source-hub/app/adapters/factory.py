@@ -30,6 +30,7 @@ def build_adapter(
             source_name,
             config.get("urls") or ([base_url] if base_url else []),
             config.get("content_selectors"),
+            config.get("fetcher_type", "http"),
         )
     if name in {"boss_public", "bosspublicpageadapter"}:
         return BossPublicPageAdapter(

@@ -30,15 +30,23 @@ class GenericJobPostingAdapter(SourceAdapter):
         source_name: str,
         urls: list[str] | None = None,
         content_selectors: list[str] | None = None,
+        fetcher_type: str = "http",
     ) -> None:
         self.source_name, self.urls = source_name, urls or []
         self.content_selectors = content_selectors or ["main", "article"]
+        if fetcher_type not in {"http", "scrapling"}:
+            raise ValueError("generic JobPosting fetcher_type must be http or scrapling")
+        self.fetcher_type = fetcher_type
 
     async def discover(self, context: dict[str, Any]) -> list[DiscoveredTarget]:
         return [DiscoveredTarget(target=url) for url in context.get("urls", self.urls)]
 
     def build_fetch_request(self, target: DiscoveredTarget) -> FetchRequest:
-        return FetchRequest(url=target.target, fetcher_type="http")
+        return FetchRequest(
+            url=target.target,
+            fetcher_type=self.fetcher_type,
+            metadata=target.metadata,
+        )
 
     async def transform(
         self, target: DiscoveredTarget, result: FetchResult, batch_id: str, raw_payload_uri: str

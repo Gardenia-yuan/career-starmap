@@ -53,9 +53,10 @@ flowchart TD
 sequenceDiagram
  Versioning->>PostgreSQL: version + outbox，同事务
  Publisher->>Redis Streams: XADD jd.raw.events
- Redis Streams-->>Cleaning Group: cleaning-trust-group
- Publisher->>PostgreSQL: 标记 published
- Note over Redis Streams: Stub 当前不 ACK
+Redis Streams-->>Cleaning Group: cleaning-trust-group
+Cleaning Group-->>Downstream Cleaner: 按版本 ID 读取并清洗
+Downstream Cleaner->>Redis Streams: 持久化成功后 XACK
+Publisher->>PostgreSQL: 标记 published
 ```
 
 ```mermaid
@@ -78,7 +79,7 @@ flowchart TB
 
 ## 技术栈与数据流
 
-Python 3.12+、FastAPI、Pydantic v2、SQLAlchemy Async、PostgreSQL、Alembic、Redis Streams、Celery、MinIO/S3、httpx、BeautifulSoup、Playwright、LangGraph、pytest、Ruff、mypy、uv。
+Python 3.12+、FastAPI、Pydantic v2、SQLAlchemy Async、PostgreSQL、Alembic、Redis Streams、Celery、MinIO/S3、httpx、Scrapling、BeautifulSoup、Playwright、LangGraph、pytest、Ruff、mypy、uv。
 
 确定性数据流为：来源 → Agent → Adapter.discover → Fetcher → 原始对象存储 → Adapter.transform → `RawJDCandidate` → 采集校验 → identity/content hash → 版本事务与 Outbox → Redis Stream。消息只携带 ID、事件类型、Schema 版本和少量元数据，不携带完整 HTML/JSON。
 
@@ -87,7 +88,7 @@ Python 3.12+、FastAPI、Pydantic v2、SQLAlchemy Async、PostgreSQL、Alembic�
 ```bash
 cp .env.example .env
 # 本地无基础设施时，将 DATABASE_URL 改为 sqlite+aiosqlite:///./jd_source_hub.db，OBJECT_STORAGE_BACKEND 改为 local
-uv sync --all-groups
+uv sync --all-groups --extra scrapling
 uv run alembic upgrade head
 uv run uvicorn app.main:app --reload
 ```
@@ -100,6 +101,10 @@ docker compose up --build
 ```
 
 Docker API 启动时执行 migration，MinIO init 容器幂等创建 `raw-data` bucket。环境变量全集见 `.env.example`；密钥是 `SecretStr`，不要提交 `.env`。
+
+本目录的 Compose 会在 API 启动前运行 `scripts/seed_sources.py`。只有本服务 `.env` 中
+`ENABLE_PUBLIC_SOURCES=true` 时，内置的 5 个公开来源才会启用；Celery Beat 每分钟检查
+到期来源，每个来源默认 24 小时执行一次。本分支不包含下游清洗消费者。
 
 ## 迁移、种子、Demo 与测试
 
@@ -117,7 +122,19 @@ uv run mypy app
 
 ## 扩展来源
 
-普通来源实现 `SourceAdapter.discover/build_fetch_request/transform` 后注册到 `AdapterRegistry` 或 factory；通用 HTTP 请求必须留在 Fetcher。YAML HTML 来源复制 `configs/sources/example_company.yaml`，填写公开列表页、备用选择器、分页与移除 DOM 配置，配置由 Pydantic 校验。
+普通来源实现 `SourceAdapter.discover/build_fetch_request/transform` 后注册到 `AdapterRegistry` 或 factory；通用 HTTP 请求必须留在 Fetcher。YAML HTML 来源复制 `configs/sources/example_company.yaml`，填写公开列表页、备用选择器、分页与移除 DOM 配置，配置由 Pydantic 校验。`fetcher_type: scrapling` 会使用 Scrapling 静态抓取，但项目包装层固定关闭 stealth headers 和浏览器指纹模拟，使用可识别 User-Agent、`safe` 重定向、robots.txt、频率/并发/响应大小限制；遇到登录、验证码、401/403 立即停止。
+
+15 类候选来源、数据用途和接入状态集中在 `configs/source_catalog.yaml`。其中只有 `data_kind: jd` 会进入 JD 清洗；职业标准进入词典基线，论文/GitHub/版本记录进入趋势分析，课程和认证进入学习路径，不能把它们混成招聘 JD。Greenhouse/Lever 优先使用公开 API；Sitemap、JSON-LD 和经逐站审查的公开 HTML 才使用 Scrapling。商业招聘平台默认标记为 `authorization_required`，不会由种子脚本启用。
+
+内置公开种子包括 Figure AI Greenhouse、RIVR/Field AI/Burro Lever API 和 Shield AI
+Scrapling HTML。它们都有标题范围过滤、单次目标上限、低并发和频率限制，并默认关闭。
+种子只是可运行起点，不代表已经覆盖国内主流平台，也不能据此宣称拥有万级 JD。
+
+下游清洗服务应以 Redis Stream 中的 `raw_jd_id`（版本 ID）为输入，通过
+`GET /api/v1/raw-job-versions/{version_id}/normalization-record` 获取稳定的清洗输入契约；
+处理结果持久化成功后再执行 `XACK`。需要离线导出时，也可使用 `/api/v1/raw-jobs`、
+`/api/v1/raw-jobs/{raw_job_id}/versions` 和版本详情接口逐批读取。采集层不内置语义清洗，
+以避免改写下游现有的岗位、技能、职责和场景标准化算法。
 
 候选模型示例：
 
@@ -147,6 +164,6 @@ Redis 字段包含 `outbox_event_id` 作为消费者幂等键。只有成功 XAD
 
 网络超时/5xx 可有限重试，429 使用 `Retry-After`；401/403、登录、验证码和访问拒绝会结构化终止，不绕过。来源有频率、并发、超时、大小和锁限制。BOSS Adapter 默认禁用，仅处理公开页面，不登录、不沟通、不采集招聘者个人信息、不反检测。
 
-只采集公开可访问或用户合法授权内容，必须尊重 robots.txt、服务条款与法律。禁止验证码绕过、访问控制绕过、账号池、凭据提取或个人信息采集。当前限制：Cleaning/Extraction/Evolution 尚未实现；真实来源需人工配置；生产数据保留/备份/告警策略由部署方确认；SQLite 仅用于开发测试。后续 Cleaning Agent 应创建 `cleaning-trust-group` 消费者，以 `outbox_event_id` 去重，成功处理后才 XACK，并仅通过 `raw_jd_id` 查询统一版本模型。
+只采集公开可访问或用户合法授权内容，必须尊重 robots.txt、服务条款与法律。禁止验证码绕过、访问控制绕过、账号池、凭据提取或个人信息采集。当前限制：本服务内部 Cleaning/Extraction/Evolution Agent 仍是契约桩；本分支不包含 `cleaning-trust-group` 的下游消费者，接入方需自行提供可靠存储、幂等处理和成功后 ACK；跨年演化仍是离线流程；更多真实来源需逐站配置；生产数据保留、备份和告警策略由部署方确认。
 
 更多内容见 [架构](docs/architecture.md)、[Adapter](docs/adapters.md)、[版本](docs/versioning.md)、[部署](docs/deployment.md)、[合规](docs/compliance.md) 与 [API](docs/api.md)。

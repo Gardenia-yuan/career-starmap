@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
@@ -25,7 +25,7 @@ class SourceCreate(BaseModel):
     max_concurrency: int = Field(default=2, ge=1, le=20)
     config: dict[str, Any] = Field(default_factory=dict)
     auth_mode: str = "none"
-    robots_policy: str = "respect"
+    robots_policy: Literal["respect"] = "respect"
 
 
 class SourcePatch(BaseModel):
