@@ -55,13 +55,13 @@ class HybridRetriever:
         
         print(f"📦 已添加 {len(new_documents)} 个新文档，当前总文档数: {len(synchronized_documents)}")
 
-    def search(
+    def search_with_scores(
         self,
         query: str, 
         k: int = 5,
         candidate_k: int = 20,
         rrf_k: int = 60
-    ) -> List[Document]:
+    ) -> list[tuple[Document, float]]:
         """
         执行混合检索：
         """
@@ -88,11 +88,31 @@ class HybridRetriever:
 
         # 3. 根据 RRF 分数对文档进行排序
         ordered_contents = sorted(rrf_scores, key=lambda content: rrf_scores[content], reverse=True)
-        rrf_results = [documents_by_content[content] for content in ordered_contents[:candidate_k]]
+        
+        rrf_results = []
+        for content in ordered_contents[:candidate_k]:
+            doc = documents_by_content[content]
+            score = rrf_scores[content]
+            rrf_results.append((doc, score))
+
+        rrf_docs = [doc for doc, _ in rrf_results]
 
         # 4. 如果启用了 Reranker，则对 RRF 结果进行重新排序
-        if self.use_reranker and rrf_results:
-            return self.reranker.rerank(query, rrf_results, k=k)
+        if self.use_reranker and rrf_docs:
+            return self.reranker.rerank_with_scores(query, rrf_docs, k=k)
         
         return rrf_results[:k]
+
+        def search(
+            self,
+            query: str,
+            k: int = 5,
+            candidate_k: int = 20,
+            rrf_k: int = 60
+        ) -> list[Document]:
+            """
+            执行混合检索并返回文档列表。
+            """
+            results_with_scores = self.search_with_scores(query, k=k, candidate_k=candidate_k, rrf_k=rrf_k)
+            return [doc for doc, _ in results_with_scores]
 

@@ -30,18 +30,57 @@ if page == "岗位匹配":
     st.title("🎯 岗位智能匹配")
     st.markdown("上传简历，系统将从 JD 库中检索最匹配的岗位。")
 
-    uploaded_file = st.file_uploader(
-        "上传简历 (PDF / Word)",
-        type=["pdf", "docx", "doc"],
-    )
+    form_col, preference_col = st.columns([3, 2])
+    with form_col:
+        uploaded_file = st.file_uploader(
+            "上传简历 (PDF / Word)",
+            type=["pdf", "docx", "doc"],
+        )
+    with preference_col:
+        target_role = st.text_input(
+            "期望岗位（可选）",
+            placeholder="例如：后端开发工程师",
+        )
+        top_k = st.slider("推荐岗位数", min_value=1, max_value=20, value=10)
 
-    if uploaded_file:
-        with st.spinner("正在解析简历..."):
-            st.info(f"已接收文件: {uploaded_file.name}")
+    if st.button("开始匹配", type="primary", disabled=uploaded_file is None):
+        if uploaded_file is None:
+            st.warning("请先上传简历。")
+        else:
+            from frontend.utils.api_client import match_jobs
 
-        if st.button("开始匹配", type="primary"):
-            with st.spinner("正在检索匹配岗位..."):
-                st.success("匹配完成！以下为 Top-N 推荐岗位（骨架页面，功能待后续 Phase 实现）")
+            with st.spinner("正在解析简历并检索岗位..."):
+                try:
+                    st.session_state["match_result"] = match_jobs(
+                        uploaded_file.getvalue(),
+                        uploaded_file.name,
+                        top_k=top_k,
+                        target_role=target_role,
+                    )
+                except Exception as exc:
+                    st.error(f"匹配失败：{exc}")
+
+    result = st.session_state.get("match_result")
+    if result:
+        matches = result.get("matches", [])
+        if not matches:
+            st.info("未检索到可展示的岗位，请更换简历或调整期望岗位。")
+        else:
+            from frontend.components.job_card import render_job_card
+            import json
+
+            st.success(
+                f"已从 {result.get('total_jds_considered', 0)} 个候选岗位中返回 "
+                f"{len(matches)} 个推荐结果。"
+            )
+            for index, job in enumerate(matches, start=1):
+                render_job_card(job, index)
+            st.download_button(
+                "下载 JSON 结果",
+                data=json.dumps(result, ensure_ascii=False, indent=2),
+                file_name="job_match_results.json",
+                mime="application/json",
+            )
 
 elif page == "人岗差距分析":
     st.title("📊 人岗差距分析")
