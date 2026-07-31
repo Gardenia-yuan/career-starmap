@@ -1,4 +1,5 @@
 from FlagEmbedding import FlagReranker
+from langchain_core.documents import Document
 
 
 class Reranker:

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import math
 from collections.abc import Sequence
 from typing import Any, Optional
 
@@ -29,11 +30,42 @@ DEFAULT_RERANK_BATCH_SIZE = 5
 DEFAULT_MAX_CONCURRENCY = 3
 
 
-def _hybrid_rank_score(index: int, total: int) -> float:
-    """Convert the hybrid retrieval rank to a transparent 0-100 score."""
-    if total <= 1:
-        return 100.0
-    return round(max(0.0, 100.0 * (1.0 - index / (total - 1))), 1)
+def _normalise_retrieval_scores(raw_scores: Sequence[Any]) -> list[float]:
+    """Convert backend-specific retrieval scores to the response's 0-100 scale.
+
+    retrieve_with_scores can return small positive RRF scores when the local
+    reranker is disabled, or BGE relevance scores when it is enabled. Neither
+    is a stable global percentage. Positive scores are scaled against the best
+    recalled candidate so their measured relative differences are preserved.
+    Scores that include negative values use min-max scaling.
+    """
+    scores: list[float | None] = []
+    for raw_score in raw_scores:
+        try:
+            score = float(raw_score)
+            scores.append(score if math.isfinite(score) else None)
+        except (TypeError, ValueError):
+            scores.append(None)
+
+    valid_scores = [score for score in scores if score is not None]
+    if not valid_scores:
+        return [0.0] * len(scores)
+
+    best, worst = max(valid_scores), min(valid_scores)
+    if best == worst:
+        return [100.0 if score is not None else 0.0 for score in scores]
+
+    if worst >= 0.0 and best > 0.0:
+        return [
+            round(100.0 * score / best, 1) if score is not None else 0.0
+            for score in scores
+        ]
+
+    spread = best - worst
+    return [
+        round(100.0 * (score - worst) / spread, 1) if score is not None else 0.0
+        for score in scores
+    ]
 
 
 def _bounded_score(value: Any, default: float = 0.0) -> float:
@@ -151,13 +183,13 @@ class JobMatcher:
         resume: ResumeData,
         top_k: int,
         target_role: Optional[str],
-    ) -> tuple[str, list[JobRecord]]:
+    ) -> tuple[str, list[tuple[JobRecord, float]]]:
         resume_text = get_resume_text(resume)
         query = " ".join(piece for piece in (target_role, resume_text) if piece).strip()
         if not query:
             return resume_text, []
         candidate_k = max(top_k, top_k * 2)
-        return resume_text, self.evidence_store.retrieve(query, k=candidate_k)
+        return resume_text, self.evidence_store.retrieve_with_scores(query, k=candidate_k)
 
     async def match_async(
         self,
@@ -169,19 +201,22 @@ class JobMatcher:
         if top_k < 1:
             return MatchResponse(resume=resume, matches=[], total_jds_considered=0)
 
-        resume_text, candidates = self._retrieve_candidates(resume, top_k, target_role)
-        if not candidates:
+        resume_text, retrieved_candidates = self._retrieve_candidates(resume, top_k, target_role)
+        if not retrieved_candidates:
             return MatchResponse(resume=resume, matches=[], total_jds_considered=0)
 
+        candidates = [record for record, _ in retrieved_candidates]
+        hybrid_scores = _normalise_retrieval_scores(
+            [score for _, score in retrieved_candidates]
+        )
         ats_results = {jd.evidence_id: compute_ats_score(resume, jd) for jd in candidates}
         llm_outputs = await self.rerank_candidates(resume_text, candidates, target_role)
         matches: list[JDMatchResult] = []
-        for index, jd in enumerate(candidates):
+        for jd, hybrid_score in zip(candidates, hybrid_scores):
             ats = ats_results[jd.evidence_id]
             llm_output = llm_outputs.get(jd.evidence_id, {})
             # When LLM is unavailable, ATS becomes the semantic-score fallback.
             llm_score = _bounded_score(llm_output.get("overall_score"), ats["overall"])
-            hybrid_score = _hybrid_rank_score(index, len(candidates))
             overall = (
                 LLM_WEIGHT * llm_score
                 + ATS_WEIGHT * ats["overall"]
@@ -232,5 +267,5 @@ __all__ = [
     "LLM_WEIGHT",
     "ATS_WEIGHT",
     "HYBRID_WEIGHT",
-    "_hybrid_rank_score",
+    "_normalise_retrieval_scores",
 ]

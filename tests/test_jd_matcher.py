@@ -14,7 +14,13 @@ from app.services.ats_scorer import (
     compute_skills_coverage,
     compute_structure_completeness,
 )
-from app.services.matcher import ATS_WEIGHT, HYBRID_WEIGHT, LLM_WEIGHT, JobMatcher
+from app.services.matcher import (
+    ATS_WEIGHT,
+    HYBRID_WEIGHT,
+    LLM_WEIGHT,
+    JobMatcher,
+    _normalise_retrieval_scores,
+)
 from rag.evidence_store import EvidenceStore
 from rag.models import JobRecord
 
@@ -25,13 +31,14 @@ class StubRetriever:
     def __init__(self) -> None:
         self.documents = []
         self.queries: list[tuple[str, int]] = []
+        self.scores = [0.8, 0.4, 0.2]
 
     def add_documents(self, documents):
         self.documents.extend(documents)
 
-    def search(self, query: str, k: int = 12):
+    def search_with_scores(self, query: str, k: int = 12):
         self.queries.append((query, k))
-        return self.documents[:k]
+        return list(zip(self.documents, self.scores, strict=False))[:k]
 
 
 class FakeAgent:
@@ -90,6 +97,12 @@ class TestATSScorer:
 
 
 class TestThreeStageMatcher:
+    def test_normalise_retrieval_scores_preserves_positive_score_ratios(self) -> None:
+        assert _normalise_retrieval_scores([0.08, 0.04, 0.02]) == [100.0, 50.0, 25.0]
+
+    def test_normalise_retrieval_scores_handles_negative_relevance_scores(self) -> None:
+        assert _normalise_retrieval_scores([-2.0, 0.0, 2.0]) == [0.0, 50.0, 100.0]
+
     def test_no_llm_falls_back_to_ats(self, resume: ResumeData, store: EvidenceStore) -> None:
         matcher = JobMatcher(store, use_llm=False)
         result = matcher.match(resume, top_k=2, target_role="后端工程师")
@@ -106,6 +119,22 @@ class TestThreeStageMatcher:
                 1,
             )
             assert item.match_score.overall == expected
+
+    def test_match_uses_retrieval_scores_instead_of_rank(
+        self, resume: ResumeData, store: EvidenceStore
+    ) -> None:
+        store.retriever.scores = [0.8, 0.79, 0.2]
+        result = JobMatcher(store, use_llm=False).match(resume, top_k=3)
+
+        hybrid_by_id = {
+            item.evidence_id: item.match_score.hybrid_score
+            for item in result.matches
+        }
+        assert hybrid_by_id == {
+            "jd_python": 100.0,
+            "jd_java": 98.8,
+            "jd_data": 25.0,
+        }
 
     def test_llm_batch_scores_all_candidates(self, resume: ResumeData, store: EvidenceStore) -> None:
         matcher = JobMatcher(store, rerank_batch_size=2, max_concurrency=2)

@@ -193,3 +193,32 @@ Object reference not set to an instance of an object.
 ~~~
 
 Streamlit 自身日志已显示监听 127.0.0.1:8501；改用 curl.exe 检查返回 HTTP 200，因此该报错记录为 PowerShell 客户端兼容性问题，而非前端启动失败。
+
+## 混合检索分数替换记录（2026-07-31）
+
+原实现通过候选下标线性计算 hybrid_score。现已改为调用 EvidenceStore.retrieve_with_scores，直接携带每个 JobRecord 的原始检索分数进入融合阶段。
+
+由于 RRF 分数和 BGE relevance 分数没有统一的 0-100 标尺，新增了 matcher.py 中的 normalise_retrieval_scores：
+
+- 所有有效分数为非负值时，按当前候选中的最高分归一化到 0-100，保留实际分数比例。
+- 分数包含负值时使用 min-max 归一化。
+- 非法或全部无效分数安全降为 0。
+- 不再使用候选排名生成 hybrid_score。
+
+真实 Chroma 烟测结果：
+
+~~~text
+jd_26f252d150386200 raw=0.02972678 normalised=100.0
+jd_1b8a25db4534d658 raw=0.02928693 normalised=98.5
+jd_63840f1d92cb92b6 raw=0.02862400 normalised=96.3
+~~~
+
+上述归一化值与最终 MatchScore.hybrid_score 一致。真实库初始化 3000 个 HybridRetriever 文档耗时约 19.6 秒；无 LLM 匹配烟测成功。
+
+本次还修复了 retriever/bge_reranker.py 中缺少 Document 导入的问题。修复前新进程会报：
+
+~~~text
+NameError: name 'Document' is not defined
+~~~
+
+修复后后端重新启动成功，health 返回 backend=ok。专项回归测试保持通过：14 passed，1 条 FastAPI/httpx 弃用警告。

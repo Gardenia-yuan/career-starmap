@@ -142,3 +142,25 @@ Phase 2 完成后，下一阶段是岗位匹配服务，需要实现：
 3. `app/routers/match.py` — 岗位匹配 API
 4. 前端匹配页面 — Streamlit 前端展示
 5. 100+ JD 匹配准确率验证
+
+### MinerU v4 修正记录（2026-07-31）
+
+早期 MinerU 客户端假设存在本地文件上传、解析和结果查询三个端点。根据 mineru_api.md，实际 API 为异步 URL 任务流程：
+
+1. POST /api/v4/extract/task，以 JSON 中的 url 和 model_version 创建任务。
+2. GET /api/v4/extract/task/{task_id} 查询 state。
+3. 任务 done 后下载 full_zip_url，读取 ZIP 内的 full.md。
+
+app/services/mineru_client.py 已按此流程重写，并修复了初始化时缺少 os 导入的问题。新增的模拟任务创建、轮询和 ZIP Markdown 下载测试已通过。
+
+配置兼容性：MINERU_BASE_URL 可填写主机地址、API 根地址或完整的 /api/v4/extract/task 地址。已用当前环境验证密钥已读取，完整任务地址最终解析为 https://mineru.net/api/v4/extract/task。
+
+注意：MinerU v4 只接受公网可访问的 HTTP(S) 文件 URL。当前前端上传文件位于本地临时目录，不能直接被 MinerU 云端访问，因此 parser.py 会安全回退到 markitdown。若要让用户上传实际走 MinerU，需要先接入对象存储、公开文件服务或签名 URL 服务，再调用 MinerUClient.extract_url()。
+
+本轮测试：
+
+| 命令 | 结果 | 耗时 |
+| --- | --- | ---: |
+| pytest tests/test_resume_parser.py -q -m "not integration" | 14 passed，3 个 LLM 集成测试跳过 | 3.60s |
+
+本轮未调用真实 MinerU 云端，避免提交外部解析任务和消耗额度；给定 API Key 的实际连通性应在提供一个可公开访问的测试文件 URL 后验证。
