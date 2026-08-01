@@ -1,0 +1,4 @@
+[client]
+# frontend/main.py owns the product navigation. Prevent Streamlit from
+# additionally listing every frontend/pages/*.py file in the sidebar.
+showSidebarNavigation = false

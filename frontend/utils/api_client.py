@@ -43,3 +43,25 @@ def match_jobs(
         )
     _raise_with_detail(response)
     return response.json()
+
+
+def analyze_gap(
+    file_content: bytes,
+    filename: str,
+    target_role: str,
+    target_job_description: str | None = None,
+) -> dict[str, Any]:
+    """Upload a resume and request target-role skill gap analysis."""
+    content_type = mimetypes.guess_type(filename)[0] or "application/octet-stream"
+    data = {"target_role": target_role.strip()}
+    if target_job_description and target_job_description.strip():
+        data["target_job_description"] = target_job_description.strip()
+
+    with httpx.Client(timeout=_MATCH_TIMEOUT_SECONDS) as client:
+        response = client.post(
+            f"{config.api_base_url}/api/v1/analyze/gap",
+            files={"file": (filename, file_content, content_type)},
+            data=data,
+        )
+    _raise_with_detail(response)
+    return response.json()

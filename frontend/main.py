@@ -83,26 +83,9 @@ if page == "岗位匹配":
             )
 
 elif page == "人岗差距分析":
-    st.title("📊 人岗差距分析")
-    st.markdown("上传简历并描述期望岗位，系统将分析能力差距。")
+    from frontend.pages.gap_analysis import render_gap_analysis_page
 
-    col1, col2 = st.columns([1, 1])
-    with col1:
-        uploaded_file = st.file_uploader(
-            "上传简历",
-            type=["pdf", "docx", "doc"],
-            key="gap_resume",
-        )
-    with col2:
-        target_role = st.text_input(
-            "期望岗位名称",
-            placeholder="例如：NLP算法工程师",
-        )
-
-    if uploaded_file and target_role:
-        if st.button("分析差距", type="primary"):
-            with st.spinner("正在分析能力差距..."):
-                st.success("差距分析完成！（骨架页面，功能待后续 Phase 实现）")
+    render_gap_analysis_page()
 
 elif page == "学习路径":
     st.title("📚 学习路径推荐")

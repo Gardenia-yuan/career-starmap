@@ -11,7 +11,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.routers import match_router, resume_router
+from app.routers import analysis_router, match_router, resume_router
 
 logger = logging.getLogger(__name__)
 
@@ -27,15 +27,24 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     await db.initialize()
 
     from rag.evidence_store import EvidenceStore
+    from app.services.gap_analyzer import GapAnalyzer
     from app.services.matcher import JobMatcher
 
-    def load_matcher() -> JobMatcher:
-        store = EvidenceStore()
+    def load_evidence_store() -> EvidenceStore:
+        store = EvidenceStore.from_jsonl(settings.rag_jobs_jsonl, use_reranker=False)
         logger.info("EvidenceStore ready: %d JSONL records", len(store.records))
-        return JobMatcher(evidence_store=store, use_llm=False)
+        return store
 
-    app.state.matcher = await asyncio.to_thread(load_matcher)
-    logger.info("JobMatcher ready")
+    # The store owns the Chroma/BM25 retrieval resources. Load it once and
+    # inject that same instance into every service that needs JD retrieval.
+    evidence_store = await asyncio.to_thread(load_evidence_store)
+    app.state.evidence_store = evidence_store
+    app.state.matcher = JobMatcher(evidence_store=evidence_store, use_llm=False)
+    app.state.gap_analyzer = await asyncio.to_thread(
+        GapAnalyzer,
+        evidence_store=evidence_store,
+    )
+    logger.info("JobMatcher and GapAnalyzer ready with shared EvidenceStore")
 
     yield
 
@@ -61,6 +70,7 @@ app.add_middleware(
 
 app.include_router(resume_router)
 app.include_router(match_router)
+app.include_router(analysis_router)
 
 
 @app.get("/health")
