@@ -31,7 +31,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     from app.services.matcher import JobMatcher
 
     def load_evidence_store() -> EvidenceStore:
-        store = EvidenceStore.from_jsonl(settings.rag_jobs_jsonl, use_reranker=False)
+        store = EvidenceStore()
         logger.info("EvidenceStore ready: %d JSONL records", len(store.records))
         return store
 

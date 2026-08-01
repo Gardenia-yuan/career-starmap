@@ -1,11 +1,11 @@
-"""Altair radar chart for target-role skill gap analysis."""
+"""Plotly polar radar chart for target-role skill gap analysis."""
 
 from __future__ import annotations
 
 import math
 from typing import Any
 
-import altair as alt
+import plotly.graph_objects as go
 import streamlit as st
 
 _LEVEL_VALUE = {
@@ -51,41 +51,64 @@ def build_radar_data(skill_gaps: list[dict[str, Any]]) -> tuple[list[dict[str, A
     return outlines, labels
 
 
+def _polar_series(skill_gaps: list[dict[str, Any]], level_key: str) -> tuple[list[str], list[float]]:
+    """Build closed theta/r arrays for one Plotly trace."""
+    skills = [str(gap.get("name", "")) for gap in skill_gaps]
+    values = [_LEVEL_VALUE.get(str(gap.get(level_key, "")), 0) for gap in skill_gaps]
+    return skills + [skills[0]], values + [values[0]]
+
+
 def render_gap_radar(skill_gaps: list[dict[str, Any]]) -> None:
-    """Render required versus current skill levels as an Altair radar chart."""
-    outlines, labels = build_radar_data(skill_gaps)
-    if not outlines:
+    """Render required versus current skill levels as a Plotly polar radar chart."""
+    if not skill_gaps:
         st.info("暂无可展示的技能差距数据。")
         return
 
-    scale = alt.Scale(domain=[-3.9, 3.9], nice=False)
-    base = alt.Chart(outlines).encode(
-        x=alt.X("x:Q", axis=None, scale=scale),
-        y=alt.Y("y:Q", axis=None, scale=scale),
-        color=alt.Color(
-            "series:N",
-            scale=alt.Scale(domain=["岗位要求", "当前水平"], range=["#D55E00", "#0072B2"]),
-            title=None,
+    theta_required, r_required = _polar_series(skill_gaps, "required_level")
+    theta_current, r_current = _polar_series(skill_gaps, "current_level")
+
+    fig = go.Figure()
+    fig.add_trace(go.Scatterpolar(
+        r=r_required,
+        theta=theta_required,
+        name="岗位要求",
+        line=dict(color="#D55E00", width=3),
+        marker=dict(size=8, symbol="circle"),
+        fill="toself",
+        fillcolor="rgba(213, 94, 0, 0.12)",
+    ))
+    fig.add_trace(go.Scatterpolar(
+        r=r_current,
+        theta=theta_current,
+        name="当前水平",
+        line=dict(color="#0072B2", width=3),
+        marker=dict(size=8, symbol="circle"),
+        fill="toself",
+        fillcolor="rgba(0, 114, 178, 0.12)",
+    ))
+
+    fig.update_layout(
+        title=dict(text="岗位要求与当前能力对比", x=0.5),
+        height=450,
+        legend=dict(orientation="h", yanchor="bottom", y=-0.25, xanchor="center", x=0.5),
+        margin=dict(l=80, r=80, t=50, b=100),
+    )
+    fig.update_polars(
+        radialaxis=dict(
+            visible=True,
+            range=[0, 3.5],
+            tickmode="array",
+            tickvals=[0, 1, 2, 3],
+            ticktext=["未学", "入门", "中级", "高级"],
+            showline=False,
         ),
-        tooltip=[
-            alt.Tooltip("series:N", title="维度"),
-            alt.Tooltip("skill:N", title="技能"),
-            alt.Tooltip("value:Q", title="等级"),
-        ],
+        angularaxis=dict(
+            visible=True,
+            showline=False,
+        ),
     )
-    outlines_chart = base.mark_line(strokeWidth=3).encode(detail="series:N")
-    points_chart = base.mark_point(size=70, filled=True).encode(detail="series:N")
-    label_chart = alt.Chart(labels).mark_text(fontSize=12).encode(
-        x=alt.X("x:Q", axis=None, scale=scale),
-        y=alt.Y("y:Q", axis=None, scale=scale),
-        text="skill:N",
-    )
-    chart = (
-        alt.layer(outlines_chart, points_chart, label_chart)
-        .properties(height=450, title="岗位要求与当前能力对比")
-        .configure_view(strokeWidth=0)
-    )
-    st.altair_chart(chart, use_container_width=True)
+
+    st.plotly_chart(fig, use_container_width=True)
 
 
 __all__ = ["build_radar_data", "render_gap_radar"]
