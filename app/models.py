@@ -90,6 +90,9 @@ class LearningResource(BaseModel):
     title: str
     url: str = ""
     resource_type: str = "article"
+    provider: str = ""
+    difficulty: str = ""
+    estimated_hours: int = 0
     description: str = ""
 
 
@@ -100,12 +103,27 @@ class TopicItem(BaseModel):
     resources: list[LearningResource] = Field(default_factory=list)
 
 
+class LearnerProfile(BaseModel):
+    """Fact-grounded learner profile built from resume and gap-analysis data."""
+
+    target_role: str
+    current_skills: list[str] = Field(default_factory=list)
+    missing_skills: list[str] = Field(default_factory=list)
+    skill_levels: dict[str, str] = Field(default_factory=dict)
+    existing_strengths: list[str] = Field(default_factory=list)
+    prerequisite_skills_to_learn: list[str] = Field(default_factory=list)
+    resume_summary: str = ""
+    profile_summary: str = ""
+    learning_strategy: str = ""
+
+
 class LearningSession(BaseModel):
     session_id: int
     title: str
     objectives: list[str] = Field(default_factory=list)
     topics: list[TopicItem] = Field(default_factory=list)
     estimated_hours: int = 0
+    skills: list[str] = Field(default_factory=list)
 
 
 class LearningPath(BaseModel):
@@ -113,6 +131,32 @@ class LearningPath(BaseModel):
     total_sessions: int
     total_estimated_hours: int = 0
     sessions: list[LearningSession] = Field(default_factory=list)
+    overview: str = ""
+
+
+class LearningPathNarrativeSession(BaseModel):
+    """LLM-provided prose for one existing session; it cannot add skills or resources."""
+
+    session_id: int
+    title: str = ""
+    objectives: list[str] = Field(default_factory=list)
+    topic_descriptions: dict[str, str] = Field(default_factory=dict)
+
+
+class LearningPathNarrative(BaseModel):
+    """Non-factual enrichment that is merged into a rule-built profile and path."""
+
+    profile_summary: str = ""
+    learning_strategy: str = ""
+    path_overview: str = ""
+    sessions: list[LearningPathNarrativeSession] = Field(default_factory=list)
+
+
+class LearningPlanResult(BaseModel):
+    """Phase 5 service output before it is wrapped by a future API response."""
+
+    learner_profile: LearnerProfile
+    learning_path: LearningPath
 
 
 # ── Match Result ──
