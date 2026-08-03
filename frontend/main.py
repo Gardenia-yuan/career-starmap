@@ -5,11 +5,32 @@ from __future__ import annotations
 import streamlit as st
 from frontend.config import config
 
+MATCH_RESULT_KEY = "match_result"
+MATCH_FILE_KEY = "job_match_resume_upload"
+MATCH_ROLE_KEY = "job_match_target_role"
+MATCH_TOP_K_KEY = "job_match_top_k"
+
+
+def _init_match_state() -> None:
+    """Initialize stable session state for the job-match page.
+
+    Streamlit reruns this script whenever the sidebar selection changes.  The
+    session state itself survives those reruns, so keeping the result and the
+    widget values under explicit, stable keys lets the matching page restore
+    exactly what the user saw before navigating away.
+    """
+    st.session_state.setdefault(MATCH_RESULT_KEY, None)
+    st.session_state.setdefault(MATCH_ROLE_KEY, "")
+    st.session_state.setdefault(MATCH_TOP_K_KEY, 10)
+
+
 st.set_page_config(
     page_title=config.page_title,
     page_icon=config.page_icon,
     layout=config.layout,
 )
+
+_init_match_state()
 
 # ── Sidebar navigation ──
 
@@ -35,13 +56,20 @@ if page == "岗位匹配":
         uploaded_file = st.file_uploader(
             "上传简历 (PDF / Word)",
             type=["pdf", "docx", "doc"],
+            key=MATCH_FILE_KEY,
         )
     with preference_col:
         target_role = st.text_input(
             "期望岗位（可选）",
             placeholder="例如：后端开发工程师",
+            key=MATCH_ROLE_KEY,
         )
-        top_k = st.slider("推荐岗位数", min_value=1, max_value=20, value=10)
+        top_k = st.slider(
+            "推荐岗位数",
+            min_value=1,
+            max_value=20,
+            key=MATCH_TOP_K_KEY,
+        )
 
     if st.button("开始匹配", type="primary", disabled=uploaded_file is None):
         if uploaded_file is None:
@@ -51,16 +79,20 @@ if page == "岗位匹配":
 
             with st.spinner("正在解析简历并检索岗位..."):
                 try:
-                    st.session_state["match_result"] = match_jobs(
+                    # Only replace the previous result after a successful API
+                    # response.  A transient failure therefore cannot erase
+                    # the result that should be restored after navigation.
+                    result = match_jobs(
                         uploaded_file.getvalue(),
                         uploaded_file.name,
                         top_k=top_k,
                         target_role=target_role,
                     )
+                    st.session_state[MATCH_RESULT_KEY] = result
                 except Exception as exc:
                     st.error(f"匹配失败：{exc}")
 
-    result = st.session_state.get("match_result")
+    result = st.session_state.get(MATCH_RESULT_KEY)
     if result:
         matches = result.get("matches", [])
         if not matches:

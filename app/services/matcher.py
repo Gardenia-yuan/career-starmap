@@ -23,9 +23,9 @@ from rag.models import JobRecord
 
 logger = logging.getLogger(__name__)
 
-LLM_WEIGHT = 0.40
-ATS_WEIGHT = 0.35
-HYBRID_WEIGHT = 0.25
+LLM_WEIGHT = 0.00
+ATS_WEIGHT = 0.58
+HYBRID_WEIGHT = 0.42
 DEFAULT_RERANK_BATCH_SIZE = 5
 DEFAULT_MAX_CONCURRENCY = 3
 
