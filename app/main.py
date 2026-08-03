@@ -11,7 +11,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.routers import analysis_router, match_router, resume_router
+from app.routers import analysis_router, learning_router, match_router, resume_router
 
 logger = logging.getLogger(__name__)
 
@@ -28,6 +28,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
     from rag.evidence_store import EvidenceStore
     from app.services.gap_analyzer import GapAnalyzer
+    from app.services.learning_planner import LearningPlanner
     from app.services.matcher import JobMatcher
 
     def load_evidence_store() -> EvidenceStore:
@@ -44,7 +45,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         GapAnalyzer,
         evidence_store=evidence_store,
     )
-    logger.info("JobMatcher and GapAnalyzer ready with shared EvidenceStore")
+    app.state.learning_planner = await asyncio.to_thread(LearningPlanner)
+    logger.info("JobMatcher, GapAnalyzer, and LearningPlanner are ready")
 
     yield
 
@@ -71,6 +73,7 @@ app.add_middleware(
 app.include_router(resume_router)
 app.include_router(match_router)
 app.include_router(analysis_router)
+app.include_router(learning_router)
 
 
 @app.get("/health")

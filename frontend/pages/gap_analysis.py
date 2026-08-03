@@ -47,6 +47,7 @@ def render_gap_analysis_page() -> None:
                     target_role=target_role,
                     target_job_description=target_job_description,
                 )
+                st.session_state.pop("learning_path_result", None)
             except Exception as exc:
                 st.error(f"差距分析失败：{exc}")
 

@@ -88,12 +88,9 @@ elif page == "人岗差距分析":
     render_gap_analysis_page()
 
 elif page == "学习路径":
-    st.title("📚 学习路径推荐")
-    st.markdown("基于差距分析结果，生成个性化学习路径。")
+    from frontend.pages.learning_path import render_learning_path_page
 
-    if st.button("生成学习路径", type="primary"):
-        with st.spinner("正在规划学习路径..."):
-            st.success("学习路径生成完成！（骨架页面，功能待后续 Phase 实现）")
+    render_learning_path_page()
 
 elif page == "能力图谱":
     st.title("🔗 新一代信息技术岗位能力图谱")

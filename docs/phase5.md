@@ -5,6 +5,8 @@
 - `LearningPathScheduler`：加载 `data/skills_dependency.toml` 与 `data/learning_resources.toml`，递归展开前置技能、检测依赖环、执行稳定的拓扑排序，并按学习深度生成阶段路径。
 - `LearnerProfile`：从 `ResumeData` 和 `SkillGaps` 中构建目标岗位、已有技能、缺失技能、当前等级、优势技能和待学习前置技能。事实字段只来自已验证输入与 TOML。
 - `LearningPlanner`：先生成规则路径骨架，再按需调用 Agent 生成画像摘要、学习策略和阶段说明。LLM 输出只能更新描述字段；模型不可用或格式错误时自动回退到规则路径。
+- 学习路径 API：`POST /api/v1/plan/learning-path` 接收已有的 `GapAnalysisResponse`，返回同一份差距结果、`LearnerProfile` 和 `LearningPath`，不重复上传简历或调用差距分析。
+- Streamlit 学习路径页：复用当前会话中的差距分析结果，展示学习起点、阶段计划、技能主题、预估时长和可点击资源链接，并支持下载 JSON。
 
 ## 数据格式
 
@@ -30,10 +32,11 @@ estimated_hours = 10
 
 ## 边界
 
-本阶段不包含学习路径 API 和 Streamlit 页面；它们属于 Phase 5 的后两项。服务层已提供 `LearningPlanner.plan_from_gap_analysis()`，后续 API 可直接使用。
+学习路径 API 与 Streamlit 页面已完成。服务层通过 `LearningPlanner.plan_from_gap_analysis()` 承接 Phase 4 的输出，避免重复解析简历。
 
 ## 验证
 
 ```powershell
 .venv\Scripts\python.exe -m pytest tests\test_learning_planner.py -q
+.venv\Scripts\python.exe -m pytest tests\test_learning_api.py -q
 ```

@@ -65,3 +65,14 @@ def analyze_gap(
         )
     _raise_with_detail(response)
     return response.json()
+
+
+def generate_learning_path(gap_analysis: dict[str, Any]) -> dict[str, Any]:
+    """Generate a path from the already computed gap-analysis response."""
+    with httpx.Client(timeout=_MATCH_TIMEOUT_SECONDS) as client:
+        response = client.post(
+            f"{config.api_base_url}/api/v1/plan/learning-path",
+            json=gap_analysis,
+        )
+    _raise_with_detail(response)
+    return response.json()

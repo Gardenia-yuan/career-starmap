@@ -196,5 +196,6 @@ class GapAnalysisResponse(BaseModel):
 
 class LearningPathResponse(BaseModel):
     gap_analysis: GapAnalysisResponse
+    learner_profile: LearnerProfile
     learning_path: LearningPath
     generated_at: str = Field(default_factory=lambda: datetime.now().isoformat())
