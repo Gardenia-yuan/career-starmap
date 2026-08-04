@@ -1,169 +1,186 @@
-# 职海星图（Job Constellation）— 多源 JD 数据采集层
+# 职海星图：只采集、不清洗的多来源数据服务
 
-本仓库实现七层业务架构的第一层，并提供前四层统一 Multi-Agent 契约。当前完整可运行的是 `DataAcquisitionAgent`；清洗可信度、能力抽取和岗位演化 Agent 会明确返回 `not_implemented`，不会伪造结果。本层不调用任何 LLM。
+这个目录是项目的“数据入口”。它只做四件事：从允许的渠道获取数据、保存原始响应、做非常简单且确定的字段整理、通过 API/Redis Stream 交给你已有的清洗解析模块。
 
-## 架构与边界
+它不会做岗位标准化、技能抽取、公司实体合并、跨来源去重、可信度评分、知识图谱、简历匹配或学习路径。GitHub 和论文也不会冒充招聘岗位，而是单独保存为“趋势信号”。
 
-```mermaid
-flowchart LR
- A[多源数据] --> B[清洗与可信度] --> C[岗位与能力抽取] --> D[岗位发现与演化] --> E[能力知识图谱] --> F[简历解析与匹配] --> G[展示与学习路径]
+## 当前渠道
+
+| 渠道 | 数据类型 | 获取方式 | 默认状态 | 你要提供什么 |
+|---|---|---|---|---|
+| Greenhouse | JD | 官方公开 Job Board API | Docker 默认启用公共种子 | 通常不用配置；新增企业时填 board API |
+| Lever | JD | 官方公开 postings API | Docker 默认启用公共种子 | 通常不用配置；新增企业时填 site 名称 |
+| Ashby | JD | 官方 Public Job Posting API | 等待配置 | `ASHBY_BOARD_NAME` 和企业名 |
+| BOSS 直聘 | JD | 公开页面 + 安全 Scrapling | 默认关闭 | 有权访问的公开 URL、关键词、城市及合规确认 |
+| 本地上传 | JD | CSV/XLSX/JSON/JSONL/安全 ZIP | 启用 | 上传文件 |
+| GitHub | 趋势信号 | 官方 REST Search API | Docker 默认启用 | Token 可选 |
+| arXiv | 趋势信号 | 官方 Atom API | Docker 默认启用 | 不需要密钥 |
+| OpenAlex | 趋势信号 | 官方 API | Docker 默认启用 | 联系邮箱建议填写 |
+
+BOSS 使用 Scrapling 只是为了稳定获取公开 HTML，不启用 stealth headers、浏览器指纹伪装、代理或反检测。遇到 robots.txt 禁止、401、403、登录页或验证码会停止，不会绕过。
+
+## JD 的固定 20 个字段
+
+所有 JD 查询和导出都固定包含以下字段；来源没有提供的字段返回 `null`，系统不会猜：
+
+```text
+岗位关键词  企业名称  招聘岗位  工作城市  工作区域
+最低月薪    最高月薪  职位描述  学历要求  要求经验
+招聘人数    招聘类别  初级分类  公司地点  工作地点
+招聘发布日期 招聘结束日期 招聘发布年份 招聘结束年份 来源
 ```
 
-```mermaid
-flowchart TB
- S[SystemSupervisorAgent] --> A[DataAcquisitionAgent 已实现]
- S --> B[CleaningTrustAgentStub]
- S --> C[JobSkillExtractionAgentStub]
- S --> D[JobEvolutionAgentStub]
-```
+薪资只做机械单位换算，不换汇：年薪除以 12、周薪乘以 52/12、日薪乘以配置的月工作日；时薪只有来源明确给出每周工时时才换算。币种和原始周期放在 `_meta`。
 
-本层只负责公开/授权来源的发现、获取、原始保存、浅层映射、采集校验、技术去重、版本、检查点、批次、死信和可靠事件。第二层只需认识 `RawJDCandidate` 与事件协议，不需知道网站 DOM；语义分段、技能抽取、岗位标准化、可信度评分、跨来源相似度和知识图谱均不在此层。
+`初级分类` 只可能是人工智能、大数据、智能系统、物联网之一。它由配置关键词做确定性匹配；同时匹配多个主题时主分类保持 `null`，全部命中项放在 `_meta.matched_categories`。
 
-```mermaid
-flowchart LR
- A[DataAcquisitionAgent] --> R[Adapter Registry]
- A --> C[CollectionService]
- C --> F[Fetcher]
- C --> O[ObjectStorage]
- C --> V[Validator]
- C --> P[VersioningService]
- P --> DB[(PostgreSQL)]
-```
+## 电脑小白推荐启动方法：Docker
 
-```mermaid
-sequenceDiagram
- Adapter->>Fetcher: FetchRequest
- Fetcher-->>Storage: 原始 bytes
- Storage-->>Adapter: raw_payload_uri
- Adapter->>Validator: RawJDCandidate
- Validator->>Database: 候选数据
-```
-
-```mermaid
-flowchart TD
- I{identity_hash 已存在?} -->|否| C[创建岗位 + version 1]
- I -->|是| H{content_hash 相同?}
- H -->|是| D[更新 last_seen，duplicate]
- H -->|否| U[创建不可变新版本]
- C --> E[同事务写 Outbox]
- U --> E
-```
-
-```mermaid
-sequenceDiagram
- Versioning->>PostgreSQL: version + outbox，同事务
- Publisher->>Redis Streams: XADD jd.raw.events
-Redis Streams-->>Cleaning Group: cleaning-trust-group
-Cleaning Group-->>Downstream Cleaner: 按版本 ID 读取并清洗
-Downstream Cleaner->>Redis Streams: 持久化成功后 XACK
-Publisher->>PostgreSQL: 标记 published
-```
-
-```mermaid
-flowchart LR
- B[run_source_batch] --> D[discover_source_targets]
- D --> T[fetch_and_process_target × N]
- T --> F[finalize_batch]
- P[publish_outbox_events 每分钟] --> R[(Redis Streams)]
-```
-
-```mermaid
-flowchart TB
- API[FastAPI] --> PG[(PostgreSQL 16)]
- W[Celery Worker + Playwright] --> PG
- W --> M[(MinIO)]
- API --> R[(Redis)]
- W --> R
- BEAT[Celery Beat] --> R
-```
-
-## 技术栈与数据流
-
-Python 3.12+、FastAPI、Pydantic v2、SQLAlchemy Async、PostgreSQL、Alembic、Redis Streams、Celery、MinIO/S3、httpx、Scrapling、BeautifulSoup、Playwright、LangGraph、pytest、Ruff、mypy、uv。
-
-确定性数据流为：来源 → Agent → Adapter.discover → Fetcher → 原始对象存储 → Adapter.transform → `RawJDCandidate` → 采集校验 → identity/content hash → 版本事务与 Outbox → Redis Stream。消息只携带 ID、事件类型、Schema 版本和少量元数据，不携带完整 HTML/JSON。
-
-## 本地启动
+先安装并打开 Docker Desktop。然后打开“终端”，逐行复制下面命令：
 
 ```bash
+cd /Users/yuro/Desktop/career-starmap/services/jd-source-hub
 cp .env.example .env
-# 本地无基础设施时，将 DATABASE_URL 改为 sqlite+aiosqlite:///./jd_source_hub.db，OBJECT_STORAGE_BACKEND 改为 local
-uv sync --all-groups --extra scrapling
-uv run alembic upgrade head
-uv run uvicorn app.main:app --reload
+open -e .env
 ```
 
-API 文档位于 `http://localhost:8000/docs`。生产式一键启动：
+第三条命令会用文本编辑器打开 `.env`。至少检查以下内容：
+
+```dotenv
+ENABLE_PUBLIC_SOURCES=true
+ENABLE_TREND_SOURCES=true
+ASHBY_BOARD_NAME=
+ASHBY_COMPANY=
+GITHUB_TOKEN=
+OPENALEX_MAILTO=
+ENABLE_BOSS_LIVE=false
+BOSS_PUBLIC_URL=
+```
+
+填写说明见 [NEEDS_USER_INPUT.md](NEEDS_USER_INPUT.md)。保存文件后启动：
 
 ```bash
-cp .env.example .env
 docker compose up --build
 ```
 
-Docker API 启动时执行 migration，MinIO init 容器幂等创建 `raw-data` bucket。环境变量全集见 `.env.example`；密钥是 `SecretStr`，不要提交 `.env`。
+第一次构建可能要几分钟。看到 API、worker、scheduler 都在输出日志后，浏览器打开：
 
-本目录的 Compose 会在 API 启动前运行 `scripts/seed_sources.py`。只有本服务 `.env` 中
-`ENABLE_PUBLIC_SOURCES=true` 时，内置的 5 个公开来源才会启用；Celery Beat 每分钟检查
-到期来源，每个来源默认 24 小时执行一次。本分支不包含下游清洗消费者。
+- API 操作页面：`http://localhost:8000/docs`
+- 存活检查：`http://localhost:8000/health/live`
+- MinIO 原始文件控制台：`http://localhost:9001`
 
-## 迁移、种子、Demo 与测试
+停止项目：
 
 ```bash
+docker compose down
+```
+
+只停止容器不会删除数据库。只有你明确想删除所有本地数据库和原始文件时才使用 `docker compose down -v`。
+
+## 启动采集
+
+容器启动时会执行数据库迁移并写入渠道配置。scheduler 会按周期运行已启用渠道。也可以在 `http://localhost:8000/docs` 中：
+
+1. 打开 `GET /api/v1/sources`，点击 “Try it out” 和 “Execute”。
+2. 找到需要运行的来源，复制它的 `id`。
+3. 打开 `POST /api/v1/sources/{source_id}/run`，粘贴 ID 并执行。
+4. 用 `GET /api/v1/batches` 查看批次，用 `GET /api/v1/jds` 查看 JD。
+
+命令行等价示例：
+
+```bash
+curl http://localhost:8000/api/v1/sources
+curl -X POST http://localhost:8000/api/v1/sources/这里替换成来源ID/run
+```
+
+## 上传你自己的 JD 文件
+
+CSV/XLSX 可以使用中文 20 字段或对应英文名。JSON 可以是一个对象或对象数组；JSONL 每行一个对象；ZIP 只能包含这四种格式。
+
+在 API 操作页面执行 `POST /api/v1/uploads/jds` 最简单。命令行示例：
+
+```bash
+curl -X POST http://localhost:8000/api/v1/uploads/jds \
+  -F "file=@/你的文件路径/jobs.xlsx"
+```
+
+接口返回 `upload_id` 和 `status_url`，再查询：
+
+```bash
+curl http://localhost:8000/api/v1/uploads/这里替换成upload_id
+```
+
+原文件只保存一次；每行成为一个独立 JD 版本。未知列保留在原始结构中，但不会擅自变成业务字段。缺少招聘岗位的行会被拒绝并显示行号。
+
+## 给下游清洗模块使用的接口
+
+统一 JD：
+
+```text
+GET /api/v1/jds
+GET /api/v1/jds/{record_id}
+GET /api/v1/jds/export?format=jsonl|csv&field_style=en|zh
+```
+
+按来源 JD：
+
+```text
+GET /api/v1/feeds/greenhouse/jds
+GET /api/v1/feeds/lever/jds
+GET /api/v1/feeds/ashby/jds
+GET /api/v1/feeds/boss/jds
+GET /api/v1/feeds/local/jds
+```
+
+可用筛选参数：`source`、`keyword`、`primary_category`、`city`、`published_year`、`offset`、`limit`、`include_history`。JSON 默认英文键；加 `field_style=zh` 使用中文键。CSV 使用 UTF-8 BOM，Excel 可直接打开。
+
+趋势信号：
+
+```text
+GET /api/v1/signals/github
+GET /api/v1/signals/papers
+GET /api/v1/signals/github/export?format=jsonl|csv
+GET /api/v1/signals/papers/export?format=jsonl|csv
+```
+
+下游也可以消费 Redis Streams：
+
+| Stream | 事件 | Schema | 含义 |
+|---|---|---|---|
+| `jd.collected.events` | `jd.collected` | `2.0` | 一个 JD 新版本已落库 |
+| `trend_signal.collected.events` | `trend_signal.collected` | `1.0` | 一个趋势信号新版本已落库 |
+
+事件只携带 ID、来源、版本和时间；完整字段由 API/数据库读取，原始 JSON/HTML/文件由 `raw_payload_uri` 读取。下游必须以 `outbox_event_id` 做幂等，持久化成功后再 `XACK`。
+
+## 不用 Docker的开发启动
+
+这个方式适合开发人员。需要 Python 3.12 和 uv；完整后台采集仍需要 Redis，PostgreSQL/MinIO 可以按配置替换。
+
+```bash
+cd /Users/yuro/Desktop/career-starmap/services/jd-source-hub
+cp .env.example .env
+uv sync --all-extras --all-groups
 uv run alembic upgrade head
 uv run python scripts/seed_sources.py
-uv run python scripts/run_demo_collection.py
-uv run pytest -m "not live" -q
-uv run pytest -m "not live" --cov=app --cov-report=term-missing
-uv run ruff check . && uv run ruff format --check .
-uv run mypy app
+uv run uvicorn app.main:app --reload
 ```
 
-离线 Demo 依次演示 `created → duplicate → updated`、完整版本历史、Outbox 和内存实现的 Redis Stream 兼容消息，不访问招聘网站。真实 smoke test 只在 `RUN_LIVE_SOURCE_TESTS=true` 或 `RUN_LIVE_BOSS_TESTS=true` 时启用。
+另开一个终端运行 worker 和 scheduler：
 
-## 扩展来源
-
-普通来源实现 `SourceAdapter.discover/build_fetch_request/transform` 后注册到 `AdapterRegistry` 或 factory；通用 HTTP 请求必须留在 Fetcher。YAML HTML 来源复制 `configs/sources/example_company.yaml`，填写公开列表页、备用选择器、分页与移除 DOM 配置，配置由 Pydantic 校验。`fetcher_type: scrapling` 会使用 Scrapling 静态抓取，但项目包装层固定关闭 stealth headers 和浏览器指纹模拟，使用可识别 User-Agent、`safe` 重定向、robots.txt、频率/并发/响应大小限制；遇到登录、验证码、401/403 立即停止。
-
-15 类候选来源、数据用途和接入状态集中在 `configs/source_catalog.yaml`。其中只有 `data_kind: jd` 会进入 JD 清洗；职业标准进入词典基线，论文/GitHub/版本记录进入趋势分析，课程和认证进入学习路径，不能把它们混成招聘 JD。Greenhouse/Lever 优先使用公开 API；Sitemap、JSON-LD 和经逐站审查的公开 HTML 才使用 Scrapling。商业招聘平台默认标记为 `authorization_required`，不会由种子脚本启用。
-
-内置公开种子包括 Figure AI Greenhouse、RIVR/Field AI/Burro Lever API 和 Shield AI
-Scrapling HTML。它们都有标题范围过滤、单次目标上限、低并发和频率限制，并默认关闭。
-种子只是可运行起点，不代表已经覆盖国内主流平台，也不能据此宣称拥有万级 JD。
-
-下游清洗服务应以 Redis Stream 中的 `raw_jd_id`（版本 ID）为输入，通过
-`GET /api/v1/raw-job-versions/{version_id}/normalization-record` 获取稳定的清洗输入契约；
-处理结果持久化成功后再执行 `XACK`。需要离线导出时，也可使用 `/api/v1/raw-jobs`、
-`/api/v1/raw-jobs/{raw_job_id}/versions` 和版本详情接口逐批读取。采集层不内置语义清洗，
-以避免改写下游现有的岗位、技能、职责和场景标准化算法。
-
-候选模型示例：
-
-```json
-{"schema_version":"1.0","source_name":"example","source_type":"html","source_job_id":"42","source_url":"https://example.test/jobs/42","fetched_at":"2026-07-24T00:00:00Z","fetch_batch_id":"batch_x","adapter_version":"1.0","fetch_status":"success","title_raw":"Backend Engineer","full_text":"raw public description","raw_payload_uri":"s3://raw-data/raw-data/example/.../payload.html","identity_hash":"sha256...","content_hash":"sha256..."}
+```bash
+uv run celery -A app.workers.celery_app:celery_app worker -l INFO
+uv run celery -A app.workers.celery_app:celery_app beat -l INFO
 ```
 
-Agent 任务与结果：
+## 开发验证
 
-```json
-{"task_id":"task_x","agent_name":"DataAcquisitionAgent","action":"collect_source","parameters":{"source_id":"src_x"},"created_at":"2026-07-24T00:00:00Z"}
+```bash
+UV_CACHE_DIR=/tmp/career-starmap-uv uv run ruff check .
+UV_CACHE_DIR=/tmp/career-starmap-uv uv run ruff format --check .
+UV_CACHE_DIR=/tmp/career-starmap-uv uv run mypy app
+UV_CACHE_DIR=/tmp/career-starmap-uv uv run pytest -m "not live" -q
 ```
 
-```json
-{"task_id":"task_x","agent_name":"DataAcquisitionAgent","status":"queued","result":{"source_id":"src_x"},"errors":[]}
-```
+离线测试不访问公网。Live 测试必须显式设置开关和授权 URL。
 
-Outbox/Stream 事件：
-
-```json
-{"event_id":"evt_x","event_type":"raw_job.created","raw_jd_id":"version_x","raw_job_id":"job_x","source_name":"example","schema_version":"1.0","fetched_at":"2026-07-24T00:00:00Z"}
-```
-
-Redis 字段包含 `outbox_event_id` 作为消费者幂等键。只有成功 XADD 后才标记 published；数据库更新失败可重复发布。duplicate 不产生 created/updated/cleaning 事件。原始内容按 `raw-data/{source}/{yyyy}/{mm}/{dd}/{batch}/{sha256}.{ext}` 保存，并附 content-type、大小和 SHA-256 元数据。
-
-## 错误、限制与合规
-
-网络超时/5xx 可有限重试，429 使用 `Retry-After`；401/403、登录、验证码和访问拒绝会结构化终止，不绕过。来源有频率、并发、超时、大小和锁限制。BOSS Adapter 默认禁用，仅处理公开页面，不登录、不沟通、不采集招聘者个人信息、不反检测。
-
-只采集公开可访问或用户合法授权内容，必须尊重 robots.txt、服务条款与法律。禁止验证码绕过、访问控制绕过、账号池、凭据提取或个人信息采集。当前限制：本服务内部 Cleaning/Extraction/Evolution Agent 仍是契约桩；本分支不包含 `cleaning-trust-group` 的下游消费者，接入方需自行提供可靠存储、幂等处理和成功后 ACK；跨年演化仍是离线流程；更多真实来源需逐站配置；生产数据保留、备份和告警策略由部署方确认。
-
-更多内容见 [架构](docs/architecture.md)、[Adapter](docs/adapters.md)、[版本](docs/versioning.md)、[部署](docs/deployment.md)、[合规](docs/compliance.md) 与 [API](docs/api.md)。
+更多技术说明见 [API](docs/api.md)、[Adapter](docs/adapters.md)、[事件流](docs/outbox-and-streams.md)、[合规](docs/compliance.md) 和 [下游接入](docs/next-agent-integration.md)。

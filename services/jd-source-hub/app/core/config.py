@@ -41,7 +41,14 @@ class Settings(BaseSettings):
     github_token: SecretStr | None = Field(default=None, repr=False)
     openalex_mailto: str = ""
     playwright_headless: bool = True
+    enable_public_sources: bool = False
+    enable_trend_sources: bool = False
+    ashby_board_name: str = ""
+    ashby_company: str = ""
     enable_boss_live: bool = False
+    boss_public_url: str = ""
+    boss_keywords: str = ""
+    boss_city: str = ""
     run_live_boss_tests: bool = False
     run_live_source_tests: bool = False
     live_public_api_url: str = ""

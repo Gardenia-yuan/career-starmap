@@ -55,7 +55,8 @@ services:
     ports: ["8000:8000"]
     volumes: ["raw-data:/data/raw"]
     environment:
-      ENABLE_PUBLIC_SOURCES: ${ENABLE_PUBLIC_SOURCES:-false}
+      ENABLE_PUBLIC_SOURCES: ${ENABLE_PUBLIC_SOURCES:-true}
+      ENABLE_TREND_SOURCES: ${ENABLE_TREND_SOURCES:-true}
     command: ["/bin/sh", "-c", "uv run alembic upgrade head && uv run python scripts/seed_sources.py && uv run uvicorn app.main:app --host 0.0.0.0 --port 8000"]
   worker:
     <<: *app

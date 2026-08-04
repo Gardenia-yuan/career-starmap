@@ -32,7 +32,8 @@ categories:
     pipeline_target: jd_cleaning
     collection_policy: 仅使用正式开放 API、数据授权或用户合法导出文件
     sources:
-      - {name: BOSS直聘, status: authorization_required}
+      - {name: BOSS直聘, status: executable_authorized_public_url_required, adapter: boss_public, transport: safe_scrapling}
+      - {name: 本地上传, status: executable, adapter: file_import, transport: csv_xlsx_json_jsonl_zip}
       - {name: 智联招聘, status: authorization_required}
       - {name: 前程无忧, status: authorization_required}
       - {name: 猎聘, status: authorization_required}
@@ -90,7 +91,11 @@ categories:
           - rivr_lever_public
           - field_ai_lever_public
           - burro_lever_public
-      - {name: Ashby, status: adapter_required}
+      - name: Ashby
+        status: executable
+        adapter: ashby
+        transport: official_public_api
+        endpoint_pattern: https://api.ashbyhq.com/posting-api/job-board/{board}
       - {name: SmartRecruiters, status: adapter_required}
       - {name: Workable, status: authorization_or_adapter_required}
       - {name: Workday, status: tenant_specific_adapter_required}
@@ -133,7 +138,7 @@ categories:
     pipeline_target: trend_analysis
     collection_policy: 使用 GitHub API；令牌仅通过环境变量注入，遵守 API 限额
     sources:
-      - {name: GitHub Repository与Topic, status: adapter_required, transport: official_api}
+      - {name: GitHub Repository与Topic, status: executable, adapter: github_search, transport: official_api}
       - {name: GitHub Release, status: adapter_required, transport: official_api}
       - {name: GitHub README, status: adapter_required, transport: official_api}
       - {name: GitHub Trending, status: site_review_required, transport: scrapling}
@@ -144,8 +149,8 @@ categories:
     pipeline_target: trend_analysis
     collection_policy: 优先官方 API/OAI/开放数据集，不抓取搜索结果页
     sources:
-      - {name: arXiv, status: adapter_required, transport: official_api}
-      - {name: OpenAlex, status: adapter_required, transport: official_api}
+      - {name: arXiv, status: executable, adapter: arxiv, transport: official_atom_api}
+      - {name: OpenAlex, status: executable, adapter: openalex, transport: official_api}
       - {name: Semantic Scholar, status: adapter_required, transport: official_api}
       - {name: DBLP, status: adapter_required, transport: official_api}
       - {name: Papers with Code, status: adapter_required, transport: official_api_or_dataset}
