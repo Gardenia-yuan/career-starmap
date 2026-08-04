@@ -12,8 +12,10 @@ from app.api.v1 import (
     batches,
     dead_letters,
     events,
+    jds,
     metrics,
     raw_jobs,
+    signals,
     sources,
     tasks,
     uploads,
@@ -40,6 +42,8 @@ for router in (
     dead_letters.router,
     metrics.router,
     uploads.router,
+    jds.router,
+    signals.router,
 ):
     app.include_router(router, prefix="/api/v1")
 
