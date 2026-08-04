@@ -1,17 +1,19 @@
 # 部署与运行指南
 
-根目录提供两种 Docker Compose 运行方式：默认只启动统一平台，`full` profile 额外启动采集基础设施和知识图谱。岗位定义 RAG 仍是独立 CLI 模块，不在根 Compose 中。
+根目录提供两种 Docker Compose 运行方式：默认只启动统一平台，`full` profile 额外启动采集
+基础设施和知识图谱。统一平台镜像包含七层闭环所需的轻量离线 RAG 路径；完整 RAG CLI 仍可独立运行。
 
-> 当前校验状态：`docker compose config --quiet` 与 `docker compose --profile full config --quiet` 已通过静态解析；尚未据此宣称镜像已拉取、容器已实际启动或端到端链路已验证。部署后必须执行本文的健康检查和数据初始化。
+> 当前校验状态：两种 Compose 配置均通过静态解析；默认平台镜像已实际构建，容器健康，
+> `/health` 和七层闭环 API 已通过。`full` 外部服务仍应在最终机器执行本文健康检查。
 
 ## 1. 运行模式
 
 | 模式 | 启动内容 | 适用场景 |
 |---|---|---|
 | 本地离线 | 根 Python 环境、系统 Demo 或平台 API | 接口联调、简历匹配、学习路径和单元测试 |
-| 默认 Compose | `platform-api` | 一条命令展示统一平台，端口 `8080` |
+| 默认 Compose | `platform-api` | 一条命令展示统一平台和离线七层闭环，端口 `8080` |
 | Compose `full` | 平台、Neo4j、知识图谱 API、Source Hub API/worker/scheduler、自动清洗消费者、PostgreSQL、Redis、MinIO/建桶任务 | 本地持续采集与全组件联调 |
-| 独立 RAG | `services/rag-job-definition` 的 CLI | 通过混合检索从招聘 CSV 生成带证据的岗位定义 |
+| 独立 RAG | `services/rag-job-definition` 的 CLI | 需要完整混合检索/外部模型时从招聘 CSV 生成带证据的岗位定义 |
 
 `full` 表示进程和基础设施齐全，不表示已有采集来源、规范化 JD 或 Neo4j 图数据。
 
@@ -32,14 +34,17 @@
 uv sync --extra test
 ```
 
-先做可重复产物检查，再运行离线接口 Demo：
+先做可重复产物检查，再生成完整离线案例：
 
 ```bash
 uv run python scripts/verify_artifacts.py
-uv run python scripts/run_system_demo.py
+uv run python scripts/build_submission_evidence.py
+uv run python scripts/export_competition_demo.py
 ```
 
-`verify_artifacts.py` 只核对词典及 200 行 development 评测集的哈希/行数；它不验证 LFS 原始数据、模型效果或外部服务。`run_system_demo.py` 演示“简历解析 → 匹配 → 学习路径 → 图谱 payload 预览”，不访问外部服务，也不能替代比赛准确率评测。
+`verify_artifacts.py` 只核对词典及 200 行 development 评测集的哈希/行数；它不验证 LFS
+原始数据、模型效果或外部服务。后两条命令生成 600 条回归用例和一新一旧两个完整案例，
+不访问外部服务，也不能替代独立盲测。
 
 运行测试和覆盖率：
 
@@ -87,7 +92,8 @@ docker compose --profile full config --quiet
 docker compose up --build platform-api
 ```
 
-平台镜像只包含根 Python 包、前端静态页和词典目录，不包含三个服务仓库、原始 CSV、脚本或评测数据。
+平台镜像包含根 Python 包、前端静态页、词典目录和 RAG 服务的轻量 Python 包；不包含三个
+完整服务运行时、原始 CSV、脚本、评测数据、模型、向量库或外部密钥。
 
 ### 4.3 启动 `full` profile
 
@@ -115,7 +121,8 @@ docker compose --profile full ps
   将结果幂等保存到共享 SQLite。
 
 当 `CAREER_ENABLE_PUBLIC_SOURCES=true` 时，5 个内置来源按 24 小时周期增量采集；否则只可
-在页面/API 手工启用。它不会自动运行跨年岗位发现、RAG 或向 Neo4j 导入数据。
+在页面/API 手工启用。跨年岗位发现与 RAG 由“七层闭环”显式触发；Neo4j 只有在审核批准并
+点击发布后写入，不会由采集消费者自动升级候选事实。
 
 ### 4.4 健康检查
 
@@ -248,6 +255,8 @@ uv run python -m rag.run_rag \
 | `CAREER_DICTIONARY_VERSION` | 平台解析使用的词典版本 | `production`；必须是 registry 中存在的版本 |
 | `CAREER_CORS_ORIGINS` | 平台允许的浏览器来源，逗号分隔 | `http://localhost:8080`；CORS 不是身份认证 |
 | `CAREER_REVIEW_DB` | 非容器运行时的 SQLite 审核库路径 | Compose 内固定为 `/data/runtime/reviews.db` |
+| `CAREER_PIPELINE_RUN_DB` | 七层运行记录 SQLite | Compose 内固定为 `/data/runtime/pipeline_runs.db` |
+| `CAREER_GRAPH_DB` | 已发布本地图谱 SQLite | Compose 内固定为 `/data/runtime/published_graph.db` |
 | `CAREER_ENABLE_PUBLIC_SOURCES` | 是否在启动时启用 5 个内置公开来源 | 默认 `false`；联网持续采集需显式设为 `true` |
 | `CAREER_NORMALIZED_JD_DB` | 规范化 JD、消费事件状态和消费者心跳 | Compose 内固定为 `/data/runtime/normalized_jds.db` |
 | `CAREER_SOURCE_HUB_URL` | 平台/消费者访问采集 API 的地址 | Compose 内为 `http://jd-source-hub:8000` |
@@ -255,6 +264,8 @@ uv run python -m rag.run_rag \
 | `CAREER_CLEANING_GROUP` | Redis 消费者组 | 默认 `cleaning-trust-group` |
 | `CAREER_CLEANING_MAX_ATTEMPTS` | 单个清洗事件最大尝试次数 | 默认 `5`；达到后记录死信并 ACK |
 | `CAREER_MINERU_API_URL` | 可选 MinerU PDF/DOCX 解析服务 | 空值禁用；优先使用本地或私有服务 |
+| `CAREER_KG_API_URL` | 审核发布同步的知识图谱 API | `full` 内为 `http://knowledge-graph-api:8000` |
+| `CAREER_GRAPH_IMPORT_TOKEN` | 图谱导入共享令牌 | 平台与知识图谱服务必须一致 |
 | `CAREER_MINERU_BACKEND` | MinerU 解析后端 | 默认 `pipeline` |
 | `CAREER_MINERU_EFFORT` | Hybrid 解析强度 | 默认 `medium` |
 | `CAREER_MINERU_TIMEOUT_SECONDS` | 单文件请求超时 | 默认 `120` 秒 |

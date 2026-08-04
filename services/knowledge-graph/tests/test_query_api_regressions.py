@@ -163,6 +163,71 @@ class QueryAndApiRegressionTests(unittest.TestCase):
         finally:
             api_module.config.RATE_LIMIT_ENABLED = original_rate_limit
 
+    def test_integration_graph_payload_import_is_token_guarded(self):
+        class Importer:
+            def __init__(self, connector):
+                self.connector = connector
+
+            def import_payload(self, payload):
+                return {
+                    "nodes_merged": len(payload["nodes"]),
+                    "relationships_merged": len(payload["relationships"]),
+                }
+
+        service = SimpleNamespace(
+            connector=object(),
+            clear_cache=lambda: None,
+        )
+        payload = {
+            "schema_version": "1.0",
+            "nodes": [
+                {"label": "Position", "key": "position_demo", "properties": {"name": "演示岗位"}},
+                {"label": "Skill", "key": "skill_demo", "properties": {"name": "Python"}},
+            ],
+            "relationships": [
+                {
+                    "type": "REQUIRES",
+                    "from": {"label": "Position", "key": "position_demo"},
+                    "to": {"label": "Skill", "key": "skill_demo"},
+                    "properties": {"evidence_ids": ["JD_DEMO"]},
+                }
+            ],
+        }
+        originals = (
+            api_module.get_query_service,
+            api_module.GraphPayloadImporter,
+            api_module.GRAPH_IMPORT_AVAILABLE,
+            api_module.config.GRAPH_IMPORT_TOKEN,
+            api_module.config.RATE_LIMIT_ENABLED,
+        )
+        try:
+            api_module.get_query_service = lambda *args, **kwargs: service
+            api_module.GraphPayloadImporter = Importer
+            api_module.GRAPH_IMPORT_AVAILABLE = True
+            api_module.config.GRAPH_IMPORT_TOKEN = "demo-token"
+            api_module.config.RATE_LIMIT_ENABLED = False
+            client = TestClient(api_module.app)
+
+            rejected = client.post("/integration/graph-payloads", json=payload)
+            accepted = client.post(
+                "/integration/graph-payloads",
+                json=payload,
+                headers={"X-Graph-Import-Token": "demo-token"},
+            )
+
+            self.assertEqual(rejected.status_code, 401)
+            self.assertEqual(accepted.status_code, 201)
+            self.assertEqual(accepted.json()["data"]["nodes_merged"], 2)
+            self.assertTrue(accepted.json()["data"]["idempotent"])
+        finally:
+            (
+                api_module.get_query_service,
+                api_module.GraphPayloadImporter,
+                api_module.GRAPH_IMPORT_AVAILABLE,
+                api_module.config.GRAPH_IMPORT_TOKEN,
+                api_module.config.RATE_LIMIT_ENABLED,
+            ) = originals
+
     def test_query_routes_are_sync_for_fastapi_threadpool_execution(self):
         self.assertFalse(inspect.iscoroutinefunction(api_module.get_skill_trend))
         self.assertFalse(inspect.iscoroutinefunction(api_module.search))

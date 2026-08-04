@@ -9,5 +9,9 @@ data/processed
 data/runtime
 outputs
 archive
-services
+services/*
+!services/rag-job-definition/
+services/rag-job-definition/*
+!services/rag-job-definition/rag/
+!services/rag-job-definition/rag/**
 tests

@@ -11,6 +11,8 @@
     graph: "/api/v1/graph/preview",
     graphNormalizedJds: "/api/v1/graph/preview/normalized-jds",
     graphAbilityChanges: "/api/v1/graph/preview/ability-changes",
+    closedLoop: "/api/v1/system/closed-loop",
+    graphExplore: "/api/v1/graph/explore",
     reviews: "/api/v1/reviews",
     pipelineStatus: "/api/v1/sources/pipeline/status",
     sourceRegistry: "/api/v1/sources/registry",
@@ -30,6 +32,8 @@
     reviewsLoaded: false,
     demoPreloaded: false,
     pipelineLoaded: false,
+    closedLoop: null,
+    panoramaGraph: null,
   };
 
   const q = (selector, root = document) => root.querySelector(selector);
@@ -1212,6 +1216,301 @@
     }
   }
 
+  function svgElement(tagName, attributes = {}) {
+    const item = document.createElementNS("http://www.w3.org/2000/svg", tagName);
+    Object.entries(attributes).forEach(([name, value]) => item.setAttribute(name, String(value)));
+    return item;
+  }
+
+  function endpointKey(reference) {
+    if (reference && typeof reference === "object") {
+      return String(reference.key || reference.id || reference.node_id || "");
+    }
+    return String(reference || "");
+  }
+
+  function nodeTechnologyStack(node) {
+    const properties = node?.properties || {};
+    return firstString(properties.technology_stack, properties.layer, properties.category);
+  }
+
+  function populatePanoramaFilters(graph) {
+    const select = q("#panorama-stack-filter");
+    const current = select.value;
+    const stacks = [...new Set(
+      (graph.nodes || []).map(nodeTechnologyStack).filter(Boolean),
+    )].sort((left, right) => left.localeCompare(right, "zh-CN"));
+    clear(select);
+    select.append(element("option", { text: "全部技术栈", attrs: { value: "" } }));
+    stacks.forEach((stack) => select.append(element("option", { text: stack, attrs: { value: stack } })));
+    if (stacks.includes(current)) select.value = current;
+  }
+
+  function inspectPanoramaNode(node, relationships) {
+    const inspector = q("#panorama-inspector");
+    clear(inspector);
+    appendText(inspector, "p", "NODE DETAIL", "kicker");
+    appendText(inspector, "h3", nodeName(node));
+    const properties = node.properties || {};
+    const connected = relationships.filter((relation) => (
+      endpointKey(relation.from ?? relation.source) === nodeIdentity(node)
+      || endpointKey(relation.to ?? relation.target) === nodeIdentity(node)
+    ));
+    const facts = element("dl");
+    const rows = [
+      ["类型", node.label || node.type || "Node"],
+      ["技术栈", nodeTechnologyStack(node) || "未标注"],
+      ["稳定 ID", nodeIdentity(node)],
+      ["关联关系", connected.length],
+      ["字典版本", properties.dictionary_version || "—"],
+    ];
+    rows.forEach(([label, value]) => {
+      facts.append(element("dt", { text: label }), element("dd", { text: value || "—" }));
+    });
+    inspector.append(facts);
+    const types = [...new Set(connected.map((relation) => relation.type).filter(Boolean))];
+    if (types.length) chipGroup(inspector, "关系类型", types);
+  }
+
+  function renderPanoramaGraph(graphValue) {
+    const graph = graphPayload(graphValue);
+    const allNodes = Array.isArray(graph.nodes) ? graph.nodes : [];
+    const allRelationships = Array.isArray(graph.relationships) ? graph.relationships : [];
+    const svg = q("#panorama-graph");
+    clear(svg);
+    if (!allNodes.length) {
+      q("#panorama-summary").textContent = "当前没有已发布或可预览的图谱数据。";
+      return;
+    }
+
+    const stack = q("#panorama-stack-filter").value;
+    const level = q("#panorama-level-filter").value;
+    const search = q("#panorama-search").value.trim().toLocaleLowerCase("zh-CN");
+    const allowedLabels = new Set(["Position", "Skill", "Responsibility", "Scenario"]);
+    const levelsByNode = new Map();
+    allRelationships.forEach((relation) => {
+      const relationLevel = String(relation.properties?.skill_level || "unknown");
+      [endpointKey(relation.from ?? relation.source), endpointKey(relation.to ?? relation.target)]
+        .filter(Boolean)
+        .forEach((key) => {
+          if (!levelsByNode.has(key)) levelsByNode.set(key, new Set());
+          levelsByNode.get(key).add(relationLevel);
+        });
+    });
+
+    let nodes = allNodes.filter((node) => allowedLabels.has(String(node.label || node.type)));
+    nodes = nodes.filter((node) => {
+      const label = String(node.label || node.type);
+      if (label === "Skill" && stack && nodeTechnologyStack(node) !== stack) return false;
+      if (label === "Skill" && level) {
+        const nodeLevels = levelsByNode.get(nodeIdentity(node)) || new Set(["unknown"]);
+        if (!nodeLevels.has(level)) return false;
+      }
+      if (search && !nodeName(node).toLocaleLowerCase("zh-CN").includes(search)) return false;
+      return true;
+    });
+
+    if (!search) {
+      const positions = allNodes.filter((node) => String(node.label || node.type) === "Position");
+      const existing = new Set(nodes.map(nodeIdentity));
+      positions.forEach((node) => {
+        if (!existing.has(nodeIdentity(node))) nodes.unshift(node);
+      });
+    }
+    nodes = nodes.slice(0, 42);
+    const visibleKeys = new Set(nodes.map(nodeIdentity));
+    const relationships = allRelationships.filter((relation) => (
+      visibleKeys.has(endpointKey(relation.from ?? relation.source))
+      && visibleKeys.has(endpointKey(relation.to ?? relation.target))
+    ));
+
+    const groups = {
+      Position: nodes.filter((node) => String(node.label || node.type) === "Position"),
+      Skill: nodes.filter((node) => String(node.label || node.type) === "Skill"),
+      Other: nodes.filter((node) => !["Position", "Skill"].includes(String(node.label || node.type))),
+    };
+    const coordinates = new Map();
+    groups.Position.forEach((node, index) => {
+      coordinates.set(nodeIdentity(node), { x: 120, y: 120 + index * Math.min(95, 430 / Math.max(groups.Position.length, 1)) });
+    });
+    groups.Skill.forEach((node, index) => {
+      const angle = (Math.PI * 2 * index) / Math.max(groups.Skill.length, 1) - Math.PI / 2;
+      const ring = 205 + (index % 3) * 26;
+      coordinates.set(nodeIdentity(node), { x: 530 + Math.cos(angle) * ring, y: 310 + Math.sin(angle) * ring });
+    });
+    groups.Other.forEach((node, index) => {
+      coordinates.set(nodeIdentity(node), { x: 880, y: 100 + index * Math.min(82, 450 / Math.max(groups.Other.length, 1)) });
+    });
+
+    relationships.forEach((relation) => {
+      const source = coordinates.get(endpointKey(relation.from ?? relation.source));
+      const target = coordinates.get(endpointKey(relation.to ?? relation.target));
+      if (!source || !target) return;
+      const candidate = String(relation.type || "").startsWith("CANDIDATE_");
+      svg.append(svgElement("line", {
+        x1: source.x,
+        y1: source.y,
+        x2: target.x,
+        y2: target.y,
+        class: `graph-edge${candidate ? " candidate" : ""}`,
+      }));
+    });
+
+    nodes.forEach((node) => {
+      const point = coordinates.get(nodeIdentity(node));
+      if (!point) return;
+      const label = String(node.label || node.type || "Node").toLowerCase();
+      const group = svgElement("g", {
+        class: `network-node ${label}`,
+        transform: `translate(${point.x} ${point.y})`,
+        tabindex: "0",
+        role: "button",
+        "aria-label": `${node.label || "节点"}：${nodeName(node)}`,
+      });
+      group.append(svgElement("circle", { r: label === "position" ? 13 : 10 }));
+      const textNode = svgElement("text", { x: 16, y: 4 });
+      const displayName = nodeName(node);
+      textNode.textContent = displayName.length > 15 ? `${displayName.slice(0, 14)}…` : displayName;
+      group.append(textNode);
+      const inspect = () => inspectPanoramaNode(node, relationships);
+      group.addEventListener("click", inspect);
+      group.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          inspect();
+        }
+      });
+      svg.append(group);
+    });
+    q("#panorama-summary").textContent = (
+      `当前显示 ${nodes.length}/${allNodes.length} 个节点、${relationships.length}/${allRelationships.length} 条关系。`
+      + (nodes.length >= 42 ? "为保持交互流畅，本视图最多展示 42 个筛选结果。" : "")
+    );
+  }
+
+  function renderClosedLoop(result) {
+    state.closedLoop = result;
+    state.panoramaGraph = result.graph;
+    q("#closed-loop-results").hidden = false;
+    q("#closed-loop-status").textContent = `完成 · ${Math.round(Number(result.elapsed_ms) || 0)} ms`;
+    const layers = Array.isArray(result.layers) ? result.layers : [];
+    qa("#closed-loop-progress li").forEach((item, index) => {
+      const layer = layers[index] || {};
+      item.className = String(layer.status || "").replaceAll("_", "-");
+      const detail = Object.entries(layer.metrics || {})
+        .slice(0, 2)
+        .map(([key, value]) => `${key.replaceAll("_", " ")} ${typeof value === "object" ? "" : value}`)
+        .join(" · ");
+      q("small", item).textContent = detail || layer.status || "完成";
+    });
+
+    const sourceLayer = layers[0]?.metrics || {};
+    const cleanLayer = layers[1]?.metrics || {};
+    const evolveLayer = layers[3]?.metrics || {};
+    const graphLayer = layers[4]?.metrics || {};
+    const matchLayer = layers[5]?.metrics || {};
+    const metrics = q("#closed-loop-metrics");
+    clear(metrics);
+    metrics.append(
+      metricCard("多源 JD", sourceLayer.input_count, `${sourceLayer.source_count || 0} 个来源`),
+      metricCard("清洗通过", cleanLayer.accepted_count, `可信度 ${percent(cleanLayer.trust_score)}`),
+      metricCard("发现 / 演化", `${evolveLayer.candidate_count || 0} / ${evolveLayer.ability_change_count || 0}`, "候选岗位 / 能力变化"),
+      metricCard("图谱规模", `${graphLayer.node_count || 0} / ${graphLayer.relationship_count || 0}`, "节点 / 关系"),
+      metricCard("人岗匹配", percent(matchLayer.match_score, false), "多维加权得分"),
+    );
+
+    const definition = result.discovery?.job_definition || {};
+    const candidate = result.discovery?.selected_candidate || {};
+    const newJob = q("#new-job-result");
+    clear(newJob);
+    appendText(newJob, "p", "NEW ROLE CANDIDATE", "kicker");
+    appendText(newJob, "h2", definition.role_name || candidate.tentative_name || "待审核新岗位");
+    appendText(newJob, "p", candidate.classification_reason || "该候选由能力簇与既有岗位基线比较产生。", "muted-copy");
+    const facts = element("ul", { className: "result-facts" });
+    facts.append(
+      element("li", { text: `判定：${candidate.classification || "待人工审核"}` }),
+      element("li", { text: `综合得分：${percent(candidate.overall_score)}` }),
+      element("li", { text: `证据 JD：${definition.evidence_summary?.retrieved_jd_count || 0} 条` }),
+    );
+    newJob.append(facts);
+    chipGroup(newJob, "必备技能", (definition.required_skills || []).map((item) => item.skill || item));
+    chipGroup(newJob, "加分技能", (definition.bonus_skills || []).map((item) => item.skill || item));
+    chipGroup(newJob, "典型场景", (definition.typical_scenarios || []).map((item) => item.name || item.text || item));
+    const reviewButton = element("button", { className: "secondary-action action-auto", text: "进入人工审核", attrs: { type: "button" } });
+    reviewButton.addEventListener("click", () => {
+      state.reviewsLoaded = false;
+      switchTab("tab-review");
+      loadReviews();
+    });
+    newJob.append(reviewButton);
+
+    const evolution = q("#evolution-result");
+    clear(evolution);
+    appendText(evolution, "p", "ABILITY EVOLUTION", "kicker");
+    appendText(evolution, "h2", "Java开发工程师 · 2025 → 2026");
+    appendText(evolution, "p", "新增、删除和持续能力均绑定代表性 JD，结论先进入人工复核。", "muted-copy");
+    const changeList = element("ul", { className: "change-list" });
+    const changes = [...(result.evolution?.changes || [])]
+      .sort((left, right) => Number(right.change_strength || 0) - Number(left.change_strength || 0))
+      .slice(0, 12);
+    changes.forEach((change) => {
+      const item = element("li", { className: "change-item" });
+      appendText(item, "strong", change.item_name || "未命名能力");
+      item.append(element("span", { className: `tag ${change.change_type === "持续核心" ? "verified" : "candidate"}`, text: change.change_type }));
+      appendText(item, "small", `频率 ${percent(change.baseline_frequency)} → ${percent(change.current_frequency)} · 证据 ${(change.representative_jd_ids || []).length} 条`);
+      changeList.append(item);
+    });
+    if (!changes.length) changeList.append(element("li", { text: "样本窗口不足，当前不输出强变化结论。" }));
+    evolution.append(changeList);
+
+    populatePanoramaFilters(result.graph || {});
+    renderPanoramaGraph(result.graph || {});
+  }
+
+  async function runClosedLoop() {
+    const button = q("#run-closed-loop");
+    setBusy(button, true, "七层运行中…");
+    q("#closed-loop-status").textContent = "运行中";
+    announce("正在执行七层闭环并生成待审核项。", "info");
+    try {
+      const result = await apiFetch(ROUTES.closedLoop, {
+        method: "POST",
+        json: { use_demo_data: true },
+        timeout: 60000,
+      });
+      renderClosedLoop(result);
+      state.reviewsLoaded = false;
+      announce("七层闭环已完成；新岗位定义和能力变化已进入人工审核。", "success");
+      focusHeading(q("#closed-loop-results"));
+    } catch (error) {
+      q("#closed-loop-status").textContent = "运行失败";
+      announce(error.message, "error");
+    } finally {
+      setBusy(button, false);
+    }
+  }
+
+  async function loadPublishedGraph() {
+    const button = q("#load-published-graph");
+    setBusy(button, true, "读取中…");
+    try {
+      const result = await apiFetch(ROUTES.graphExplore);
+      const published = result.published_graph || {};
+      const graph = (published.nodes || []).length ? published : result.latest_preview_graph;
+      state.panoramaGraph = graph || { nodes: [], relationships: [] };
+      populatePanoramaFilters(state.panoramaGraph);
+      renderPanoramaGraph(state.panoramaGraph);
+      announce(
+        (published.nodes || []).length ? "已加载人工批准后的发布图谱。" : "尚无已发布内容，已加载最近一次闭环预览。",
+        "success",
+      );
+    } catch (error) {
+      announce(error.message, "error");
+    } finally {
+      setBusy(button, false);
+    }
+  }
+
   function reviewStatusLabel(status) {
     return { pending: "待审核", draft: "草稿", approved: "已批准", rejected: "已驳回" }[status] || status || "未知";
   }
@@ -1302,7 +1601,7 @@
     return section;
   }
 
-  function publicationSection(preview) {
+  function publicationSection(preview, item = null) {
     const section = element("section", { className: "publication-preview" });
     if (!preview) {
       appendText(section, "h3", "发布预览");
@@ -1322,7 +1621,7 @@
     }
     if (preview.publication_status || preview.external_publish_eligible !== undefined) {
       const eligibility = preview.external_publish_eligible === true
-        ? "已通过外部发布门禁，但本接口仍不会执行写库。"
+        ? "已通过发布门禁，可写入本地可审计图谱；full profile 同步写入 Neo4j。"
         : preview.external_publish_eligible === false
           ? "尚未通过外部发布门禁，请先处理候选关系或证据缺口。"
           : "";
@@ -1336,6 +1635,15 @@
       preview.publication_blockers.forEach((blocker) => blockers.append(element("li", { text: blocker })));
       blockerSection.append(blockers);
       section.append(blockerSection);
+    }
+    if (item?.status === "approved" && preview.external_publish_eligible === true) {
+      const publish = element("button", {
+        className: "primary-action publish-action",
+        text: "发布到岗位能力知识图谱",
+        attrs: { type: "button" },
+      });
+      publish.addEventListener("click", () => publishReview(item, publish));
+      section.append(publish);
     }
     return section;
   }
@@ -1411,7 +1719,30 @@
       );
     }
 
-    container.append(auditTimeline(audit), publicationSection(preview));
+    container.append(auditTimeline(audit), publicationSection(preview, item));
+  }
+
+  async function publishReview(item, button) {
+    setBusy(button, true, "发布中…");
+    try {
+      const result = await apiFetch(reviewUrl(item.item_id, "/publish"), {
+        method: "POST",
+        reviewAuth: true,
+        timeout: 30000,
+      });
+      state.panoramaGraph = result.local_publication?.graph_payload || result.graph_payload;
+      announce(
+        result.neo4j_status === "imported"
+          ? "图谱已写入本地存储并同步至 Neo4j。"
+          : "图谱已写入本地可审计存储。",
+        "success",
+      );
+      await selectReview(item.item_id);
+    } catch (error) {
+      announce(error.message, "error");
+    } finally {
+      setBusy(button, false);
+    }
   }
 
   async function selectReview(itemId) {
@@ -1538,6 +1869,11 @@
       announce("演示数据已载入人岗诊断表单。", "success");
     });
     q("#refresh-overview").addEventListener("click", () => loadOverview());
+    q("#run-closed-loop").addEventListener("click", runClosedLoop);
+    q("#load-published-graph").addEventListener("click", loadPublishedGraph);
+    q("#panorama-stack-filter").addEventListener("change", () => renderPanoramaGraph(state.panoramaGraph || {}));
+    q("#panorama-level-filter").addEventListener("change", () => renderPanoramaGraph(state.panoramaGraph || {}));
+    q("#panorama-search").addEventListener("input", () => renderPanoramaGraph(state.panoramaGraph || {}));
     q("#refresh-pipeline").addEventListener("click", () => loadPipeline());
     q("#add-required-skill").addEventListener("click", () => addSkillRow(q("#required-skill-editor")));
     q("#add-bonus-skill").addEventListener("click", () => addSkillRow(q("#bonus-skill-editor")));

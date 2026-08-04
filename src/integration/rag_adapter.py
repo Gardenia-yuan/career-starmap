@@ -95,6 +95,9 @@ def rag_definition_to_graph_payload(definition: Mapping[str, Any]) -> dict[str, 
                     "properties": {
                         "status": status,
                         "confidence": item.get("confidence"),
+                        "skill_level": item.get("minimum_level")
+                        or item.get("level")
+                        or "unknown",
                         "evidence_ids": list(item.get("evidence_ids") or []),
                         "snippets": list(item.get("snippets") or []),
                     },

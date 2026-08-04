@@ -27,17 +27,20 @@
       <button class="tab-button" id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="panel-overview" tabindex="0">
         <span aria-hidden="true">01</span> 总览
       </button>
+      <button class="tab-button" id="tab-closed-loop" type="button" role="tab" aria-selected="false" aria-controls="panel-closed-loop" tabindex="-1">
+        <span aria-hidden="true">02</span> 七层闭环
+      </button>
       <button class="tab-button" id="tab-diagnosis" type="button" role="tab" aria-selected="false" aria-controls="panel-diagnosis" tabindex="-1">
-        <span aria-hidden="true">02</span> 人岗诊断
+        <span aria-hidden="true">03</span> 人岗诊断
       </button>
       <button class="tab-button" id="tab-evidence" type="button" role="tab" aria-selected="false" aria-controls="panel-evidence" tabindex="-1">
-        <span aria-hidden="true">03</span> 证据与图谱
+        <span aria-hidden="true">04</span> 证据与图谱
       </button>
       <button class="tab-button" id="tab-review" type="button" role="tab" aria-selected="false" aria-controls="panel-review" tabindex="-1">
-        <span aria-hidden="true">04</span> 人工审核
+        <span aria-hidden="true">05</span> 人工审核
       </button>
       <button class="tab-button" id="tab-pipeline" type="button" role="tab" aria-selected="false" aria-controls="panel-pipeline" tabindex="-1">
-        <span aria-hidden="true">05</span> 数据管道
+        <span aria-hidden="true">06</span> 数据管道
       </button>
     </nav>
 
@@ -106,6 +109,83 @@
           </div>
           <p class="muted-copy" id="overview-positioning">正在读取平台当前可演示范围。</p>
           <ul class="boundary-list" id="overview-boundaries"></ul>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="panel-closed-loop" role="tabpanel" aria-labelledby="tab-closed-loop" hidden>
+        <div class="section-heading page-heading">
+          <div>
+            <p class="kicker">End-to-End Workflow</p>
+            <h2>一键运行七层闭环</h2>
+            <p>使用随作品提供的双年度、多来源案例，依次完成采集输入、清洗可信度、能力抽取、新岗位发现、既有岗位演化、图谱、简历匹配与学习路径。</p>
+          </div>
+          <button class="primary-action action-auto" id="run-closed-loop" type="button">运行完整闭环</button>
+        </div>
+
+        <section class="panel loop-intro" aria-labelledby="loop-boundary-title">
+          <div>
+            <p class="kicker">Reproducible Demo</p>
+            <h2 id="loop-boundary-title">离线可重复，不访问招聘网站</h2>
+            <p>内置案例包含 2025/2026 两个窗口、2 个来源、30 条 JD。算法结论先进入人工审核；只有批准且通过证据门禁的内容才能发布。</p>
+          </div>
+          <span class="status-badge" id="closed-loop-status">尚未运行</span>
+        </section>
+
+        <ol class="closed-loop-progress" id="closed-loop-progress" aria-label="七层运行状态">
+          <li><span>1</span><strong>多源数据</strong><small>等待运行</small></li>
+          <li><span>2</span><strong>清洗可信度</strong><small>等待运行</small></li>
+          <li><span>3</span><strong>能力抽取</strong><small>等待运行</small></li>
+          <li><span>4</span><strong>发现与演化</strong><small>等待运行</small></li>
+          <li><span>5</span><strong>知识图谱</strong><small>等待运行</small></li>
+          <li><span>6</span><strong>简历匹配</strong><small>等待运行</small></li>
+          <li><span>7</span><strong>路径推荐</strong><small>等待运行</small></li>
+        </ol>
+
+        <section class="closed-loop-results" id="closed-loop-results" hidden>
+          <div class="metric-grid" id="closed-loop-metrics"></div>
+
+          <div class="split-grid loop-result-grid">
+            <article class="panel" id="new-job-result"></article>
+            <article class="panel" id="evolution-result"></article>
+          </div>
+
+          <section class="panel panorama-panel" aria-labelledby="panorama-title">
+            <div class="section-heading compact-heading">
+              <div>
+                <p class="kicker">Skill-level Panorama</p>
+                <h2 id="panorama-title">新一代信息技术岗位全景图谱</h2>
+                <p>按技术栈和能力级别筛选；虚线为待审核关系，实线为证据支持关系。</p>
+              </div>
+              <button class="secondary-action action-auto" id="load-published-graph" type="button">读取已发布图谱</button>
+            </div>
+            <div class="graph-toolbar" aria-label="图谱筛选">
+              <label>技术栈
+                <select id="panorama-stack-filter"><option value="">全部技术栈</option></select>
+              </label>
+              <label>能力级别
+                <select id="panorama-level-filter">
+                  <option value="">全部级别</option>
+                  <option value="unknown">未标注</option>
+                  <option value="basic">基础</option>
+                  <option value="familiar">熟悉</option>
+                  <option value="proficient">熟练</option>
+                  <option value="expert">专家</option>
+                </select>
+              </label>
+              <label>搜索节点
+                <input id="panorama-search" type="search" maxlength="80" placeholder="岗位或技能">
+              </label>
+            </div>
+            <div class="network-shell">
+              <svg id="panorama-graph" class="panorama-graph" viewBox="0 0 1000 620" role="img" aria-label="岗位技能关系网络"></svg>
+              <aside class="graph-inspector" id="panorama-inspector" aria-live="polite">
+                <p class="kicker">Node Detail</p>
+                <h3>选择节点查看证据</h3>
+                <p>图谱展示岗位、技能、职责和应用场景；点击节点可查看类型、技术栈与稳定 ID。</p>
+              </aside>
+            </div>
+            <p class="field-help" id="panorama-summary">运行完整闭环后加载图谱。</p>
+          </section>
         </section>
       </section>
 

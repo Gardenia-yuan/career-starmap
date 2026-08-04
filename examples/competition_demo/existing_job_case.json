@@ -1,0 +1,2050 @@
+{
+  "ability_changes": [
+    {
+      "baseline_frequency": 1.0,
+      "baseline_item_jd_count": 10,
+      "baseline_job_jd_count": 10,
+      "baseline_years": [
+        2025
+      ],
+      "category": "运维工具",
+      "change_id": "CHANGE_0004",
+      "change_strength": 1.0,
+      "change_type": "删除候选",
+      "confidence": 0.85,
+      "current_frequency": 0.0,
+      "current_item_jd_count": 0,
+      "current_job_jd_count": 10,
+      "frequency_difference": -1.0,
+      "frequency_ratio": 0.0,
+      "item_id": "SKILL_5819778898",
+      "item_name": "Git",
+      "item_type": "技能",
+      "job_family": "研发",
+      "parent_skill": "tools",
+      "partial_year": false,
+      "representative_jd_ids": [
+        "JD2025_007D8561016461",
+        "JD2025_0C09263768E3A5",
+        "JD2025_1091970ABA9FA6"
+      ],
+      "review_status": "待人工审核",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "target_year": 2026
+    },
+    {
+      "baseline_frequency": 1.0,
+      "baseline_item_jd_count": 10,
+      "baseline_job_jd_count": 10,
+      "baseline_years": [
+        2025
+      ],
+      "category": "数据库",
+      "change_id": "CHANGE_0009",
+      "change_strength": 1.0,
+      "change_type": "删除候选",
+      "confidence": 0.85,
+      "current_frequency": 0.0,
+      "current_item_jd_count": 0,
+      "current_job_jd_count": 10,
+      "frequency_difference": -1.0,
+      "frequency_ratio": 0.0,
+      "item_id": "SKILL_DEAA0C393A",
+      "item_name": "MySQL",
+      "item_type": "技能",
+      "job_family": "研发",
+      "parent_skill": "database",
+      "partial_year": false,
+      "representative_jd_ids": [
+        "JD2025_007D8561016461",
+        "JD2025_0C09263768E3A5",
+        "JD2025_1091970ABA9FA6"
+      ],
+      "review_status": "待人工审核",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "target_year": 2026
+    },
+    {
+      "baseline_frequency": 1.0,
+      "baseline_item_jd_count": 10,
+      "baseline_job_jd_count": 10,
+      "baseline_years": [
+        2025
+      ],
+      "category": "开发框架",
+      "change_id": "CHANGE_0003",
+      "change_strength": 1.0,
+      "change_type": "删除候选",
+      "confidence": 0.85,
+      "current_frequency": 0.0,
+      "current_item_jd_count": 0,
+      "current_job_jd_count": 10,
+      "frequency_difference": -1.0,
+      "frequency_ratio": 0.0,
+      "item_id": "SKILL_44345876DE",
+      "item_name": "Spring MVC",
+      "item_type": "技能",
+      "job_family": "研发",
+      "parent_skill": "framework",
+      "partial_year": false,
+      "representative_jd_ids": [
+        "JD2025_007D8561016461",
+        "JD2025_0C09263768E3A5",
+        "JD2025_1091970ABA9FA6"
+      ],
+      "review_status": "待人工审核",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "target_year": 2026
+    },
+    {
+      "baseline_frequency": 1.0,
+      "baseline_item_jd_count": 10,
+      "baseline_job_jd_count": 10,
+      "baseline_years": [
+        2025
+      ],
+      "category": "编程语言",
+      "change_id": "CHANGE_0010",
+      "change_strength": 0.0,
+      "change_type": "持续核心",
+      "confidence": 0.85,
+      "current_frequency": 1.0,
+      "current_item_jd_count": 10,
+      "current_job_jd_count": 10,
+      "frequency_difference": 0.0,
+      "frequency_ratio": 1.0,
+      "item_id": "SKILL_E027E57610",
+      "item_name": "Java",
+      "item_type": "技能",
+      "job_family": "研发",
+      "parent_skill": "language",
+      "partial_year": false,
+      "representative_jd_ids": [
+        "JD2026_00B5F705C07291",
+        "JD2026_0CF5C02CAAE67B",
+        "JD2026_10C231FDF4A812"
+      ],
+      "review_status": "待人工审核",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "target_year": 2026
+    },
+    {
+      "baseline_frequency": 1.0,
+      "baseline_item_jd_count": 10,
+      "baseline_job_jd_count": 10,
+      "baseline_years": [
+        2025
+      ],
+      "category": "数据库",
+      "change_id": "CHANGE_0001",
+      "change_strength": 0.0,
+      "change_type": "持续核心",
+      "confidence": 0.85,
+      "current_frequency": 1.0,
+      "current_item_jd_count": 10,
+      "current_job_jd_count": 10,
+      "frequency_difference": 0.0,
+      "frequency_ratio": 1.0,
+      "item_id": "SKILL_24071B57A1",
+      "item_name": "Redis",
+      "item_type": "技能",
+      "job_family": "研发",
+      "parent_skill": "database",
+      "partial_year": false,
+      "representative_jd_ids": [
+        "JD2026_00B5F705C07291",
+        "JD2026_0CF5C02CAAE67B",
+        "JD2026_10C231FDF4A812"
+      ],
+      "review_status": "待人工审核",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "target_year": 2026
+    },
+    {
+      "baseline_frequency": 0.0,
+      "baseline_item_jd_count": 0,
+      "baseline_job_jd_count": 10,
+      "baseline_years": [
+        2025
+      ],
+      "category": "AI算法",
+      "change_id": "CHANGE_0005",
+      "change_strength": 1.0,
+      "change_type": "新增候选",
+      "confidence": 0.85,
+      "current_frequency": 1.0,
+      "current_item_jd_count": 10,
+      "current_job_jd_count": 10,
+      "frequency_difference": 1.0,
+      "frequency_ratio": null,
+      "item_id": "SKILL_5CE2E6F402",
+      "item_name": "Agent",
+      "item_type": "技能",
+      "job_family": "研发",
+      "parent_skill": "ai",
+      "partial_year": false,
+      "representative_jd_ids": [
+        "JD2026_00B5F705C07291",
+        "JD2026_0CF5C02CAAE67B",
+        "JD2026_10C231FDF4A812"
+      ],
+      "review_status": "待人工审核",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "target_year": 2026
+    },
+    {
+      "baseline_frequency": 0.0,
+      "baseline_item_jd_count": 0,
+      "baseline_job_jd_count": 10,
+      "baseline_years": [
+        2025
+      ],
+      "category": "大数据",
+      "change_id": "CHANGE_0007",
+      "change_strength": 1.0,
+      "change_type": "新增候选",
+      "confidence": 0.85,
+      "current_frequency": 1.0,
+      "current_item_jd_count": 10,
+      "current_job_jd_count": 10,
+      "frequency_difference": 1.0,
+      "frequency_ratio": null,
+      "item_id": "SKILL_B6AB39B73B",
+      "item_name": "Kafka",
+      "item_type": "技能",
+      "job_family": "研发",
+      "parent_skill": "bigdata",
+      "partial_year": false,
+      "representative_jd_ids": [
+        "JD2026_00B5F705C07291",
+        "JD2026_0CF5C02CAAE67B",
+        "JD2026_10C231FDF4A812"
+      ],
+      "review_status": "待人工审核",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "target_year": 2026
+    },
+    {
+      "baseline_frequency": 0.0,
+      "baseline_item_jd_count": 0,
+      "baseline_job_jd_count": 10,
+      "baseline_years": [
+        2025
+      ],
+      "category": "云原生",
+      "change_id": "CHANGE_0008",
+      "change_strength": 1.0,
+      "change_type": "新增候选",
+      "confidence": 0.85,
+      "current_frequency": 1.0,
+      "current_item_jd_count": 10,
+      "current_job_jd_count": 10,
+      "frequency_difference": 1.0,
+      "frequency_ratio": null,
+      "item_id": "SKILL_BEE0CB05F8",
+      "item_name": "Kubernetes",
+      "item_type": "技能",
+      "job_family": "研发",
+      "parent_skill": "cloud",
+      "partial_year": false,
+      "representative_jd_ids": [
+        "JD2026_00B5F705C07291",
+        "JD2026_0CF5C02CAAE67B",
+        "JD2026_10C231FDF4A812"
+      ],
+      "review_status": "待人工审核",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "target_year": 2026
+    },
+    {
+      "baseline_frequency": 0.0,
+      "baseline_item_jd_count": 0,
+      "baseline_job_jd_count": 10,
+      "baseline_years": [
+        2025
+      ],
+      "category": "AI算法",
+      "change_id": "CHANGE_0002",
+      "change_strength": 1.0,
+      "change_type": "新增候选",
+      "confidence": 0.85,
+      "current_frequency": 1.0,
+      "current_item_jd_count": 10,
+      "current_job_jd_count": 10,
+      "frequency_difference": 1.0,
+      "frequency_ratio": null,
+      "item_id": "SKILL_370515D5B1",
+      "item_name": "LLM",
+      "item_type": "技能",
+      "job_family": "研发",
+      "parent_skill": "ai",
+      "partial_year": false,
+      "representative_jd_ids": [
+        "JD2026_00B5F705C07291",
+        "JD2026_0CF5C02CAAE67B",
+        "JD2026_10C231FDF4A812"
+      ],
+      "review_status": "待人工审核",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "target_year": 2026
+    },
+    {
+      "baseline_frequency": 0.0,
+      "baseline_item_jd_count": 0,
+      "baseline_job_jd_count": 10,
+      "baseline_years": [
+        2025
+      ],
+      "category": "开发框架",
+      "change_id": "CHANGE_0006",
+      "change_strength": 1.0,
+      "change_type": "新增候选",
+      "confidence": 0.85,
+      "current_frequency": 1.0,
+      "current_item_jd_count": 10,
+      "current_job_jd_count": 10,
+      "frequency_difference": 1.0,
+      "frequency_ratio": null,
+      "item_id": "SKILL_783C8AA971",
+      "item_name": "Spring Cloud",
+      "item_type": "技能",
+      "job_family": "研发",
+      "parent_skill": "framework",
+      "partial_year": false,
+      "representative_jd_ids": [
+        "JD2026_00B5F705C07291",
+        "JD2026_0CF5C02CAAE67B",
+        "JD2026_10C231FDF4A812"
+      ],
+      "review_status": "待人工审核",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "target_year": 2026
+    }
+  ],
+  "annual_profiles": [
+    {
+      "average_extraction_confidence": 0.9,
+      "category": "运维工具",
+      "company_count": 10,
+      "frequency": 1.0,
+      "idf": 1.646627,
+      "importance": 0.99,
+      "item_id": "SKILL_5819778898",
+      "item_jd_count": 10,
+      "item_name": "Git",
+      "item_type": "技能",
+      "job_jd_count": 10,
+      "parent_skill": "tools",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "year": 2025
+    },
+    {
+      "average_extraction_confidence": 0.9,
+      "category": "数据库",
+      "company_count": 10,
+      "frequency": 1.0,
+      "idf": 1.646627,
+      "importance": 0.99,
+      "item_id": "SKILL_DEAA0C393A",
+      "item_jd_count": 10,
+      "item_name": "MySQL",
+      "item_type": "技能",
+      "job_jd_count": 10,
+      "parent_skill": "database",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "year": 2025
+    },
+    {
+      "average_extraction_confidence": 0.9,
+      "category": "开发框架",
+      "company_count": 10,
+      "frequency": 1.0,
+      "idf": 1.646627,
+      "importance": 0.99,
+      "item_id": "SKILL_44345876DE",
+      "item_jd_count": 10,
+      "item_name": "Spring MVC",
+      "item_type": "技能",
+      "job_jd_count": 10,
+      "parent_skill": "framework",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "year": 2025
+    },
+    {
+      "average_extraction_confidence": 0.9,
+      "category": "编程语言",
+      "company_count": 10,
+      "frequency": 1.0,
+      "idf": 1.0,
+      "importance": 0.891826,
+      "item_id": "SKILL_E027E57610",
+      "item_jd_count": 10,
+      "item_name": "Java",
+      "item_type": "技能",
+      "job_jd_count": 10,
+      "parent_skill": "language",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "year": 2025
+    },
+    {
+      "average_extraction_confidence": 0.9,
+      "category": "数据库",
+      "company_count": 10,
+      "frequency": 1.0,
+      "idf": 1.0,
+      "importance": 0.891826,
+      "item_id": "SKILL_24071B57A1",
+      "item_jd_count": 10,
+      "item_name": "Redis",
+      "item_type": "技能",
+      "job_jd_count": 10,
+      "parent_skill": "database",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "year": 2025
+    },
+    {
+      "average_extraction_confidence": 0.9,
+      "category": "AI算法",
+      "company_count": 10,
+      "frequency": 1.0,
+      "idf": 1.646627,
+      "importance": 0.99,
+      "item_id": "SKILL_5CE2E6F402",
+      "item_jd_count": 10,
+      "item_name": "Agent",
+      "item_type": "技能",
+      "job_jd_count": 10,
+      "parent_skill": "ai",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "year": 2026
+    },
+    {
+      "average_extraction_confidence": 0.9,
+      "category": "大数据",
+      "company_count": 10,
+      "frequency": 1.0,
+      "idf": 1.646627,
+      "importance": 0.99,
+      "item_id": "SKILL_B6AB39B73B",
+      "item_jd_count": 10,
+      "item_name": "Kafka",
+      "item_type": "技能",
+      "job_jd_count": 10,
+      "parent_skill": "bigdata",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "year": 2026
+    },
+    {
+      "average_extraction_confidence": 0.9,
+      "category": "云原生",
+      "company_count": 10,
+      "frequency": 1.0,
+      "idf": 1.646627,
+      "importance": 0.99,
+      "item_id": "SKILL_BEE0CB05F8",
+      "item_jd_count": 10,
+      "item_name": "Kubernetes",
+      "item_type": "技能",
+      "job_jd_count": 10,
+      "parent_skill": "cloud",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "year": 2026
+    },
+    {
+      "average_extraction_confidence": 0.9,
+      "category": "AI算法",
+      "company_count": 10,
+      "frequency": 1.0,
+      "idf": 1.646627,
+      "importance": 0.99,
+      "item_id": "SKILL_370515D5B1",
+      "item_jd_count": 10,
+      "item_name": "LLM",
+      "item_type": "技能",
+      "job_jd_count": 10,
+      "parent_skill": "ai",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "year": 2026
+    },
+    {
+      "average_extraction_confidence": 0.9,
+      "category": "开发框架",
+      "company_count": 10,
+      "frequency": 1.0,
+      "idf": 1.646627,
+      "importance": 0.99,
+      "item_id": "SKILL_783C8AA971",
+      "item_jd_count": 10,
+      "item_name": "Spring Cloud",
+      "item_type": "技能",
+      "job_jd_count": 10,
+      "parent_skill": "framework",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "year": 2026
+    },
+    {
+      "average_extraction_confidence": 0.9,
+      "category": "编程语言",
+      "company_count": 10,
+      "frequency": 1.0,
+      "idf": 1.0,
+      "importance": 0.891826,
+      "item_id": "SKILL_E027E57610",
+      "item_jd_count": 10,
+      "item_name": "Java",
+      "item_type": "技能",
+      "job_jd_count": 10,
+      "parent_skill": "language",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "year": 2026
+    },
+    {
+      "average_extraction_confidence": 0.9,
+      "category": "数据库",
+      "company_count": 10,
+      "frequency": 1.0,
+      "idf": 1.0,
+      "importance": 0.891826,
+      "item_id": "SKILL_24071B57A1",
+      "item_jd_count": 10,
+      "item_name": "Redis",
+      "item_type": "技能",
+      "job_jd_count": 10,
+      "parent_skill": "database",
+      "standard_job_id": "JOB_96D3148D3D",
+      "standard_job_name": "Java开发工程师",
+      "year": 2026
+    }
+  ],
+  "case_type": "existing_job_evolution",
+  "claim_boundary": "变化均为待人工审核的观察性候选。",
+  "graph_payload": {
+    "nodes": [
+      {
+        "key": "JOB_96D3148D3D",
+        "label": "Position",
+        "properties": {
+          "dictionary_version": "production",
+          "family": "研发",
+          "name": "Java开发工程师"
+        }
+      },
+      {
+        "key": "SKILL_5819778898",
+        "label": "Skill",
+        "properties": {
+          "category": "运维工具",
+          "layer": "tools",
+          "name": "Git"
+        }
+      },
+      {
+        "key": "SKILL_DEAA0C393A",
+        "label": "Skill",
+        "properties": {
+          "category": "数据库",
+          "layer": "database",
+          "name": "MySQL"
+        }
+      },
+      {
+        "key": "SKILL_44345876DE",
+        "label": "Skill",
+        "properties": {
+          "category": "开发框架",
+          "layer": "framework",
+          "name": "Spring MVC"
+        }
+      },
+      {
+        "key": "SKILL_E027E57610",
+        "label": "Skill",
+        "properties": {
+          "category": "编程语言",
+          "layer": "language",
+          "name": "Java"
+        }
+      },
+      {
+        "key": "SKILL_24071B57A1",
+        "label": "Skill",
+        "properties": {
+          "category": "数据库",
+          "layer": "database",
+          "name": "Redis"
+        }
+      },
+      {
+        "key": "SKILL_5CE2E6F402",
+        "label": "Skill",
+        "properties": {
+          "category": "AI算法",
+          "layer": "ai",
+          "name": "Agent"
+        }
+      },
+      {
+        "key": "SKILL_B6AB39B73B",
+        "label": "Skill",
+        "properties": {
+          "category": "大数据",
+          "layer": "bigdata",
+          "name": "Kafka"
+        }
+      },
+      {
+        "key": "SKILL_BEE0CB05F8",
+        "label": "Skill",
+        "properties": {
+          "category": "云原生",
+          "layer": "cloud",
+          "name": "Kubernetes"
+        }
+      },
+      {
+        "key": "SKILL_370515D5B1",
+        "label": "Skill",
+        "properties": {
+          "category": "AI算法",
+          "layer": "ai",
+          "name": "LLM"
+        }
+      },
+      {
+        "key": "SKILL_783C8AA971",
+        "label": "Skill",
+        "properties": {
+          "category": "开发框架",
+          "layer": "framework",
+          "name": "Spring Cloud"
+        }
+      },
+      {
+        "key": "job:JD2025_58E4FB49EAE916",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_b",
+          "title": "Java开发工程师",
+          "year": 2025
+        }
+      },
+      {
+        "key": "skill_c1ba60ce13586503a21a",
+        "label": "Skill",
+        "properties": {
+          "category": "编程语言",
+          "name": "Java",
+          "technology_stack": "language"
+        }
+      },
+      {
+        "key": "skill_c542b72e91fa7079bede",
+        "label": "Skill",
+        "properties": {
+          "category": "开发框架",
+          "name": "Spring MVC",
+          "technology_stack": "framework"
+        }
+      },
+      {
+        "key": "skill_211906c1c32db77e3082",
+        "label": "Skill",
+        "properties": {
+          "category": "数据库",
+          "name": "MySQL",
+          "technology_stack": "database"
+        }
+      },
+      {
+        "key": "skill_a7f6415749a3297a04a2",
+        "label": "Skill",
+        "properties": {
+          "category": "数据库",
+          "name": "Redis",
+          "technology_stack": "database"
+        }
+      },
+      {
+        "key": "skill_b949c922b6ef9ffbf41e",
+        "label": "Skill",
+        "properties": {
+          "category": "运维工具",
+          "name": "Git",
+          "technology_stack": "tools"
+        }
+      },
+      {
+        "key": "job:JD2025_A9DD029F91B2CF",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_a",
+          "title": "Java开发工程师",
+          "year": 2025
+        }
+      },
+      {
+        "key": "job:JD2025_007D8561016461",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_b",
+          "title": "Java开发工程师",
+          "year": 2025
+        }
+      },
+      {
+        "key": "job:JD2025_FAF3BC7443D170",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_a",
+          "title": "Java开发工程师",
+          "year": 2025
+        }
+      },
+      {
+        "key": "job:JD2025_C26E8FBA180397",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_b",
+          "title": "Java开发工程师",
+          "year": 2025
+        }
+      },
+      {
+        "key": "job:JD2025_0C09263768E3A5",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_a",
+          "title": "Java开发工程师",
+          "year": 2025
+        }
+      },
+      {
+        "key": "job:JD2025_7E92EEFFDC63DB",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_b",
+          "title": "Java开发工程师",
+          "year": 2025
+        }
+      },
+      {
+        "key": "job:JD2025_1091970ABA9FA6",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_a",
+          "title": "Java开发工程师",
+          "year": 2025
+        }
+      },
+      {
+        "key": "job:JD2025_DAA511B55A939E",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_b",
+          "title": "Java开发工程师",
+          "year": 2025
+        }
+      },
+      {
+        "key": "job:JD2025_7D2540420936B9",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_a",
+          "title": "Java开发工程师",
+          "year": 2025
+        }
+      },
+      {
+        "key": "job:JD2026_1292DB6594B411",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_b",
+          "title": "Java开发工程师",
+          "year": 2026
+        }
+      },
+      {
+        "key": "skill_674900a77b798af1723b",
+        "label": "Skill",
+        "properties": {
+          "category": "AI算法",
+          "name": "LLM",
+          "technology_stack": "ai"
+        }
+      },
+      {
+        "key": "skill_11b39c93777e8f1f3983",
+        "label": "Skill",
+        "properties": {
+          "category": "AI算法",
+          "name": "Agent",
+          "technology_stack": "ai"
+        }
+      },
+      {
+        "key": "skill_ecb457c62f80c3e3799f",
+        "label": "Skill",
+        "properties": {
+          "category": "开发框架",
+          "name": "Spring Cloud",
+          "technology_stack": "framework"
+        }
+      },
+      {
+        "key": "skill_e4a5f92fd340eccee976",
+        "label": "Skill",
+        "properties": {
+          "category": "大数据",
+          "name": "Kafka",
+          "technology_stack": "bigdata"
+        }
+      },
+      {
+        "key": "skill_a37d07fe30048d3ae9db",
+        "label": "Skill",
+        "properties": {
+          "category": "云原生",
+          "name": "Kubernetes",
+          "technology_stack": "cloud"
+        }
+      },
+      {
+        "key": "job:JD2026_95A3AD4CBA8D00",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_a",
+          "title": "Java开发工程师",
+          "year": 2026
+        }
+      },
+      {
+        "key": "job:JD2026_50916D8069E01F",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_b",
+          "title": "Java开发工程师",
+          "year": 2026
+        }
+      },
+      {
+        "key": "job:JD2026_A410B3F79BC193",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_a",
+          "title": "Java开发工程师",
+          "year": 2026
+        }
+      },
+      {
+        "key": "job:JD2026_17DE5DA3D71F3A",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_b",
+          "title": "Java开发工程师",
+          "year": 2026
+        }
+      },
+      {
+        "key": "job:JD2026_0CF5C02CAAE67B",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_a",
+          "title": "Java开发工程师",
+          "year": 2026
+        }
+      },
+      {
+        "key": "job:JD2026_10C231FDF4A812",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_b",
+          "title": "Java开发工程师",
+          "year": 2026
+        }
+      },
+      {
+        "key": "job:JD2026_00B5F705C07291",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_a",
+          "title": "Java开发工程师",
+          "year": 2026
+        }
+      },
+      {
+        "key": "job:JD2026_E245AE7A23CD77",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_b",
+          "title": "Java开发工程师",
+          "year": 2026
+        }
+      },
+      {
+        "key": "job:JD2026_14C3BDB5FA081A",
+        "label": "JobPosting",
+        "properties": {
+          "confidence": 0.855,
+          "source": "competition_demo_open_a",
+          "title": "Java开发工程师",
+          "year": 2026
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "baseline_frequency": 1.0,
+          "baseline_years": [
+            2025
+          ],
+          "change_id": "CHANGE_0004",
+          "change_strength": 1.0,
+          "confidence": 0.85,
+          "current_frequency": 0.0,
+          "evidence_ids": [
+            "JD2025_007D8561016461",
+            "JD2025_0C09263768E3A5",
+            "JD2025_1091970ABA9FA6"
+          ],
+          "partial_year": false,
+          "review_status": "待人工审核",
+          "target_year": 2026
+        },
+        "to": {
+          "key": "SKILL_5819778898",
+          "label": "Skill"
+        },
+        "type": "CANDIDATE_ABILITY_REMOVED"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "baseline_frequency": 1.0,
+          "baseline_years": [
+            2025
+          ],
+          "change_id": "CHANGE_0009",
+          "change_strength": 1.0,
+          "confidence": 0.85,
+          "current_frequency": 0.0,
+          "evidence_ids": [
+            "JD2025_007D8561016461",
+            "JD2025_0C09263768E3A5",
+            "JD2025_1091970ABA9FA6"
+          ],
+          "partial_year": false,
+          "review_status": "待人工审核",
+          "target_year": 2026
+        },
+        "to": {
+          "key": "SKILL_DEAA0C393A",
+          "label": "Skill"
+        },
+        "type": "CANDIDATE_ABILITY_REMOVED"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "baseline_frequency": 1.0,
+          "baseline_years": [
+            2025
+          ],
+          "change_id": "CHANGE_0003",
+          "change_strength": 1.0,
+          "confidence": 0.85,
+          "current_frequency": 0.0,
+          "evidence_ids": [
+            "JD2025_007D8561016461",
+            "JD2025_0C09263768E3A5",
+            "JD2025_1091970ABA9FA6"
+          ],
+          "partial_year": false,
+          "review_status": "待人工审核",
+          "target_year": 2026
+        },
+        "to": {
+          "key": "SKILL_44345876DE",
+          "label": "Skill"
+        },
+        "type": "CANDIDATE_ABILITY_REMOVED"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "baseline_frequency": 1.0,
+          "baseline_years": [
+            2025
+          ],
+          "change_id": "CHANGE_0010",
+          "change_strength": 0.0,
+          "confidence": 0.85,
+          "current_frequency": 1.0,
+          "evidence_ids": [
+            "JD2026_00B5F705C07291",
+            "JD2026_0CF5C02CAAE67B",
+            "JD2026_10C231FDF4A812"
+          ],
+          "partial_year": false,
+          "review_status": "待人工审核",
+          "target_year": 2026
+        },
+        "to": {
+          "key": "SKILL_E027E57610",
+          "label": "Skill"
+        },
+        "type": "CANDIDATE_ABILITY_STABLE"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "baseline_frequency": 1.0,
+          "baseline_years": [
+            2025
+          ],
+          "change_id": "CHANGE_0001",
+          "change_strength": 0.0,
+          "confidence": 0.85,
+          "current_frequency": 1.0,
+          "evidence_ids": [
+            "JD2026_00B5F705C07291",
+            "JD2026_0CF5C02CAAE67B",
+            "JD2026_10C231FDF4A812"
+          ],
+          "partial_year": false,
+          "review_status": "待人工审核",
+          "target_year": 2026
+        },
+        "to": {
+          "key": "SKILL_24071B57A1",
+          "label": "Skill"
+        },
+        "type": "CANDIDATE_ABILITY_STABLE"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "baseline_frequency": 0.0,
+          "baseline_years": [
+            2025
+          ],
+          "change_id": "CHANGE_0005",
+          "change_strength": 1.0,
+          "confidence": 0.85,
+          "current_frequency": 1.0,
+          "evidence_ids": [
+            "JD2026_00B5F705C07291",
+            "JD2026_0CF5C02CAAE67B",
+            "JD2026_10C231FDF4A812"
+          ],
+          "partial_year": false,
+          "review_status": "待人工审核",
+          "target_year": 2026
+        },
+        "to": {
+          "key": "SKILL_5CE2E6F402",
+          "label": "Skill"
+        },
+        "type": "CANDIDATE_ABILITY_ADDED"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "baseline_frequency": 0.0,
+          "baseline_years": [
+            2025
+          ],
+          "change_id": "CHANGE_0007",
+          "change_strength": 1.0,
+          "confidence": 0.85,
+          "current_frequency": 1.0,
+          "evidence_ids": [
+            "JD2026_00B5F705C07291",
+            "JD2026_0CF5C02CAAE67B",
+            "JD2026_10C231FDF4A812"
+          ],
+          "partial_year": false,
+          "review_status": "待人工审核",
+          "target_year": 2026
+        },
+        "to": {
+          "key": "SKILL_B6AB39B73B",
+          "label": "Skill"
+        },
+        "type": "CANDIDATE_ABILITY_ADDED"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "baseline_frequency": 0.0,
+          "baseline_years": [
+            2025
+          ],
+          "change_id": "CHANGE_0008",
+          "change_strength": 1.0,
+          "confidence": 0.85,
+          "current_frequency": 1.0,
+          "evidence_ids": [
+            "JD2026_00B5F705C07291",
+            "JD2026_0CF5C02CAAE67B",
+            "JD2026_10C231FDF4A812"
+          ],
+          "partial_year": false,
+          "review_status": "待人工审核",
+          "target_year": 2026
+        },
+        "to": {
+          "key": "SKILL_BEE0CB05F8",
+          "label": "Skill"
+        },
+        "type": "CANDIDATE_ABILITY_ADDED"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "baseline_frequency": 0.0,
+          "baseline_years": [
+            2025
+          ],
+          "change_id": "CHANGE_0002",
+          "change_strength": 1.0,
+          "confidence": 0.85,
+          "current_frequency": 1.0,
+          "evidence_ids": [
+            "JD2026_00B5F705C07291",
+            "JD2026_0CF5C02CAAE67B",
+            "JD2026_10C231FDF4A812"
+          ],
+          "partial_year": false,
+          "review_status": "待人工审核",
+          "target_year": 2026
+        },
+        "to": {
+          "key": "SKILL_370515D5B1",
+          "label": "Skill"
+        },
+        "type": "CANDIDATE_ABILITY_ADDED"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "baseline_frequency": 0.0,
+          "baseline_years": [
+            2025
+          ],
+          "change_id": "CHANGE_0006",
+          "change_strength": 1.0,
+          "confidence": 0.85,
+          "current_frequency": 1.0,
+          "evidence_ids": [
+            "JD2026_00B5F705C07291",
+            "JD2026_0CF5C02CAAE67B",
+            "JD2026_10C231FDF4A812"
+          ],
+          "partial_year": false,
+          "review_status": "待人工审核",
+          "target_year": 2026
+        },
+        "to": {
+          "key": "SKILL_783C8AA971",
+          "label": "Skill"
+        },
+        "type": "CANDIDATE_ABILITY_ADDED"
+      },
+      {
+        "from": {
+          "key": "job:JD2025_58E4FB49EAE916",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "confidence": 0.9,
+          "evidence": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
+          "evidence_id": "JD2026_14C3BDB5FA081A",
+          "skill_level": null,
+          "source_type": "required"
+        },
+        "to": {
+          "key": "skill_c1ba60ce13586503a21a",
+          "label": "Skill"
+        },
+        "type": "REQUIRES"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "confidence": 0.9,
+          "evidence": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
+          "evidence_id": "JD2025_7D2540420936B9",
+          "skill_level": null,
+          "source_type": "required"
+        },
+        "to": {
+          "key": "skill_c542b72e91fa7079bede",
+          "label": "Skill"
+        },
+        "type": "REQUIRES"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "confidence": 0.9,
+          "evidence": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
+          "evidence_id": "JD2025_7D2540420936B9",
+          "skill_level": null,
+          "source_type": "required"
+        },
+        "to": {
+          "key": "skill_211906c1c32db77e3082",
+          "label": "Skill"
+        },
+        "type": "REQUIRES"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "confidence": 0.9,
+          "evidence": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
+          "evidence_id": "JD2026_14C3BDB5FA081A",
+          "skill_level": null,
+          "source_type": "required"
+        },
+        "to": {
+          "key": "skill_a7f6415749a3297a04a2",
+          "label": "Skill"
+        },
+        "type": "REQUIRES"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "confidence": 0.9,
+          "evidence": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
+          "evidence_id": "JD2025_7D2540420936B9",
+          "skill_level": null,
+          "source_type": "required"
+        },
+        "to": {
+          "key": "skill_b949c922b6ef9ffbf41e",
+          "label": "Skill"
+        },
+        "type": "REQUIRES"
+      },
+      {
+        "from": {
+          "key": "job:JD2025_A9DD029F91B2CF",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "job:JD2025_007D8561016461",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "job:JD2025_FAF3BC7443D170",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "job:JD2025_C26E8FBA180397",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "job:JD2025_0C09263768E3A5",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "job:JD2025_7E92EEFFDC63DB",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "job:JD2025_1091970ABA9FA6",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "job:JD2025_DAA511B55A939E",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "job:JD2025_7D2540420936B9",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "job:JD2026_1292DB6594B411",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "confidence": 0.9,
+          "evidence": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
+          "evidence_id": "JD2026_14C3BDB5FA081A",
+          "skill_level": null,
+          "source_type": "required"
+        },
+        "to": {
+          "key": "skill_674900a77b798af1723b",
+          "label": "Skill"
+        },
+        "type": "REQUIRES"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "confidence": 0.9,
+          "evidence": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
+          "evidence_id": "JD2026_14C3BDB5FA081A",
+          "skill_level": null,
+          "source_type": "required"
+        },
+        "to": {
+          "key": "skill_11b39c93777e8f1f3983",
+          "label": "Skill"
+        },
+        "type": "REQUIRES"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "confidence": 0.9,
+          "evidence": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
+          "evidence_id": "JD2026_14C3BDB5FA081A",
+          "skill_level": null,
+          "source_type": "required"
+        },
+        "to": {
+          "key": "skill_ecb457c62f80c3e3799f",
+          "label": "Skill"
+        },
+        "type": "REQUIRES"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "confidence": 0.9,
+          "evidence": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
+          "evidence_id": "JD2026_14C3BDB5FA081A",
+          "skill_level": null,
+          "source_type": "required"
+        },
+        "to": {
+          "key": "skill_e4a5f92fd340eccee976",
+          "label": "Skill"
+        },
+        "type": "REQUIRES"
+      },
+      {
+        "from": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "properties": {
+          "confidence": 0.9,
+          "evidence": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
+          "evidence_id": "JD2026_14C3BDB5FA081A",
+          "skill_level": null,
+          "source_type": "required"
+        },
+        "to": {
+          "key": "skill_a37d07fe30048d3ae9db",
+          "label": "Skill"
+        },
+        "type": "REQUIRES"
+      },
+      {
+        "from": {
+          "key": "job:JD2026_95A3AD4CBA8D00",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "job:JD2026_50916D8069E01F",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "job:JD2026_A410B3F79BC193",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "job:JD2026_17DE5DA3D71F3A",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "job:JD2026_0CF5C02CAAE67B",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "job:JD2026_10C231FDF4A812",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "job:JD2026_00B5F705C07291",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "job:JD2026_E245AE7A23CD77",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      },
+      {
+        "from": {
+          "key": "job:JD2026_14C3BDB5FA081A",
+          "label": "JobPosting"
+        },
+        "properties": {},
+        "to": {
+          "key": "JOB_96D3148D3D",
+          "label": "Position"
+        },
+        "type": "INSTANCE_OF"
+      }
+    ],
+    "schema_version": "1.0"
+  },
+  "source_records": [
+    {
+      "company_raw": "基线科技1",
+      "content_hash": "e498316045a631eb98283709b87cb1fd1b37ec925f6d01015480afc4314ff6f7",
+      "fetch_status": "success",
+      "fetched_at": "2025-07-01T00:00:00Z",
+      "full_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
+      "identity_hash": "311270f22ba42538d2a1e509ae54c2b712fb3b89d7ce6435a1db74ae4e760fdb",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2025-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2025-000",
+      "source_name": "competition_demo_open_b",
+      "source_url": "https://demo.local/jobs/demo-2025-000",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "基线科技2",
+      "content_hash": "8abd76244f131f188d33ad047a2443389b871be169f74a36ec1e7b00ecb10ba3",
+      "fetch_status": "success",
+      "fetched_at": "2025-07-01T00:00:00Z",
+      "full_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
+      "identity_hash": "6faa4990374aff6c3798f30f1a976a87277f65ce690d5f3940dc23a4bcc1f0e3",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2025-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2025-001",
+      "source_name": "competition_demo_open_a",
+      "source_url": "https://demo.local/jobs/demo-2025-001",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "基线科技3",
+      "content_hash": "e498316045a631eb98283709b87cb1fd1b37ec925f6d01015480afc4314ff6f7",
+      "fetch_status": "success",
+      "fetched_at": "2025-07-01T00:00:00Z",
+      "full_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
+      "identity_hash": "06d2e425dd4630e7374020aaf3709de1cc0b098cbd84708c96e2616c5a3882f8",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2025-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2025-002",
+      "source_name": "competition_demo_open_b",
+      "source_url": "https://demo.local/jobs/demo-2025-002",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "基线科技4",
+      "content_hash": "8abd76244f131f188d33ad047a2443389b871be169f74a36ec1e7b00ecb10ba3",
+      "fetch_status": "success",
+      "fetched_at": "2025-07-01T00:00:00Z",
+      "full_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
+      "identity_hash": "af701a502f2d182ed096e8aef145d390be0250e8ca425edde1649400536c404a",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2025-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2025-003",
+      "source_name": "competition_demo_open_a",
+      "source_url": "https://demo.local/jobs/demo-2025-003",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "基线科技5",
+      "content_hash": "e498316045a631eb98283709b87cb1fd1b37ec925f6d01015480afc4314ff6f7",
+      "fetch_status": "success",
+      "fetched_at": "2025-07-01T00:00:00Z",
+      "full_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
+      "identity_hash": "1677b80d9c15687d7f531a95ea03e88b5b08967d0de4e8394d8d9e65c63a931c",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2025-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2025-004",
+      "source_name": "competition_demo_open_b",
+      "source_url": "https://demo.local/jobs/demo-2025-004",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "基线科技6",
+      "content_hash": "8abd76244f131f188d33ad047a2443389b871be169f74a36ec1e7b00ecb10ba3",
+      "fetch_status": "success",
+      "fetched_at": "2025-07-01T00:00:00Z",
+      "full_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
+      "identity_hash": "60b60971a60c1db865d380f92a6d18d57e0b606806a2bd01605c13365d4a178a",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2025-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2025-005",
+      "source_name": "competition_demo_open_a",
+      "source_url": "https://demo.local/jobs/demo-2025-005",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "基线科技7",
+      "content_hash": "e498316045a631eb98283709b87cb1fd1b37ec925f6d01015480afc4314ff6f7",
+      "fetch_status": "success",
+      "fetched_at": "2025-07-01T00:00:00Z",
+      "full_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
+      "identity_hash": "a10eec35ea0b995806daff4990cc89ab9b38f1a02dc75b5ff386d3dee3efdbc6",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2025-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2025-006",
+      "source_name": "competition_demo_open_b",
+      "source_url": "https://demo.local/jobs/demo-2025-006",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "基线科技8",
+      "content_hash": "8abd76244f131f188d33ad047a2443389b871be169f74a36ec1e7b00ecb10ba3",
+      "fetch_status": "success",
+      "fetched_at": "2025-07-01T00:00:00Z",
+      "full_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
+      "identity_hash": "dc1616399507d5be7b7e76cc813b6e0065b89bf68b874229563bf6add07af0c8",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2025-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2025-007",
+      "source_name": "competition_demo_open_a",
+      "source_url": "https://demo.local/jobs/demo-2025-007",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "基线科技9",
+      "content_hash": "e498316045a631eb98283709b87cb1fd1b37ec925f6d01015480afc4314ff6f7",
+      "fetch_status": "success",
+      "fetched_at": "2025-07-01T00:00:00Z",
+      "full_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
+      "identity_hash": "eda7794c6669587b7b9f341fc642f2275a9bad5cd14b2671fffa57cf6852a5e3",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2025-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2025-008",
+      "source_name": "competition_demo_open_b",
+      "source_url": "https://demo.local/jobs/demo-2025-008",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "基线科技10",
+      "content_hash": "8abd76244f131f188d33ad047a2443389b871be169f74a36ec1e7b00ecb10ba3",
+      "fetch_status": "success",
+      "fetched_at": "2025-07-01T00:00:00Z",
+      "full_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
+      "identity_hash": "618ab812f7655c1367aeae6303c44e75441a17ef2620cc9c131f894cf5574994",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2025-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2025-009",
+      "source_name": "competition_demo_open_a",
+      "source_url": "https://demo.local/jobs/demo-2025-009",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "演化科技1",
+      "content_hash": "936e2b07935952ba959976f07581c1e283fbaa17c121f8908a333c04fdf22b28",
+      "fetch_status": "success",
+      "fetched_at": "2026-07-01T00:00:00Z",
+      "full_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
+      "identity_hash": "56fc8151438ef0a977678c31f4466d79e463e72eb8c5ccd72849d26f08b2c443",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2026-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2026-020",
+      "source_name": "competition_demo_open_b",
+      "source_url": "https://demo.local/jobs/demo-2026-020",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "演化科技2",
+      "content_hash": "06875b510a2b88fdf4c4f5a37990c5ee3791063648eef44d1242a4161c6a0287",
+      "fetch_status": "success",
+      "fetched_at": "2026-07-01T00:00:00Z",
+      "full_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
+      "identity_hash": "31faf5bed6a4c9f72bf5d9f94764cb45f1c399620309317129ebd8ccfad42848",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2026-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2026-021",
+      "source_name": "competition_demo_open_a",
+      "source_url": "https://demo.local/jobs/demo-2026-021",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "演化科技3",
+      "content_hash": "936e2b07935952ba959976f07581c1e283fbaa17c121f8908a333c04fdf22b28",
+      "fetch_status": "success",
+      "fetched_at": "2026-07-01T00:00:00Z",
+      "full_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
+      "identity_hash": "f3c1ec4d15f59a481c5c996560684c95dda2f18b9c93988e932820748f9f617f",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2026-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2026-022",
+      "source_name": "competition_demo_open_b",
+      "source_url": "https://demo.local/jobs/demo-2026-022",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "演化科技4",
+      "content_hash": "06875b510a2b88fdf4c4f5a37990c5ee3791063648eef44d1242a4161c6a0287",
+      "fetch_status": "success",
+      "fetched_at": "2026-07-01T00:00:00Z",
+      "full_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
+      "identity_hash": "cca986f5558646c5a15555b266d4af846f89ca7d57c42a82901a03cf1c7e659d",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2026-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2026-023",
+      "source_name": "competition_demo_open_a",
+      "source_url": "https://demo.local/jobs/demo-2026-023",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "演化科技5",
+      "content_hash": "936e2b07935952ba959976f07581c1e283fbaa17c121f8908a333c04fdf22b28",
+      "fetch_status": "success",
+      "fetched_at": "2026-07-01T00:00:00Z",
+      "full_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
+      "identity_hash": "432bbf95fc8a9ae304b067eab1435493b0ed940585f2d180a40d52582c5612c6",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2026-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2026-024",
+      "source_name": "competition_demo_open_b",
+      "source_url": "https://demo.local/jobs/demo-2026-024",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "演化科技6",
+      "content_hash": "06875b510a2b88fdf4c4f5a37990c5ee3791063648eef44d1242a4161c6a0287",
+      "fetch_status": "success",
+      "fetched_at": "2026-07-01T00:00:00Z",
+      "full_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
+      "identity_hash": "2e0f497386c356d02d5ffb1c116eaddf905e6b5305f3e5a97560c71ca246c0f3",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2026-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2026-025",
+      "source_name": "competition_demo_open_a",
+      "source_url": "https://demo.local/jobs/demo-2026-025",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "演化科技7",
+      "content_hash": "936e2b07935952ba959976f07581c1e283fbaa17c121f8908a333c04fdf22b28",
+      "fetch_status": "success",
+      "fetched_at": "2026-07-01T00:00:00Z",
+      "full_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
+      "identity_hash": "6f71754d1f083b17ca1f88cd9e51440ce0d18d465f53bc21465869eec238bda9",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2026-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2026-026",
+      "source_name": "competition_demo_open_b",
+      "source_url": "https://demo.local/jobs/demo-2026-026",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "演化科技8",
+      "content_hash": "06875b510a2b88fdf4c4f5a37990c5ee3791063648eef44d1242a4161c6a0287",
+      "fetch_status": "success",
+      "fetched_at": "2026-07-01T00:00:00Z",
+      "full_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
+      "identity_hash": "592c7eb5470bddb3d8dc49fe170b3a2c9c513cbb571b89902dd6d4a11d8efe16",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2026-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2026-027",
+      "source_name": "competition_demo_open_a",
+      "source_url": "https://demo.local/jobs/demo-2026-027",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "演化科技9",
+      "content_hash": "936e2b07935952ba959976f07581c1e283fbaa17c121f8908a333c04fdf22b28",
+      "fetch_status": "success",
+      "fetched_at": "2026-07-01T00:00:00Z",
+      "full_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
+      "identity_hash": "556546e0262cc3f65d47d4b36a3015be6d3717fb6306b8c15376b53d3080b38c",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2026-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2026-028",
+      "source_name": "competition_demo_open_b",
+      "source_url": "https://demo.local/jobs/demo-2026-028",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    },
+    {
+      "company_raw": "演化科技10",
+      "content_hash": "06875b510a2b88fdf4c4f5a37990c5ee3791063648eef44d1242a4161c6a0287",
+      "fetch_status": "success",
+      "fetched_at": "2026-07-01T00:00:00Z",
+      "full_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
+      "identity_hash": "152f98507be9cd130f837398e607faedcd1a7f68cdb96e8b68b6d76c7884f447",
+      "location_raw": "北京·海淀",
+      "publish_time_raw": "2026-06-15",
+      "schema_version": "1.0",
+      "source_job_id": "demo-2026-029",
+      "source_name": "competition_demo_open_a",
+      "source_url": "https://demo.local/jobs/demo-2026-029",
+      "structured_data": {
+        "education": "本科",
+        "experience": "3-5年",
+        "industry": "人工智能"
+      },
+      "title_raw": "Java开发工程师"
+    }
+  ]
+}

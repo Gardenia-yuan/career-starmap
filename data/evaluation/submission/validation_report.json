@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "generated_for": "XH-202621",
+  "generated_at": "2026-08-01",
+  "total_case_count": 600,
+  "jd_parsing": {
+    "case_count": 200,
+    "is_blind_test": false,
+    "position_family_accuracy": 0.905,
+    "core_skill_micro": {
+      "precision": 0.6259,
+      "recall": 0.6647,
+      "f1": 0.6447
+    },
+    "claim_boundary": "开发回归集参与过字典诊断，不得作为独立盲测或完整 JD 解析 90% 结论。"
+  },
+  "resume_extraction": {
+    "case_count": 100,
+    "skill_micro": {
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.9677
+    },
+    "education_accuracy": 1.0,
+    "experience_accuracy": 1.0,
+    "claim_boundary": "合成契约回归不等同于授权真实简历独立金标准。"
+  },
+  "person_job_matching": {
+    "case_count": 300,
+    "three_band_accuracy": 1.0,
+    "band_thresholds": {
+      "strong": ">=80",
+      "moderate": "50-79.99",
+      "low": "<50"
+    },
+    "claim_boundary": "合成配对回归不是领域专家独立标注的人岗匹配金标准。"
+  },
+  "coverage_requirement": {
+    "competition_minimum_jd_cases": 100,
+    "provided_jd_cases": 200,
+    "minimum_satisfied": true
+  },
+  "accuracy_claim": "三套数据均可重复运行，但只有 JD 开发标注和合成契约数据；在独立人工盲测完成前，不宣称题面三项真实准确率均达到 90%。"
+}

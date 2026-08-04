@@ -1,0 +1,137 @@
+from __future__ import annotations
+
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from fastapi.testclient import TestClient
+
+from src.platform import api
+from src.platform.closed_loop import ClosedLoopService
+from src.platform.graph_store import GraphPublicationStore
+from src.platform.pipeline_store import PipelineRunStore
+from src.platform.review_store import ReviewStore
+
+
+class ClosedLoopServiceTests(unittest.TestCase):
+    def test_bundled_demo_completes_all_seven_layers(self) -> None:
+        result = ClosedLoopService().run()
+
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(result["data_scope"], "bundled_demo")
+        self.assertEqual(len(result["layers"]), 7)
+        self.assertTrue(all(layer["status"] for layer in result["layers"]))
+        self.assertEqual(result["cleaning"]["accepted_count"], 30)
+        self.assertGreaterEqual(len(result["discovery"]["candidates"]), 1)
+        self.assertTrue(result["discovery"]["job_definition"]["required_skills"])
+        self.assertTrue(
+            all(
+                item.get("minimum_level")
+                for item in result["discovery"]["job_definition"]["required_skills"]
+            )
+        )
+        self.assertGreaterEqual(len(result["evolution"]["changes"]), 1)
+        self.assertGreaterEqual(len(result["graph"]["nodes"]), 1)
+        self.assertGreaterEqual(len(result["graph"]["relationships"]), 1)
+        self.assertIn("score", result["resume"]["match"])
+        self.assertTrue(result["resume"]["learning_path"]["steps"])
+
+    def test_pipeline_and_graph_stores_are_idempotent(self) -> None:
+        result = ClosedLoopService().run()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            runs = PipelineRunStore(root / "runs.db")
+            graph = GraphPublicationStore(root / "graph.db")
+
+            runs.save(result)
+            runs.save(result)
+            self.assertEqual(runs.stats()["total_runs"], 1)
+            self.assertEqual(runs.get(result["run_id"])["result"]["status"], "completed")
+
+            first = graph.publish(
+                review_item_id="review_demo",
+                review_version=2,
+                graph_payload=result["graph"],
+            )
+            second = graph.publish(
+                review_item_id="review_demo",
+                review_version=2,
+                graph_payload=result["graph"],
+            )
+            self.assertTrue(first["created"])
+            self.assertFalse(second["created"])
+            self.assertEqual(graph.stats()["publication_count"], 1)
+
+
+class ClosedLoopApiTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temporary_directory = tempfile.TemporaryDirectory()
+        root = Path(self.temporary_directory.name)
+        self.previous_review_store = api.REVIEW_STORE
+        self.previous_pipeline_store = api.PIPELINE_RUN_STORE
+        self.previous_graph_store = api.GRAPH_STORE
+        api.REVIEW_STORE = ReviewStore(root / "reviews.db")
+        api.PIPELINE_RUN_STORE = PipelineRunStore(root / "runs.db")
+        api.GRAPH_STORE = GraphPublicationStore(root / "graph.db")
+        self.client = TestClient(api.app)
+
+    def tearDown(self) -> None:
+        api.REVIEW_STORE = self.previous_review_store
+        api.PIPELINE_RUN_STORE = self.previous_pipeline_store
+        api.GRAPH_STORE = self.previous_graph_store
+        self.temporary_directory.cleanup()
+
+    def test_run_review_publish_and_explore_flow(self) -> None:
+        created = self.client.post(
+            "/api/v1/system/closed-loop",
+            json={"use_demo_data": True},
+        )
+        self.assertEqual(created.status_code, 201, created.text)
+        result = created.json()["data"]
+        self.assertEqual(len(result["layers"]), 7)
+        self.assertEqual(set(result["review_items"]), {"job_definition", "ability_change"})
+
+        persisted = self.client.get(f"/api/v1/system/runs/{result['run_id']}")
+        self.assertEqual(persisted.status_code, 200, persisted.text)
+        self.assertEqual(persisted.json()["data"]["run_id"], result["run_id"])
+
+        item = result["review_items"]["job_definition"]
+        approved = self.client.patch(
+            f"/api/v1/reviews/{item['item_id']}",
+            json={
+                "expected_version": item["version"],
+                "status": "approved",
+                "reviewer_note": "已逐项核对岗位能力和来源证据",
+                "payload_patch": {},
+            },
+        )
+        self.assertEqual(approved.status_code, 200, approved.text)
+
+        with patch.dict(os.environ, {"CAREER_KG_API_URL": ""}):
+            published = self.client.post(
+                f"/api/v1/reviews/{item['item_id']}/publish"
+            )
+        self.assertEqual(published.status_code, 201, published.text)
+        publication = published.json()["data"]
+        self.assertTrue(publication["writes_performed"])
+        self.assertEqual(publication["publication_status"], "published")
+        self.assertEqual(publication["neo4j_status"], "not_configured")
+
+        explored = self.client.get("/api/v1/graph/explore")
+        self.assertEqual(explored.status_code, 200, explored.text)
+        graph = explored.json()["data"]["published_graph"]
+        self.assertGreaterEqual(len(graph["nodes"]), 1)
+        self.assertGreaterEqual(len(graph["relationships"]), 1)
+
+    def test_user_supplied_mode_requires_candidates(self) -> None:
+        result = self.client.post(
+            "/api/v1/system/closed-loop",
+            json={"use_demo_data": False, "candidates": []},
+        )
+        self.assertEqual(result.status_code, 422)
+
+
+if __name__ == "__main__":
+    unittest.main()

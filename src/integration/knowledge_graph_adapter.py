@@ -96,7 +96,15 @@ def normalized_jd_to_graph_payload(record: Mapping[str, Any]) -> dict[str, Any]:
         skill = detail["standard_name"]
         skill_key = stable_lineage_id("skill", skill)
         nodes.append(
-            {"label": "Skill", "key": skill_key, "properties": {"name": skill}}
+            {
+                "label": "Skill",
+                "key": skill_key,
+                "properties": {
+                    "name": skill,
+                    "category": detail.get("category"),
+                    "technology_stack": detail.get("layer") or detail.get("category"),
+                },
+            }
         )
         relationships.append(
             {

@@ -14,12 +14,15 @@ import httpx
 from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 from starlette.concurrency import run_in_threadpool
 from starlette.staticfiles import StaticFiles
 
 from src.integration.normalized_jd_store import NormalizedJDStore
 from src.integration.source_hub_cleaning import SourceHubCleaningBridge
+from src.platform.closed_loop import ClosedLoopService
+from src.platform.graph_store import GraphPublicationStore
+from src.platform.pipeline_store import PipelineRunNotFound, PipelineRunStore
 from src.platform.publication import build_publication_preview
 from src.platform.request_models import (
     AbilityChangesGraphPreviewRequest,
@@ -51,6 +54,21 @@ NORMALIZED_JD_STORE = NormalizedJDStore(
         "CAREER_NORMALIZED_JD_DB",
         str(ROOT / "data" / "runtime" / "normalized_jds.db"),
     )
+)
+PIPELINE_RUN_STORE = PipelineRunStore(
+    os.getenv(
+        "CAREER_PIPELINE_RUN_DB",
+        str(ROOT / "data" / "runtime" / "pipeline_runs.db"),
+    )
+)
+GRAPH_STORE = GraphPublicationStore(
+    os.getenv(
+        "CAREER_GRAPH_DB",
+        str(ROOT / "data" / "runtime" / "published_graph.db"),
+    )
+)
+CLOSED_LOOP_SERVICE = ClosedLoopService(
+    dictionary_version=os.getenv("CAREER_DICTIONARY_VERSION", "production")
 )
 RESUME_UPLOAD_LIMITER = asyncio.Semaphore(4)
 RESUME_UPLOAD_QUEUE_TIMEOUT_SECONDS = 1.0
@@ -107,6 +125,18 @@ class SourceReprocessRequest(BaseModel):
         max_length=128,
         pattern=r"^[a-zA-Z0-9_-]+$",
     )
+
+
+class ClosedLoopRunRequest(BaseModel):
+    use_demo_data: bool = True
+    candidates: list[dict[str, Any]] = Field(default_factory=list, max_length=500)
+    resume_text: str | None = Field(default=None, min_length=3, max_length=200_000)
+
+    @model_validator(mode="after")
+    def require_source_records(self) -> ClosedLoopRunRequest:
+        if not self.use_demo_data and not self.candidates:
+            raise ValueError("candidates are required when use_demo_data is false")
+        return self
 
 
 @lru_cache(maxsize=4)
@@ -192,6 +222,8 @@ def health() -> dict[str, Any]:
 def platform_overview() -> dict[str, Any]:
     overview = SERVICE.overview()
     overview["review_stats"] = REVIEW_STORE.stats()
+    overview["pipeline_run_stats"] = PIPELINE_RUN_STORE.stats()
+    overview["published_graph_stats"] = GRAPH_STORE.stats()
     overview["review_auth_required"] = review_auth_required()
     return response(overview)
 
@@ -290,6 +322,70 @@ def learning_path(request: LearningPathRequest) -> dict[str, Any]:
 @app.post("/api/v1/trust/assess")
 def assess_trust(request: TrustRequest) -> dict[str, Any]:
     return response(SERVICE.assess_trust(request.records))
+
+
+@app.post("/api/v1/system/closed-loop", status_code=201)
+def run_closed_loop(request: ClosedLoopRunRequest) -> dict[str, Any]:
+    """Run all seven layers and create the two mandatory human-review items."""
+
+    try:
+        result = CLOSED_LOOP_SERVICE.run(
+            candidates=None if request.use_demo_data else request.candidates,
+            resume_text=request.resume_text,
+        )
+        job_review = REVIEW_STORE.create(
+            item_type="job_definition",
+            payload=result["review_payloads"]["job_definition"],
+            status="pending",
+            reviewer_note="七层闭环自动生成，等待人工核验岗位名称、能力和证据。",
+        )
+        review_items: dict[str, Any] = {"job_definition": job_review}
+        if result["review_payloads"]["ability_change"].get("changes"):
+            review_items["ability_change"] = REVIEW_STORE.create(
+                item_type="ability_change",
+                payload=result["review_payloads"]["ability_change"],
+                status="pending",
+                reviewer_note="既有岗位能力变化候选，等待人工核验新增、删除和持续项。",
+            )
+        result["review_items"] = review_items
+        PIPELINE_RUN_STORE.save(result)
+        return response(result, message="closed_loop_completed", code=201)
+    except (TypeError, ValueError, RuntimeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/system/runs")
+def list_closed_loop_runs(
+    limit: int = Query(default=20, ge=1, le=100),
+) -> dict[str, Any]:
+    return response(PIPELINE_RUN_STORE.list(limit=limit))
+
+
+@app.get("/api/v1/system/runs/{run_id}")
+def get_closed_loop_run(run_id: str) -> dict[str, Any]:
+    try:
+        return response(PIPELINE_RUN_STORE.get(run_id)["result"])
+    except PipelineRunNotFound as exc:
+        raise HTTPException(status_code=404, detail="闭环运行记录不存在") from exc
+
+
+@app.get("/api/v1/graph/explore")
+def explore_graph() -> dict[str, Any]:
+    runs = PIPELINE_RUN_STORE.list(limit=1)
+    latest_preview: dict[str, Any] | None = None
+    latest_run_id: str | None = None
+    if runs:
+        latest = PIPELINE_RUN_STORE.get(runs[0]["run_id"])["result"]
+        latest_preview = latest.get("graph")
+        latest_run_id = latest.get("run_id")
+    return response(
+        {
+            "published_graph": GRAPH_STORE.merged_graph(),
+            "latest_preview_graph": latest_preview,
+            "latest_run_id": latest_run_id,
+            "publications": GRAPH_STORE.list(limit=20),
+        }
+    )
 
 
 @app.post("/api/v1/sources/normalize")
@@ -554,3 +650,80 @@ def review_publication_preview(item_id: str) -> dict[str, Any]:
         raise HTTPException(status_code=404, detail="review item not found") from exc
     except (TypeError, ValueError) as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.post(
+    "/api/v1/reviews/{item_id}/publish",
+    status_code=201,
+    dependencies=[Depends(require_review_token)],
+)
+async def publish_review(item_id: str) -> dict[str, Any]:
+    """Publish an eligible approved item locally and optionally mirror to Neo4j."""
+
+    try:
+        item = REVIEW_STORE.get(item_id)
+        preview = build_publication_preview(item)
+    except ReviewNotFound as exc:
+        raise HTTPException(status_code=404, detail="review item not found") from exc
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    if not preview["external_publish_eligible"]:
+        raise HTTPException(
+            status_code=409,
+            detail={
+                "message": "审核项仍包含候选关系或发布阻断项",
+                "blockers": preview["publication_blockers"],
+                "candidate_relationship_count": preview[
+                    "candidate_relationship_count"
+                ],
+            },
+        )
+
+    graph_payload = preview["graph_payload"]
+    kg_api_url = os.getenv("CAREER_KG_API_URL", "").strip().rstrip("/")
+    remote_status = "not_configured"
+    remote_detail: dict[str, Any] = {}
+    if kg_api_url:
+        try:
+            graph_import_token = os.getenv(
+                "CAREER_GRAPH_IMPORT_TOKEN", ""
+            ).strip()
+            headers = (
+                {"X-Graph-Import-Token": graph_import_token}
+                if graph_import_token
+                else None
+            )
+            async with httpx.AsyncClient(timeout=15) as client:
+                remote = await client.post(
+                    f"{kg_api_url}/integration/graph-payloads",
+                    json=graph_payload,
+                    headers=headers,
+                )
+                remote.raise_for_status()
+                remote_status = "imported"
+                remote_detail = remote.json()
+        except (httpx.HTTPError, ValueError) as exc:
+            remote_status = "failed"
+            remote_detail = {"error_type": type(exc).__name__}
+
+    publication = GRAPH_STORE.publish(
+        review_item_id=item["item_id"],
+        review_version=item["version"],
+        graph_payload=graph_payload,
+        remote_status=remote_status,
+        remote_detail=remote_detail,
+    )
+    return response(
+        {
+            **preview,
+            "publication_status": "published",
+            "writes_performed": True,
+            "local_publication": publication,
+            "neo4j_status": remote_status,
+            "notice": (
+                "图谱已写入本地可审计存储；full profile 下同时尝试幂等写入 Neo4j。"
+            ),
+        },
+        message="published",
+        code=201,
+    )

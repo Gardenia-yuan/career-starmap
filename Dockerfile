@@ -9,6 +9,7 @@ RUN python -m pip install uv==0.11.26
 COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --frozen --no-dev --no-install-project
 COPY src ./src
+COPY services/rag-job-definition/rag ./services/rag-job-definition/rag
 COPY data/dictionaries ./data/dictionaries
 COPY data/evaluation/development/manifest.json ./data/evaluation/development/manifest.json
 COPY data/manifests ./data/manifests
@@ -17,8 +18,8 @@ RUN uv sync --frozen --no-dev
 ENV PATH="/app/.venv/bin:$PATH"
 
 RUN useradd --create-home --uid 10001 appuser \
-    && mkdir -p /app/data/runtime \
-    && chown -R appuser:appuser /app
+    && mkdir -p /app/data/runtime /data/runtime \
+    && chown -R appuser:appuser /app /data/runtime
 USER appuser
 
 EXPOSE 8080

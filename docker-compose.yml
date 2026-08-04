@@ -1,4 +1,11 @@
 services:
+  platform-runtime-init:
+    build: .
+    user: "0:0"
+    command: ["chown", "-R", "10001:10001", "/data/runtime"]
+    restart: "no"
+    volumes: ["platform-runtime:/data/runtime"]
+
   platform-api:
     build: .
     environment:
@@ -6,11 +13,15 @@ services:
       CAREER_CORS_ORIGINS: ${CAREER_CORS_ORIGINS:-http://localhost:8080}
       CAREER_REVIEW_DB: /data/runtime/reviews.db
       CAREER_NORMALIZED_JD_DB: /data/runtime/normalized_jds.db
+      CAREER_PIPELINE_RUN_DB: /data/runtime/pipeline_runs.db
+      CAREER_GRAPH_DB: /data/runtime/published_graph.db
       CAREER_SOURCE_HUB_URL: ${CAREER_SOURCE_HUB_URL:-http://jd-source-hub:8000}
       CAREER_SOURCE_STREAM: ${CAREER_SOURCE_STREAM:-jd.raw.events}
       CAREER_CLEANING_GROUP: ${CAREER_CLEANING_GROUP:-cleaning-trust-group}
       CAREER_REVIEW_ADMIN_TOKEN: ${CAREER_REVIEW_ADMIN_TOKEN:-}
       CAREER_KG_DASHBOARD_URL: ${CAREER_KG_DASHBOARD_URL:-}
+      CAREER_KG_API_URL: ${CAREER_KG_API_URL:-http://knowledge-graph-api:8000}
+      CAREER_GRAPH_IMPORT_TOKEN: ${CAREER_GRAPH_IMPORT_TOKEN:-}
       CAREER_MINERU_API_URL: ${CAREER_MINERU_API_URL:-}
       CAREER_MINERU_BACKEND: ${CAREER_MINERU_BACKEND:-pipeline}
       CAREER_MINERU_EFFORT: ${CAREER_MINERU_EFFORT:-medium}
@@ -19,6 +30,8 @@ services:
       CAREER_MINERU_ALLOW_REMOTE: ${CAREER_MINERU_ALLOW_REMOTE:-false}
     ports: ["127.0.0.1:8080:8080"]
     volumes: ["platform-runtime:/data/runtime"]
+    depends_on:
+      platform-runtime-init: {condition: service_completed_successfully}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
       interval: 10s
@@ -46,6 +59,7 @@ services:
       NEO4J_USERNAME: neo4j
       NEO4J_PASSWORD: ${CAREER_NEO4J_PASSWORD:-career-starmap-local}
       NEO4J_DATABASE: neo4j
+      GRAPH_IMPORT_TOKEN: ${CAREER_GRAPH_IMPORT_TOKEN:-}
       CORS_ALLOW_ORIGINS: http://localhost:8080
     depends_on:
       neo4j: {condition: service_healthy}

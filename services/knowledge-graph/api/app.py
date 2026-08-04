@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import logging
 import os
+import secrets
 import time
 from collections import defaultdict, deque
 from math import ceil
@@ -41,7 +42,7 @@ from datetime import datetime
 from contextlib import asynccontextmanager
 
 # FastAPI核心
-from fastapi import FastAPI, Query, Path, Body, HTTPException, Request, Depends
+from fastapi import FastAPI, Query, Path, Body, HTTPException, Request, Depends, Header
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
@@ -162,6 +163,15 @@ except ImportError as exc:
     QUERY_SERVICE_IMPORT_ERROR = str(exc)
     logging.warning("query_service.py 无法加载: %s", exc)
 
+try:
+    from integration_import import GraphPayloadImporter
+
+    GRAPH_IMPORT_AVAILABLE = True
+except ImportError as exc:
+    GraphPayloadImporter = None
+    GRAPH_IMPORT_AVAILABLE = False
+    logging.warning("integration_import.py 无法加载: %s", exc)
+
 # 配置日志
 logging.basicConfig(
     level=logging.INFO,
@@ -204,6 +214,7 @@ class Config:
     NEO4J_USERNAME = os.getenv("NEO4J_USERNAME", "neo4j")
     NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "")
     NEO4J_DATABASE = os.getenv("NEO4J_DATABASE", "neo4j")
+    GRAPH_IMPORT_TOKEN = os.getenv("GRAPH_IMPORT_TOKEN", "").strip()
     
     # 缓存配置
     ENABLE_CACHE = True
@@ -224,6 +235,31 @@ class Config:
 
 
 config = Config()
+
+
+class IntegrationGraphPayload(BaseModel):
+    schema_version: str = Field(pattern=r"^1\.0$") if PYDANTIC_V2 else Field(regex=r"^1\.0$")
+    nodes: List[Dict[str, Any]] = bounded_list_field(
+        min_items=1,
+        max_items=20_000,
+        description="受控图谱节点",
+    )
+    relationships: List[Dict[str, Any]] = bounded_list_field(
+        min_items=1,
+        max_items=50_000,
+        description="受控图谱关系",
+    )
+
+    def to_payload(self) -> Dict[str, Any]:
+        return self.model_dump(mode="python") if PYDANTIC_V2 else self.dict()
+
+
+def require_graph_import_token(
+    x_graph_import_token: Annotated[Optional[str], Header()] = None,
+) -> None:
+    expected = config.GRAPH_IMPORT_TOKEN
+    if expected and not secrets.compare_digest(x_graph_import_token or "", expected):
+        raise HTTPException(status_code=401, detail="图谱导入令牌无效")
 
 
 # ==================== 全局服务实例 ====================
@@ -2280,6 +2316,35 @@ def service_stats():
     service = get_query_service(require_connection=False)
     stats = service.get_service_stats()
     return success_response(data=stats)
+
+
+@app.post(
+    "/integration/graph-payloads",
+    status_code=201,
+    tags=["系统"],
+    summary="幂等导入统一平台图谱载荷",
+    dependencies=[Depends(require_graph_import_token)],
+)
+def import_integration_graph(payload: IntegrationGraphPayload):
+    """Import an approved graph payload through the controlled allow-list importer."""
+
+    if not GRAPH_IMPORT_AVAILABLE or GraphPayloadImporter is None:
+        raise HTTPException(status_code=503, detail="图谱导入组件不可用")
+    service = get_query_service()
+    try:
+        imported = GraphPayloadImporter(service.connector).import_payload(
+            payload.to_payload()
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=502, detail="Neo4j 图谱导入失败") from exc
+    if hasattr(service, "clear_cache"):
+        service.clear_cache()
+    return success_response(
+        data={**imported, "idempotent": True},
+        message="图谱载荷已导入",
+    )
 
 
 # ==================== 第一部分：岗位-技能关联接口 ====================

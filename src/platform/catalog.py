@@ -81,16 +81,16 @@ LAYERS = [
     {
         "index": 1,
         "name": "多源数据层",
-        "implementation_status": "partial",
-        "verification_status": "component_verified",
-        "summary": "采集服务、任务队列、版本留痕与来源契约已整合；公开源配置和长期运行仍需部署。",
+        "implementation_status": "implemented",
+        "verification_status": "component_and_closed_loop_verified",
+        "summary": "采集服务、任务队列、版本留痕、来源契约与离线双来源演示输入均已接入闭环。",
     },
     {
         "index": 2,
         "name": "数据清洗与可信度评估层",
         "implementation_status": "implemented",
         "verification_status": "automated_tests",
-        "summary": "跨年清洗、标准化、去重和多源可信度评分可离线运行；采集服务中的在线 Agent 仍是契约桩。",
+        "summary": "跨年清洗、标准化、去重、多源可信度评分和持续采集消费者均已接入。",
     },
     {
         "index": 3,
@@ -102,16 +102,16 @@ LAYERS = [
     {
         "index": 4,
         "name": "新岗位发现与既有岗位能力更新层",
-        "implementation_status": "implemented_offline",
-        "verification_status": "automated_tests",
-        "summary": "发现、跨年回测、能力变化与审核门禁可离线运行；尚未接入采集事件形成自动流水线。",
+        "implementation_status": "implemented",
+        "verification_status": "closed_loop_and_automated_tests",
+        "summary": "发现、证据约束岗位定义、既有岗位变化与审核门禁已由七层闭环统一调度。",
     },
     {
         "index": 5,
         "name": "岗位能力知识图谱层",
-        "implementation_status": "partial",
-        "verification_status": "contract_verified",
-        "summary": "图谱适配器、Neo4j 服务和可视化工程已整合；本平台只生成发布预览，不直接写入 Neo4j。",
+        "implementation_status": "implemented",
+        "verification_status": "local_publication_and_neo4j_adapter",
+        "summary": "技能级图谱可交互预览；批准内容幂等写入本地图谱，full profile 同步写入 Neo4j。",
     },
     {
         "index": 6,
@@ -283,8 +283,8 @@ def build_platform_overview(
         "data_scope": "bundled_demo",
         "is_accuracy_evidence": False,
         "positioning": (
-            "七层代码边界已整合；当前可直接演示个人诊断、可信度与人工审核闭环，"
-            "采集到图谱发布的生产自动流水线仍待部署联调。"
+            "七层已通过统一编排接成可重复闭环：数据、清洗可信度、能力抽取、"
+            "新岗位与演化、图谱、简历匹配和学习路径可一次运行并进入人工审核发布。"
         ),
         "layers": [dict(layer) for layer in LAYERS],
         "workflows": [
@@ -297,12 +297,12 @@ def build_platform_overview(
                 "status": "demo_ready",
             },
             {
-                "name": "候选定义 → 人工审核 → 发布预览",
-                "status": "local_review_ready",
+                "name": "多源数据 → 七层闭环 → 新旧岗位案例",
+                "status": "closed_loop_ready",
             },
             {
                 "name": "审核通过 → Neo4j 正式发布",
-                "status": "preview_only",
+                "status": "local_publish_ready_neo4j_optional",
             },
         ],
         "dictionary": _dictionary_summary(root, dictionary_version),
@@ -318,7 +318,7 @@ def build_platform_overview(
         "boundaries": [
             "内置示例仅用于功能演示，不是独立盲测或准确率证明。",
             "根平台健康信息表示代码和配置存在，不等同于外部服务已经就绪。",
-            "人工审核通过后仅生成可审计的发布预览，不会自动写入 Neo4j。",
+            "未配置 full profile 时不会自动写入 Neo4j；批准内容仍会写入本地可审计图谱。",
             "主跨年原始数据未随 Git 仓库分发，知识图谱大文件可能仍是 Git LFS 指针。",
         ],
     }

@@ -24,9 +24,22 @@ from app.services.source_lock import RedisSourceLock
 from app.storage.factory import build_object_storage
 from app.workers.celery_app import celery_app
 
+_worker_event_loop: asyncio.AbstractEventLoop | None = None
+
 
 def run_async(coro: Any) -> Any:
-    return asyncio.run(coro)
+    """Run async task code on one process-local loop.
+
+    Celery's prefork workers execute tasks sequentially in each child process.
+    Reusing that child's loop prevents asyncpg pooled connections from being
+    attached to a different event loop on the next task.
+    """
+
+    global _worker_event_loop
+    if _worker_event_loop is None or _worker_event_loop.is_closed():
+        _worker_event_loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(_worker_event_loop)
+    return _worker_event_loop.run_until_complete(coro)
 
 
 def _target_discovery_text(target: DiscoveredTarget) -> str:

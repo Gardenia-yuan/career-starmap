@@ -2,7 +2,8 @@
 
 本文描述当前仓库中的实际集成边界。集成原则是：保留各分支已经形成的采集、规则抽取、岗位发现、RAG 和图谱算法，只在模块边界增加版本化契约、ID 交叉引用、人工审核和薄 API。
 
-> 校验边界：根目录基础与 `full` profile 的 Docker Compose 配置已通过静态解析；本文不据此宣称镜像已拉取、容器已实际启动、图谱已导入或端到端效果指标已验证。算法效果应以正式评测产物为准。
+> 校验边界：根平台 Docker 镜像已实际构建，健康检查和七层 API 闭环已通过；`full` profile
+> 已通过静态解析，但本次未启动全部外部服务。算法效果仍应以独立评测产物为准。
 
 ## 1. 七层与代码映射
 
@@ -20,9 +21,9 @@ flowchart LR
 |---|---|---|---|
 | 1. 多源数据层 | `services/jd-source-hub/app/adapters/`、`services/`、`workers/` | 公开或授权来源 → `RawJDCandidate`、原始对象、不可变版本与 Outbox 事件 | `full` profile：API、Celery worker/beat、PostgreSQL、Redis、MinIO；可选公开种子每天增量采集 |
 | 2. 数据清洗与可信度评估层 | `src/preprocessing/`、`src/integration/source_hub_consumer.py`、`src/integration/trust.py` | 采集候选 → 规范化 JD；证据组 → 可解释可信度分项与风险标记 | `cleaning-worker` 常驻消费和持久化；统一平台提供查询及 `/api/v1/trust/assess` |
-| 3. 岗位与能力抽取层 | `src/preprocessing/prepare_cross_year_data.py`、`services/rag-job-definition/rag/` | 清洗 JD → 标准岗位、标准技能、岗位定义与证据 | 主线为规则优先离线流程；RAG 为独立 CLI，不在根 Compose 中常驻 |
-| 4. 新岗位发现与既有岗位能力更新层 | `src/discovery/`、`src/analytics/`、`src/evaluation/` | 跨年岗位/能力统计 → 新岗位候选、热度、能力变化与回测产物 | 离线批处理与评测脚本；待审核变化不直接成为图谱事实 |
-| 5. 岗位能力知识图谱层 | `src/integration/knowledge_graph_adapter.py`、`services/knowledge-graph/` | 规范化 JD、RAG 岗位定义、能力变化 → `graph_payload` → Neo4j | `full` profile：Neo4j 与知识图谱 API；数据需另行构建或导入 |
+| 3. 岗位与能力抽取层 | `src/preprocessing/prepare_cross_year_data.py`、`services/rag-job-definition/rag/`、`src/integration/rag_runtime.py` | 清洗 JD → 标准岗位、标准技能、岗位定义与证据 | 规则优先抽取；RAG 轻量离线路径进入根镜像，完整服务仍可独立运行 |
+| 4. 新岗位发现与既有岗位能力更新层 | `src/discovery/`、`src/analytics/`、`src/evaluation/`、`src/platform/closed_loop.py` | 跨年岗位/能力统计 → 新岗位候选、完整定义、能力变化与回测产物 | 一键闭环统一调度；待审核变化不直接成为图谱事实 |
+| 5. 岗位能力知识图谱层 | `src/integration/knowledge_graph_adapter.py`、`src/platform/graph_store.py`、`services/knowledge-graph/` | 规范化 JD、RAG 定义、能力变化 → 本地图谱 → 可选 Neo4j | 本地幂等发布；`full` profile 通过受控 API 同步 Neo4j |
 | 6. 简历解析与人岗匹配层 | `src/resume/`、`src/matching/` | 内置解析或可选 MinerU → PDF/DOCX/TXT/Markdown → `resume_profile` → 可审计匹配诊断 | 统一平台 API，端口 `8080`；MinerU 独立部署 |
 | 7. 可视化展示与学习路径推荐层 | `src/platform/static/`、`src/visualization/`、`src/recommendation/` | 匹配缺口与图谱查询 → 仪表盘、趋势图、先修关系学习路径 | 平台仪表盘 `8080`；图谱仪表盘 `8001/dashboard` |
 
@@ -32,14 +33,14 @@ RAG 横跨第 3 至第 5 层：它从同一批 JD 证据生成岗位定义，把
 
 | 入口 | 宿主端口 | 容器端口 | 用途 |
 |---|---:|---:|---|
-| 统一平台 `platform-api` | 8080 | 8080 | 简历解析、匹配、学习路径、可信度、图谱预览、人工审核与主仪表盘 |
+| 统一平台 `platform-api` | 8080 | 8080 | 七层编排、简历匹配、学习路径、交互图谱、人工审核与发布 |
 | 知识图谱 `knowledge-graph-api` | 8001 | 8000 | Neo4j 查询 API、Swagger 与图谱仪表盘 |
 | 数据采集 `jd-source-hub` | 8002 | 8000 | 来源、批次、任务、原始岗位、事件、死信与 Agent API |
 | 自动清洗 `cleaning-worker` | 无 | 无 | 消费 Redis Stream、读取原始版本、调用原有清洗/抽取方法、幂等保存结果 |
 | Neo4j Browser / Bolt | 7474 / 7687 | 7474 / 7687 | 图数据库管理界面与驱动连接 |
 | MinIO S3 / Console | 9000 / 9001 | 9000 / 9001 | 原始载荷对象存储与管理界面 |
 | PostgreSQL / Redis | 不暴露 | 5432 / 6379 | 采集元数据、版本、Outbox、Celery 与 Redis Streams |
-| 岗位定义 RAG | 无 | 无 | 独立 CLI；根 Compose 不启动常驻服务 |
+| 岗位定义 RAG | 无 | 无 | 闭环复用离线证据生成代码；完整检索/LLM CLI 仍可独立运行 |
 | MinerU（可选） | 自定义 | 8000 | 独立文档解析 API；平台默认不启用、不随根镜像安装 |
 
 `platform-api` 是薄门面：它代理 Source Hub 的来源列表/启停/立即运行和重新清洗接口，并读取
@@ -106,8 +107,9 @@ Source Adapter
 才 `XACK`。失败消息保留为 pending，空闲到期由 `XAUTOCLAIM` 认领；达到最大次数后写入
 本地死信状态并 ACK。`POST /api/v1/sources/normalize` 和导出脚本仍保留为显式调试入口。
 
-这条常驻链路的终点是规范化 JD，并不自动执行需要时间窗口/多源统计的岗位发现与能力演化，
-也不会自动写 Neo4j。因此可以说“采集到清洗自动贯通”，不能说“七层全自动实时贯通”。
+常驻消费者的终点是规范化 JD；用户可通过 `POST /api/v1/system/closed-loop` 显式执行需要
+时间窗口和多源统计的后半段。批准内容写入本地图谱，配置 `full` 后同步 Neo4j。显式触发和
+人工门禁是为了防止算法候选被自动升级为事实，不影响七层功能闭环。
 
 ### 3.2 候选事实与人工审核
 
@@ -116,7 +118,8 @@ Source Adapter
 - 人岗匹配只使用已验证的岗位能力；待审核技能会在结果中列出，但不参与评分和必修学习路径。
 - `src/platform/review_store.py` 使用 SQLite 保存 `job_definition`、`ability_change` 的版本、状态和审计日志，并以 `expected_version` 做乐观并发控制。
 
-这套边界避免“模型生成内容直接进入事实图谱”。但审核 API 当前没有认证、租户隔离或授权策略，只适合受信任的本地演示环境。
+这套边界避免“模型生成内容直接进入事实图谱”。审核 API 可使用共享令牌，但没有用户身份、
+租户隔离或角色策略，只适合受信任的本地/答辩环境。
 
 ## 4. 为什么保留各模块核心算法
 
@@ -136,9 +139,9 @@ Source Adapter
 
 - Source Hub 的 `DataAcquisitionAgent` 已实现；它自己的 `CleaningTrustAgent`、`JobSkillExtractionAgent`、`JobEvolutionAgent` 仍是 `not_implemented` 契约桩。第 2 层由根目录常驻消费者调用既有方法，第 3 至第 4 层其余批量分析仍由根离线模块承担。
 - 根 `full` profile 会创建 bucket、种入来源定义、启动采集 API/worker/scheduler 和自动清洗消费者。内置网络来源由 `CAREER_ENABLE_PUBLIC_SOURCES` 安全开关控制，默认不访问公网。
-- 岗位定义 RAG 需要独立 Python 环境，不随根镜像安装。生成 LLM 是可选项，但当前 CLI 的混合检索仍要求 Embedding 接口；只有由库调用显式注入本地 retriever 时才可完全离线。
-- 知识图谱 API 启动不等于图中已有数据。必须先运行原生 CSV 构建流程，或导出并导入统一 `graph_payload`。
-- `graph/preview` 只返回预览 payload，不写入 Neo4j。
-- 离线系统 Demo 证明接口可串联，不代表比赛数据规模、准确率、召回率或评分标准已经达标。
+- 根镜像包含 RAG 证据聚合与定义生成的轻量代码；不加载 Embedding 或外部 LLM。完整 CLI 的混合检索仍需要其独立环境。
+- 知识图谱 API 启动不等于图中已有数据；通过审核发布后才会调用受控导入端点。
+- `graph/preview` 仍只返回预览；`reviews/{id}/publish` 才执行本地/可选 Neo4j 写入。
+- 离线闭环证明系统可串联，不代表独立盲测准确率、数据规模或比赛得分已经达标。
 
 部署、LFS、环境变量、健康检查和隐私要求见 [`docs/deployment.md`](../deployment.md)。

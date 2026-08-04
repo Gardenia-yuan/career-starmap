@@ -6,22 +6,23 @@
 Neo4j 知识图谱、简历解析、人岗匹配和学习路径等模块整合到同一主线。集成保留各模块
 既有的核心方法，新增内容主要是版本化契约、ID 血缘、状态门禁、服务适配器和统一演示页。
 
-> **当前定位**：七层代码边界已经整合；统一页面与 API 已实现个人诊断、证据可信度、
-> 图谱 payload 预览、人工审核与发布预览。Source Hub 新版本会通过 Redis Streams 自动
-> 进入根项目既有清洗/抽取方法，并幂等保存规范化 JD；公开来源可由 Celery Beat 定时增量
-> 采集。自动触发岗位演化、RAG 和 Neo4j 正式写入仍待实现。页面或接口“运行成功”不等于
-> 模型准确率、外部服务或生产部署已经验收。
+> **当前定位**：七层已由统一编排器接成可重复闭环。统一页面可一键执行多源输入、清洗
+> 与可信度、岗位能力抽取、新岗位发现、既有岗位演化、证据约束 RAG、技能级图谱、简历
+> 匹配和学习路径，并自动创建两个待人工审核项。批准内容会幂等写入本地可审计图谱；使用
+> `full` profile 时还会尝试同步写入 Neo4j。运行成功不等于独立盲测准确率已经达标。
 
 ## 可以直接演示什么
 
-根平台提供三条本地闭环：
+根平台提供四条本地闭环：
 
-1. **求职者诊断**：简历文本或文件 → 结构化画像 → 人岗匹配 → 能力差距 → 学习路径。
-2. **证据与图谱**：多源岗位证据 → 可信度分项 → 岗位定义、规范化 JD 或能力变化的图谱预览。
-3. **人工复核**：候选岗位定义或能力变化 → 版本化审核 → 审计时间线 → 已批准内容的发布预览。
+1. **七层一键闭环**：30 条离线双来源 JD → 清洗/可信度 → 抽取 → 新岗位与既有岗位变化
+   → 岗位定义与图谱 → 简历匹配 → 学习路径 → 待审核项。
+2. **求职者诊断**：简历文本或文件 → 结构化画像 → 人岗匹配 → 能力差距 → 学习路径。
+3. **岗位全景图**：按技术栈、能力级别和关键词筛选，查看节点、关系、年份、证据和审核状态。
+4. **人工复核与发布**：版本化审核 → 审计时间线 → 批准 → 本地图谱；`full` 模式可同步 Neo4j。
 
-第三条流程的终点是可审计的 `graph_payload`。它明确返回 `writes_performed=false`，不会
-连接或写入 Neo4j。真正的图数据库导入仍需按部署文档显式执行。
+离线演示不访问招聘网站、大模型、Embedding、MinerU 或 Neo4j，因此可直接在答辩机器运行。
+真实采集和 Neo4j 联调需启动 `full` profile；任何算法候选都不会绕过人工审核门禁。
 
 ## 当前完成度
 
@@ -29,17 +30,17 @@ Neo4j 知识图谱、简历解析、人岗匹配和学习路径等模块整合�
 
 | 层 / 能力 | 实现状态 | 当前验证 | 明确边界 |
 |---|---|---|---|
-| 多源数据 | 部分实现 | Source Hub 的 Adapter、Scrapling 合规抓取、15 类来源目录、5 个可选公开种子、版本、检查点、Outbox、Redis Streams、任务和死信已有测试 | 公开种子数量仍小，不能称为万级数据集；受限商业平台仍需正式授权；趋势/课程/标准类 Adapter 多数待实现 |
+| 多源数据 | 已实现 | Source Hub 的 Adapter、Scrapling 合规抓取、15 类来源目录、5 个可选公开种子、版本、检查点、Outbox、Redis Streams、任务和死信；闭环另带 30 条离线双来源输入 | 公开种子数量仍小；受限商业平台仍需正式授权 |
 | 采集到清洗 | 自动链路已实现 | `cleaning-worker` 消费 `cleaning.requested`，调用原有四领域过滤与标准化，按事件/原始版本幂等落库，失败重试后进入本地死信 | 已通过离线集成测试和 Compose 静态检查；干净机器长时间运行与故障恢复仍待验收 |
-| 清洗与可信度 | 清洗已常驻，可信度部分实现 | 自动消费者复用生产词典、规则清洗和岗位/技能抽取；多源可信度另有统一 API | 逐条 JD 自动清洗不会自动完成跨来源可信度聚合；近重复、模板抄袭和可信度门禁效果仍待量化 |
-| 岗位与能力抽取 | 已实现离线模块 | 岗位、技能、职责、场景抽取和开发集评估已有产物 | 当前开发集不是独立盲测；RAG 是独立 CLI，不在根 API/Compose 中，当前 CLI 还依赖外部 Embedding 服务 |
-| 新岗位与能力演化 | 已实现离线模块 | 能力簇、三分类、跨年画像、能力变化和历史遮罩代码可运行 | 尚未由实时采集事件自动触发；候选结果必须经人工复核，不能称为官方认定的新职业 |
-| 岗位能力知识图谱 | 组件与适配器已实现 | 统一契约、候选/正式关系、受控导入器、Neo4j API 和独立 Dashboard 有组件测试 | 根平台只做预览；Neo4j 数据需显式导入；大 CSV 可能仍是 Git LFS pointer |
+| 清洗与可信度 | 已实现 | 自动消费者复用生产词典；闭环聚合多源完整性、时效性、来源多样性、交叉印证和重复独立性 | 近重复、模板抄袭治理效果仍待独立量化 |
+| 岗位与能力抽取 | 已实现 | 岗位、技能、职责、场景抽取和 200 条开发回归集；离线 RAG 已接入根 API/Compose | 当前开发集不是独立盲测；技能 F1 尚未达到题面 90% |
+| 新岗位与能力演化 | 已实现 | 能力簇、三分类、证据约束完整定义、跨年画像、能力变化和历史遮罩均进入闭环 | 候选必须经人工复核，不能称为官方认定的新职业 |
+| 岗位能力知识图谱 | 已实现 | 技术栈/级别筛选的交互图、本地幂等发布、受控 Neo4j 导入 API、审核门禁 | Neo4j 同步需 `full` profile；大 CSV 可能仍是 Git LFS pointer |
 | 简历与人岗匹配 | 本地演示可用 | PDF、DOCX、TXT、Markdown、技能/学历/经验解析、多维匹配和回退逻辑有自动化测试 | 旧 `.doc` 不支持；MinerU 目前只有模拟 HTTP 测试；简历提取和匹配没有独立金标准 |
-| 可视化、推荐与审核 | 本地演示可用 | 总览、诊断、可信度、图谱预览、学习路径、审核队列、乐观锁和审计记录已接入统一页 | 发布仍是预览；共享 Token 只是可选的本地保护，不是生产认证、授权或租户隔离 |
+| 可视化、推荐与审核 | 已实现 | 七层进度、指标、新旧岗位结果、交互全景图、诊断、学习路径、审核、审计和发布均接入统一页 | 共享 Token 只是本地保护，不是生产身份系统 |
 
-当前已形成“定时采集 → 版本/事件 → 自动清洗 → 持久化查询”的无人值守本地链路，但还不是
-“采集后自动完成跨年演化和图谱发布”的生产全链路。
+系统既支持“定时采集 → 自动清洗 → 持久化查询”，也支持通过统一 API/UI 显式触发后续
+七层分析。发布必须人工批准；实时采集不会擅自把候选写成正式图谱。
 
 ## 七层架构
 
@@ -50,17 +51,19 @@ flowchart TD
     W --> B[2 清洗与可信度]
     B --> C[3 岗位与能力抽取]
     C --> D[4 新岗位发现与能力演化]
-    D --> E[5 岗位能力图谱 payload]
-    E -. 显式导入 .-> N[(Neo4j)]
+    D --> Q[证据约束 RAG 岗位定义]
+    Q --> E[5 岗位能力图谱]
+    E --> L[(本地可审计图谱)]
+    E -. full profile .-> N[(Neo4j)]
     E --> F[6 简历解析与人岗匹配]
     F --> G[7 可视化与学习路径]
-    R[岗位定义 RAG<br/>独立 CLI] -. 证据约束定义 .-> E
-    H[人工审核] --> P[发布预览]
-    P -. 不自动写库 .-> N
+    H[人工审核] --> P[正式发布]
+    P --> L
+    P -. full profile .-> N
 ```
 
-采集到规范化 JD 已由 `full` Compose 常驻运行；岗位演化仍是离线批处理，Neo4j 发布仍需
-显式操作，因此后半段虚线不能宣传成实时生产链路。
+闭环由用户显式触发并在数十毫秒级完成离线小样本分析；采集、审核和发布状态都持久化。
+虚线表示 Neo4j 是可选外部运行时，不表示算法主线缺失。
 
 跨模块使用四个版本化 JSON Schema：
 
@@ -83,7 +86,7 @@ Neo4j、MinerU、Embedding 或大模型服务：
 ```bash
 uv sync --extra test
 uv run python scripts/verify_artifacts.py
-uv run python scripts/run_system_demo.py
+uv run python scripts/export_competition_demo.py
 uv run uvicorn src.platform.api:app --host 127.0.0.1 --port 8080
 ```
 
@@ -93,8 +96,8 @@ uv run uvicorn src.platform.api:app --host 127.0.0.1 --port 8080
 - OpenAPI 文档：<http://127.0.0.1:8080/docs>
 - 平台自身健康信息：<http://127.0.0.1:8080/health>
 
-`verify_artifacts.py` 只检查已跟踪词典和开发集的哈希/行数；`run_system_demo.py` 只证明
-简历、匹配、学习路径和图谱预览的接口闭环。二者都不是准确率或生产就绪证明。
+打开“七层闭环”并点击“运行完整闭环”即可完成答辩主线。`verify_artifacts.py` 只检查已跟踪
+词典和开发集的哈希/行数；`export_competition_demo.py` 生成可携带的新旧岗位输入输出案例。
 
 ### 1.1 公开 JD 抓取到清洗小样本（需要联网）
 
@@ -170,23 +173,25 @@ docker compose --profile full ps
 
 `full` 会种入来源定义、启动定时器和自动清洗消费者；只有
 `CAREER_ENABLE_PUBLIC_SOURCES=true` 时才启用 5 个内置公开来源。它不会自动运行跨年岗位
-发现/RAG，也不会向 Neo4j 发布。本仓库目前还没有保存 clean-machine 长时间运行和完整
-故障恢复证据。健康检查、LFS 拉取、数据导入及关闭步骤见
+发现或绕过人工批准自动发布；用户可在“七层闭环”显式运行后半段，并在批准后同步 Neo4j。
+健康检查、LFS 拉取、数据导入及关闭步骤见
 [`docs/deployment.md`](docs/deployment.md)。
 
 ## 页面操作
 
-统一页面按五个标签组织：
+统一页面按六个标签组织：
 
 1. **总览**：读取已跟踪 manifest、字典摘要、审核统计和内置演示数据。这里的服务标记
    表示模块目录或本地能力存在，不表示外部数据库或下游 API 已经 ready。
-2. **人岗诊断**：粘贴简历文本或上传 PDF/DOCX/TXT/Markdown，编辑目标岗位的必备与
+2. **七层闭环**：一键运行全部七层，查看进度、关键指标、新岗位定义、既有岗位变化时间轴，
+   并按技术栈、能力级别和关键词浏览技能级图谱。
+3. **人岗诊断**：粘贴简历文本或上传 PDF/DOCX/TXT/Markdown，编辑目标岗位的必备与
    加分技能，查看画像、分维度得分、缺口解释和阶段化学习路径。
-3. **证据与图谱**：评估多源证据的完整性、时效性、来源多样性和交叉印证；从当前岗位、
+4. **证据与图谱**：评估多源证据的完整性、时效性、来源多样性和交叉印证；从当前岗位、
    规范化 JD 或能力变化生成节点/关系预览。候选关系不会混入正式关系。
-4. **人工审核**：创建岗位定义或能力变化审核项，按状态筛选，查看版本和审计时间线，
-   修改后批准或驳回，并对已批准内容生成发布预览。
-5. **数据管道**：查看 Source Hub 是否可达、自动消费者心跳、成功/重试/死信计数、公开
+5. **人工审核**：创建或接收闭环生成的审核项，按状态筛选，查看版本和审计时间线，修改后
+   批准或驳回，并将合格内容发布到本地图谱/可选 Neo4j。
+6. **数据管道**：查看 Source Hub 是否可达、自动消费者心跳、成功/重试/死信计数、公开
    来源状态和最近规范化 JD；支持启停来源与立即运行。
 
 审核项只能创建为 `draft` 或 `pending`。支持的流转是：
@@ -210,6 +215,9 @@ approved → approved | pending
 |---|---|---|
 | `GET /health` | 平台进程、词典和本地模块信息 | 不是 Source Hub、Neo4j、MinIO 或 MinerU 的 readiness 探针 |
 | `GET /api/v1/platform/overview` | 演示目录、字典/数据边界、审核统计 | 数据来自已跟踪 manifest，不是实时生产监控 |
+| `POST /api/v1/system/closed-loop` | 一次运行全部七层并创建两个审核项 | 默认使用 30 条离线双来源演示 JD；也可提交自己的候选记录 |
+| `GET /api/v1/system/runs` / `{run_id}` | 查询已持久化的闭环运行 | SQLite 持久化，默认最多列出 20 次 |
+| `GET /api/v1/graph/explore` | 读取最新预览图和已发布图 | 未批准候选只出现在预览图 |
 | `POST /api/v1/resumes/parse-text` | 解析简历文本 | 文本长度和内容受校验 |
 | `POST /api/v1/resumes/upload` | 解析 PDF/DOCX/TXT/Markdown | 限制大小、页数、并发与超时；不支持旧 `.doc` |
 | `POST /api/v1/matches/diagnose` | 多维匹配和能力差距 | 只有已验证能力进入正式分数 |
@@ -228,6 +236,7 @@ approved → approved | pending
 | `POST /api/v1/graph/preview/ability-changes` | 能力变化图谱预览 | 未批准变化仍保持候选状态 |
 | `/api/v1/reviews*` | 创建、查询、修改、审计审核项 | 可选共享 Token；SQLite 会持久化 payload |
 | `GET /api/v1/reviews/{item_id}/publication-preview` | 将已批准审核项转为发布 payload | 只预览，`writes_performed=false` |
+| `POST /api/v1/reviews/{item_id}/publish` | 发布已批准且无阻断项的图谱 | 本地幂等写入；配置 KG API 后同步 Neo4j |
 
 ## 配置与 MinerU
 
@@ -238,6 +247,8 @@ approved → approved | pending
 | `CAREER_DICTIONARY_VERSION` | `production`；必须在字典 registry 中存在 |
 | `CAREER_CORS_ORIGINS` | 默认 `http://localhost:8080`；CORS 不是身份认证 |
 | `CAREER_REVIEW_DB` | 审核 SQLite 路径 |
+| `CAREER_PIPELINE_RUN_DB` | 七层运行记录 SQLite 路径 |
+| `CAREER_GRAPH_DB` | 已发布本地图谱 SQLite 路径 |
 | `CAREER_REVIEW_ADMIN_TOKEN` | 空值禁用审核 Token；设置后审核接口要求 `X-Review-Token` |
 | `CAREER_ENABLE_PUBLIC_SOURCES` | 默认 `false`；`true` 时启用 5 个经核验的内置公开来源 |
 | `CAREER_NORMALIZED_JD_DB` | 自动清洗结果、事件状态与消费者心跳 SQLite 路径 |
@@ -245,6 +256,8 @@ approved → approved | pending
 | `CAREER_SOURCE_STREAM` / `CAREER_CLEANING_GROUP` | Redis Stream 与消费者组名称 |
 | `CAREER_CLEANING_MAX_ATTEMPTS` | 自动清洗最大尝试次数，默认 5，达到后记录死信并 ACK |
 | `CAREER_KG_DASHBOARD_URL` | 可选的知识图谱 Dashboard 地址；配置后统一页显示跳转入口 |
+| `CAREER_KG_API_URL` | 可选 Neo4j 图谱 API；Compose `full` 内为 `http://knowledge-graph-api:8000` |
+| `CAREER_GRAPH_IMPORT_TOKEN` | 平台与 KG 导入端点共享的导入令牌 |
 | `CAREER_MINERU_API_URL` | 空值使用内置文档解析器；设置后调用独立 MinerU 服务 |
 | `CAREER_MINERU_BACKEND` | 默认 `pipeline` |
 | `CAREER_MINERU_EFFORT` | 默认 `medium` |
@@ -269,7 +282,8 @@ make test
 make coverage
 make compose-check
 uv run python scripts/verify_artifacts.py
-uv run python scripts/run_system_demo.py
+uv run python scripts/build_submission_evidence.py
+uv run python scripts/export_competition_demo.py
 ```
 
 三个独立服务还有各自的环境、测试和静态检查。最终提交应在同一冻结版本上分别运行根
@@ -286,8 +300,10 @@ commit、测试总数或覆盖率；以最终验证命令输出和
 - 原分支中的采集、抽取、发现、演化、RAG 和 Neo4j 模块已整合，核心算法未因接口统一而重写。
 - 四类跨模块契约、稳定 ID、证据血缘、候选/正式状态门禁和适配器已经建立。
 - 本地简历解析、人岗匹配、差距解释和学习路径闭环已经接入统一 API 与页面。
+- 七层统一编排器、运行记录库、一键演示页、新岗位定义和既有岗位变化时间轴已经接通。
 - 可信度评估以及三类图谱 payload 可以从统一页面/API 生成预览。
-- 岗位定义和能力变化具备 SQLite 审核队列、状态机、乐观锁、审计历史和发布预览。
+- 岗位定义 RAG 的轻量离线路径复用原模块方法，不调用外部模型，并已打入根 Docker 镜像。
+- 岗位定义和能力变化具备 SQLite 审核队列、状态机、乐观锁、审计历史、本地发布和可选 Neo4j 同步。
 - Source Hub、知识图谱服务及其基础设施已进入根 Compose 的 `full` profile。
 - Source Hub 已接入受约束的 Scrapling 抓取、15 类来源目录和显式清洗桥，并用 3 条公开岗位完成一次可复核小样本。
 - `full` profile 已增加 Celery Beat 定时增量采集、Redis Streams 自动清洗消费者、过期消息
@@ -295,22 +311,20 @@ commit、测试总数或覆盖率；以最终验证命令输出和
 - 已配置 5 个默认关闭的公开招聘种子：Figure AI Greenhouse、RIVR/Field AI/Burro Lever
   API 和 Shield AI Scrapling HTML；开启前仍应复核当前条款和 robots.txt。
 - 内置解析器具备大小、页数和 DOCX 解压边界；MinerU 适配器具备回退、超时、并发和网络门禁。
-- 自动化测试、开发集产物检查和离线系统 Demo 均有可重复命令；具体数字以最终冻结版本为准。
+- 已生成 200 条 JD、100 条简历解析和 300 条配对回归用例，以及一新一旧两个便携案例包。
+- 根项目 102 项、Source Hub 55 项、知识图谱 74 项、RAG 15 项测试通过，共 246 项；根配置范围覆盖率 82%。平台 Docker 镜像已实际构建并通过健康和闭环 API 验收。
 
 ## 仍待实现或验收
 
 ### 生产功能与部署
 
-- 将自动保存的规范化 JD 按时间窗口触发岗位发现与能力演化；当前消费者止于清洗/规则抽取
-  结果持久化，尚不会自动启动跨年分析。
+- 真实持续采集默认止于清洗持久化；后续跨年分析由用户/API 显式触发，避免候选自动成为事实。
 - 扩充经过逐站合规核验的公开/授权来源；当前 5 个种子不足以自然形成“几万条”中文 JD，
   商业招聘平台不能在没有开放 API 或授权时强行接入。
-- 把 RAG 以受控服务或任务接入根 API/Compose，并处理其 Python 环境与外部 Embedding 依赖。
-- 将批准后的发布预览接入有权限、可回滚、可审计的 Neo4j 写入任务；连接证据仓核验
-  evidence ID 的真实存在与归属，并验证幂等和往返一致性。
+- `full` profile 的 Neo4j 导入端点已接通，但仍需保存一次完整 Neo4j 往返截图与恢复演练证据。
 - 拉取或合规提供知识图谱大 CSV 与主跨年原始数据；当前 Git 检出可能只有 LFS pointer，
   且主原始数据不随普通 Git 分发。
-- 在干净机器完成 `full` 镜像构建、初始化、健康检查、样例导入、浏览器演示和关闭恢复测试。
+- 当前已实际验证默认平台镜像；`full` 多服务镜像构建、浏览器截图和关闭恢复仍需最终答辩机验收。
 - 增加平台对外部服务的独立 readiness 展示；当前 `/health` 只代表平台自身。
 - 用真实 MinerU 服务验收扫描 PDF、复杂多栏、表格、失败回退率和资源消耗；旧 `.doc` 仍需转换或另建解析器。
 - 增加生产级 HTTPS、身份认证、角色权限、租户隔离、限流和安全审计。现有共享 Token 只保护审核接口且默认可不配置。
@@ -321,7 +335,7 @@ commit、测试总数或覆盖率；以最终验证命令输出和
 - 生成覆盖根平台和三个独立服务全部生产路径的统一 coverage 报告。
 - 完成 RAG 检索/生成消融、幻觉对抗、近重复与能力通胀治理效果对照。
 - 完成大数据/大图性能、并发、错误恢复、桌面与移动浏览器、无障碍和目标用户任务测试。
-- 整理一个新岗位和一个既有岗位的可携带数据源、输入输出、审核记录和图谱截图证据包。
+- 已有一个新岗位和一个既有岗位的可携带数据源与输入输出；仍需在最终答辩机补图谱截图。
 - 完成与最终代码和数字一致的总方案、PPT、10 分钟内演示视频及报名/云盘提交材料。
 
 评分逐项证据见
@@ -369,7 +383,7 @@ V3 冻结字典包含 94 个岗位、182 个技能、63 类职责和 13 类场�
 | `src/discovery/`、`src/analytics/`、`src/evaluation/` | 新岗位发现、热度、能力演化和历史回测 |
 | `src/integration/` | Source Hub、RAG、知识图谱、可信度与 lineage 适配 |
 | `src/resume/`、`src/matching/`、`src/recommendation/` | 简历—匹配—学习路径闭环 |
-| `src/platform/` | FastAPI、静态演示页、审核库和发布预览 |
+| `src/platform/` | 七层编排、FastAPI、静态演示页、运行/审核/发布存储和图谱浏览 |
 | `services/jd-source-hub/` | 多源采集服务 |
 | `services/rag-job-definition/` | 证据约束岗位定义 RAG |
 | `services/knowledge-graph/` | Neo4j 构建、导入、查询与独立 Dashboard |
@@ -380,6 +394,7 @@ V3 冻结字典包含 94 个岗位、182 个技能、63 类职责和 13 类场�
 主要文档：
 
 - [七层集成架构](docs/architecture/INTEGRATED_SYSTEM.md)
+- [成品使用与验收说明](docs/competition/SUBMISSION_READY.md)
 - [部署与运行指南](docs/deployment.md)
 - [MinerU 接入说明](docs/integrations/mineru.md)
 - [挑战杯评分证据卡](docs/competition/2026-07-25_scorecard.md)
