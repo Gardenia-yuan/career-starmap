@@ -15,7 +15,14 @@ DEFAULT_THEME_KEYWORDS: dict[str, tuple[str, ...]] = {
         "大模型",
     ),
     "大数据": ("大数据", "big data", "data engineering", "spark", "hadoop", "flink"),
-    "智能系统": ("智能系统", "intelligent system", "robotics", "autonomous system", "机器人"),
+    "智能系统": (
+        "智能系统",
+        "intelligent system",
+        "intelligent",
+        "robotics",
+        "autonomous system",
+        "机器人",
+    ),
     "物联网": ("物联网", "internet of things", "iot"),
 }
 

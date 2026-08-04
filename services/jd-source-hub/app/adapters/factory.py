@@ -6,8 +6,12 @@ from app.adapters.boss_public import BossPublicPageAdapter
 from app.adapters.configurable_html import ConfigurableHTMLAdapter, HTMLAdapterConfig
 from app.adapters.file_import import FileImportAdapter
 from app.adapters.generic_job_posting import GenericJobPostingAdapter
+from app.adapters.github_search import GitHubSearchAdapter
 from app.adapters.greenhouse import GreenhouseAdapter
 from app.adapters.lever import LeverAdapter
+from app.adapters.papers import ArxivAdapter, OpenAlexAdapter
+from app.adapters.trend_base import TrendSourceAdapter
+from app.core.config import get_settings
 
 
 def build_adapter(
@@ -62,3 +66,19 @@ def build_adapter(
             source_name, config.get("paths"), config.get("max_uncompressed_bytes", 104857600)
         )
     raise ValueError(f"unsupported adapter_name: {adapter_name}")
+
+
+def build_trend_adapter(
+    source_name: str, adapter_name: str, base_url: str | None, config: dict[str, Any]
+) -> TrendSourceAdapter:
+    del base_url
+    name = adapter_name.lower()
+    settings = get_settings()
+    if name in {"github_search", "githubsearchadapter"}:
+        token = settings.github_token.get_secret_value() if settings.github_token else None
+        return GitHubSearchAdapter(source_name, token)
+    if name in {"arxiv", "arxivadapter"}:
+        return ArxivAdapter(source_name)
+    if name in {"openalex", "openalexadapter"}:
+        return OpenAlexAdapter(source_name, settings.openalex_mailto or None)
+    raise ValueError(f"unsupported trend adapter_name: {adapter_name}")

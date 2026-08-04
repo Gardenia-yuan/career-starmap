@@ -4,13 +4,14 @@ import json
 import re
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from redis.asyncio import from_url
 from sqlalchemy import or_, select
 
-from app.adapters.base import DiscoveredTarget, FetchRequest
-from app.adapters.factory import build_adapter
+from app.adapters.base import DiscoveredTarget, SourceAdapter
+from app.adapters.factory import build_adapter, build_trend_adapter
+from app.adapters.trend_base import TrendSourceAdapter
 from app.core.config import get_settings
 from app.core.database import SessionFactory
 from app.domain.errors import AcquisitionError, AdapterParseError, SourceDisabledError
@@ -21,6 +22,7 @@ from app.services.batch_finalizer import BatchFinalizer
 from app.services.collection import CollectionService
 from app.services.outbox import RedisStreamPublisher
 from app.services.source_lock import RedisSourceLock
+from app.services.trend_collection import TrendCollectionService
 from app.storage.factory import build_object_storage
 from app.workers.celery_app import celery_app
 
@@ -154,8 +156,14 @@ async def _discover_source_targets(batch_id: str) -> dict[str, str]:
         source = await session.get(DataSource, batch.source_id)
         if not source:
             raise KeyError(batch.source_id)
-        adapter = build_adapter(
-            source.source_name, source.adapter_name, source.base_url, source.config
+        adapter = (
+            build_trend_adapter(
+                source.source_name, source.adapter_name, source.base_url, source.config
+            )
+            if source.data_kind == "trend_signal"
+            else build_adapter(
+                source.source_name, source.adapter_name, source.base_url, source.config
+            )
         )
         context: dict[str, Any] = dict(source.config)
         if (
@@ -176,15 +184,16 @@ async def _discover_source_targets(batch_id: str) -> dict[str, str]:
                     rate_limit_per_minute=source.rate_limit_per_minute,
                     max_concurrency=source.max_concurrency,
                 )
-            listing = await fetcher.fetch(
-                FetchRequest(
-                    url=source.base_url,
-                    fetcher_type=adapter.fetcher_type,
-                    metadata={"robots_policy": source.robots_policy},
-                )
-            )
+            discovery_request = adapter.build_discovery_request(source.base_url)
+            discovery_request.metadata = {
+                **discovery_request.metadata,
+                "robots_policy": source.robots_policy,
+            }
+            listing = await fetcher.fetch(discovery_request)
             if "json" in (listing.content_type or ""):
                 context["discovery_data"] = json.loads(listing.body)
+            elif any(value in (listing.content_type or "") for value in ("xml", "atom")):
+                context["xml"] = listing.body
             else:
                 context.update(
                     html=listing.body.decode(errors="replace"),
@@ -233,8 +242,14 @@ async def _fetch_and_process_target(task_id: str) -> dict[str, str]:
             raise KeyError(task.source_id)
         task.status, task.started_at = "running", datetime.now(UTC)
         await session.commit()
-        adapter = build_adapter(
-            source.source_name, source.adapter_name, source.base_url, source.config
+        adapter = (
+            build_trend_adapter(
+                source.source_name, source.adapter_name, source.base_url, source.config
+            )
+            if source.data_kind == "trend_signal"
+            else build_adapter(
+                source.source_name, source.adapter_name, source.base_url, source.config
+            )
         )
         fetchers = {
             "http": HTTPFetcher(
@@ -248,7 +263,6 @@ async def _fetch_and_process_target(task_id: str) -> dict[str, str]:
             ),
             "file": FileFetcher(Path(source.config.get("allowed_root", "."))),
         }
-        service = CollectionService(build_object_storage(settings), fetchers)
         target = DiscoveredTarget(
             target=task.target,
             source_job_id=task.task_metadata.get("source_job_id"),
@@ -256,9 +270,24 @@ async def _fetch_and_process_target(task_id: str) -> dict[str, str]:
         )
         try:
             async with session.begin():
-                result = await service.process_target(
-                    session, source.id, adapter, target, task.batch_id
-                )
+                if source.data_kind == "trend_signal":
+                    trend_service = TrendCollectionService(build_object_storage(settings), fetchers)
+                    result = await trend_service.process_target(
+                        session,
+                        source.id,
+                        cast(TrendSourceAdapter, adapter),
+                        target,
+                        task.batch_id,
+                    )
+                else:
+                    jd_service = CollectionService(build_object_storage(settings), fetchers)
+                    result = await jd_service.process_target(
+                        session,
+                        source.id,
+                        cast(SourceAdapter, adapter),
+                        target,
+                        task.batch_id,
+                    )
                 task.status, task.finished_at = result.operation, datetime.now(UTC)
             finalize_batch.delay(task.batch_id)
             return {"status": task.status, "task_id": task.id}
@@ -332,6 +361,12 @@ async def _publish_outbox_events() -> dict[str, str]:
                 settings.redis_cleaning_consumer_group,
             )
             await publisher.ensure_cleaning_group()
+            await publisher.ensure_groups(
+                {
+                    settings.redis_jd_collected_stream: settings.redis_jd_consumer_group,
+                    settings.redis_trend_signal_stream: settings.redis_trend_consumer_group,
+                }
+            )
             count = await publisher.publish_pending(session)
             await session.commit()
             return {"status": "success", "published": str(count)}
