@@ -18,6 +18,10 @@ class Settings(BaseSettings):
     celery_result_backend: str = "redis://localhost:6379/1"
     redis_event_stream: str = "jd.raw.events"
     redis_cleaning_consumer_group: str = "cleaning-trust-group"
+    redis_jd_collected_stream: str = "jd.collected.events"
+    redis_jd_consumer_group: str = "jd-downstream-group"
+    redis_trend_signal_stream: str = "trend_signal.collected.events"
+    redis_trend_consumer_group: str = "trend-downstream-group"
     object_storage_backend: str = "local"
     minio_endpoint: str = "localhost:9000"
     minio_access_key: SecretStr = Field(default=SecretStr("minioadmin"), repr=False)

@@ -71,6 +71,11 @@ class VersioningService:
             salary_raw=candidate.salary_raw,
             publish_time_raw=candidate.publish_time_raw,
             full_text=candidate.full_text,
+            **candidate.business_fields.model_dump(),
+            salary_currency=candidate.salary_currency,
+            salary_interval=candidate.salary_interval,
+            matched_categories=candidate.matched_categories,
+            field_mapping_warnings=candidate.field_mapping_warnings,
             raw_payload_uri=candidate.raw_payload_uri,
             sections=[section.model_dump(mode="json") for section in candidate.sections],
             structured_data=candidate.structured_data,
@@ -97,26 +102,30 @@ class VersioningService:
             event_type=event_type,
             aggregate_type="raw_job",
             aggregate_id=raw_job.id,
+            stream_name="jd.raw.events",
             payload=payload,
         )
         session.add(event)
         await session.flush()
         event.payload = {**payload, "event_id": event.event_id}
-        session.add(
-            OutboxEvent(
-                event_type="cleaning.requested",
-                aggregate_type="raw_job_version",
-                aggregate_id=version.id,
-                payload={
-                    "event_type": "cleaning.requested",
-                    "raw_jd_id": version.id,
-                    "raw_job_id": raw_job.id,
-                    "source_name": candidate.source_name,
-                    "schema_version": "1.0",
-                },
-            )
+        collected = OutboxEvent(
+            event_type="jd.collected",
+            aggregate_type="raw_job_version",
+            aggregate_id=version.id,
+            stream_name="jd.collected.events",
+            payload={
+                "event_type": "jd.collected",
+                "schema_version": "2.0",
+                "record_id": version.id,
+                "raw_job_id": raw_job.id,
+                "source_name": candidate.source_name,
+                "version_number": version.version_number,
+                "fetched_at": candidate.fetched_at.isoformat(),
+            },
         )
+        session.add(collected)
         await session.flush()
+        collected.payload = {"event_id": collected.event_id, **collected.payload}
         return PersistedRawJD(
             raw_job_id=raw_job.id,
             version_id=version.id,

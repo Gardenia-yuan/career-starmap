@@ -47,6 +47,16 @@ async def test_created_duplicate_updated_history_and_outbox(session):
         (await session.scalars(select(RawJobVersion).order_by(RawJobVersion.version_number))).all()
     )
     assert [item.full_text for item in history] == ["Original description", "Changed description"]
+    assert [item.schema_version for item in history] == ["2.0", "2.0"]
+    collected = list(
+        (
+            await session.scalars(
+                select(OutboxEvent).where(OutboxEvent.event_type == "jd.collected")
+            )
+        ).all()
+    )
+    assert len(collected) == 2
+    assert all(item.stream_name == "jd.collected.events" for item in collected)
 
 
 @pytest.mark.asyncio

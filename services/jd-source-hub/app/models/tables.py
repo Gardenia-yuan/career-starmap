@@ -1,11 +1,13 @@
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Any
 from uuid import uuid4
 
 from sqlalchemy import (
     JSON,
     Boolean,
+    Date,
     DateTime,
+    Float,
     ForeignKey,
     Index,
     Integer,
@@ -60,6 +62,7 @@ class DataSource(Base, TimestampMixin):
     source_name: Mapped[str] = mapped_column(String(128), unique=True, index=True)
     display_name: Mapped[str] = mapped_column(String(255))
     source_type: Mapped[str] = mapped_column(String(32))
+    data_kind: Mapped[str] = mapped_column(String(32), default="jd", index=True)
     base_url: Mapped[str | None] = mapped_column(Text)
     enabled: Mapped[bool] = mapped_column(Boolean, default=False)
     adapter_name: Mapped[str] = mapped_column(String(128))
@@ -169,6 +172,30 @@ class RawJobVersion(Base):
     salary_raw: Mapped[str | None] = mapped_column(Text)
     publish_time_raw: Mapped[str | None] = mapped_column(Text)
     full_text: Mapped[str | None] = mapped_column(Text)
+    job_keyword: Mapped[str | None] = mapped_column(Text)
+    company_name: Mapped[str | None] = mapped_column(Text)
+    job_title: Mapped[str | None] = mapped_column(Text)
+    work_city: Mapped[str | None] = mapped_column(String(255), index=True)
+    work_district: Mapped[str | None] = mapped_column(String(255))
+    salary_min_monthly: Mapped[float | None] = mapped_column(Float)
+    salary_max_monthly: Mapped[float | None] = mapped_column(Float)
+    job_description: Mapped[str | None] = mapped_column(Text)
+    education_required: Mapped[str | None] = mapped_column(Text)
+    experience_required: Mapped[str | None] = mapped_column(Text)
+    headcount: Mapped[int | None] = mapped_column(Integer)
+    recruitment_type: Mapped[str | None] = mapped_column(String(255))
+    primary_category: Mapped[str | None] = mapped_column(String(64), index=True)
+    company_location: Mapped[str | None] = mapped_column(Text)
+    work_location: Mapped[str | None] = mapped_column(Text)
+    published_date: Mapped[date | None] = mapped_column(Date)
+    closing_date: Mapped[date | None] = mapped_column(Date)
+    published_year: Mapped[int | None] = mapped_column(Integer, index=True)
+    closing_year: Mapped[int | None] = mapped_column(Integer)
+    source: Mapped[str | None] = mapped_column(String(128), index=True)
+    salary_currency: Mapped[str | None] = mapped_column(String(16))
+    salary_interval: Mapped[str | None] = mapped_column(String(32))
+    matched_categories: Mapped[list[str]] = mapped_column(JSON_TYPE, default=list)
+    field_mapping_warnings: Mapped[list[str]] = mapped_column(JSON_TYPE, default=list)
     raw_payload_uri: Mapped[str | None] = mapped_column(Text)
     sections: Mapped[list[dict[str, Any]]] = mapped_column(JSON_TYPE, default=list)
     structured_data: Mapped[dict[str, Any]] = mapped_column(JSON_TYPE, default=dict)
@@ -189,6 +216,7 @@ class OutboxEvent(Base):
     event_type: Mapped[str] = mapped_column(String(64), index=True)
     aggregate_type: Mapped[str] = mapped_column(String(64))
     aggregate_id: Mapped[str] = mapped_column(String(64), index=True)
+    stream_name: Mapped[str] = mapped_column(String(128), default="jd.raw.events", index=True)
     payload: Mapped[dict[str, Any]] = mapped_column(JSON_TYPE)
     status: Mapped[str] = mapped_column(String(32), default="pending", index=True)
     attempt_count: Mapped[int] = mapped_column(Integer, default=0)
@@ -196,6 +224,74 @@ class OutboxEvent(Base):
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     last_error: Mapped[str | None] = mapped_column(Text)
+
+
+class TrendSignal(Base, TimestampMixin):
+    __tablename__ = "trend_signals"
+    __table_args__ = (UniqueConstraint("source_id", "source_record_id"),)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: new_id("signal"))
+    source_id: Mapped[str] = mapped_column(ForeignKey("data_sources.id"), index=True)
+    source_record_id: Mapped[str] = mapped_column(String(512))
+    source_url: Mapped[str | None] = mapped_column(Text)
+    identity_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    latest_version_id: Mapped[str | None] = mapped_column(String(64))
+    first_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    versions: Mapped[list["TrendSignalVersion"]] = relationship(
+        back_populates="trend_signal",
+        foreign_keys="TrendSignalVersion.trend_signal_id",
+        order_by="TrendSignalVersion.version_number",
+    )
+
+
+class TrendSignalVersion(Base):
+    __tablename__ = "trend_signal_versions"
+    __table_args__ = (
+        UniqueConstraint("trend_signal_id", "version_number"),
+        UniqueConstraint("trend_signal_id", "content_hash"),
+    )
+    id: Mapped[str] = mapped_column(
+        String(64), primary_key=True, default=lambda: new_id("signal_version")
+    )
+    trend_signal_id: Mapped[str] = mapped_column(
+        ForeignKey("trend_signals.id", ondelete="CASCADE"), index=True
+    )
+    version_number: Mapped[int] = mapped_column(Integer)
+    schema_version: Mapped[str] = mapped_column(String(16), default="1.0")
+    content_hash: Mapped[str] = mapped_column(String(64))
+    signal_type: Mapped[str] = mapped_column(String(64), index=True)
+    title: Mapped[str] = mapped_column(Text)
+    summary: Mapped[str | None] = mapped_column(Text)
+    keywords: Mapped[list[str]] = mapped_column(JSON_TYPE, default=list)
+    authors_or_org: Mapped[list[str]] = mapped_column(JSON_TYPE, default=list)
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True)
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    categories: Mapped[list[str]] = mapped_column(JSON_TYPE, default=list)
+    popularity: Mapped[float | None] = mapped_column(Float)
+    source_name: Mapped[str | None] = mapped_column(String(128), index=True)
+    raw_payload_uri: Mapped[str | None] = mapped_column(Text)
+    fetch_warnings: Mapped[list[str]] = mapped_column(JSON_TYPE, default=list)
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    trend_signal: Mapped[TrendSignal] = relationship(
+        back_populates="versions", foreign_keys=[trend_signal_id]
+    )
+
+
+class UploadBatch(Base):
+    __tablename__ = "upload_batches"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: new_id("upload"))
+    source_id: Mapped[str] = mapped_column(ForeignKey("data_sources.id"), index=True)
+    filename: Mapped[str] = mapped_column(String(512))
+    raw_payload_uri: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(32), default="queued", index=True)
+    total_count: Mapped[int] = mapped_column(Integer, default=0)
+    accepted_count: Mapped[int] = mapped_column(Integer, default=0)
+    rejected_count: Mapped[int] = mapped_column(Integer, default=0)
+    errors: Mapped[list[dict[str, Any]]] = mapped_column(JSON_TYPE, default=list)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
 class DeadLetter(Base, TimestampMixin):
