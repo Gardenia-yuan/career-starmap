@@ -56,7 +56,7 @@ class GreenhouseAdapter(SourceAdapter):
         description = text_from_html(job.get("content"))
         metadata_values = {
             str(item.get("name", "")).strip().casefold(): item.get("value")
-            for item in job.get("metadata", [])
+            for item in (job.get("metadata") or [])
             if isinstance(item, dict) and item.get("name")
         }
 

@@ -7,7 +7,7 @@ import feedparser  # type: ignore[import-untyped]
 
 from app.adapters.base import DiscoveredTarget, FetchRequest, FetchResult
 from app.adapters.trend_base import TrendSourceAdapter
-from app.domain.errors import AdapterParseError
+from app.domain.errors import AdapterParseError, AuthenticationRequiredError
 from app.domain.trend_signal import TrendSignalCandidate
 from app.services.lightweight_mapping import classify_configured_themes
 
@@ -74,11 +74,33 @@ class ArxivAdapter(TrendSourceAdapter):
 
 
 class OpenAlexAdapter(TrendSourceAdapter):
-    source_type, adapter_version, fetcher_type = "api", "1.0", "http"
+    source_type, adapter_version, fetcher_type = "api", "1.1", "http"
 
-    def __init__(self, source_name: str = "openalex", mailto: str | None = None) -> None:
+    def __init__(
+        self,
+        source_name: str = "openalex",
+        mailto: str | None = None,
+        *,
+        api_key: str | None = None,
+    ) -> None:
         self.source_name = source_name
+        self.api_key = api_key.strip() if api_key else None
+        # Retained for constructor compatibility only. OpenAlex ignores mailto since 2026-02.
         self.mailto = mailto
+
+    def _authentication_params(self) -> dict[str, str]:
+        if not self.api_key:
+            raise AuthenticationRequiredError(
+                "OpenAlex API key is required; set OPENALEX_API_KEY"
+            )
+        return {"api_key": self.api_key}
+
+    def build_discovery_request(self, url: str) -> FetchRequest:
+        return FetchRequest(
+            url=url,
+            fetcher_type=self.fetcher_type,
+            params=self._authentication_params(),
+        )
 
     async def discover(self, context: dict[str, Any]) -> list[DiscoveredTarget]:
         data = context.get("discovery_data", context)
@@ -96,11 +118,10 @@ class OpenAlexAdapter(TrendSourceAdapter):
     def build_fetch_request(self, target: DiscoveredTarget) -> FetchRequest:
         if not target.source_job_id or not target.source_job_id.startswith("W"):
             raise AdapterParseError("invalid OpenAlex work identifier")
-        params = {"mailto": self.mailto} if self.mailto else {}
         return FetchRequest(
             url=f"https://api.openalex.org/works/{target.source_job_id}",
             fetcher_type="http",
-            params=params,
+            params=self._authentication_params(),
         )
 
     @staticmethod

@@ -5,6 +5,7 @@ from collections import defaultdict
 import httpx
 
 from app.adapters.base import FetchRequest, FetchResult
+from app.core.logging import suppress_sensitive_url_loggers
 from app.domain.errors import (
     AccessDeniedError,
     AuthenticationRequiredError,
@@ -13,6 +14,8 @@ from app.domain.errors import (
     RateLimitedError,
 )
 from app.fetchers.base import Fetcher
+
+suppress_sensitive_url_loggers()
 
 
 class HTTPFetcher(Fetcher):

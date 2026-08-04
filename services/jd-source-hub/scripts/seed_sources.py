@@ -207,7 +207,7 @@ SOURCES: list[dict[str, Any]] = [
         data_kind="trend_signal",
         base_url=(
             "https://api.openalex.org/works?search=machine%20learning%20big%20data%20"
-            "intelligent%20systems%20iot&sort=updated_date:desc&per-page=50"
+            "intelligent%20systems%20iot&sort=updated_date:desc&per_page=50"
         ),
         adapter_name="openalex",
         enabled=TREND_SOURCES_ENABLED,

@@ -1,6 +1,7 @@
 import asyncio
 import hashlib
 import json
+import os
 import re
 from datetime import UTC, datetime
 from pathlib import Path
@@ -26,9 +27,29 @@ from app.services.trend_collection import TrendCollectionService
 from app.storage.factory import build_object_storage
 from app.workers.celery_app import celery_app
 
+_worker_loop: asyncio.AbstractEventLoop | None = None
+_worker_loop_pid: int | None = None
+
 
 def run_async(coro: Any) -> Any:
-    return asyncio.run(coro)
+    global _worker_loop, _worker_loop_pid
+    pid = os.getpid()
+    if _worker_loop is None or _worker_loop.is_closed() or _worker_loop_pid != pid:
+        _worker_loop = asyncio.new_event_loop()
+        _worker_loop_pid = pid
+        asyncio.set_event_loop(_worker_loop)
+    return _worker_loop.run_until_complete(coro)
+
+
+def build_http_fetcher(source: DataSource, settings: Any | None = None) -> HTTPFetcher:
+    settings = settings or get_settings()
+    return HTTPFetcher(
+        timeout=settings.default_request_timeout,
+        max_response_bytes=settings.default_max_response_bytes,
+        rate_limit_per_minute=source.rate_limit_per_minute,
+        max_concurrency=source.max_concurrency,
+        max_retries=settings.default_max_retries,
+    )
 
 
 def _target_discovery_text(target: DiscoveredTarget) -> str:
@@ -180,10 +201,7 @@ async def _discover_source_targets(batch_id: str) -> dict[str, str]:
                     max_concurrency=source.max_concurrency,
                 )
             else:
-                fetcher = HTTPFetcher(
-                    rate_limit_per_minute=source.rate_limit_per_minute,
-                    max_concurrency=source.max_concurrency,
-                )
+                fetcher = build_http_fetcher(source, settings)
             discovery_request = adapter.build_discovery_request(source.base_url)
             discovery_request.metadata = {
                 **discovery_request.metadata,
@@ -252,10 +270,7 @@ async def _fetch_and_process_target(task_id: str) -> dict[str, str]:
             )
         )
         fetchers = {
-            "http": HTTPFetcher(
-                rate_limit_per_minute=source.rate_limit_per_minute,
-                max_concurrency=source.max_concurrency,
-            ),
+            "http": build_http_fetcher(source, settings),
             "browser": BrowserFetcher(),
             "scrapling": ScraplingFetcher(
                 rate_limit_per_minute=source.rate_limit_per_minute,

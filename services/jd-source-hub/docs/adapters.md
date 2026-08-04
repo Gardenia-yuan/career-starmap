@@ -11,7 +11,7 @@ Adapter 只做目标发现、请求构建和确定性浅层映射，不调用 LL
 | `file_import` | JD | 本地 | CSV/XLSX/JSON/JSONL/安全 ZIP |
 | `github_search` | 趋势 | HTTP | GitHub REST Search/Repository API |
 | `arxiv` | 趋势 | HTTP | arXiv Atom API，配置 3 秒礼貌间隔 |
-| `openalex` | 趋势 | HTTP | OpenAlex API，可配置 mailto |
+| `openalex` | 趋势 | HTTP | OpenAlex API；必须配置 API key，通过 `api_key` 查询参数认证；`mailto` 已弃用且不发送 |
 
 ATS 数值薪资只按明确周期做月化，不换汇。日期只接受明确格式。主题分类只使用配置关键词。无法可靠映射的字段留空。
 

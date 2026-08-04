@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     upload_max_uncompressed_bytes: int = 100 * 1024 * 1024
     upload_max_file_count: int = 100
     github_token: SecretStr | None = Field(default=None, repr=False)
+    openalex_api_key: SecretStr | None = Field(default=None, repr=False)
     openalex_mailto: str = ""
     playwright_headless: bool = True
     enable_public_sources: bool = False

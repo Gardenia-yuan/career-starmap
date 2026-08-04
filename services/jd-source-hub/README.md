@@ -15,7 +15,7 @@
 | 本地上传 | JD | CSV/XLSX/JSON/JSONL/安全 ZIP | 启用 | 上传文件 |
 | GitHub | 趋势信号 | 官方 REST Search API | Docker 默认启用 | Token 可选 |
 | arXiv | 趋势信号 | 官方 Atom API | Docker 默认启用 | 不需要密钥 |
-| OpenAlex | 趋势信号 | 官方 API | Docker 默认启用 | 联系邮箱建议填写 |
+| OpenAlex | 趋势信号 | 官方 API，使用 `api_key` 查询参数 | 配置 API key 后可用 | `OPENALEX_API_KEY`（必填） |
 
 BOSS 使用 Scrapling 只是为了稳定获取公开 HTML，不启用 stealth headers、浏览器指纹伪装、代理或反检测。遇到 robots.txt 禁止、401、403、登录页或验证码会停止，不会绕过。
 
@@ -52,10 +52,23 @@ ENABLE_TREND_SOURCES=true
 ASHBY_BOARD_NAME=
 ASHBY_COMPANY=
 GITHUB_TOKEN=
+OPENALEX_API_KEY=
+# 已弃用，仅为兼容旧 .env 保留；不会发送给 OpenAlex
 OPENALEX_MAILTO=
 ENABLE_BOSS_LIVE=false
 BOSS_PUBLIC_URL=
 ```
+
+### Docker Compose 到底读取哪个 `.env`
+
+- `docker-compose.yml` 的 `env_file` 明确读取本服务目录下的 `.env.example`，然后读取可选的 `.env`；同名变量以后一份 `.env` 为准，并传入 API、worker 和 scheduler 容器。
+- 仓库根目录的 `.env` 不会被整份传入 JD Source Hub 容器，根目录的 `.env.example` 也不会被 Compose 自动读取。
+- Compose 在处理 `${变量:-默认值}` 时会先做 CLI 插值。为避免启动目录带来的歧义，请先 `cd services/jd-source-hub` 再运行命令；也可以显式使用 `docker compose --env-file .env up --build`。
+- 对 API、worker 和 scheduler 而言，`environment` 的值优先于 `env_file`。这三个服务当前只显式覆盖 `ENABLE_PUBLIC_SOURCES` 和 `ENABLE_TREND_SOURCES`，默认都是 `true`。
+
+scheduler 没有单独的周期环境变量：它读取 `CELERY_BROKER_URL`、`CELERY_RESULT_BACKEND` 及业务依赖配置；当前三个 Beat 周期固定在代码中，分别为 60、60 和 600 秒。请求超时、响应体上限、并发、重试和上传限制属于服务现有的安全配置，均已列在服务级 `.env.example` 中。
+
+OpenAlex 自 2026 年 2 月起要求 API key。请从 `https://openalex.org/settings/api` 获取免费 key，写入服务目录 `.env` 的 `OPENALEX_API_KEY`。程序会把它作为 `api_key` 查询参数发送给 OpenAlex，并在结构化日志中脱敏。`OPENALEX_MAILTO` 只为旧配置兼容而保留，OpenAlex 已忽略该参数，本服务不会再发送它。
 
 填写说明见 [NEEDS_USER_INPUT.md](NEEDS_USER_INPUT.md)。保存文件后启动：
 

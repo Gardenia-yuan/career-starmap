@@ -1,10 +1,16 @@
 import json
 
+import httpx
 import pytest
+import respx
 
-from app.adapters.base import FetchResult
+from app.adapters.base import DiscoveredTarget, FetchResult
+from app.adapters.factory import build_trend_adapter
 from app.adapters.github_search import GitHubSearchAdapter
 from app.adapters.papers import ArxivAdapter, OpenAlexAdapter
+from app.core.config import get_settings
+from app.domain.errors import AuthenticationRequiredError
+from app.fetchers.http import HTTPFetcher
 
 
 def result(body: str, content_type: str) -> FetchResult:
@@ -83,9 +89,53 @@ async def test_arxiv_atom_signal_mapping():
     assert signal.source_record_id == "2608.00001v1"
 
 
+def test_openalex_configured_api_key_authenticates_discovery_and_detail_requests(monkeypatch):
+    monkeypatch.setenv("OPENALEX_API_KEY", "test-openalex-api-key")
+    monkeypatch.setenv("OPENALEX_MAILTO", "legacy@example.test")
+    get_settings.cache_clear()
+    try:
+        adapter = build_trend_adapter("openalex", "openalex", None, {})
+        discovered_target = adapter.build_discovery_request("https://api.openalex.org/works")
+        detail_target = adapter.build_fetch_request(
+            DiscoveredTarget(target="https://openalex.org/W123", source_job_id="W123")
+        )
+
+        assert discovered_target.params == {"api_key": "test-openalex-api-key"}
+        assert detail_target.params == {"api_key": "test-openalex-api-key"}
+        assert "mailto" not in discovered_target.params
+        assert "mailto" not in detail_target.params
+        assert "test-openalex-api-key" not in repr(get_settings())
+    finally:
+        get_settings.cache_clear()
+
+
+def test_openalex_missing_api_key_fails_before_network_access():
+    adapter = OpenAlexAdapter("openalex")
+
+    with pytest.raises(AuthenticationRequiredError, match="OPENALEX_API_KEY"):
+        adapter.build_discovery_request("https://api.openalex.org/works")
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_openalex_rejected_api_key_is_not_retried():
+    adapter = OpenAlexAdapter("openalex", api_key="test-rejected-openalex-key")
+    target = (await adapter.discover({"results": [{"id": "https://openalex.org/W123"}]}))[0]
+    request = adapter.build_fetch_request(target)
+    route = respx.get(
+        "https://api.openalex.org/works/W123",
+        params={"api_key": "test-rejected-openalex-key"},
+    ).mock(return_value=httpx.Response(401, json={"error": "invalid api key"}))
+
+    with pytest.raises(AuthenticationRequiredError):
+        await HTTPFetcher(rate_limit_per_minute=100000, max_retries=3).fetch(request)
+
+    assert route.call_count == 1
+
+
 @pytest.mark.asyncio
 async def test_openalex_signal_mapping_and_hash_changes():
-    adapter = OpenAlexAdapter("openalex", mailto="researcher@example.com")
+    adapter = OpenAlexAdapter("openalex", api_key="test-openalex-api-key")
     listing = {
         "results": [
             {
@@ -120,7 +170,7 @@ async def test_openalex_signal_mapping_and_hash_changes():
     )
 
     request = adapter.build_fetch_request(targets[0])
-    assert request.params["mailto"] == "researcher@example.com"
+    assert request.params["api_key"] == "test-openalex-api-key"
     assert left.summary == "A Spark study"
     assert left.authors_or_org == ["Bob Example"]
     assert left.categories == ["大数据"]

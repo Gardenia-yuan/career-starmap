@@ -4,10 +4,11 @@ from alembic import context
 from sqlalchemy import engine_from_config, pool
 
 from app.core.config import get_settings
+from app.core.migrations import to_sync_database_url
 from app.models import Base
 
 config = context.config
-sync_url = get_settings().database_url.replace("+asyncpg", "").replace("+aiosqlite", "")
+sync_url = to_sync_database_url(get_settings().database_url)
 config.set_main_option("sqlalchemy.url", sync_url)
 if config.config_file_name:
     fileConfig(config.config_file_name)

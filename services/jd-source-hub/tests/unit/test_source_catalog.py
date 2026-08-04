@@ -59,4 +59,5 @@ def test_all_approved_channels_have_executable_catalog_and_seed_definitions() ->
     assert {name: seeded[name]["data_kind"] for name in required} == required
     assert seeded["local_upload"]["enabled"] is True
     assert seeded["boss_public"]["enabled"] is False
+    assert "per_page=50" in seeded["openalex"]["base_url"]
     assert all("token" not in str(item.get("config", {})).lower() for item in SOURCES)

@@ -13,7 +13,6 @@ open -e .env
 - Lever 公共种子：`ENABLE_PUBLIC_SOURCES=true`
 - 本地上传：始终启用
 - arXiv：`ENABLE_TREND_SOURCES=true`
-- OpenAlex：`ENABLE_TREND_SOURCES=true`
 - GitHub：不填 Token 也能使用公开未认证额度
 
 ## Ashby：需要两个值
@@ -43,13 +42,23 @@ GITHUB_TOKEN=你的token
 
 不要把 `.env` 提交到 Git，也不要把 Token 发到聊天、截图或日志里。
 
-## OpenAlex：建议填写邮箱
+## OpenAlex：必须配置免费 API key
 
 ```dotenv
-OPENALEX_MAILTO=你的联系邮箱
+OPENALEX_API_KEY=你从OpenAlex设置页面复制的key
 ```
 
-这是 OpenAlex 的 polite-pool 身份，不是密码。
+1. 登录 `https://openalex.org/settings/api` 获取 API key。
+2. 只把 key 写入本目录的 `.env`，不要写入 `.env.example`。
+3. 保持 `ENABLE_TREND_SOURCES=true`，然后重新启动 API、worker 和 scheduler。
+
+程序使用 OpenAlex 官方要求的 `api_key` 查询参数，并会在结构化日志中对 `api_key` 脱敏。不要把 key 提交到 Git，也不要发送到聊天、截图或日志。
+
+`OPENALEX_MAILTO` 是 2026 年 2 月以前 polite-pool 机制的旧配置。它仍可留在旧 `.env` 中以避免配置迁移报错，但 OpenAlex 已忽略 `mailto`，本服务也不会再发送它；新配置请留空：
+
+```dotenv
+OPENALEX_MAILTO=
+```
 
 ## BOSS：必须先确认公开访问授权
 

@@ -80,5 +80,14 @@ def build_trend_adapter(
     if name in {"arxiv", "arxivadapter"}:
         return ArxivAdapter(source_name)
     if name in {"openalex", "openalexadapter"}:
-        return OpenAlexAdapter(source_name, settings.openalex_mailto or None)
+        api_key = (
+            settings.openalex_api_key.get_secret_value().strip()
+            if settings.openalex_api_key
+            else None
+        )
+        return OpenAlexAdapter(
+            source_name,
+            settings.openalex_mailto or None,
+            api_key=api_key or None,
+        )
     raise ValueError(f"unsupported trend adapter_name: {adapter_name}")

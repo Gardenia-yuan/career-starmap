@@ -6,4 +6,4 @@
 
 BOSS 只有在提供授权公开 URL 且 `ENABLE_BOSS_LIVE=true` 时启用。Scrapling 使用可识别身份和保守限速，401/403/登录/验证码/robots 禁止均立即停止。
 
-GitHub Token 仅从环境变量读取，不进入日志、事件或数据库。原始对象可能包含来源公开内容，应配置访问控制、加密、保留期限和删除流程。
+GitHub Token 和 OpenAlex API key 仅从环境变量读取，不进入事件或数据库；结构化日志会对 `token` 和 `api_key` 字段脱敏。原始对象可能包含来源公开内容，应配置访问控制、加密、保留期限和删除流程。

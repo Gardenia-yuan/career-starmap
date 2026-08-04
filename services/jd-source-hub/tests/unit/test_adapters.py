@@ -68,6 +68,34 @@ async def test_greenhouse_discover_transform():
 
 
 @pytest.mark.asyncio
+async def test_greenhouse_accepts_null_metadata_from_public_api():
+    adapter = GreenhouseAdapter("green", "https://api.test/jobs", "ACME")
+    target = DiscoveredTarget(target="https://jobs.test/1", source_job_id="1")
+
+    raw = await adapter.transform(
+        target,
+        result(
+            json.dumps(
+                {
+                    "id": 1,
+                    "title": "AI Engineer",
+                    "absolute_url": "https://jobs.test/1",
+                    "location": {"name": "San Jose, CA"},
+                    "content": "<p>Build intelligent systems</p>",
+                    "metadata": None,
+                }
+            ),
+            "application/json",
+        ),
+        "batch",
+        "local://greenhouse/1",
+    )
+
+    assert raw.title_raw == "AI Engineer"
+    assert raw.business_fields.education_required is None
+
+
+@pytest.mark.asyncio
 async def test_lever_has_independent_mapping():
     adapter = LeverAdapter("lever", "https://api.test/postings", "Team")
     targets = await adapter.discover([{"id": "x", "hostedUrl": "https://jobs.test/x"}])
