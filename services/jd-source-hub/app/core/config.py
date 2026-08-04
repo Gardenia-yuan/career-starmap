@@ -35,6 +35,9 @@ class Settings(BaseSettings):
     default_max_concurrency: int = 2
     default_max_retries: int = 3
     default_missing_offline_threshold: int = 3
+    upload_max_bytes: int = 25 * 1024 * 1024
+    upload_max_uncompressed_bytes: int = 100 * 1024 * 1024
+    upload_max_file_count: int = 100
     playwright_headless: bool = True
     enable_boss_live: bool = False
     run_live_boss_tests: bool = False
