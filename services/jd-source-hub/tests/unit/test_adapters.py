@@ -5,6 +5,7 @@ import zipfile
 import pytest
 from pydantic import ValidationError
 
+from app.adapters.ashby import AshbyAdapter
 from app.adapters.base import DiscoveredTarget, FetchResult
 from app.adapters.boss_public import BossPublicPageAdapter
 from app.adapters.configurable_html import ConfigurableHTMLAdapter, HTMLAdapterConfig
@@ -13,7 +14,13 @@ from app.adapters.generic_job_posting import GenericJobPostingAdapter
 from app.adapters.greenhouse import GreenhouseAdapter
 from app.adapters.lever import LeverAdapter
 from app.adapters.registry import AdapterRegistry
-from app.domain.errors import AdapterParseError, CaptchaDetectedError, PayloadTooLargeError
+from app.domain.errors import (
+    AccessDeniedError,
+    AdapterParseError,
+    AuthenticationRequiredError,
+    CaptchaDetectedError,
+    PayloadTooLargeError,
+)
 
 
 def result(body, content_type="text/html"):
@@ -39,6 +46,12 @@ async def test_greenhouse_discover_transform():
                     "absolute_url": "https://jobs.test/1",
                     "location": {"name": "Remote"},
                     "content": "<p>Build things</p>",
+                    "created_at": "2026-08-01T10:00:00Z",
+                    "metadata": [
+                        {"name": "Education", "value": "本科"},
+                        {"name": "Experience", "value": "3 years"},
+                        {"name": "Employment Type", "value": "Full-time"},
+                    ],
                 }
             ),
             "application/json",
@@ -47,6 +60,10 @@ async def test_greenhouse_discover_transform():
         "local://x",
     )
     assert raw.title_raw == "Engineer" and raw.company_raw == "ACME"
+    assert raw.business_fields.education_required == "本科"
+    assert raw.business_fields.experience_required == "3 years"
+    assert raw.business_fields.recruitment_type == "Full-time"
+    assert raw.business_fields.published_year == 2026
     assert adapter.build_fetch_request(targets[0]).url.endswith("/1")
 
 
@@ -64,6 +81,14 @@ async def test_lever_has_independent_mapping():
                     "hostedUrl": "https://jobs.test/x",
                     "descriptionPlain": "Write software",
                     "categories": {"location": "Beijing", "commitment": "Full-time"},
+                    "createdAt": 1785542400000,
+                    "workplaceType": "hybrid",
+                    "salaryRange": {
+                        "min": 240000,
+                        "max": 360000,
+                        "currency": "CNY",
+                        "interval": "year",
+                    },
                 }
             ),
             "application/json",
@@ -72,6 +97,59 @@ async def test_lever_has_independent_mapping():
         "local://x",
     )
     assert raw.location_raw == "Beijing" and raw.title_raw == "Developer"
+    assert raw.business_fields.recruitment_type == "Full-time"
+    assert raw.business_fields.salary_min_monthly == 20000
+    assert raw.business_fields.salary_max_monthly == 30000
+    assert raw.salary_currency == "CNY"
+
+
+@pytest.mark.asyncio
+async def test_ashby_public_board_discovery_and_mapping():
+    adapter = AshbyAdapter(
+        "ashby_demo",
+        "https://api.ashbyhq.com/posting-api/job-board/example",
+        "Example Co",
+    )
+    board = {
+        "jobs": [
+            {
+                "id": "ashby-1",
+                "title": "Machine Learning Engineer",
+                "location": "Shanghai",
+                "employmentType": "FullTime",
+                "descriptionPlain": "Build AI systems",
+                "publishedAt": "2026-08-01T08:00:00Z",
+                "jobUrl": "https://jobs.ashbyhq.com/example/ashby-1",
+                "compensation": {
+                    "summaryComponents": [
+                        {
+                            "compensationType": "Salary",
+                            "minValue": 240000,
+                            "maxValue": 360000,
+                            "currencyCode": "CNY",
+                            "interval": "YEAR",
+                        }
+                    ]
+                },
+            }
+        ]
+    }
+    targets = await adapter.discover(board)
+    request = adapter.build_fetch_request(targets[0])
+    raw = await adapter.transform(
+        targets[0],
+        result(json.dumps(board), "application/json"),
+        "batch",
+        "local://ashby",
+    )
+
+    assert request.url.endswith("/example?includeCompensation=true")
+    assert raw.source_job_id == "ashby-1"
+    assert raw.business_fields.company_name == "Example Co"
+    assert raw.business_fields.salary_min_monthly == 20000
+    assert raw.business_fields.salary_max_monthly == 30000
+    assert raw.business_fields.primary_category == "人工智能"
+    assert raw.salary_currency == "CNY"
 
 
 def html_config():
@@ -162,15 +240,43 @@ async def test_boss_fixture_and_block_states():
     )
     raw = await adapter.transform(
         targets[0],
-        result('<h1>后端工程师</h1><div class="job-sec-text">公开岗位详情文字</div>'),
+        result(
+            '<h1>人工智能工程师</h1><div class="company-info">'
+            '<div class="name">示例科技</div></div>'
+            '<div class="job-sec-text">负责机器学习平台研发</div>'
+            '<div class="job-address">上海市浦东新区</div><span class="salary">20-30K</span>'
+            '<span class="education">本科</span><span class="experience">3-5年</span>'
+        ),
         "b",
         "local://x",
     )
-    assert raw.title_raw == "后端工程师"
+    assert adapter.fetcher_type == "scrapling"
+    assert adapter.build_fetch_request(targets[0]).fetcher_type == "scrapling"
+    assert raw.title_raw == "人工智能工程师"
+    assert raw.business_fields.company_name == "示例科技"
+    assert raw.business_fields.salary_min_monthly == 20000
+    assert raw.business_fields.salary_max_monthly == 30000
+    assert raw.business_fields.education_required == "本科"
+    assert raw.business_fields.experience_required == "3-5年"
+    assert raw.business_fields.primary_category == "人工智能"
     with pytest.raises(CaptchaDetectedError):
         await adapter.discover({"html": "请完成验证码"})
     with pytest.raises(AdapterParseError):
         await adapter.transform(targets[0], result("<html>changed</html>"), "b", "local://x")
+    with pytest.raises(AuthenticationRequiredError):
+        await adapter.transform(
+            targets[0],
+            FetchResult(target=targets[0].target, status_code=401, body=b"login"),
+            "b",
+            "local://x",
+        )
+    with pytest.raises(AccessDeniedError):
+        await adapter.transform(
+            targets[0],
+            FetchResult(target=targets[0].target, status_code=403, body=b"forbidden"),
+            "b",
+            "local://x",
+        )
 
 
 def zip_bytes(name: str, content: bytes, compression=zipfile.ZIP_DEFLATED):

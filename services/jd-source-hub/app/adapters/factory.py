@@ -1,5 +1,6 @@
 from typing import Any
 
+from app.adapters.ashby import AshbyAdapter
 from app.adapters.base import SourceAdapter
 from app.adapters.boss_public import BossPublicPageAdapter
 from app.adapters.configurable_html import ConfigurableHTMLAdapter, HTMLAdapterConfig
@@ -15,11 +16,27 @@ def build_adapter(
     name = adapter_name.lower()
     if name in {"greenhouse", "greenhouseadapter"}:
         return GreenhouseAdapter(
-            source_name, config.get("api_url") or base_url or "", config.get("company")
+            source_name,
+            config.get("api_url") or base_url or "",
+            config.get("company"),
+            config.get("job_keyword"),
+            config.get("category_keywords"),
         )
     if name in {"lever", "leveradapter"}:
         return LeverAdapter(
-            source_name, config.get("api_url") or base_url or "", config.get("team")
+            source_name,
+            config.get("api_url") or base_url or "",
+            config.get("team"),
+            config.get("job_keyword"),
+            config.get("category_keywords"),
+        )
+    if name in {"ashby", "ashbyadapter"}:
+        return AshbyAdapter(
+            source_name,
+            config.get("api_url") or base_url or "",
+            config.get("company"),
+            config.get("job_keyword"),
+            config.get("category_keywords"),
         )
     if name in {"configurable_html", "configurablehtmladapter"}:
         return ConfigurableHTMLAdapter(
@@ -34,7 +51,11 @@ def build_adapter(
         )
     if name in {"boss_public", "bosspublicpageadapter"}:
         return BossPublicPageAdapter(
-            base_url or "", config.get("keywords"), config.get("city"), config.get("max_pages", 1)
+            base_url or "",
+            config.get("keywords"),
+            config.get("city"),
+            config.get("max_pages", 1),
+            config.get("category_keywords"),
         )
     if name in {"file_import", "fileimportadapter"}:
         return FileImportAdapter(
