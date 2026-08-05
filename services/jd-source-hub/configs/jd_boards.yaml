@@ -40,7 +40,7 @@ boards:
     rate_limit_per_minute: 30
     max_concurrency: 2
     max_targets_per_run: 5000
-  - source_name: openai_ashby_public
+  - source_name: ashby_configured_public
     company: OpenAI
     ats: ashby
     board: openai
