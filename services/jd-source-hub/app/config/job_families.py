@@ -1,4 +1,5 @@
 import re
+from functools import lru_cache
 from pathlib import Path
 
 import yaml
@@ -42,3 +43,21 @@ class JobFamilyCatalog(BaseModel):
             if (not family.requires_domain or has_domain)
             and any(self._matches(term, text) for term in family.terms)
         ]
+
+
+@lru_cache(maxsize=8)
+def load_job_family_catalog(path: str) -> JobFamilyCatalog:
+    return JobFamilyCatalog.load(Path(path))
+
+
+def detect_content_language(*values: str | None) -> str | None:
+    text = " ".join(value or "" for value in values)
+    has_zh = re.search(r"[\u3400-\u9fff]", text) is not None
+    has_en = re.search(r"[A-Za-z]", text) is not None
+    if has_zh and has_en:
+        return "mixed"
+    if has_zh:
+        return "zh"
+    if has_en:
+        return "en"
+    return None

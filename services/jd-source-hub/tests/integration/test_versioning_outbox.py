@@ -7,16 +7,21 @@ from app.models import DataSource, OutboxEvent, RawJob, RawJobVersion
 from app.services.versioning import VersioningService
 
 
-def candidate(text="Original description"):
+def candidate(
+    text="Original description",
+    *,
+    title="Engineer",
+    batch_id="batch-a",
+):
     return make_candidate(
         source_name="demo",
         source_type="html",
-        batch_id="b",
+        batch_id=batch_id,
         adapter_version="1",
         source_job_id="1",
         source_url="https://example.test/1",
         raw_payload_uri="local://payload",
-        title="Engineer",
+        title=title,
         company="ACME",
         location="Remote",
         full_text=text,
@@ -57,6 +62,46 @@ async def test_created_duplicate_updated_history_and_outbox(session):
     )
     assert len(collected) == 2
     assert all(item.stream_name == "jd.collected.events" for item in collected)
+
+
+@pytest.mark.asyncio
+async def test_persist_records_job_family_language_and_presence(session):
+    source = DataSource(
+        source_name="scale", display_name="Scale", source_type="api", adapter_name="lever"
+    )
+    session.add(source)
+    await session.flush()
+
+    created = await VersioningService().persist(
+        session,
+        source.id,
+        candidate("负责智能体和向量检索", title="AI Agent RAG 工程师", batch_id="batch-1"),
+    )
+    await session.commit()
+    raw_job = await session.get(RawJob, created.raw_job_id)
+    version = await session.get(RawJobVersion, created.version_id)
+    assert raw_job is not None
+    assert raw_job.availability_status == "active"
+    assert raw_job.missing_run_count == 0
+    assert raw_job.last_seen_batch_id == "batch-1"
+    assert version is not None
+    assert version.role_families == ["ai_agent", "rag"]
+    assert version.content_language == "mixed"
+
+    raw_job.availability_status = "possibly_closed"
+    raw_job.missing_run_count = 3
+    await session.commit()
+    duplicate = await VersioningService().persist(
+        session,
+        source.id,
+        candidate("负责智能体和向量检索", title="AI Agent RAG 工程师", batch_id="batch-2"),
+    )
+    await session.commit()
+    await session.refresh(raw_job)
+    assert duplicate.operation == "duplicate"
+    assert raw_job.availability_status == "active"
+    assert raw_job.missing_run_count == 0
+    assert raw_job.last_seen_batch_id == "batch-2"
 
 
 @pytest.mark.asyncio
