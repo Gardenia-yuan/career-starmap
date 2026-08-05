@@ -172,3 +172,9 @@ def test_gap_analyzer_rejects_blank_target_role() -> None:
         assert "target_role" in str(exc)
     else:
         raise AssertionError("Expected a blank target role to be rejected.")
+
+def test_retrieve_accuracy() -> None:
+    gapAnalyzer = GapAnalyzer(evidence_store=EvidenceStore())
+    records = gapAnalyzer.evidence_store.retrieve("计算机视觉", k=5)
+    for record in records:
+        print(f"Title: {record.title}\n")
