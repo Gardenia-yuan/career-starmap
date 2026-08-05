@@ -14,8 +14,7 @@ from app.models import Base, DataSource
 
 def _trend_sources(settings: Settings) -> list[dict[str, Any]]:
     github_query = quote_plus(
-        '"machine learning" OR "big data" OR "intelligent system" OR iot '
-        "in:name,description,topics"
+        '"machine learning" OR "big data" OR "intelligent system" OR iot in:name,description,topics'
     )
     arxiv_query = quote_plus(
         'all:"machine learning" OR all:"big data" OR all:"intelligent system" OR all:iot'
@@ -123,15 +122,13 @@ def build_managed_sources(settings: Settings) -> list[dict[str, Any]]:
             url = f"https://api.ashbyhq.com/posting-api/job-board/{board}"
             source["base_url"] = url
             source["config"]["api_url"] = url
-            source["config"]["company"] = settings.ashby_company.strip() or source["config"][
-                "company"
-            ]
+            source["config"]["company"] = (
+                settings.ashby_company.strip() or source["config"]["company"]
+            )
     return board_sources + _local_and_boss_sources(settings) + _trend_sources(settings)
 
 
-async def seed_sources(
-    session: AsyncSession, sources: Sequence[dict[str, Any]]
-) -> None:
+async def seed_sources(session: AsyncSession, sources: Sequence[dict[str, Any]]) -> None:
     for data in sources:
         existing = await session.scalar(
             select(DataSource).where(DataSource.source_name == data["source_name"])

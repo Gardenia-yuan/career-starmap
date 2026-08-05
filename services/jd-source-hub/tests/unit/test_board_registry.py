@@ -42,6 +42,14 @@ def test_registry_supports_one_hundred_boards_and_builds_official_urls(tmp_path:
     assert source["config"]["company"] == "Company 7"
 
 
+def test_registry_accepts_a_verified_ashby_identifier_with_a_dot(tmp_path: Path) -> None:
+    board = {**_board(1, ats="ashby"), "board": "mecka.ai"}
+
+    registry = BoardRegistry.load(_write_registry(tmp_path, [board]))
+
+    assert registry.boards[0].api_url().endswith("/mecka.ai")
+
+
 @pytest.mark.parametrize(
     "boards",
     [

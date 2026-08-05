@@ -135,13 +135,9 @@ async def upload_errors(upload_id: str, session: AsyncSession = Depends(get_sess
     output = io.StringIO(newline="")
     writer = csv.DictWriter(output, fieldnames=["row", "error"])
     writer.writeheader()
-    writer.writerows(
-        {"row": item.get("row"), "error": item.get("error")} for item in upload.errors
-    )
+    writer.writerows({"row": item.get("row"), "error": item.get("error")} for item in upload.errors)
     return Response(
         output.getvalue().encode("utf-8-sig"),
         media_type="text/csv; charset=utf-8",
-        headers={
-            "Content-Disposition": f'attachment; filename="upload-{upload.id}-errors.csv"'
-        },
+        headers={"Content-Disposition": f'attachment; filename="upload-{upload.id}-errors.csv"'},
     )

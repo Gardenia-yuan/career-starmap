@@ -129,9 +129,7 @@ async def test_minio_storage_mock_and_uri_validation():
 
 
 def test_structured_logging_redacts_credentials():
-    assert sanitize(
-        {"Authorization": "secret", "nested": {"cookie": "x", "api_key": "key"}}
-    ) == {
+    assert sanitize({"Authorization": "secret", "nested": {"cookie": "x", "api_key": "key"}}) == {
         "Authorization": "[REDACTED]",
         "nested": {"cookie": "[REDACTED]", "api_key": "[REDACTED]"},
     }

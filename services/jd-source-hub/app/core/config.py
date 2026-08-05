@@ -1,8 +1,10 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseSettings):
@@ -58,6 +60,12 @@ class Settings(BaseSettings):
     run_live_source_tests: bool = False
     live_public_api_url: str = ""
     live_public_html_list_url: str = ""
+
+    @field_validator("jd_board_registry_path", "job_family_catalog_path")
+    @classmethod
+    def resolve_project_config_path(cls, value: Path) -> Path:
+        """Keep packaged config paths stable when a command runs outside the service root."""
+        return value if value.is_absolute() else PROJECT_ROOT / value
 
 
 @lru_cache

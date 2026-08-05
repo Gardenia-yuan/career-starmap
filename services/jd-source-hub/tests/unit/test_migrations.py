@@ -5,9 +5,7 @@ from app.models import RawJob, RawJobVersion, UploadBatch
 
 
 def test_postgresql_alembic_url_uses_an_installed_sync_driver() -> None:
-    url = to_sync_database_url(
-        "postgresql+asyncpg://example:example@postgres:5432/jd_source_hub"
-    )
+    url = to_sync_database_url("postgresql+asyncpg://example:example@postgres:5432/jd_source_hub")
 
     assert url == "postgresql+psycopg://example:example@postgres:5432/jd_source_hub"
 
@@ -24,9 +22,7 @@ def test_scale_metadata_is_part_of_the_orm_contract() -> None:
         "missing_run_count",
         "last_seen_batch_id",
     } <= set(RawJob.__table__.columns.keys())
-    assert {"role_families", "content_language"} <= set(
-        RawJobVersion.__table__.columns.keys()
-    )
+    assert {"role_families", "content_language"} <= set(RawJobVersion.__table__.columns.keys())
     assert {
         "file_sha256",
         "dataset_metadata",

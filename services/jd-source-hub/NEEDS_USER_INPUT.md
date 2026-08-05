@@ -15,7 +15,17 @@ open -e .env
 - arXiv：`ENABLE_TREND_SOURCES=true`
 - GitHub：不填 Token 也能使用公开未认证额度
 
-## Ashby：需要两个值
+## 多企业 ATS：主要维护一个 YAML 文件
+
+编辑 `configs/jd_boards.yaml` 可以增加 Greenhouse、Lever 或 Ashby 企业板。只填写企业公开招聘 URL 中已经确认的 board/site 标识，不要猜。保存后执行：
+
+```bash
+docker compose exec api uv run --no-sync python -m scripts.seed_sources
+```
+
+`ENABLE_PUBLIC_SOURCES=true` 是总开关；单个条目的 `enabled: false` 可以单独关闭。真实请求会执行 Redis 共享限流，多个 worker 不会各自重复计算额度。
+
+## Ashby：旧环境变量仍兼容
 
 如果企业招聘页面是 `https://jobs.ashbyhq.com/acme`：
 
@@ -25,6 +35,8 @@ ASHBY_COMPANY=企业显示名称
 ```
 
 `ASHBY_BOARD_NAME` 就是 URL 中 `jobs.ashbyhq.com/` 后面的第一段。系统只允许调用官方 `api.ashbyhq.com/posting-api/job-board/{board}`，不会把任意 URL 当成 Ashby API。
+
+新企业优先写入 `configs/jd_boards.yaml`；这两个变量只用于覆盖内置的兼容来源 `ashby_configured_public`。
 
 修改后重新运行：
 
@@ -78,6 +90,12 @@ BOSS_CITY=上海
 ```
 
 没有 `BOSS_PUBLIC_URL` 时，即使误填 `ENABLE_BOSS_LIVE=true`，种子脚本也会保持关闭。遇到 401、403、登录页或验证码时采集会停止，不会绕过。
+
+## GitHub/Kaggle 历史 JD 数据集
+
+本服务不要求 Kaggle API key，也不会自动执行未知下载链接。请先确认数据集许可证允许比赛研究使用，再下载 CSV、XLSX、JSON、JSONL 或安全 ZIP，通过 `/docs` 的 `POST /api/v1/uploads/jds` 上传，并填写数据集名称、原始页面 URL、许可证、下载日期和数据时间范围。
+
+优先选择包含国内企业、城市、发布日期和完整职位描述的数据集。发布日期缺失的记录可以进入历史语料库，但不会计入统计接口的“当前或近期 JD”目标。上传完成后下载错误 CSV，人工检查拒绝行和许可证信息。
 
 ## 生产环境还需要运维值
 

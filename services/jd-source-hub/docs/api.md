@@ -17,6 +17,15 @@
 
 - `POST /uploads/jds`：multipart 字段名 `file`；支持 CSV、XLSX、JSON、JSONL 和只含这些格式的 ZIP。
 - `GET /uploads/{upload_id}`：状态、总数、成功数、拒绝数和有界错误列表。
+- `GET /uploads/{upload_id}/errors`：不含原始坏行内容的 UTF-8 CSV 错误报告。
+
+上传可同时提交 `dataset_name`、`source_url`、`license_name`、`downloaded_at`、`data_time_range` 和 `notes`。状态会区分 `created_count`、`updated_count`、`duplicate_count` 和 `rejected_count`，并返回文件 SHA-256 和来源元数据。
+
+## 采集规模
+
+- `GET /stats/acquisition`：不同 JD、历史版本、当前/近期 JD、企业、启用来源及按来源、ATS、岗位族、语言、年份、状态的聚合统计。
+
+岗位族是多值字段，因此各岗位族数量之和可以大于 JD 总数。“当前/近期”指在线来源最近完整采集中仍活跃的岗位，以及发布日期位于 `CURRENT_RECENT_DAYS` 窗口内的本地导入岗位；无发布日期的导入记录不计入该目标。
 
 ## 趋势信号
 

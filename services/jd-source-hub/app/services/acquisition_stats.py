@@ -20,9 +20,7 @@ class AcquisitionStatsService:
         self.current_target = current_target
         self.history_target = history_target
 
-    async def snapshot(
-        self, session: AsyncSession, now: datetime | None = None
-    ) -> dict[str, Any]:
+    async def snapshot(self, session: AsyncSession, now: datetime | None = None) -> dict[str, Any]:
         now = now or datetime.now(UTC)
         latest_rows = (
             await session.execute(
@@ -79,9 +77,7 @@ class AcquisitionStatsService:
                 current_or_recent += 1
 
         jd_sources = list(
-            (
-                await session.scalars(select(DataSource).where(DataSource.data_kind == "jd"))
-            ).all()
+            (await session.scalars(select(DataSource).where(DataSource.data_kind == "jd"))).all()
         )
         latest_success = max(
             (source.last_success_at for source in jd_sources if source.last_success_at),

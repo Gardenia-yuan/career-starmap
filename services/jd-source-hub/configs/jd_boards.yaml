@@ -50,3 +50,63 @@ boards:
     rate_limit_per_minute: 30
     max_concurrency: 2
     max_targets_per_run: 5000
+  - source_name: bedrock_robotics_ashby_public
+    company: Bedrock Robotics
+    ats: ashby
+    board: bedrock-robotics
+    region: global
+    enabled: true
+    crawl_interval_seconds: 86400
+    rate_limit_per_minute: 20
+    max_concurrency: 2
+    max_targets_per_run: 5000
+  - source_name: mecka_ai_ashby_public
+    company: Mecka AI
+    ats: ashby
+    board: mecka.ai
+    region: global
+    enabled: true
+    crawl_interval_seconds: 86400
+    rate_limit_per_minute: 20
+    max_concurrency: 2
+    max_targets_per_run: 5000
+  - source_name: rhoda_ai_ashby_public
+    company: Rhoda AI
+    ats: ashby
+    board: rhoda-ai
+    region: global
+    enabled: true
+    crawl_interval_seconds: 86400
+    rate_limit_per_minute: 20
+    max_concurrency: 2
+    max_targets_per_run: 5000
+  - source_name: dyna_robotics_ashby_public
+    company: Dyna Robotics
+    ats: ashby
+    board: dyna-robotics
+    region: global
+    enabled: true
+    crawl_interval_seconds: 86400
+    rate_limit_per_minute: 20
+    max_concurrency: 2
+    max_targets_per_run: 5000
+  - source_name: persona_ai_ashby_public
+    company: Persona AI
+    ats: ashby
+    board: persona.ai
+    region: global
+    enabled: true
+    crawl_interval_seconds: 86400
+    rate_limit_per_minute: 20
+    max_concurrency: 2
+    max_targets_per_run: 5000
+  - source_name: unitx_labs_ashby_public
+    company: UnitX Labs
+    ats: ashby
+    board: unitxlabs
+    region: global
+    enabled: true
+    crawl_interval_seconds: 86400
+    rate_limit_per_minute: 20
+    max_concurrency: 2
+    max_targets_per_run: 5000

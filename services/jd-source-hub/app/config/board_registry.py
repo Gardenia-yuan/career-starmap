@@ -2,9 +2,9 @@ from pathlib import Path
 from typing import Any, Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-BOARD_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+BOARD_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
 SOURCE_PATTERN = r"^[a-z][a-z0-9_]{1,127}$"
 
 
@@ -21,6 +21,13 @@ class BoardDefinition(BaseModel):
     rate_limit_per_minute: int = Field(default=30, ge=1, le=600)
     max_concurrency: int = Field(default=2, ge=1, le=20)
     max_targets_per_run: int = Field(default=5000, ge=1, le=5000)
+
+    @field_validator("board")
+    @classmethod
+    def reject_ambiguous_dots(cls, value: str) -> str:
+        if ".." in value or value.endswith("."):
+            raise ValueError("board identifier contains an unsafe dot sequence")
+        return value
 
     def api_url(self) -> str:
         if self.ats == "greenhouse":

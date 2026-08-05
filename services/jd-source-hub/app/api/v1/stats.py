@@ -11,6 +11,6 @@ router = APIRouter(tags=["acquisition statistics"])
 @router.get("/stats/acquisition")
 async def acquisition_stats(session: AsyncSession = Depends(get_session)):
     settings = get_settings()
-    return await AcquisitionStatsService(
-        current_recent_days=settings.current_recent_days
-    ).snapshot(session)
+    return await AcquisitionStatsService(current_recent_days=settings.current_recent_days).snapshot(
+        session
+    )

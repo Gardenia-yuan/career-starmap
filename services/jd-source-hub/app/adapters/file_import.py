@@ -91,10 +91,13 @@ class FileImportAdapter(SourceAdapter):
             from bs4 import BeautifulSoup
 
             soup = BeautifulSoup(body.decode("utf-8", errors="replace"), "html.parser")
-            yield 1, {
-                "title": soup.title.string if soup.title else None,
-                "description": soup.get_text(" ", strip=True),
-            }
+            yield (
+                1,
+                {
+                    "title": soup.title.string if soup.title else None,
+                    "description": soup.get_text(" ", strip=True),
+                },
+            )
             return
         if suffix == ".txt":
             yield 1, {"description": body.decode("utf-8", errors="replace")}
@@ -150,9 +153,10 @@ class FileImportAdapter(SourceAdapter):
                     if not any(value is not None for value in row):
                         continue
                     output_row += 1
-                    yield output_row, {
-                        header: value for header, value in zip(names, row, strict=False)
-                    }
+                    yield (
+                        output_row,
+                        {header: value for header, value in zip(names, row, strict=False)},
+                    )
         except ValueError:
             yield 1, AdapterParseError(f"could not parse {name}")
 

@@ -8,9 +8,9 @@
 
 | 渠道 | 数据类型 | 获取方式 | 默认状态 | 你要提供什么 |
 |---|---|---|---|---|
-| Greenhouse | JD | 官方公开 Job Board API | Docker 默认启用公共种子 | 通常不用配置；新增企业时填 board API |
-| Lever | JD | 官方公开 postings API | Docker 默认启用公共种子 | 通常不用配置；新增企业时填 site 名称 |
-| Ashby | JD | 官方 Public Job Posting API | 等待配置 | `ASHBY_BOARD_NAME` 和企业名 |
+| Greenhouse | JD | 官方公开 Job Board API | Docker 默认启用已核实招聘板 | 在 `configs/jd_boards.yaml` 增加 board |
+| Lever | JD | 官方公开 postings API，支持分页 | Docker 默认启用已核实招聘板 | 在 `configs/jd_boards.yaml` 增加 site |
+| Ashby | JD | 官方 Public Job Posting API，每板每轮只下载一次 | Docker 默认启用已核实招聘板 | 在 `configs/jd_boards.yaml` 增加 board |
 | BOSS 直聘 | JD | 公开页面 + 安全 Scrapling | 默认关闭 | 有权访问的公开 URL、关键词、城市及合规确认 |
 | 本地上传 | JD | CSV/XLSX/JSON/JSONL/安全 ZIP | 启用 | 上传文件 |
 | GitHub | 趋势信号 | 官方 REST Search API | Docker 默认启用 | Token 可选 |
@@ -49,6 +49,10 @@ open -e .env
 ```dotenv
 ENABLE_PUBLIC_SOURCES=true
 ENABLE_TREND_SOURCES=true
+JD_BOARD_REGISTRY_PATH=configs/jd_boards.yaml
+JOB_FAMILY_CATALOG_PATH=configs/job_families.yaml
+UPLOAD_CHUNK_SIZE=500
+CURRENT_RECENT_DAYS=365
 ASHBY_BOARD_NAME=
 ASHBY_COMPANY=
 GITHUB_TOKEN=
@@ -70,13 +74,33 @@ scheduler 没有单独的周期环境变量：它读取 `CELERY_BROKER_URL`、`C
 
 OpenAlex 自 2026 年 2 月起要求 API key。请从 `https://openalex.org/settings/api` 获取免费 key，写入服务目录 `.env` 的 `OPENALEX_API_KEY`。程序会把它作为 `api_key` 查询参数发送给 OpenAlex，并在结构化日志中脱敏。`OPENALEX_MAILTO` 只为旧配置兼容而保留，OpenAlex 已忽略该参数，本服务不会再发送它。
 
+## 扩建到千级和万级数据
+
+企业招聘板不再写死在 Python 中。`configs/jd_boards.yaml` 当前包含已核实的 Greenhouse、Lever 和 Ashby 公共板；每个条目独立配置企业、ATS、board、地区、周期、限速、并发和启用状态。新增企业后运行 `docker compose exec api uv run --no-sync python -m scripts.seed_sources`，不需要改 Adapter。Lever 使用 `skip/limit` 分页和数据库检查点；Ashby 每轮只下载一次完整招聘板，再从保存的列表响应中拆出岗位。
+
+`configs/job_families.yaml` 定义 AI Agent、RAG、Java、Python 四个岗位族。Java/Python 还必须命中人工智能、大数据、智能系统或物联网领域词。一个岗位可以命中多个岗位族，采集层只记录命中结果，不做技能语义分析。
+
+达到万级历史数据的推荐方法是导入许可证清晰的 GitHub/Kaggle JD 数据集，同时每日采集在线 ATS：
+
+```bash
+curl -X POST http://localhost:8000/api/v1/uploads/jds \
+  -F "file=@/你的文件路径/jobs.jsonl" \
+  -F "dataset_name=数据集名称" \
+  -F "source_url=https://github.com/组织/仓库" \
+  -F "license_name=CC-BY-4.0" \
+  -F "downloaded_at=2026-08-05" \
+  -F "data_time_range=2022-2026"
+```
+
+系统按 500 行一批 flush，逐行隔离错误；相同文件哈希复用原始对象，相同数据集和岗位编号保持幂等。进度统计接口是 `GET /api/v1/stats/acquisition`，会分别展示不同 JD、历史版本、四个岗位族、语言、来源、年份、在招状态以及距离 3,000/10,000 目标的差值。
+
 填写说明见 [NEEDS_USER_INPUT.md](NEEDS_USER_INPUT.md)。保存文件后启动：
 
 ```bash
 docker compose up --build
 ```
 
-第一次构建可能要几分钟。看到 API、worker、scheduler 都在输出日志后，浏览器打开：
+第一次构建需要下载 Python 依赖、Chromium 和系统库；网络较慢时可能需要 20–50 分钟，后续会使用 Docker 缓存。看到 API、worker、scheduler 都在输出日志后，浏览器打开：
 
 - API 操作页面：`http://localhost:8000/docs`
 - 存活检查：`http://localhost:8000/health/live`
@@ -124,6 +148,8 @@ curl http://localhost:8000/api/v1/uploads/这里替换成upload_id
 ```
 
 原文件只保存一次；每行成为一个独立 JD 版本。未知列保留在原始结构中，但不会擅自变成业务字段。缺少招聘岗位的行会被拒绝并显示行号。
+
+上传状态同时返回创建、更新、重复和拒绝数量、文件 SHA-256 及数据集许可证信息。错误报告可从 `GET /api/v1/uploads/{upload_id}/errors` 下载为 CSV，不包含原始坏行内容。
 
 ## 给下游清洗模块使用的接口
 

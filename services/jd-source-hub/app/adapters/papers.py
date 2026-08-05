@@ -90,9 +90,7 @@ class OpenAlexAdapter(TrendSourceAdapter):
 
     def _authentication_params(self) -> dict[str, str]:
         if not self.api_key:
-            raise AuthenticationRequiredError(
-                "OpenAlex API key is required; set OPENALEX_API_KEY"
-            )
+            raise AuthenticationRequiredError("OpenAlex API key is required; set OPENALEX_API_KEY")
         return {"api_key": self.api_key}
 
     def build_discovery_request(self, url: str) -> FetchRequest:
