@@ -17,6 +17,7 @@ from app.api.v1 import (
     raw_jobs,
     signals,
     sources,
+    stats,
     tasks,
     uploads,
 )
@@ -44,6 +45,7 @@ for router in (
     uploads.router,
     jds.router,
     signals.router,
+    stats.router,
 ):
     app.include_router(router, prefix="/api/v1")
 

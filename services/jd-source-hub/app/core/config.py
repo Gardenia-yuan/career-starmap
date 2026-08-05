@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     upload_max_uncompressed_bytes: int = 100 * 1024 * 1024
     upload_max_file_count: int = 100
     upload_chunk_size: int = 500
+    current_recent_days: int = 365
     jd_board_registry_path: Path = Path("configs/jd_boards.yaml")
     job_family_catalog_path: Path = Path("configs/job_families.yaml")
     github_token: SecretStr | None = Field(default=None, repr=False)
