@@ -21,6 +21,7 @@ from app.models import CrawlBatch, CrawlTask, DataSource, DeadLetter, ParserDiag
 from app.services.batch_finalizer import BatchFinalizer
 from app.services.collection import CollectionService
 from app.services.discovery import DiscoveryCoordinator, apply_discovery_policy
+from app.services.distributed_limiter import DistributedRateLimiter
 from app.services.outbox import RedisStreamPublisher
 from app.services.source_lock import RedisSourceLock
 from app.services.trend_collection import TrendCollectionService
@@ -43,12 +44,16 @@ def run_async(coro: Any) -> Any:
 
 def build_http_fetcher(source: DataSource, settings: Any | None = None) -> HTTPFetcher:
     settings = settings or get_settings()
+    source_id = str(getattr(source, "id", ""))
+    limiter = DistributedRateLimiter(from_url(settings.redis_url)) if source_id else None
     return HTTPFetcher(
         timeout=settings.default_request_timeout,
         max_response_bytes=settings.default_max_response_bytes,
         rate_limit_per_minute=source.rate_limit_per_minute,
         max_concurrency=source.max_concurrency,
         max_retries=settings.default_max_retries,
+        limiter=limiter,
+        source_id=source_id,
     )
 
 
