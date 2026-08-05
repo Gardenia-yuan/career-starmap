@@ -53,6 +53,13 @@ class AshbyAdapter(SourceAdapter):
             if job.get("id")
         ]
 
+    def build_discovery_request(self, url: str) -> FetchRequest:
+        return FetchRequest(
+            url=url,
+            fetcher_type="http",
+            params={"includeCompensation": "true"},
+        )
+
     def build_fetch_request(self, target: DiscoveredTarget) -> FetchRequest:
         return FetchRequest(
             url=f"{self.api_url}?includeCompensation=true",
@@ -92,9 +99,13 @@ class AshbyAdapter(SourceAdapter):
     ):
         data = json.loads(result.body)
         jobs = data.get("jobs", []) if isinstance(data, dict) else []
-        job = next(
-            (item for item in jobs if str(item.get("id")) == str(target.source_job_id)),
-            target.metadata.get("summary"),
+        job = (
+            data
+            if isinstance(data, dict) and data.get("id")
+            else next(
+                (item for item in jobs if str(item.get("id")) == str(target.source_job_id)),
+                target.metadata.get("summary"),
+            )
         )
         if not isinstance(job, dict):
             raise AdapterParseError("Ashby job was not present in the public board response")

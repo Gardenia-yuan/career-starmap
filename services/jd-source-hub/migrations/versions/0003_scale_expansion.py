@@ -36,6 +36,10 @@ def _create_missing_index(table: str, name: str, columns: list[str]) -> None:
 
 def upgrade() -> None:
     _add_missing_columns(
+        "crawl_batches",
+        [sa.Column("discovery_complete", sa.Boolean(), nullable=False, server_default=sa.false())],
+    )
+    _add_missing_columns(
         "raw_jobs",
         [
             sa.Column(
@@ -84,6 +88,7 @@ def downgrade() -> None:
         if name in {item["name"] for item in inspector.get_indexes(table)}:
             op.drop_index(name, table_name=table)
     columns = {
+        "crawl_batches": ["discovery_complete"],
         "upload_batches": [
             "duplicate_count",
             "updated_count",

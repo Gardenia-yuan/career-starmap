@@ -2,7 +2,6 @@ import asyncio
 import hashlib
 import json
 import os
-import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
@@ -10,7 +9,7 @@ from typing import Any, cast
 from redis.asyncio import from_url
 from sqlalchemy import or_, select
 
-from app.adapters.base import DiscoveredTarget, SourceAdapter
+from app.adapters.base import DiscoveredTarget, FetchResult, SourceAdapter
 from app.adapters.factory import build_adapter, build_trend_adapter
 from app.adapters.trend_base import TrendSourceAdapter
 from app.core.config import get_settings
@@ -21,6 +20,7 @@ from app.fetchers.base import Fetcher
 from app.models import CrawlBatch, CrawlTask, DataSource, DeadLetter, ParserDiagnostic
 from app.services.batch_finalizer import BatchFinalizer
 from app.services.collection import CollectionService
+from app.services.discovery import DiscoveryCoordinator, apply_discovery_policy
 from app.services.outbox import RedisStreamPublisher
 from app.services.source_lock import RedisSourceLock
 from app.services.trend_collection import TrendCollectionService
@@ -52,49 +52,24 @@ def build_http_fetcher(source: DataSource, settings: Any | None = None) -> HTTPF
     )
 
 
-def _target_discovery_text(target: DiscoveredTarget) -> str:
-    summary = target.metadata.get("summary")
-    values = [target.metadata.get("listing_title")]
-    if isinstance(summary, dict):
-        values.extend((summary.get("title"), summary.get("text"), summary.get("name")))
-    return " ".join(str(value or "") for value in values).lower()
-
-
-def _discovery_terms(config: dict[str, Any], key: str) -> list[str]:
-    raw_terms = config.get(key, [])
-    if not isinstance(raw_terms, list):
-        return []
-    return [str(value).strip().lower() for value in raw_terms[:100] if str(value).strip()]
-
-
-def _term_matches(term: str, discovery_text: str) -> bool:
-    if term.isascii() and term.isalnum() and len(term) <= 3:
-        pattern = rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])"
-        return re.search(pattern, discovery_text) is not None
-    return term in discovery_text
-
-
-def apply_discovery_policy(
-    targets: list[DiscoveredTarget], config: dict[str, Any]
-) -> list[DiscoveredTarget]:
-    """Apply bounded, shallow title filtering before detail-page requests."""
-
-    include_terms = _discovery_terms(config, "discovery_include_terms")
-    exclude_terms = _discovery_terms(config, "discovery_exclude_terms")
-    selected: list[DiscoveredTarget] = []
-    for target in targets:
-        discovery_text = _target_discovery_text(target)
-        if include_terms and not any(_term_matches(term, discovery_text) for term in include_terms):
-            continue
-        if exclude_terms and any(_term_matches(term, discovery_text) for term in exclude_terms):
-            continue
-        selected.append(target)
-    raw_limit = config.get("max_targets_per_run", 2000)
-    try:
-        limit = max(1, min(int(raw_limit), 5000))
-    except (TypeError, ValueError):
-        limit = 2000
-    return selected[:limit]
+def embedded_fetch_result(
+    task_metadata: dict[str, Any], target: str
+) -> tuple[FetchResult | None, str | None]:
+    record = task_metadata.get("embedded_record")
+    uri = task_metadata.get("listing_raw_payload_uri")
+    if not isinstance(record, dict) or not isinstance(uri, str) or not uri:
+        return None, None
+    return (
+        FetchResult(
+            target=target,
+            status_code=200,
+            content_type="application/json",
+            body=json.dumps(record, ensure_ascii=False).encode(),
+            final_url=target,
+            metadata={"embedded": True},
+        ),
+        uri,
+    )
 
 
 @celery_app.task(name="run_source_batch")
@@ -186,6 +161,49 @@ async def _discover_source_targets(batch_id: str) -> dict[str, str]:
                 source.source_name, source.adapter_name, source.base_url, source.config
             )
         )
+        if source.data_kind == "jd" and source.adapter_name.lower() in {
+            "greenhouse",
+            "greenhouseadapter",
+            "lever",
+            "leveradapter",
+            "ashby",
+            "ashbyadapter",
+        }:
+            http_fetcher = build_http_fetcher(source, settings)
+            batch.status = "running"
+            try:
+                coordinator = DiscoveryCoordinator(build_object_storage(settings))
+                result = await coordinator.discover_and_persist(
+                    session,
+                    source,
+                    batch,
+                    cast(SourceAdapter, adapter),
+                    http_fetcher,
+                    max_retries=settings.default_max_retries,
+                )
+            except Exception as exc:
+                await session.rollback()
+                batch = await session.get(CrawlBatch, batch_id)
+                source = await session.get(DataSource, batch.source_id) if batch else None
+                if batch is not None:
+                    batch.status = "failed"
+                    batch.finished_at = datetime.now(UTC)
+                    batch.error_summary = str(exc)[:1000]
+                if source is not None:
+                    source.last_failure_at = datetime.now(UTC)
+                    source.consecutive_failure_count += 1
+                    source.health_status = "failing"
+                await session.commit()
+                return {"status": "failed", "batch_id": batch_id, "discovered_count": "0"}
+            for task_id in result.task_ids:
+                fetch_and_process_target.delay(task_id)
+            if not result.task_ids:
+                finalize_batch.delay(batch.id)
+            return {
+                "status": "queued",
+                "batch_id": batch.id,
+                "discovered_count": str(result.discovered_count),
+            }
         context: dict[str, Any] = dict(source.config)
         if (
             adapter.fetcher_type in {"http", "browser", "scrapling"}
@@ -283,6 +301,7 @@ async def _fetch_and_process_target(task_id: str) -> dict[str, str]:
             source_job_id=task.task_metadata.get("source_job_id"),
             metadata={"robots_policy": source.robots_policy, **task.task_metadata},
         )
+        embedded_result, embedded_uri = embedded_fetch_result(task.task_metadata, task.target)
         try:
             async with session.begin():
                 if source.data_kind == "trend_signal":
@@ -296,13 +315,24 @@ async def _fetch_and_process_target(task_id: str) -> dict[str, str]:
                     )
                 else:
                     jd_service = CollectionService(build_object_storage(settings), fetchers)
-                    result = await jd_service.process_target(
-                        session,
-                        source.id,
-                        cast(SourceAdapter, adapter),
-                        target,
-                        task.batch_id,
-                    )
+                    if embedded_result is not None and embedded_uri is not None:
+                        result = await jd_service.process_embedded_target(
+                            session,
+                            source.id,
+                            cast(SourceAdapter, adapter),
+                            target,
+                            task.batch_id,
+                            embedded_result,
+                            embedded_uri,
+                        )
+                    else:
+                        result = await jd_service.process_target(
+                            session,
+                            source.id,
+                            cast(SourceAdapter, adapter),
+                            target,
+                            task.batch_id,
+                        )
                 task.status, task.finished_at = result.operation, datetime.now(UTC)
             finalize_batch.delay(task.batch_id)
             return {"status": task.status, "task_id": task.id}

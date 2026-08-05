@@ -2,7 +2,7 @@ import asyncio
 from types import SimpleNamespace
 
 from app.core.config import Settings
-from app.workers.tasks import build_http_fetcher, run_async
+from app.workers.tasks import build_http_fetcher, embedded_fetch_result, run_async
 
 
 async def current_loop() -> asyncio.AbstractEventLoop:
@@ -30,3 +30,18 @@ def test_worker_http_fetcher_uses_configured_response_limit() -> None:
     assert fetcher.timeout == 12
     assert fetcher.max_response_bytes == 20_971_520
     assert fetcher.max_retries == 1
+
+
+def test_embedded_ashby_task_uses_saved_listing_without_an_http_request() -> None:
+    result, uri = embedded_fetch_result(
+        {
+            "embedded_record": {"id": "job-1", "title": "RAG Engineer"},
+            "listing_raw_payload_uri": "s3://raw/ashby/listing.json",
+        },
+        "https://jobs.example/job-1",
+    )
+
+    assert result is not None
+    assert result.model_dump(mode="json")["body"]
+    assert result.metadata["embedded"] is True
+    assert uri == "s3://raw/ashby/listing.json"

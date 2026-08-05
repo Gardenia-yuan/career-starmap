@@ -38,6 +38,15 @@ class LeverAdapter(SourceAdapter):
             for job in jobs
         ]
 
+    def build_discovery_page_request(
+        self, *, offset: int = 0, limit: int = 100
+    ) -> FetchRequest:
+        return FetchRequest(
+            url=self.api_url,
+            fetcher_type="http",
+            params={"mode": "json", "skip": offset, "limit": limit},
+        )
+
     def build_fetch_request(self, target: DiscoveredTarget) -> FetchRequest:
         return FetchRequest(
             url=f"{self.api_url}/{target.source_job_id}",
