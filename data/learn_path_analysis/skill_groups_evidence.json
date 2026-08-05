@@ -1,0 +1,701 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-08-04",
+  "source_config": "rag/config.py",
+  "skill_count": 228,
+  "group_count": 16,
+  "assignment_policy": "Each skill is assigned to exactly one primary skill group. A group is a learning/topic cluster, not a prerequisite relation.",
+  "groups": [
+    {
+      "id": "group-01",
+      "name": "编程语言与运行时",
+      "description": "覆盖通用编程语言、脚本语言、语言运行时和基础开发能力，是后端、数据、嵌入式和 AI 学习的语言基础。",
+      "skills": [
+        "Java",
+        "Python",
+        "C++",
+        "C#",
+        "Go",
+        "Rust",
+        "PHP",
+        "JavaScript",
+        "TypeScript",
+        "Shell",
+        "Bash",
+        "Scala",
+        "Matlab",
+        "Perl",
+        "VBA",
+        "JVM"
+      ],
+      "evidence": [
+        {
+          "title": "dev.java Learn",
+          "url": "https://dev.java/learn/",
+          "source_type": "official_documentation",
+          "evidence": "Java 官方学习路径覆盖语言、面向对象、集合、并发和工具链。"
+        },
+        {
+          "title": "Python Tutorial",
+          "url": "https://docs.python.org/zh-cn/3/tutorial/",
+          "source_type": "official_documentation",
+          "evidence": "Python 官方教程覆盖语法、数据结构、模块、异常和类。"
+        },
+        {
+          "title": "ISO C++ Get Started",
+          "url": "https://isocpp.org/get-started",
+          "source_type": "official_community",
+          "evidence": "ISO C++ 官方社区提供标准、编译器和语言学习入口。"
+        }
+      ]
+    },
+    {
+      "id": "group-02",
+      "name": "Web 前端与跨平台界面",
+      "description": "覆盖页面结构、样式、浏览器脚本、前端框架、跨平台 UI 和原型设计。",
+      "skills": [
+        "HTML5",
+        "CSS3",
+        "Vue",
+        "React",
+        "Angular",
+        "Node.js",
+        "Flutter",
+        "UI",
+        "Figma",
+        "Axure",
+        "Visio",
+        "WPF"
+      ],
+      "evidence": [
+        {
+          "title": "MDN Web 学习路径",
+          "url": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development",
+          "source_type": "official_documentation",
+          "evidence": "MDN 官方路径按 HTML、CSS、JavaScript 和 Web API 组织前端学习。"
+        },
+        {
+          "title": "React Learn",
+          "url": "https://react.dev/learn",
+          "source_type": "official_documentation",
+          "evidence": "React 官方教程覆盖组件、状态、事件和 UI 组合。"
+        },
+        {
+          "title": "Flutter UI",
+          "url": "https://docs.flutter.dev/ui",
+          "source_type": "official_documentation",
+          "evidence": "Flutter 官方文档覆盖 Widget、布局、手势和跨平台界面。"
+        }
+      ]
+    },
+    {
+      "id": "group-03",
+      "name": "Web 后端与企业应用",
+      "description": "覆盖 Web 服务、API、企业框架、RPC、服务化和桌面/服务器端应用。",
+      "skills": [
+        "Spring Boot",
+        "Spring Cloud",
+        "Spring MVC",
+        "MyBatis",
+        "Hibernate",
+        "Dubbo",
+        "Django",
+        "Flask",
+        "FastAPI",
+        "Tomcat",
+        "RESTful",
+        "Socket",
+        "SOA",
+        "SDK"
+      ],
+      "evidence": [
+        {
+          "title": "Spring Guides",
+          "url": "https://spring.io/guides",
+          "source_type": "official_documentation",
+          "evidence": "Spring 官方 Guides 覆盖 Boot、MVC、数据访问和服务开发。"
+        },
+        {
+          "title": "Django Tutorial",
+          "url": "https://docs.djangoproject.com/en/5.2/intro/tutorial01/",
+          "source_type": "official_documentation",
+          "evidence": "Django 官方教程覆盖模型、视图、模板、路由和测试。"
+        },
+        {
+          "title": "FastAPI Tutorial",
+          "url": "https://fastapi.tiangolo.com/tutorial/",
+          "source_type": "official_documentation",
+          "evidence": "FastAPI 官方教程覆盖类型标注、依赖注入、异步和 OpenAPI。"
+        }
+      ]
+    },
+    {
+      "id": "group-04",
+      "name": "数据库与检索系统",
+      "description": "覆盖关系数据库、NoSQL、搜索引擎、列式分析数据库、空间数据库和向量检索。",
+      "skills": [
+        "SQL",
+        "MySQL",
+        "Oracle",
+        "PostgreSQL",
+        "SQL Server",
+        "MongoDB",
+        "Redis",
+        "Elasticsearch",
+        "HBase",
+        "ClickHouse",
+        "DB2",
+        "Doris",
+        "Milvus",
+        "PostGIS"
+      ],
+      "evidence": [
+        {
+          "title": "PostgreSQL Documentation",
+          "url": "https://www.postgresql.org/docs/current/",
+          "source_type": "official_documentation",
+          "evidence": "PostgreSQL 官方文档覆盖 SQL、事务、索引、扩展和性能。"
+        },
+        {
+          "title": "MongoDB Documentation",
+          "url": "https://www.mongodb.com/docs/",
+          "source_type": "official_documentation",
+          "evidence": "MongoDB 官方文档覆盖文档模型、CRUD、聚合、索引和驱动。"
+        },
+        {
+          "title": "Milvus Documentation",
+          "url": "https://milvus.io/docs",
+          "source_type": "official_documentation",
+          "evidence": "Milvus 官方文档覆盖向量集合、索引、相似度检索和 RAG。"
+        }
+      ]
+    },
+    {
+      "id": "group-05",
+      "name": "大数据与数据工程",
+      "description": "覆盖分布式存储、批流计算、消息系统、数据湖、ETL、数据建模和治理。",
+      "skills": [
+        "Hadoop",
+        "Spark",
+        "Flink",
+        "Hive",
+        "Kafka",
+        "MapReduce",
+        "Flume",
+        "Sqoop",
+        "Apache Hudi",
+        "Impala",
+        "ETL",
+        "Data Modeling",
+        "Data Governance",
+        "OLAP",
+        "ZooKeeper"
+      ],
+      "evidence": [
+        {
+          "title": "Apache Hadoop Documentation",
+          "url": "https://hadoop.apache.org/docs/",
+          "source_type": "official_documentation",
+          "evidence": "Hadoop 官方文档覆盖 HDFS、YARN、MapReduce 和集群管理。"
+        },
+        {
+          "title": "Apache Spark Documentation",
+          "url": "https://spark.apache.org/docs/latest/",
+          "source_type": "official_documentation",
+          "evidence": "Spark 官方文档覆盖 RDD、DataFrame、SQL、流处理和作业部署。"
+        },
+        {
+          "title": "Apache Flink Documentation",
+          "url": "https://nightlies.apache.org/flink/flink-docs-stable/",
+          "source_type": "official_documentation",
+          "evidence": "Flink 官方文档覆盖状态、事件时间、DataStream 和 Table API。"
+        }
+      ]
+    },
+    {
+      "id": "group-06",
+      "name": "云计算、云原生与运维",
+      "description": "覆盖云平台、容器、编排、CI/CD、配置与监控、网络边缘和服务运维。",
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Jenkins",
+        "Git",
+        "Linux",
+        "Nginx",
+        "RabbitMQ",
+        "AWS",
+        "Azure",
+        "OpenStack",
+        "KVM",
+        "Prometheus",
+        "Grafana",
+        "CDN",
+        "PaaS",
+        "SaaS",
+        "CI/CD",
+        "DevOps",
+        "MLOps",
+        "ITIL"
+      ],
+      "evidence": [
+        {
+          "title": "Docker Get Started",
+          "url": "https://docs.docker.com/get-started/",
+          "source_type": "official_documentation",
+          "evidence": "Docker 官方教程覆盖镜像、容器、网络、卷和 Compose。"
+        },
+        {
+          "title": "Kubernetes Basics",
+          "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+          "source_type": "official_documentation",
+          "evidence": "Kubernetes 官方教程覆盖 Pod、Deployment、Service 和集群操作。"
+        },
+        {
+          "title": "AWS Skill Builder",
+          "url": "https://skillbuilder.aws/",
+          "source_type": "official_training",
+          "evidence": "AWS 官方学习平台覆盖云计算、存储、网络、数据库和架构。"
+        }
+      ]
+    },
+    {
+      "id": "group-07",
+      "name": "机器学习与优化",
+      "description": "覆盖机器学习基础、特征工程、经典模型、预测、推荐、检索和优化决策。",
+      "skills": [
+        "Machine Learning",
+        "Deep Learning",
+        "Reinforcement Learning",
+        "Optimization",
+        "Feature Engineering",
+        "SVM",
+        "GBDT",
+        "XGBoost",
+        "Recommendation System",
+        "Search Algorithm",
+        "Speech Recognition",
+        "Time Series Forecasting",
+        "Operations Research",
+        "SAS",
+        "Pandas",
+        "NumPy",
+        "NGS"
+      ],
+      "evidence": [
+        {
+          "title": "Google Machine Learning Crash Course",
+          "url": "https://developers.google.com/machine-learning/crash-course",
+          "source_type": "official_training",
+          "evidence": "Google 官方课程覆盖监督学习、特征、损失、泛化和神经网络。"
+        },
+        {
+          "title": "scikit-learn User Guide",
+          "url": "https://scikit-learn.org/stable/user_guide.html",
+          "source_type": "official_documentation",
+          "evidence": "scikit-learn 官方指南覆盖预处理、SVM、集成学习、模型选择和评估。"
+        },
+        {
+          "title": "INFORMS Operations Research",
+          "url": "https://www.informs.org/Explore/Operations-Research-Analytics",
+          "source_type": "authoritative_organization",
+          "evidence": "INFORMS 官方资料覆盖优化、建模、决策和资源分配。"
+        }
+      ]
+    },
+    {
+      "id": "group-08",
+      "name": "深度学习与生成式模型",
+      "description": "覆盖深度学习框架、神经网络结构、生成模型、基础模型、微调和推理优化。",
+      "skills": [
+        "TensorFlow",
+        "PyTorch",
+        "Keras",
+        "Caffe",
+        "CNN",
+        "LSTM",
+        "GAN",
+        "Transformer",
+        "BERT",
+        "YOLO",
+        "Stable Diffusion",
+        "AIGC",
+        "3DGS",
+        "DeepSeek",
+        "Qwen",
+        "LLM",
+        "ChatGPT",
+        "LoRA",
+        "SFT",
+        "RLHF",
+        "vLLM",
+        "Inference Optimization",
+        "GPU",
+        "TensorRT",
+        "MNN"
+      ],
+      "evidence": [
+        {
+          "title": "PyTorch Tutorials",
+          "url": "https://docs.pytorch.org/tutorials/",
+          "source_type": "official_documentation",
+          "evidence": "PyTorch 官方教程覆盖张量、数据、模型、训练、部署和分布式。"
+        },
+        {
+          "title": "Hugging Face Learn",
+          "url": "https://huggingface.co/learn",
+          "source_type": "official_training",
+          "evidence": "Hugging Face 官方课程覆盖 Transformer、LLM、微调和推理。"
+        },
+        {
+          "title": "NVIDIA TensorRT Documentation",
+          "url": "https://docs.nvidia.com/deeplearning/tensorrt/latest/",
+          "source_type": "official_documentation",
+          "evidence": "NVIDIA 官方文档覆盖 GPU 推理、图优化、精度和性能。"
+        }
+      ]
+    },
+    {
+      "id": "group-09",
+      "name": "NLP、RAG 与智能体",
+      "description": "覆盖自然语言处理、知识图谱、检索增强生成、提示、工具调用和 Agent 工作流。",
+      "skills": [
+        "NLP",
+        "LangChain",
+        "LangGraph",
+        "RAG",
+        "Agent",
+        "Prompt Engineering",
+        "Model Fine-tuning",
+        "Tool Calling",
+        "Workflow Orchestration",
+        "MCP",
+        "Knowledge Graph"
+      ],
+      "evidence": [
+        {
+          "title": "Hugging Face NLP Course",
+          "url": "https://huggingface.co/learn/nlp-course/chapter1/1",
+          "source_type": "official_training",
+          "evidence": "Hugging Face 官方课程覆盖文本处理、Transformer、微调和评估。"
+        },
+        {
+          "title": "LangChain RAG Tutorial",
+          "url": "https://python.langchain.com/docs/tutorials/rag/",
+          "source_type": "official_documentation",
+          "evidence": "LangChain 官方教程覆盖文档加载、切分、向量检索和上下文生成。"
+        },
+        {
+          "title": "Model Context Protocol",
+          "url": "https://modelcontextprotocol.io/introduction",
+          "source_type": "official_specification",
+          "evidence": "MCP 官方文档覆盖资源、工具、提示和客户端协议。"
+        },
+        {
+          "title": "Neo4j GraphAcademy",
+          "url": "https://graphacademy.neo4j.com/",
+          "source_type": "official_training",
+          "evidence": "Neo4j 官方课程覆盖图模型、Cypher、关系和图检索。"
+        }
+      ]
+    },
+    {
+      "id": "group-10",
+      "name": "计算机视觉与数据标注",
+      "description": "覆盖图像处理、视觉识别、OCR、工业视觉、三维视觉、SLAM 和数据标注。",
+      "skills": [
+        "Computer Vision",
+        "OpenCV",
+        "OCR",
+        "Halcon",
+        "VisionPro",
+        "SLAM",
+        "AOI",
+        "CVAT",
+        "Label Studio",
+        "LabelMe",
+        "Data Annotation",
+        "ISP",
+        "ICCV",
+        "CVPR",
+        "MANO",
+        "SMPL",
+        "激光雷达",
+        "Eigen",
+        "PCL"
+      ],
+      "evidence": [
+        {
+          "title": "OpenCV Documentation",
+          "url": "https://docs.opencv.org/4.x/d9/df8/tutorial_root.html",
+          "source_type": "official_documentation",
+          "evidence": "OpenCV 官方教程覆盖图像处理、特征、检测、几何和视觉应用。"
+        },
+        {
+          "title": "CVPR Conference",
+          "url": "https://cvpr.thecvf.com/",
+          "source_type": "authoritative_community",
+          "evidence": "CVPR 官方会议覆盖视觉识别、学习、三维视觉和图像理解。"
+        },
+        {
+          "title": "CVAT Documentation",
+          "url": "https://docs.cvat.ai/docs/",
+          "source_type": "official_documentation",
+          "evidence": "CVAT 官方文档覆盖图像、视频、3D 数据标注和导出。"
+        },
+        {
+          "title": "SMPL/MANO Projects",
+          "url": "https://smpl.is.tue.mpg.de/",
+          "source_type": "official_project",
+          "evidence": "SMPL/MANO 官方项目覆盖参数化人体和手部模型。"
+        }
+      ]
+    },
+    {
+      "id": "group-11",
+      "name": "机器人、嵌入式与工业控制",
+      "description": "覆盖机器人中间件、物联网、芯片与 MCU、实时系统、工业控制、汽车电子和传感器。",
+      "skills": [
+        "ROS",
+        "IoT",
+        "ARM",
+        "MCU",
+        "STM32",
+        "RTOS",
+        "PLC",
+        "PID",
+        "IMU",
+        "GPS",
+        "AGV",
+        "ADAS",
+        "AUTOSAR",
+        "CANoe",
+        "HIL",
+        "HMI",
+        "BMS",
+        "MQTT",
+        "RFID",
+        "SPI",
+        "USB",
+        "DSP",
+        "NPU",
+        "FPGA",
+        "CPLD",
+        "SoC",
+        "PCB Layout",
+        "APS",
+        "MES",
+        "BMC",
+        "BIOS",
+        "UEFI"
+      ],
+      "evidence": [
+        {
+          "title": "ROS 2 Tutorials",
+          "url": "https://docs.ros.org/en/jazzy/Tutorials.html",
+          "source_type": "official_documentation",
+          "evidence": "ROS 2 官方教程覆盖节点、Topic、Service、Action 和机器人应用。"
+        },
+        {
+          "title": "STMicroelectronics STM32",
+          "url": "https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html",
+          "source_type": "official_documentation",
+          "evidence": "ST 官方资料覆盖 STM32、外设、HAL 和嵌入式开发。"
+        },
+        {
+          "title": "AUTOSAR Standards",
+          "url": "https://www.autosar.org/standards",
+          "source_type": "official_specification",
+          "evidence": "AUTOSAR 官方标准覆盖 Classic、Adaptive 和车载软件架构。"
+        },
+        {
+          "title": "DMTF Redfish",
+          "url": "https://www.dmtf.org/standards/redfish",
+          "source_type": "official_specification",
+          "evidence": "DMTF 官方标准覆盖 BMC、服务器管理和固件。"
+        }
+      ]
+    },
+    {
+      "id": "group-12",
+      "name": "网络协议与安全运营",
+      "description": "覆盖 TCP/IP、域名、路由、软件定义网络、网络功能虚拟化和安全运营。",
+      "skills": [
+        "TCP/IP",
+        "DNS",
+        "OSPF",
+        "SDN",
+        "NFV",
+        "SOC"
+      ],
+      "evidence": [
+        {
+          "title": "Cloudflare Learning Center",
+          "url": "https://www.cloudflare.com/learning/network-layer/",
+          "source_type": "authoritative_training",
+          "evidence": "Cloudflare 官方学习中心覆盖 IP、TCP、DNS、路由和网络层。"
+        },
+        {
+          "title": "RFC 2328 OSPF",
+          "url": "https://www.rfc-editor.org/rfc/rfc2328",
+          "source_type": "official_specification",
+          "evidence": "IETF RFC 定义 OSPF 的链路状态、区域、邻居和路由计算。"
+        },
+        {
+          "title": "NIST Cybersecurity Framework",
+          "url": "https://www.nist.gov/cyberframework",
+          "source_type": "official_framework",
+          "evidence": "NIST 官方框架覆盖识别、防护、检测、响应和恢复，适合作为 SOC 学习入口。"
+        }
+      ]
+    },
+    {
+      "id": "group-13",
+      "name": "图形、游戏与三维交互",
+      "description": "覆盖图像创作、CAD/CAE/BIM、游戏引擎、虚拟现实和三维交互。",
+      "skills": [
+        "Photoshop",
+        "AE",
+        "AutoCAD",
+        "CAE",
+        "BIM",
+        "Unity",
+        "UE4",
+        "VR",
+        "Qt"
+      ],
+      "evidence": [
+        {
+          "title": "Adobe Tutorials",
+          "url": "https://helpx.adobe.com/creative-cloud/tutorials-explore.html",
+          "source_type": "official_training",
+          "evidence": "Adobe 官方教程覆盖图像、视频、合成和视觉创作。"
+        },
+        {
+          "title": "Autodesk BIM and CAD",
+          "url": "https://www.autodesk.com/solutions/bim",
+          "source_type": "official_documentation",
+          "evidence": "Autodesk 官方资料覆盖 CAD、BIM、工程模型和协同设计。"
+        },
+        {
+          "title": "Unity Learn",
+          "url": "https://learn.unity.com/",
+          "source_type": "official_training",
+          "evidence": "Unity 官方课程覆盖场景、组件、脚本、物理和 XR。"
+        },
+        {
+          "title": "Qt Getting Started",
+          "url": "https://doc.qt.io/qt-6/gettingstarted.html",
+          "source_type": "official_documentation",
+          "evidence": "Qt 官方入门覆盖 C++、窗口、信号槽和跨平台应用。"
+        }
+      ]
+    },
+    {
+      "id": "group-14",
+      "name": "测试与质量工程",
+      "description": "覆盖单元测试、自动化测试、性能测试和测试工具链。",
+      "skills": [
+        "JUnit",
+        "Selenium",
+        "JMeter",
+        "unittest",
+        "pytest"
+      ],
+      "evidence": [
+        {
+          "title": "JUnit User Guide",
+          "url": "https://docs.junit.org/current/user-guide/",
+          "source_type": "official_documentation",
+          "evidence": "JUnit 官方指南覆盖测试类、断言、参数化和扩展。"
+        },
+        {
+          "title": "Selenium Documentation",
+          "url": "https://www.selenium.dev/documentation/",
+          "source_type": "official_documentation",
+          "evidence": "Selenium 官方文档覆盖 WebDriver、定位、等待和浏览器自动化。"
+        },
+        {
+          "title": "Apache JMeter Manual",
+          "url": "https://jmeter.apache.org/usermanual/",
+          "source_type": "official_documentation",
+          "evidence": "JMeter 官方手册覆盖测试计划、线程组、采样器、断言和报告。"
+        }
+      ]
+    },
+    {
+      "id": "group-15",
+      "name": "产品、项目与工程管理",
+      "description": "覆盖企业资源、项目协作、需求、验证、建模和流程自动化。",
+      "skills": [
+        "ERP",
+        "Jira",
+        "PRD",
+        "POC",
+        "UML",
+        "RPA"
+      ],
+      "evidence": [
+        {
+          "title": "Atlassian Jira Documentation",
+          "url": "https://support.atlassian.com/jira-software-cloud/",
+          "source_type": "official_documentation",
+          "evidence": "Atlassian 官方文档覆盖项目、Issue、工作流和看板。"
+        },
+        {
+          "title": "Atlassian Product Requirements",
+          "url": "https://www.atlassian.com/software/confluence/templates/product-requirements",
+          "source_type": "official_template",
+          "evidence": "Atlassian 官方模板覆盖目标、需求、验收标准和优先级。"
+        },
+        {
+          "title": "SAP Learning",
+          "url": "https://learning.sap.com/",
+          "source_type": "official_training",
+          "evidence": "SAP 官方学习平台覆盖 ERP、财务、供应链和企业流程。"
+        }
+      ]
+    },
+    {
+      "id": "group-16",
+      "name": "GIS、地图与商业分析",
+      "description": "覆盖地理信息、空间数据库、地图组件、商业智能和搜索可见性分析。",
+      "skills": [
+        "GIS",
+        "ArcGIS",
+        "QGIS",
+        "Leaflet",
+        "Tableau",
+        "Power BI",
+        "SEO"
+      ],
+      "evidence": [
+        {
+          "title": "QGIS Documentation",
+          "url": "https://docs.qgis.org/latest/en/docs/",
+          "source_type": "official_documentation",
+          "evidence": "QGIS 官方文档覆盖图层、坐标系、空间分析和制图。"
+        },
+        {
+          "title": "Esri ArcGIS Documentation",
+          "url": "https://doc.arcgis.com/en/",
+          "source_type": "official_documentation",
+          "evidence": "Esri 官方文档覆盖地图、图层、空间分析和 ArcGIS 产品。"
+        },
+        {
+          "title": "Microsoft Power BI Learning",
+          "url": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi",
+          "source_type": "official_training",
+          "evidence": "Microsoft 官方学习路径覆盖数据连接、模型、可视化和报表。"
+        },
+        {
+          "title": "Google Search Central SEO",
+          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "source_type": "official_documentation",
+          "evidence": "Google 官方 SEO 指南覆盖抓取、索引、结构化数据和搜索呈现。"
+        }
+      ]
+    }
+  ],
+  "unassigned_skills": []
+}

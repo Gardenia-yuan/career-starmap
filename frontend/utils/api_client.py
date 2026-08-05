@@ -9,7 +9,7 @@ import httpx
 
 from frontend.config import config
 
-_MATCH_TIMEOUT_SECONDS = 300.0
+_MATCH_TIMEOUT_SECONDS = 450.0
 
 
 def _raise_with_detail(response: httpx.Response) -> None:
