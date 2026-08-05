@@ -1,0 +1,52 @@
+schema_version: "1.0"
+boards:
+  - source_name: figure_ai_greenhouse_public
+    company: Figure AI
+    ats: greenhouse
+    board: figureai
+    region: global
+    enabled: true
+    crawl_interval_seconds: 86400
+    rate_limit_per_minute: 30
+    max_concurrency: 2
+    max_targets_per_run: 5000
+  - source_name: rivr_lever_public
+    company: Amazon RIVR
+    ats: lever
+    board: rivr
+    region: global
+    enabled: true
+    crawl_interval_seconds: 86400
+    rate_limit_per_minute: 30
+    max_concurrency: 2
+    max_targets_per_run: 5000
+  - source_name: field_ai_lever_public
+    company: Field AI
+    ats: lever
+    board: field-ai
+    region: global
+    enabled: true
+    crawl_interval_seconds: 86400
+    rate_limit_per_minute: 30
+    max_concurrency: 2
+    max_targets_per_run: 5000
+  - source_name: burro_lever_public
+    company: Burro
+    ats: lever
+    board: burro
+    region: global
+    enabled: true
+    crawl_interval_seconds: 86400
+    rate_limit_per_minute: 30
+    max_concurrency: 2
+    max_targets_per_run: 5000
+  - source_name: openai_ashby_public
+    company: OpenAI
+    ats: ashby
+    board: openai
+    region: global
+    enabled: true
+    crawl_interval_seconds: 86400
+    rate_limit_per_minute: 30
+    max_concurrency: 2
+    max_targets_per_run: 5000
