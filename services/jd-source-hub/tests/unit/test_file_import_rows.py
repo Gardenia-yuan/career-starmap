@@ -1,6 +1,7 @@
 import io
 import json
 import zipfile
+from itertools import islice
 
 import pytest
 from openpyxl import Workbook
@@ -104,3 +105,19 @@ def test_record_mapping_uses_approved_headers_but_forces_real_source():
     assert candidate.business_fields.source == "local_upload"
     assert candidate.business_fields.published_year == 2026
     assert candidate.structured_data["unknown_column"] == "kept in raw"
+
+
+def test_jsonl_iteration_does_not_parse_unconsumed_rows() -> None:
+    valid = [json.dumps({"job_title": f"Job {index}"}) for index in range(5)]
+    body = ("\n".join([*valid, "not-json", *valid]) + "\n").encode()
+
+    first_five = list(islice(FileImportAdapter().iter_records("jobs.jsonl", body), 5))
+
+    assert [row_number for row_number, _ in first_five] == [1, 2, 3, 4, 5]
+    assert [record["job_title"] for _, record in first_five] == [
+        "Job 0",
+        "Job 1",
+        "Job 2",
+        "Job 3",
+        "Job 4",
+    ]

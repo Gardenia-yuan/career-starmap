@@ -1,3 +1,4 @@
+import json
 from collections.abc import AsyncIterator
 
 import httpx
@@ -80,3 +81,54 @@ async def test_upload_rejects_unsupported_file(upload_client):
     )
     assert response.status_code == 400
     assert response.json()["detail"] == "unsupported upload type: .exe"
+
+
+@pytest.mark.asyncio
+async def test_uploads_ten_thousand_rows_with_provenance_and_operation_counts(upload_client):
+    client, _ = upload_client
+    rows = [
+        json.dumps(
+            {
+                "source_job_id": f"job-{index}",
+                "企业名称": "测试公司",
+                "招聘岗位": "AI Agent 工程师",
+                "职位描述": "负责智能体研发",
+                "招聘发布日期": "2026-08-01",
+            },
+            ensure_ascii=False,
+        )
+        for index in range(9998)
+    ]
+    rows.append(rows[0])
+    rows.append("not-json")
+    body = ("\n".join(rows) + "\n").encode()
+
+    response = await client.post(
+        "/api/v1/uploads/jds",
+        data={
+            "dataset_name": "Licensed GitHub JD dataset",
+            "source_url": "https://github.com/example/licensed-jds",
+            "license_name": "CC-BY-4.0",
+            "downloaded_at": "2026-08-05",
+            "data_time_range": "2026",
+            "notes": "competition evidence corpus",
+        },
+        files={"file": ("jobs.jsonl", body, "application/x-ndjson")},
+    )
+
+    assert response.status_code == 202
+    status = (await client.get(response.json()["status_url"])).json()
+    assert status["total_count"] == 10000
+    assert status["accepted_count"] == 9999
+    assert status["rejected_count"] == 1
+    assert status["created_count"] == 9998
+    assert status["updated_count"] == 0
+    assert status["duplicate_count"] == 1
+    assert status["dataset_metadata"]["license_name"] == "CC-BY-4.0"
+    assert len(status["file_sha256"]) == 64
+
+    report = await client.get(f"/api/v1/uploads/{status['upload_id']}/errors")
+    assert report.status_code == 200
+    assert report.headers["content-type"].startswith("text/csv")
+    assert "10000" in report.text
+    assert "坏数据" not in report.text

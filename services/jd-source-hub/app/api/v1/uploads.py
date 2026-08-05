@@ -1,6 +1,10 @@
+import csv
+import io
 from pathlib import PurePosixPath
+from urllib.parse import urlsplit, urlunsplit
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from fastapi.responses import Response
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -39,6 +43,12 @@ async def _local_source(session: AsyncSession) -> DataSource:
 @router.post("/uploads/jds", status_code=status.HTTP_202_ACCEPTED)
 async def upload_jds(
     file: UploadFile = File(...),
+    dataset_name: str = Form(default=""),
+    source_url: str = Form(default=""),
+    license_name: str = Form(default=""),
+    downloaded_at: str = Form(default=""),
+    data_time_range: str = Form(default=""),
+    notes: str = Form(default=""),
     session: AsyncSession = Depends(get_session),
     storage: ObjectStorage = Depends(get_object_storage),
 ):
@@ -54,17 +64,33 @@ async def upload_jds(
     if len(body) > settings.upload_max_bytes:
         raise HTTPException(413, "uploaded file exceeds size limit")
     try:
+        safe_source_url = ""
+        if source_url.strip():
+            parsed = urlsplit(source_url.strip())
+            if parsed.scheme not in {"http", "https"} or not parsed.hostname or parsed.username:
+                raise HTTPException(400, "dataset source_url must be a public HTTP(S) URL")
+            safe_source_url = urlunsplit((parsed.scheme, parsed.netloc, parsed.path, "", ""))
+        dataset_metadata = {
+            "dataset_name": dataset_name.strip()[:255],
+            "source_url": safe_source_url,
+            "license_name": license_name.strip()[:128],
+            "downloaded_at": downloaded_at.strip()[:32],
+            "data_time_range": data_time_range.strip()[:128],
+            "notes": notes.strip()[:1000],
+        }
         source = await _local_source(session)
         upload = await UploadService(
             storage,
             max_uncompressed_bytes=settings.upload_max_uncompressed_bytes,
             max_file_count=settings.upload_max_file_count,
+            chunk_size=settings.upload_chunk_size,
         ).import_bytes(
             session,
             source,
             filename,
             body,
             file.content_type or "application/octet-stream",
+            dataset_metadata=dataset_metadata,
         )
         await session.commit()
     except AcquisitionError as exc:
@@ -89,8 +115,33 @@ async def upload_status(upload_id: str, session: AsyncSession = Depends(get_sess
         "total_count": upload.total_count,
         "accepted_count": upload.accepted_count,
         "rejected_count": upload.rejected_count,
+        "created_count": upload.created_count,
+        "updated_count": upload.updated_count,
+        "duplicate_count": upload.duplicate_count,
         "errors": upload.errors,
+        "file_sha256": upload.file_sha256,
+        "dataset_metadata": upload.dataset_metadata,
         "raw_payload_uri": upload.raw_payload_uri,
         "created_at": upload.created_at,
         "finished_at": upload.finished_at,
     }
+
+
+@router.get("/uploads/{upload_id}/errors")
+async def upload_errors(upload_id: str, session: AsyncSession = Depends(get_session)):
+    upload = await session.get(UploadBatch, upload_id)
+    if upload is None:
+        raise HTTPException(404, "upload not found")
+    output = io.StringIO(newline="")
+    writer = csv.DictWriter(output, fieldnames=["row", "error"])
+    writer.writeheader()
+    writer.writerows(
+        {"row": item.get("row"), "error": item.get("error")} for item in upload.errors
+    )
+    return Response(
+        output.getvalue().encode("utf-8-sig"),
+        media_type="text/csv; charset=utf-8",
+        headers={
+            "Content-Disposition": f'attachment; filename="upload-{upload.id}-errors.csv"'
+        },
+    )

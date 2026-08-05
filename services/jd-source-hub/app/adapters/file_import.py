@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import zipfile
+from collections.abc import Iterator
 from pathlib import PurePosixPath
 from typing import Any
 
@@ -14,6 +15,7 @@ from app.services.hashing import stable_json
 from app.services.lightweight_mapping import build_business_fields, classify_configured_themes
 
 ALLOWED = {".csv", ".xlsx", ".json", ".jsonl"}
+ImportValue = dict[str, Any] | AdapterParseError
 
 
 class FileImportAdapter(SourceAdapter):
@@ -71,52 +73,71 @@ class FileImportAdapter(SourceAdapter):
         return output
 
     @staticmethod
-    def _dict_records(values: Any, name: str) -> list[dict[str, Any]]:
-        records = values if isinstance(values, list) else [values]
+    def _json_records(value: Any, name: str) -> list[dict[str, Any]]:
+        records = value if isinstance(value, list) else [value]
         if not all(isinstance(item, dict) for item in records):
             raise AdapterParseError(f"{name} must contain JSON objects")
         return records
 
-    def _parse_file(
+    def _iter_file(
         self, name: str, body: bytes, *, allow_legacy: bool = False
-    ) -> list[dict[str, Any]]:
+    ) -> Iterator[tuple[int, ImportValue]]:
         suffix = PurePosixPath(name).suffix.lower()
         if suffix not in ALLOWED and not (allow_legacy and suffix in {".html", ".htm", ".txt"}):
             raise UnsupportedContentTypeError(f"unsupported upload type: {suffix or 'none'}")
         if len(body) > self.max_uncompressed_bytes:
             raise PayloadTooLargeError("uploaded file exceeds size limit")
+        if suffix in {".html", ".htm"}:
+            from bs4 import BeautifulSoup
+
+            soup = BeautifulSoup(body.decode("utf-8", errors="replace"), "html.parser")
+            yield 1, {
+                "title": soup.title.string if soup.title else None,
+                "description": soup.get_text(" ", strip=True),
+            }
+            return
+        if suffix == ".txt":
+            yield 1, {"description": body.decode("utf-8", errors="replace")}
+            return
+        if suffix == ".jsonl":
+            try:
+                text = body.decode("utf-8-sig")
+            except UnicodeDecodeError:
+                yield 1, AdapterParseError(f"could not decode {name}")
+                return
+            for row_number, line in enumerate(io.StringIO(text), start=1):
+                if not line.strip():
+                    continue
+                try:
+                    value = json.loads(line)
+                    if not isinstance(value, dict):
+                        raise ValueError("JSONL row must be an object")
+                    yield row_number, value
+                except (json.JSONDecodeError, ValueError):
+                    yield row_number, AdapterParseError(f"could not parse {name} row")
+            return
+        if suffix == ".csv":
+            try:
+                reader = csv.DictReader(io.StringIO(body.decode("utf-8-sig")))
+                for row_number, value in enumerate(reader, start=2):
+                    yield row_number, dict(value)
+            except (UnicodeDecodeError, csv.Error):
+                yield 1, AdapterParseError(f"could not parse {name}")
+            return
+        if suffix == ".json":
+            try:
+                values = self._json_records(json.loads(body.decode("utf-8-sig")), name)
+            except (UnicodeDecodeError, json.JSONDecodeError, ValueError, AdapterParseError):
+                yield 1, AdapterParseError(f"could not parse {name}")
+                return
+            for row_number, value in enumerate(values, start=1):
+                yield row_number, value
+            return
+        from openpyxl import load_workbook  # type: ignore[import-untyped]
+
         try:
-            if suffix in {".html", ".htm"}:
-                from bs4 import BeautifulSoup
-
-                soup = BeautifulSoup(body.decode("utf-8", errors="replace"), "html.parser")
-                return [
-                    {
-                        "title": soup.title.string if soup.title else None,
-                        "description": soup.get_text(" ", strip=True),
-                    }
-                ]
-            if suffix == ".txt":
-                return [{"description": body.decode("utf-8", errors="replace")}]
-            if suffix == ".json":
-                return self._dict_records(json.loads(body.decode("utf-8-sig")), name)
-            if suffix == ".jsonl":
-                return self._dict_records(
-                    [
-                        json.loads(line)
-                        for line in body.decode("utf-8-sig").splitlines()
-                        if line.strip()
-                    ],
-                    name,
-                )
-            if suffix == ".csv":
-                return self._dict_records(
-                    list(csv.DictReader(io.StringIO(body.decode("utf-8-sig")))), name
-                )
-            from openpyxl import load_workbook  # type: ignore[import-untyped]
-
             workbook = load_workbook(io.BytesIO(body), read_only=True, data_only=True)
-            records: list[dict[str, Any]] = []
+            output_row = 1
             for sheet in workbook.worksheets:
                 rows = sheet.iter_rows(values_only=True)
                 headers = next(rows, None)
@@ -124,25 +145,36 @@ class FileImportAdapter(SourceAdapter):
                     continue
                 names = [str(value).strip() if value is not None else "" for value in headers]
                 if not all(names):
-                    raise AdapterParseError(f"{name} contains a blank XLSX header")
-                records.extend(
-                    {header: value for header, value in zip(names, row, strict=False)}
-                    for row in rows
-                    if any(value is not None for value in row)
-                )
-            return records
-        except (UnicodeDecodeError, json.JSONDecodeError, csv.Error, ValueError) as exc:
-            raise AdapterParseError(f"could not parse {name}") from exc
+                    raise ValueError("blank XLSX header")
+                for row in rows:
+                    if not any(value is not None for value in row):
+                        continue
+                    output_row += 1
+                    yield output_row, {
+                        header: value for header, value in zip(names, row, strict=False)
+                    }
+        except ValueError:
+            yield 1, AdapterParseError(f"could not parse {name}")
+
+    def iter_records(self, name: str, body: bytes) -> Iterator[tuple[int, ImportValue]]:
+        if PurePosixPath(name).suffix.lower() != ".zip":
+            yield from self._iter_file(name, body)
+            return
+        output_row = 0
+        for member_name, member_body in self.safe_zip_members(body):
+            for _, value in self._iter_file(member_name, member_body):
+                output_row += 1
+                yield output_row, value
+        if output_row == 0:
+            raise AdapterParseError("empty ZIP archive")
 
     def parse_records(self, name: str, body: bytes) -> list[dict[str, Any]]:
-        if PurePosixPath(name).suffix.lower() == ".zip":
-            records: list[dict[str, Any]] = []
-            for member_name, member_body in self.safe_zip_members(body):
-                records.extend(self._parse_file(member_name, member_body))
-            if not records:
-                raise AdapterParseError("empty ZIP archive")
-            return records
-        return self._parse_file(name, body)
+        records: list[dict[str, Any]] = []
+        for _, value in self.iter_records(name, body):
+            if isinstance(value, AdapterParseError):
+                raise value
+            records.append(value)
+        return records
 
     def candidate_from_record(
         self,
@@ -151,6 +183,8 @@ class FileImportAdapter(SourceAdapter):
         batch_id: str,
         raw_payload_uri: str,
         import_name: str,
+        row_number: int = 1,
+        dataset_id: str = "legacy",
     ):
         translated = {JD_ZH_TO_EN.get(key, key): value for key, value in data.items()}
         compatibility = {
@@ -173,8 +207,19 @@ class FileImportAdapter(SourceAdapter):
             matched = [fields.primary_category]
         elif primary:
             fields = fields.model_copy(update={"primary_category": primary})
-        source_job_id = translated.get("source_job_id") or translated.get("id")
-        source_job_id = str(source_job_id or hashlib.sha256(stable_json(data).encode()).hexdigest())
+        provided_id = translated.get("source_job_id") or translated.get("id")
+        fallback = hashlib.sha256(
+            stable_json(
+                {
+                    "company": fields.company_name,
+                    "title": fields.job_title,
+                    "location": fields.work_location,
+                    "published_date": fields.published_date,
+                    "row_number": row_number,
+                }
+            ).encode()
+        ).hexdigest()
+        source_job_id = f"{dataset_id}:{provided_id or fallback}"
         return make_candidate(
             source_name=self.source_name,
             source_type="file",
@@ -190,7 +235,11 @@ class FileImportAdapter(SourceAdapter):
             publish_time=str(fields.published_date) if fields.published_date else None,
             full_text=fields.job_description,
             structured_data=data,
-            metadata={"import_name": import_name},
+            metadata={
+                "import_name": import_name,
+                "dataset_id": dataset_id,
+                "row_number": row_number,
+            },
             business_fields=fields,
             salary_currency=translated.get("salary_currency"),
             salary_interval=translated.get("salary_interval"),
@@ -201,12 +250,17 @@ class FileImportAdapter(SourceAdapter):
         self, target: DiscoveredTarget, result: FetchResult, batch_id: str, raw_payload_uri: str
     ):
         if PurePosixPath(target.target).suffix.lower() in {".html", ".htm", ".txt"}:
-            records = self._parse_file(target.target, result.body, allow_legacy=True)
+            records = list(self._iter_file(target.target, result.body, allow_legacy=True))
         else:
-            records = self.parse_records(target.target, result.body)
+            records = list(self.iter_records(target.target, result.body))
+        if not records or isinstance(records[0][1], AdapterParseError):
+            raise AdapterParseError(f"could not parse {target.target}")
+        row_number, record = records[0]
+        assert isinstance(record, dict)
         return self.candidate_from_record(
-            records[0],
+            record,
             batch_id=batch_id,
             raw_payload_uri=raw_payload_uri,
             import_name=target.target,
+            row_number=row_number,
         )
