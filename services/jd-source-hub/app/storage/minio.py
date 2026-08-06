@@ -39,9 +39,7 @@ class MinIOObjectStorage(ObjectStorage):
     async def get_bytes(self, uri: str) -> bytes:
         key = self._key_from_uri(uri)
         try:
-            response = await asyncio.to_thread(
-                self.client.get_object, Bucket=self.bucket, Key=key
-            )
+            response = await asyncio.to_thread(self.client.get_object, Bucket=self.bucket, Key=key)
             return await asyncio.to_thread(response["Body"].read)
         except Exception as exc:
             raise ObjectStorageError("S3 get_object failed") from exc

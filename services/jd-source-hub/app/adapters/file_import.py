@@ -187,8 +187,9 @@ class FileImportAdapter(SourceAdapter):
                             continue
                         yield reader.line_num, dict(value)
             except (UnicodeDecodeError, csv.Error):
-                yield reader.line_num if reader is not None else 1, AdapterParseError(
-                    f"could not parse {name}"
+                yield (
+                    reader.line_num if reader is not None else 1,
+                    AdapterParseError(f"could not parse {name}"),
                 )
             return
         if suffix == ".jsonl":
