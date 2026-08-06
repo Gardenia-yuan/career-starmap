@@ -1,0 +1,47 @@
+{
+  "bundle_version": "main_pipeline_candidate_v1",
+  "status": "engineering_main_frozen_v1_not_production",
+  "engineering_frozen_at": "2026-08-03",
+  "competition_acceptance": false,
+  "created_at": "2026-08-02",
+  "production_alias_changed": false,
+  "test_data_used_to_build_bundle": false,
+  "components": {
+    "position": {
+      "dictionary_version": "v1.3_alias_boundary_reviewed",
+      "rule_version": "position_parser_v1.4_boundary_calibrated",
+      "standard_count": 123,
+      "evaluation_boundary": "V1.4 rules were calibrated on the fixed 200-row set; 91% is not a blind generalization estimate."
+    },
+    "skill": {
+      "dictionary_version": "v3_2_contextual_match_policy_candidate",
+      "standard_count": 6676,
+      "surface_policy_count": 31,
+      "extraction_version": "v3.3_routed_flash_bge_pro",
+      "evaluation_boundary": "Independent blind completed-gold exact entity P=82.05%, R=69.79%; normalized standard subset P=87.27%, R=79.32%. Rate-limited routing requires separate future validation."
+    },
+    "responsibility": {
+      "dictionary_version": "v5.3_candidate",
+      "standard_count": 213,
+      "evaluation_boundary": "No independent quantitative extraction evaluation."
+    },
+    "scenario": {
+      "dictionary_version": "v5.4_candidate_second_reviewed",
+      "standard_count": 49,
+      "evaluation_boundary": "Dictionary reviewed and gold-backfilled; extraction effectiveness not independently measured."
+    }
+  },
+  "files": {
+    "position/position_dictionary_v1_3.json": "0d6fe7d155eb84e06f4ff46065827a34996b5a81e32fff14aba8d6b73127b49f",
+    "provenance/position_v1_4_boundary_rules_source.mjs": "657d5d6811efef389f5051fa6c0d1ecda370c35b11526149754a411d58a79ba8",
+    "responsibility/responsibility_dict.v5_3.reviewed.json": "1810d4d92efe19e8b44ae9c6ef7570b1334081b60548295d633a1ff1fed77ce6",
+    "scenario/scenario_dict.v5_4.reviewed.json": "bd432dc416386467a1288bccb74294b8dd9d2f46c57face2ae491f711f551bf8",
+    "skill/manifest.json": "11d76df6fee57646b174c5d1728ae7b0769c2bd205ce4b0dc32d07e5ea792645",
+    "skill/skill_aliases.csv": "3a9ca916038cb3f099e8d4493feec88440c2ba322f1b145b01ac97ddbc9d9c45",
+    "skill/skill_mappings.csv": "3e1ad6a63c3ca65f7d6012c0828a08fceb5c2abd929c9d32a684f282b0bae072",
+    "skill/skill_relations.csv": "c311aaf700262ab2f2bb791a668e7c2dfb9cfeba017b6210a2f11a18fa69a87a",
+    "skill/standard_skills.csv": "29bdaa72ba9199ff41a3ecd7791d0c90d0ea2c388ed59f1482e16f09da14f669",
+    "skill/surface_match_policies.csv": "34c9fceba3577f60aa4884a100db0cc16e4723807335ba3a35ef0ee0fc9b749f",
+    "skill/skill_dict.reviewed.json": "973a9f186273f503048ced2da5e232f1aa8ee3beda3da3044d115a725389553f"
+  }
+}

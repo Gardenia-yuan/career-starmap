@@ -5,7 +5,7 @@
 默认输入只包含 ``data/evaluation/development`` 中明确登记的150条与50条
 开发集。文件按“公司+岗位+JD原文”去重；原tzb2026try中的5条重复记录只
 保留在来源归档，不作为默认输入。任何文件名中含
-``300``、``blind``、``holdout`` 或 ``盲测`` 的数据都会被拒绝，避免未来
+``300``、``blind``、``holdout``、``盲测`` 或 ``NEWTEST`` 的数据都会被拒绝，避免未来
 盲测集意外进入字典更新。
 
 流程：
@@ -31,6 +31,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Sequence, Tuple
 
 try:
+    from ..common.data_isolation import assert_allowed_path
     from ..common.deepseek_client import DeepSeekConfig, DeepSeekJsonClient, run_cached_tasks
     from ..common.dictionary_paths import dictionary_dir
     from .deepseek_low_confidence_workflow import (
@@ -60,6 +61,7 @@ except ImportError:
     import sys
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from common.data_isolation import assert_allowed_path
     from common.deepseek_client import DeepSeekConfig, DeepSeekJsonClient, run_cached_tasks
     from common.dictionary_paths import dictionary_dir
     from preprocessing.deepseek_low_confidence_workflow import (
@@ -95,7 +97,6 @@ DEFAULT_SOURCES = [
     ROOT / "data" / "evaluation" / "development" / "legacy_2026_150.csv",
     ROOT / "data" / "evaluation" / "development" / "teammate_tzb_50.csv",
 ]
-BLIND_SOURCE_RE = re.compile(r"(?:300|blind|holdout|盲测)", flags=re.IGNORECASE)
 TAG_SPLIT_RE = re.compile(r"[,，、;；]\s*")
 GENERIC_TERMS = {
     "ai", "it", "cv", "nlp", "os", "web", "app", "pc", "id", "sdk", "api", "poc", "cad",
@@ -179,9 +180,7 @@ def load_update_sets(source_paths: Sequence[Path]) -> Tuple[List[Dict[str, Any]]
     per_source: List[Dict[str, Any]] = []
     duplicate_count = 0
     for source in source_paths:
-        source = source.resolve()
-        if BLIND_SOURCE_RE.search(source.name):
-            raise ValueError(f"拒绝把疑似盲测文件用于字典更新：{source}")
+        source = assert_allowed_path(source, "自动字典更新")
         if not source.exists():
             raise FileNotFoundError(source)
         source_rows = read_csv(source)
@@ -207,7 +206,7 @@ def load_update_sets(source_paths: Sequence[Path]) -> Tuple[List[Dict[str, Any]]
         "sources": per_source,
         "unique_rows": len(rows),
         "duplicates_skipped": duplicate_count,
-        "blind_source_patterns_rejected": ["300", "blind", "holdout", "盲测"],
+        "blind_source_patterns_rejected": ["300", "blind", "holdout", "盲测", "newtest"],
     }
 
 
@@ -768,6 +767,7 @@ def main() -> None:
     candidates = mine_candidates(
         corpus_path, args.min_frequency, args.min_companies, 0,
         overlay_path if overlays else None, skill_path,
+        responsibility_path, scenario_path,
     )
     candidates = select_candidate_mix(candidates, args.max_candidates)
     write_json(output_dir / "candidate_review" / "dictionary_candidates.json", candidates)

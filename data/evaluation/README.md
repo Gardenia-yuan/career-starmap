@@ -1,16 +1,19 @@
 # 评测数据分区
 
-> 更新日期：2026-07-23
+> 更新日期：2026-08-03
 
-评测数据按用途强制分为开发集和盲测集。
+| 分区 | 允许用途 |
+|---|---|
+| `development/` | 开发、错误分析和规则测试 |
+| `challenge_cup_2022_2026_200/` | 无标签推理输入；对应金标已揭示 |
+| `blind/`、`NEWTEST/` | 历史评测材料，不能仅凭目录名认定仍然盲 |
 
-- `development/`：现有150条主标注集和50条同学标注集。允许用于错误分析、
-  字典更新、阈值调整和开发期对照。
-- `blind/`：未来300条盲测集。冻结候选版以前不得读取、抽样、更新字典或调参。
+最新 200 条融合金标位于 `outputs/019fc022-272b-7ab1-8343-93a3a0265e58/latest_gold_200_v20260802_freeze2/`。它参与过岗位边界校准，必须标记为 `frozen_regression_acceptance_not_unseen_blind`。
 
-当前开发集清单见 `development/manifest.json`。更新程序只列出明确的开发集文件，
-不会通配扫描 `data/evaluation/`；文件名含 `300`、`blind`、`holdout` 或
-`盲测` 时还会主动拒绝。
+主流程默认拒绝路径中含 `gold`、`test`、`evaluation`、`raw-out` 的文件作为业务推理输入。评分前应先从金标生成仅含原始 JD 字段的 inference input，推理结束后再单独读取金标。
 
-正式指标报告必须同时写明字典版本、抽取器版本、数据分区和样本数量，不能把
-开发集分数称为最终泛化能力。
+现行评估入口：
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.evaluation_main --list
+```

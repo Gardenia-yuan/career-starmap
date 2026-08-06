@@ -18,6 +18,7 @@ import itertools
 import json
 import math
 import re
+import sys
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -26,6 +27,8 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 WORKSPACE_ROOT = SCRIPT_DIR.parents[1]
+sys.path.append(str(WORKSPACE_ROOT / "src"))
+from common.data_isolation import assert_allowed_path  # noqa: E402
 DEFAULT_INPUT = WORKSPACE_ROOT / "data" / "processed" / "sample_2022_2026" / "normalized_jds_2022_2026.json"
 DEFAULT_OUTPUT = WORKSPACE_ROOT / "outputs" / "sample_2022_2026" / "new_job_discovery"
 
@@ -33,6 +36,51 @@ GENERIC_SKILLS = {
     "Python", "Java", "Git", "Linux", "Office", "沟通", "管理", "团队协作",
     "客户服务", "营销", "销售", "金融", "医疗", "保险",
 }
+
+GENERIC_PENDING_ROLE_TITLES = {
+    "ai工程师", "ai开发工程师", "it工程师", "软件工程师", "开发工程师",
+    "研发工程师", "算法工程师", "技术工程师", "项目工程师", "应用工程师",
+}
+
+# 仅用于“已有岗位能力更新”防误报。每组至少命中2项且覆盖能力簇一半以上才触发，
+# 不据此创造新岗位名称。
+ANCHORED_EXISTING_JOB_SKILLS = {
+    "算法工程师": {
+        "vLLM", "Inference Optimization", "LoRA", "Model Fine-tuning", "Transformer",
+        "TensorRT", "Machine Learning", "Feature Engineering", "Deep Learning",
+    },
+    "AI应用开发工程师": {
+        "MCP", "RAG", "LangChain", "LangGraph", "Agent", "Tool Calling",
+        "FastAPI", "Flask", "Qwen", "DeepSeek",
+    },
+    "机器人工程师": {"ROS", "SLAM", "C++"},
+    "网络工程师": {"SDN", "NFV", "OSPF"},
+    "BI工程师": {"Power BI", "Tableau", "ERP"},
+    "自动化工程师": {"MES", "ERP", "PLC"},
+    "产品经理": {"Axure", "PRD", "Figma"},
+    "嵌入式开发工程师": {"ARM", "SPI", "MCU"},
+    "前端开发工程师": {"JavaScript", "Vue", "React"},
+    "数据标注师": {"Data Annotation", "Label Studio", "CVAT"},
+}
+
+
+def anchored_existing_job(required_skill_names: Set[str]) -> Optional[Dict[str, Any]]:
+    matches = []
+    for job_name, anchor_skills in ANCHORED_EXISTING_JOB_SKILLS.items():
+        overlap = required_skill_names & anchor_skills
+        coverage = len(overlap) / max(len(required_skill_names), 1)
+        if len(overlap) >= 2 and coverage >= 0.4:
+            matches.append((len(overlap), coverage, job_name, sorted(overlap)))
+    matches.sort(reverse=True)
+    if not matches:
+        return None
+    overlap_count, coverage, job_name, overlap = matches[0]
+    return {
+        "job_name": job_name,
+        "overlap_count": overlap_count,
+        "coverage": coverage,
+        "skills": overlap,
+    }
 
 
 @dataclass
@@ -48,6 +96,7 @@ class DiscoveryConfig:
     oversized_split_resolutions: Tuple[float, ...] = (1.25, 1.5, 2.0, 3.0, 4.0, 6.0)
     min_cluster_support: int = 2
     min_candidate_support: int = 3
+    min_candidate_companies: int = 2
     new_job_similarity_threshold: float = 0.30
     evolution_similarity_threshold: float = 0.55
     industry_job_coverage_threshold: float = 0.35
@@ -638,6 +687,67 @@ def candidate_aliases(records: Sequence[Dict[str, Any]], limit: int = 5) -> List
     return [title for title, _ in counter.most_common(limit) if title]
 
 
+def pending_role_title_evidence(records: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """Measure independent title evidence for calling a skill cluster a new role.
+
+    A skill co-occurrence community is an ability signal, not by itself a role.  A
+    potential new role therefore needs repeated *unmapped* title evidence across
+    companies.  Mapped titles are deliberately excluded: they are evidence for an
+    existing role gaining skills.
+    """
+
+    title_jds: Dict[str, Set[str]] = defaultdict(set)
+    title_companies: Dict[str, Set[str]] = defaultdict(set)
+    title_display: Dict[str, Counter[str]] = defaultdict(Counter)
+    pending_jd_ids: Set[str] = set()
+    pending_companies: Set[str] = set()
+    for record in records:
+        if not record.get("job_is_pending"):
+            continue
+        title = clean_title(str(record.get("raw_job_title") or ""))
+        if not title:
+            continue
+        title_key = title.casefold()
+        title_display[title_key][title] += 1
+        jd_id = str(record.get("jd_id") or "")
+        company = str(record.get("company") or "").strip()
+        if jd_id:
+            pending_jd_ids.add(jd_id)
+            title_jds[title_key].add(jd_id)
+        if company:
+            pending_companies.add(company)
+            title_companies[title_key].add(company)
+
+    repeated_titles = []
+    repeated_generic_titles = []
+    for title_key in title_jds:
+        jd_count = len(title_jds[title_key])
+        company_count = len(title_companies[title_key])
+        if jd_count >= 3 and company_count >= 2:
+            title = title_display[title_key].most_common(1)[0][0]
+            row = {
+                "title": title,
+                "title_key": title_key,
+                "support_jd_count": jd_count,
+                "support_company_count": company_count,
+            }
+            if title_key in GENERIC_PENDING_ROLE_TITLES:
+                repeated_generic_titles.append(row)
+            else:
+                repeated_titles.append(row)
+    repeated_titles.sort(
+        key=lambda row: (-row["support_company_count"], -row["support_jd_count"], row["title"])
+    )
+    return {
+        "pending_support_jd_count": len(pending_jd_ids),
+        "pending_support_company_count": len(pending_companies),
+        "repeated_cross_company_titles": repeated_titles[:10],
+        "rejected_generic_titles": repeated_generic_titles[:10],
+        "role_title_evidence_passed": bool(repeated_titles),
+        "rule": "同一非泛化未归一化岗位名至少3个JD且覆盖至少2家企业",
+    }
+
+
 def top_frequency_items(records: Sequence[Dict[str, Any]], getter: Any) -> Counter[str]:
     counter: Counter[str] = Counter()
     for record in records:
@@ -674,6 +784,20 @@ def evidence_for_candidate(
                 "standard_item": item.get("standard_name"),
                 "evidence_text": item.get("evidence"),
                 "extraction_confidence": item.get("confidence"),
+                "source_names": sorted({
+                    str(source.get("source_name") or "")
+                    for source in record.get("source_provenance") or []
+                    if str(source.get("source_name") or "")
+                }),
+                "source_urls": sorted({
+                    str(source.get("source_url") or "")
+                    for source in record.get("source_provenance") or []
+                    if str(source.get("source_url") or "")
+                }),
+                "source_version_id": record.get("source_version_id"),
+                "content_hash": record.get("content_hash"),
+                "publish_time": record.get("publish_time"),
+                "fetched_at": record.get("fetched_at"),
             })
             if len(selected) >= limit:
                 return selected
@@ -694,6 +818,20 @@ def evidence_for_candidate(
                 "standard_item": item.get("standard_name"),
                 "evidence_text": item.get("evidence"),
                 "extraction_confidence": item.get("confidence"),
+                "source_names": sorted({
+                    str(source.get("source_name") or "")
+                    for source in record.get("source_provenance") or []
+                    if str(source.get("source_name") or "")
+                }),
+                "source_urls": sorted({
+                    str(source.get("source_url") or "")
+                    for source in record.get("source_provenance") or []
+                    if str(source.get("source_url") or "")
+                }),
+                "source_version_id": record.get("source_version_id"),
+                "content_hash": record.get("content_hash"),
+                "publish_time": record.get("publish_time"),
+                "fetched_at": record.get("fetched_at"),
             })
             if len(selected) >= limit:
                 return selected
@@ -769,6 +907,7 @@ def evaluate_cluster(
         lambda record: {str(item) for item in (record.get("unique_scenario_ids") or []) if item},
     )
     support_count = max(len(support_records), 1)
+    role_title_evidence = pending_role_title_evidence(support_records)
     required_skills = [item for item, count in skill_frequency.most_common() if count / support_count >= 0.50][:8]
     if len(required_skills) < 3:
         required_skills = [item for item, _ in skill_frequency.most_common(5)]
@@ -821,17 +960,27 @@ def evaluate_cluster(
         if record.get("standard_job_name") and not record.get("job_is_pending")
     }
     job_coverage_ratio = len(distinct_jobs) / max(len(all_jobs), 1)
+    cluster_skill_names = {skill_names.get(item, item) for item in required_skills}
+    anchored_existing = anchored_existing_job(cluster_skill_names)
     window_ok = len(target_records) >= config.min_window_jds
     support_ok = cluster["support_count"] >= config.min_candidate_support
+    company_ok = len(cluster["company_names"]) >= config.min_candidate_companies
     llm_required = False
-    if not window_ok or not support_ok:
+    if not window_ok or not support_ok or not company_ok:
         classification = "证据不足/观察中"
-        reason = "目标窗口样本量或能力簇支持量未达到硬门槛。"
+        reason = "目标窗口样本量、能力簇支持量或企业覆盖未达到硬门槛。"
         decision_source = "rule"
     elif job_coverage_ratio >= config.industry_job_coverage_threshold and len(distinct_jobs) >= 4:
         classification = "行业普遍能力趋势"
         reason = "能力簇分布在较多既有岗位中，尚未形成独立岗位边界。"
         decision_source = "rule"
+    elif anchored_existing:
+        classification = "既有岗位能力更新"
+        reason = (
+            f"能力簇命中既有岗位“{anchored_existing['job_name']}”的稳定技能锚点："
+            + "、".join(anchored_existing["skills"])
+        )
+        decision_source = "skill_anchor_guardrail"
     elif nearest["sim_final"] >= config.evolution_similarity_threshold:
         classification = "既有岗位能力更新"
         reason = f"与既有岗位“{nearest['job_name']}”的综合相似度较高。"
@@ -871,7 +1020,7 @@ def evaluate_cluster(
         "target_window": target_year,
         "tentative_name": tentative_name,
         "aliases": aliases,
-        "candidate_gate_passed": window_ok and support_ok,
+        "candidate_gate_passed": window_ok and support_ok and company_ok,
         "classification": classification,
         "classification_reason": reason,
         "decision_source": decision_source,
@@ -892,6 +1041,8 @@ def evaluate_cluster(
         "sim_final": round6(nearest["sim_final"]),
         "novelty": round6(1.0 - nearest["sim_final"]),
         "baseline_candidates": top_baselines,
+        "anchored_existing_job": anchored_existing["job_name"] if anchored_existing else "",
+        "anchored_skill_overlap": anchored_existing["skills"] if anchored_existing else [],
         "difference_from_existing_job": (
             f"相对“{nearest['job_name']}”，该能力簇未被基线覆盖的代表技能包括："
             + "、".join(skill_names.get(item, item) for item in sorted(cluster_skills - next(
@@ -905,6 +1056,7 @@ def evaluate_cluster(
             "support_job_count": len(cluster["job_names"]),
             "support_company_count": len(cluster["company_names"]),
         },
+        "role_title_evidence": role_title_evidence,
         "demand_strength_score": dimensions["demand_strength"],
         "novelty_score": dimensions["novelty"],
         "cohesion_score": dimensions["cohesion"],
@@ -972,14 +1124,70 @@ def apply_llm_decisions(
             if invalid:
                 raise ValueError(f"LLM 判定 {candidate['candidate_id']} 引用了无效证据：{sorted(invalid)}")
         candidate["algorithm_classification_before_llm"] = candidate["classification"]
-        candidate["classification"] = decision["classification"]
-        candidate["classification_reason"] = str(decision.get("reason") or "LLM 已完成语义裁决，等待人工审核。")
-        candidate["decision_source"] = "llm"
+        requested_classification = decision["classification"]
+        candidate["llm_requested_classification"] = requested_classification
+        role_title_evidence = candidate.get("role_title_evidence") or {}
+        if (
+            requested_classification == "潜在独立岗位候选"
+            and not role_title_evidence.get("role_title_evidence_passed")
+        ):
+            candidate["classification"] = "既有岗位能力更新"
+            candidate["classification_reason"] = (
+                "LLM认为能力组合可能独立，但技能簇没有满足跨企业重复的未归一化岗位名称证据；"
+                "按岗位语义硬门槛降级为既有岗位能力更新，避免把技术栈误报为新岗位。"
+            )
+            candidate["decision_source"] = "llm+role_title_guardrail"
+        else:
+            candidate["classification"] = requested_classification
+            candidate["classification_reason"] = str(
+                decision.get("reason") or "LLM 已完成语义裁决，等待人工审核。"
+            )
+            candidate["decision_source"] = "llm"
         candidate["llm_decision_applied"] = True
         candidate["llm_confidence"] = round6(decision.get("confidence"))
         candidate["llm_model"] = str(decision.get("model") or "")
         candidate["llm_evidence_ids"] = sorted(cited_evidence)
         candidate["review_status"] = "待人工审核"
+
+
+def apply_role_title_collision_guardrail(candidates: Sequence[Dict[str, Any]]) -> None:
+    """Prevent one generic pending title from validating several skill communities."""
+
+    title_candidates: Dict[str, Set[str]] = defaultdict(set)
+    for candidate in candidates:
+        if candidate.get("classification") != "潜在独立岗位候选":
+            continue
+        for row in (candidate.get("role_title_evidence") or {}).get(
+            "repeated_cross_company_titles", []
+        ):
+            title = str(row.get("title_key") or row.get("title") or "").strip().casefold()
+            if title:
+                title_candidates[title].add(str(candidate["candidate_id"]))
+
+    for candidate in candidates:
+        if candidate.get("classification") != "潜在独立岗位候选":
+            continue
+        repeated = (candidate.get("role_title_evidence") or {}).get(
+            "repeated_cross_company_titles", []
+        )
+        unique_titles = [
+            row for row in repeated
+            if len(title_candidates.get(
+                str(row.get("title_key") or row.get("title") or "").strip().casefold(), set()
+            )) == 1
+        ]
+        candidate["role_title_evidence"]["unique_candidate_titles"] = unique_titles
+        if unique_titles:
+            continue
+        candidate["classification"] = "既有岗位能力更新"
+        candidate["classification_reason"] = (
+            "未归一化岗位名虽有跨企业重复，但同一岗位名同时支撑多个不同技能簇，"
+            "不能证明任何单一技能簇已形成独立岗位；按名称碰撞硬门槛降级为既有岗位能力更新。"
+        )
+        candidate["decision_source"] = (
+            str(candidate.get("decision_source") or "llm") + "+title_collision_guardrail"
+        )
+        candidate["review_status"] = "待人工审核（建议合并能力簇后再判定岗位）"
 
 
 def build_llm_tasks(
@@ -1017,6 +1225,10 @@ def build_llm_tasks(
                 "evidence_type": row["evidence_type"],
                 "standard_item": row["standard_item"],
                 "evidence_text": row["evidence_text"],
+                "source_names": row.get("source_names") or [],
+                "source_urls": row.get("source_urls") or [],
+                "source_version_id": row.get("source_version_id"),
+                "publish_time": row.get("publish_time"),
             } for row in evidence_by_candidate[candidate["candidate_id"]]],
             "instruction": (
                 "仅依据给定能力、已有岗位候选和JD证据完成三分类；不得新增证据中不存在的技能或职责。"
@@ -1167,6 +1379,9 @@ def run_pipeline(
     llm_decisions_path: Optional[Path] = None,
     candidate_experiment: bool = False,
 ) -> Dict[str, Any]:
+    assert_allowed_path(input_path, "新岗位发现")
+    if llm_decisions_path:
+        assert_allowed_path(llm_decisions_path, "新岗位发现裁决")
     records = load_records(input_path)
     records = [record for record in records if record_year(record) is not None]
     if not records:
@@ -1211,6 +1426,7 @@ def run_pipeline(
         evidence_rows.extend(evidence)
     decisions = load_llm_decisions(llm_decisions_path)
     apply_llm_decisions(candidates, decisions, evidence_rows)
+    apply_role_title_collision_guardrail(candidates)
     candidates.sort(key=lambda row: (-row["overall_score"], row["candidate_id"]))
     llm_tasks = build_llm_tasks(candidates, evidence_rows)
     definition_tasks = build_definition_tasks(candidates, evidence_rows)
@@ -1287,13 +1503,15 @@ def run_pipeline(
         "core_responsibilities", "required_skills", "bonus_skills", "typical_scenarios",
         "nearest_existing_job", "sim_skill", "coverage_cluster", "sim_duty", "sim_title",
         "sim_final", "novelty", "baseline_candidates", "difference_from_existing_job", "window_support",
+        "role_title_evidence",
         "demand_strength_score", "novelty_score", "cohesion_score", "universality_score", "independence_score",
         "credibility_score", "overall_score", "representative_jd_ids", "evidence_ids",
         "review_status", "low_confidence_due_to_window_size", "baseline_fallback_used",
     ])
     write_csv(output_dir / "JD证据表.csv", evidence_rows, [
         "evidence_id", "candidate_id", "jd_id", "year", "raw_job_title", "evidence_type",
-        "standard_item", "evidence_text", "extraction_confidence",
+        "standard_item", "evidence_text", "extraction_confidence", "source_names", "source_urls",
+        "source_version_id", "content_hash", "publish_time", "fetched_at",
     ])
     write_csv(output_dir / "人工审核队列.csv", review_queue, [
         "candidate_id", "tentative_name", "classification", "decision_source", "llm_decision_applied", "overall_score",
@@ -1330,6 +1548,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--min-edge-cooccurrence", type=int, default=2)
     parser.add_argument("--min-cluster-support", type=int, default=2)
     parser.add_argument("--min-candidate-support", type=int, default=3)
+    parser.add_argument("--min-candidate-companies", type=int, default=2)
+    parser.add_argument("--min-cluster-skills", type=int, default=3)
+    parser.add_argument("--max-cluster-skills", type=int, default=30)
     return parser.parse_args()
 
 
@@ -1340,6 +1561,9 @@ def main() -> None:
         min_edge_cooccurrence=args.min_edge_cooccurrence,
         min_cluster_support=args.min_cluster_support,
         min_candidate_support=args.min_candidate_support,
+        min_candidate_companies=args.min_candidate_companies,
+        min_cluster_skills=args.min_cluster_skills,
+        max_cluster_skills=args.max_cluster_skills,
     )
     summary = run_pipeline(
         Path(args.input),

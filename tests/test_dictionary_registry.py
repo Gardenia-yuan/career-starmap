@@ -12,7 +12,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.append(str(ROOT / "src"))
 
 from common.dictionary_paths import (  # noqa: E402
     REGISTRY_PATH,
@@ -31,6 +31,8 @@ class DictionaryRegistryTests(unittest.TestCase):
         registry = load_registry()
         self.assertEqual(resolve_version("production"), "v3_frozen")
         self.assertEqual(resolve_version("candidate"), "v4_pro_candidate")
+        self.assertEqual(resolve_version("engineering_main"), "main_pipeline_candidate_v1")
+        self.assertNotEqual(resolve_version("production"), resolve_version("engineering_main"))
         self.assertNotIn("latest", registry["aliases"])
 
     def test_each_registered_version_is_complete_and_hash_verified(self) -> None:
@@ -44,6 +46,7 @@ class DictionaryRegistryTests(unittest.TestCase):
                 "v3_frozen",
                 "v4_candidate",
                 "v4_pro_candidate",
+                "main_pipeline_candidate_v1",
             },
         )
         for version in registry["versions"]:
@@ -52,7 +55,19 @@ class DictionaryRegistryTests(unittest.TestCase):
                 set(paths),
                 {"position", "skill", "responsibility", "scenario"},
             )
-            self.assertEqual({path.parent for path in paths.values()}, {dictionary_dir(version)})
+            if registry["versions"][version].get("layout") == "split_components":
+                version_root = dictionary_dir(version)
+                self.assertTrue(all(path == version_root or version_root in path.parents for path in paths.values()))
+            else:
+                self.assertEqual({path.parent for path in paths.values()}, {dictionary_dir(version)})
+
+    def test_engineering_main_lineage_uses_the_latest_available_parent(self) -> None:
+        registry = load_registry()
+        versions = registry["versions"]
+        self.assertEqual(
+            versions["main_pipeline_candidate_v1"]["parent"],
+            "v4_pro_candidate",
+        )
 
     def test_hash_mismatch_is_rejected(self) -> None:
         registry = copy.deepcopy(load_registry())

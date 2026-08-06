@@ -19,7 +19,45 @@ ROOT = SCRIPT_DIR.parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.preprocessing.prepare_2026_full_data import PositionMatcher  # noqa: E402
+# ── 内联自 prepare_2026_full_data（避免跨文件依赖）──────────────────────
+
+
+def normalized_key(value: str) -> str:
+    """去空白标点、小写化，用于字典键匹配。"""
+    return re.sub(r"[\s\-_/（）()【】\[\]·]+", "", value.lower())
+
+
+class PositionMatcher:
+    """岗位名称归一化匹配器。"""
+
+    def __init__(self, data: Dict[str, Any]) -> None:
+        standards = data.get("position_standard", {})
+        self.standard_names = set(standards)
+        self.exact: Dict[str, str] = {}
+        aliases = []
+        for standard, values in standards.items():
+            for alias in [standard] + list(values):
+                key = normalized_key(str(alias))
+                if key:
+                    self.exact.setdefault(key, standard)
+                    aliases.append((key, standard))
+        self.aliases = sorted(set(aliases), key=lambda item: (-len(item[0]), item[0]))
+
+    def match(self, raw_title: str, supplied_standard: str) -> Dict[str, Any]:
+        for source in (supplied_standard, raw_title):
+            key = normalized_key(source)
+            if key in self.exact:
+                name = self.exact[key]
+                return {"name": name, "confidence": 0.96, "pending": False, "method": "dictionary_exact"}
+        for source in (supplied_standard, raw_title):
+            key = normalized_key(source)
+            for alias, standard in self.aliases:
+                if len(alias) >= 3 and alias in key:
+                    return {"name": standard, "confidence": 0.82, "pending": False, "method": "dictionary_substring"}
+        fallback = supplied_standard or raw_title or "待归一化岗位"
+        return {"name": fallback, "confidence": 0.62, "pending": True, "method": "source_fallback"}
+
+
 from src.preprocessing.prepare_cross_year_data import (  # noqa: E402
     SkillMatcher,
     clean_description,

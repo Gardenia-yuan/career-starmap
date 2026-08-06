@@ -1,0 +1,17 @@
+{
+  "scope_version": "project_scope_20260803",
+  "recorded_at": "2026-08-03",
+  "engineering_freeze_immutable": "main_pipeline_candidate_v1",
+  "active_work": [
+    "jd_structured_extraction_and_normalization_handoff",
+    "current_documentation_restructure"
+  ],
+  "cancelled_out_of_current_scope": [
+    "scenario_extraction_effectiveness_and_standard_integration",
+    "responsibility_complete_gold_and_extraction_effectiveness"
+  ],
+  "notes": [
+    "The frozen V1 configuration retains its historical deferred_after_v1 record for reproducibility.",
+    "This scope file is the current project-management decision and does not mutate frozen runtime behavior or metrics."
+  ]
+}

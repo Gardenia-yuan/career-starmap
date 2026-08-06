@@ -13,11 +13,13 @@ from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional
 
 try:
+    from ..common.data_isolation import assert_allowed_path
     from ..common.deepseek_client import DeepSeekConfig, DeepSeekJsonClient, run_cached_tasks
     from ..common.dictionary_paths import dictionary_paths
 except ImportError:
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from common.data_isolation import assert_allowed_path
     from common.deepseek_client import DeepSeekConfig, DeepSeekJsonClient, run_cached_tasks
     from common.dictionary_paths import dictionary_paths
 
@@ -289,6 +291,10 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    assert_allowed_path(Path(args.input), "低置信JD审核")
+    assert_allowed_path(Path(args.all_records), "低置信JD审核")
+    if args.apply_output:
+        assert_allowed_path(Path(args.apply_output), "低置信JD审核输出")
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     skill_dict_path = Path(args.skill_dict)
@@ -333,7 +339,11 @@ def main() -> None:
             Path(args.all_records), Path(args.apply_output), overlays, skill_dict_path
         )
     report = {k: v for k, v in batch.items() if k != "results"}
+    estimated_cost = float(report.get("estimated_or_actual_spent_cny") or 0)
     report.update({
+        "api_called": bool(args.execute),
+        "actual_spent_cny": estimated_cost if args.execute else 0.0,
+        "estimated_cost_if_executed_cny": estimated_cost if not args.execute else None,
         "task_count": len(tasks),
         "validated_overlay_count": len(validated),
         "apply_counts": apply_counts,

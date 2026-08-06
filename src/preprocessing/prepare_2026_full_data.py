@@ -21,7 +21,7 @@ try:
     from ..common.dictionary_paths import dictionary_paths
 except ImportError:
     import sys
-    sys.path.insert(0, str(WORKSPACE_ROOT / "src"))
+    sys.path.append(str(WORKSPACE_ROOT / "src"))
     from common.dictionary_paths import dictionary_paths
 
 PRODUCTION_DICTIONARIES = dictionary_paths("production")

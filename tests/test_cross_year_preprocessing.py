@@ -1,16 +1,24 @@
 import json
+import sqlite3
 import tempfile
 import unittest
 import csv
 from pathlib import Path
 
 from src.preprocessing.compare_dictionary_reviews import classify
+from src.common.data_isolation import assert_allowed_path
 from src.preprocessing.auto_dictionary_update import (
     create_pro_publication_review,
     load_update_sets,
 )
 from src.preprocessing.deepseek_low_confidence_workflow import select_records, validate_result
-from src.preprocessing.dictionary_update_workflow import apply_approved, mine_candidates
+from src.preprocessing.dictionary_update_workflow import (
+    apply_approved,
+    ensure_non_blind_source,
+    extract_open_vocabulary_phrases,
+    mine_candidates,
+    normalize_title,
+)
 from src.preprocessing.prepare_cross_year_data import (
     SkillMatcher,
     extraction_assessment,
@@ -79,6 +87,36 @@ class CrossYearPreprocessingTest(unittest.TestCase):
         self.assertEqual(security, {"SOC"})
         self.assertEqual(hardware, {"SoC"})
         self.assertNotIn("Python", negated)
+
+    def test_skill_matcher_requires_context_for_ambiguous_v52_aliases(self):
+        skill_data = {
+            "skills": {
+                "CAN总线": {"category": "通信协议", "layer": "protocol"},
+                "Spring Framework": {"category": "开发框架", "layer": "framework"},
+                "Hadoop YARN": {"category": "大数据", "layer": "bigdata"},
+            },
+            "skill_synonyms": {
+                "CAN总线": ["CAN"],
+                "Spring Framework": ["spring"],
+                "Hadoop YARN": ["Yarn"],
+            },
+        }
+        matcher = SkillMatcher(skill_data)
+        negative = {
+            row["standard_name"]
+            for row in matcher.match("We can deliver the spring campaign using Yarn scripts.")
+        }
+        positive = {
+            row["standard_name"]
+            for row in matcher.match(
+                "负责车载CAN总线通信，使用Java Spring开发后端，并维护Hadoop YARN资源调度。"
+            )
+        }
+        self.assertEqual(negative, set())
+        self.assertEqual(
+            positive,
+            {"CAN总线", "Spring Framework", "Hadoop YARN"},
+        )
 
     def test_skill_matcher_marks_awareness_separately(self):
         skill_data = {
@@ -152,21 +190,145 @@ class CrossYearPreprocessingTest(unittest.TestCase):
         self.assertIn(("skill", "DifyX"), keys)
         self.assertIn(("position", "智能体工程师"), keys)
 
+    def test_open_vocabulary_miner_extracts_chinese_skill_responsibility_and_scenario(self):
+        found = extract_open_vocabulary_phrases(
+            "熟悉特征工程、模型压缩和知识蒸馏经验；"
+            "负责模型部署与性能优化；面向智能制造场景提供算法方案。"
+        )
+        keys = {(candidate_type, term) for candidate_type, term, _ in found}
+        self.assertIn(("skill", "特征工程"), keys)
+        self.assertIn(("skill", "模型压缩"), keys)
+        self.assertIn(("skill", "知识蒸馏"), keys)
+        self.assertIn(("responsibility", "模型部署与性能优化"), keys)
+        self.assertIn(("scenario", "智能制造"), keys)
+
+    def test_dictionary_miner_aggregates_variants_by_jd_and_keeps_long_tail_observation(self):
+        rows = [
+            {
+                "jd_id": "JD_1", "year": 2025, "company": "甲公司",
+                "raw_job_title": "算法工程师", "job_is_pending": False,
+                "cleaned_description": "使用LangGraph和lang-graph构建智能体。",
+            },
+            {
+                "jd_id": "JD_2", "year": 2026, "company": "乙公司",
+                "raw_job_title": "算法工程师", "job_is_pending": False,
+                "cleaned_description": "使用LANGGRAPH构建智能体。",
+            },
+            {
+                "jd_id": "JD_3", "year": 2026, "company": "甲公司",
+                "raw_job_title": "算法工程师", "job_is_pending": False,
+                "cleaned_description": "熟悉冷门蒸馏方法。",
+            },
+        ]
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            path = root / "records.jsonl"
+            skill_dict = root / "skill.json"
+            responsibility_dict = root / "responsibility.json"
+            scenario_dict = root / "scenario.json"
+            aggregation_db = root / "candidate_aggregation.sqlite3"
+            path.write_text(
+                "\n".join(json.dumps(row, ensure_ascii=False) for row in rows),
+                encoding="utf-8",
+            )
+            skill_dict.write_text('{"skills":{},"skill_synonyms":{}}', encoding="utf-8")
+            responsibility_dict.write_text('{"responsibility_taxonomy":[]}', encoding="utf-8")
+            scenario_dict.write_text('{"scenario_dictionary":[]}', encoding="utf-8")
+            inventory = mine_candidates(
+                path, min_frequency=2, min_companies=2, max_records=0,
+                skill_dict_path=skill_dict,
+                responsibility_dict_path=responsibility_dict,
+                scenario_dict_path=scenario_dict,
+                include_observations=True,
+            )
+            sqlite_inventory = mine_candidates(
+                path, min_frequency=2, min_companies=2, max_records=0,
+                skill_dict_path=skill_dict,
+                responsibility_dict_path=responsibility_dict,
+                scenario_dict_path=scenario_dict,
+                include_observations=True,
+                aggregation_backend="sqlite",
+                observation_limit=100,
+                aggregation_db_path=aggregation_db,
+            )
+            aggregation_report = dict(mine_candidates.last_report)
+            connection = sqlite3.connect(aggregation_db)
+            try:
+                ledger_candidate_count = connection.execute(
+                    "SELECT COUNT(*) FROM candidate"
+                ).fetchone()[0]
+            finally:
+                connection.close()
+            ledger_was_retained = aggregation_db.exists()
+        summary = lambda rows: {
+            (row["candidate_type"], row["candidate_id"]): (
+                row["frequency"], row["company_count"], row["status"]
+            )
+            for row in rows
+        }
+        self.assertEqual(summary(inventory), summary(sqlite_inventory))
+        self.assertTrue(ledger_was_retained)
+        self.assertEqual(
+            ledger_candidate_count,
+            aggregation_report["discovered_candidate_count"],
+        )
+        self.assertEqual(
+            aggregation_report["observation_total_count"],
+            sum(row["status"] == "observe" for row in inventory),
+        )
+        langgraph = next(
+            row for row in inventory
+            if row["candidate_type"] == "skill" and row["raw_term"].casefold() == "langgraph"
+        )
+        self.assertEqual(langgraph["frequency"], 2)
+        self.assertEqual(langgraph["company_count"], 2)
+        self.assertEqual(langgraph["status"], "review")
+        long_tail = next(
+            row for row in inventory
+            if row["candidate_type"] == "skill" and row["raw_term"] == "冷门蒸馏方法"
+        )
+        self.assertEqual(long_tail["status"], "observe")
+        self.assertTrue(long_tail["observation_reasons"])
+
+    def test_dictionary_update_rejects_blind_source_path(self):
+        with self.assertRaises(ValueError):
+            ensure_non_blind_source(Path("data/evaluation/blind/future_300_holdout.jsonl"))
+        with self.assertRaises(ValueError):
+            assert_allowed_path(Path("data/evaluation/development_copyblind/source.csv"))
+        with self.assertRaises(ValueError):
+            assert_allowed_path(Path("data/evaluation/开发盲测副本/source.csv"))
+        with self.assertRaises(ValueError):
+            assert_allowed_path(Path("data/evaluation/NEWTEST/final_200.xlsx"))
+
+    def test_dictionary_candidate_title_removes_bracketed_annotations(self):
+        self.assertEqual(
+            normalize_title("Python算法工程师（急聘）【上海】{MJ001}"),
+            "Python算法工程师",
+        )
+
     def test_human_approval_writes_four_versioned_dictionaries(self):
         fields = [
             "candidate_id", "candidate_type", "raw_term", "decision",
             "suggested_standard_name", "definition", "aliases", "human_decision",
+            "frequency", "company_count", "evidence_ids", "evidence_summary",
+            "validation_errors",
         ]
         rows = [
             {
                 "candidate_id": "R1", "candidate_type": "responsibility", "raw_term": "模型红队评测",
                 "decision": "add", "suggested_standard_name": "模型红队评测",
                 "definition": "评估模型安全风险", "aliases": "[]", "human_decision": "approve",
+                "frequency": "2", "company_count": "2",
+                "evidence_ids": '["EV1","EV2"]',
+                "evidence_summary": '["JD1证据","JD2证据"]', "validation_errors": "[]",
             },
             {
                 "candidate_id": "S1", "candidate_type": "scenario", "raw_term": "科研助手",
                 "decision": "add", "suggested_standard_name": "科研助手",
                 "definition": "面向科研流程的智能辅助", "aliases": "[]", "human_decision": "approve",
+                "frequency": "2", "company_count": "2",
+                "evidence_ids": '["EV1","EV2"]',
+                "evidence_summary": '["JD1证据","JD2证据"]', "validation_errors": "[]",
             },
         ]
         with tempfile.TemporaryDirectory() as temp_dir:

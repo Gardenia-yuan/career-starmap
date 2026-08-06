@@ -13,9 +13,11 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 try:
+    from ..common.data_isolation import assert_allowed_path
     from ..common.dictionary_paths import dictionary_paths
 except ImportError:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from common.data_isolation import assert_allowed_path
     from common.dictionary_paths import dictionary_paths
 
 
@@ -60,9 +62,22 @@ def iteration_dir(workspace: Path, iteration: int) -> Path:
     return workspace / f"iteration_{iteration:02d}"
 
 
-def input_dictionaries(workspace: Path, iteration: int) -> Dict[str, Path]:
+def input_dictionaries(
+    workspace: Path,
+    iteration: int,
+    seed_dictionary_dir: Path | None = None,
+) -> Dict[str, Path]:
     if iteration == 1:
-        return dict(SEED_DICTIONARIES)
+        if seed_dictionary_dir is None:
+            return dict(SEED_DICTIONARIES)
+        paths = {
+            kind: seed_dictionary_dir / filename
+            for kind, filename in REVIEWED_FILENAMES.items()
+        }
+        missing = [str(path) for path in paths.values() if not path.exists()]
+        if missing:
+            raise SystemExit("指定的种子字典不完整：\n" + "\n".join(missing))
+        return paths
     previous = iteration_dir(workspace, iteration - 1) / "reviewed_dictionaries"
     paths = {kind: previous / filename for kind, filename in REVIEWED_FILENAMES.items()}
     missing = [str(path) for path in paths.values() if not path.exists()]
@@ -86,22 +101,42 @@ def run(command: List[str]) -> None:
     subprocess.run(command, cwd=ROOT, check=True)
 
 
+def assert_update_sources_are_isolated(input_dir: Path) -> None:
+    """阻止300条最终测试集、blind或holdout文件进入字典学习链路。"""
+    try:
+        assert_allowed_path(input_dir, "字典迭代")
+        for path in input_dir.glob("*.csv"):
+            assert_allowed_path(path, "字典迭代")
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+
+
 def prepare_iteration(args: argparse.Namespace, workspace: Path) -> None:
     current = iteration_dir(workspace, args.iteration)
     processed = current / "processed"
     llm_output = current / "llm_extraction"
     dictionary_output = current / "dictionary_update"
-    dictionaries = input_dictionaries(workspace, args.iteration)
+    input_dir = Path(args.input_dir)
+    assert_update_sources_are_isolated(input_dir)
+    seed_dir = Path(args.seed_dictionary_dir) if args.seed_dictionary_dir else None
+    dictionaries = input_dictionaries(workspace, args.iteration, seed_dir)
     offset = (args.iteration - 1) * args.batch_per_year
+    # `--budget-yuan` 是整轮总预算；两个可选的付费阶段各预留一半，
+    # 避免旧实现把同一预算分别传入两个阶段而形成双倍预算。
+    stage_budget_yuan = args.budget_yuan / 2.0
 
     prepare_command = [
         sys.executable, str(PREPARE_SCRIPT),
+        "--input-dir", str(input_dir),
         "--output-dir", str(processed),
         "--years", *[str(year) for year in args.years],
-        "--limit-per-year", str(args.batch_per_year),
-        "--offset-per-year", str(offset),
         *dictionary_args(dictionaries),
     ]
+    if args.corpus_mode == "sampled":
+        prepare_command.extend([
+            "--limit-per-year", str(args.batch_per_year),
+            "--offset-per-year", str(offset),
+        ])
     run(prepare_command)
 
     normalized = processed / "normalized_jds_2020_2026.jsonl"
@@ -113,7 +148,7 @@ def prepare_iteration(args: argparse.Namespace, workspace: Path) -> None:
         "--output-dir", str(llm_output),
         "--max-records", str(args.max_llm_records),
         "--min-priority", str(args.min_llm_priority),
-        "--budget-yuan", str(args.budget_yuan),
+        "--budget-yuan", str(stage_budget_yuan),
         "--skill-dict", str(dictionaries["skill"]),
         "--position-dict", str(dictionaries["position"]),
     ]
@@ -129,7 +164,9 @@ def prepare_iteration(args: argparse.Namespace, workspace: Path) -> None:
         "--min-frequency", str(args.min_frequency),
         "--min-companies", str(args.min_companies),
         "--max-candidates", str(args.max_dictionary_candidates),
-        "--budget-yuan", str(args.budget_yuan),
+        "--max-observation-candidates", str(args.max_observation_candidates),
+        "--aggregation-backend", "sqlite",
+        "--budget-yuan", str(stage_budget_yuan),
         *dictionary_args(dictionaries),
     ]
     if args.execute_deepseek:
@@ -139,15 +176,21 @@ def prepare_iteration(args: argparse.Namespace, workspace: Path) -> None:
     report = {
         "iteration": args.iteration,
         "years": args.years,
+        "corpus_mode": args.corpus_mode,
+        "input_dir": str(input_dir.resolve()),
         "batch_per_year": args.batch_per_year,
-        "offset_per_year": offset,
+        "offset_per_year": offset if args.corpus_mode == "sampled" else 0,
         "execute_deepseek": args.execute_deepseek,
+        "total_api_budget_yuan": args.budget_yuan,
+        "per_stage_api_budget_yuan": stage_budget_yuan,
         "input_dictionaries": {
             kind: {"path": str(path.resolve()), "sha256": sha256(path)}
             for kind, path in dictionaries.items()
         },
         "input_dictionary_counts": dictionary_counts(dictionaries),
         "human_review_file": str((dictionary_output / "dictionary_human_review.csv").resolve()),
+        "review_backlog_file": str((dictionary_output / "dictionary_review_backlog.json").resolve()),
+        "observation_pool_file": str((dictionary_output / "dictionary_observation_pool.json").resolve()),
         "next_step": (
             f"人工审核后运行：scripts\\run_dictionary_iteration.cmd --iteration {args.iteration} "
             "--apply-approved"
@@ -162,7 +205,8 @@ def prepare_iteration(args: argparse.Namespace, workspace: Path) -> None:
 
 def apply_iteration(args: argparse.Namespace, workspace: Path) -> None:
     current = iteration_dir(workspace, args.iteration)
-    dictionaries = input_dictionaries(workspace, args.iteration)
+    seed_dir = Path(args.seed_dictionary_dir) if args.seed_dictionary_dir else None
+    dictionaries = input_dictionaries(workspace, args.iteration, seed_dir)
     review_path = Path(args.review_csv) if args.review_csv else (
         current / "dictionary_update" / "dictionary_human_review.csv"
     )
@@ -200,9 +244,12 @@ def finalize(args: argparse.Namespace, workspace: Path) -> None:
     missing = [str(path) for path in dictionaries.values() if not path.exists()]
     if missing:
         raise SystemExit("本轮尚未批准并生成字典：\n" + "\n".join(missing))
+    input_dir = Path(args.input_dir)
+    assert_update_sources_are_isolated(input_dir)
     final_output = Path(args.final_output_dir)
     run([
         sys.executable, str(PREPARE_SCRIPT),
+        "--input-dir", str(input_dir),
         "--output-dir", str(final_output),
         "--years", *[str(year) for year in args.years],
         *dictionary_args(dictionaries),
@@ -227,13 +274,28 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--iteration", type=int, required=True)
     parser.add_argument("--years", nargs="+", type=int, default=[2022, 2023, 2024, 2025, 2026])
     parser.add_argument("--workspace", default=str(ROOT / "outputs" / "dictionary_bootstrap_2022_2026"))
+    parser.add_argument("--input-dir", default=str(ROOT / "data" / "raw"))
+    parser.add_argument(
+        "--seed-dictionary-dir",
+        help="第一轮使用的四类 reviewed 字典目录；可直接指定 v5MS，默认使用注册的 seed 版本",
+    )
+    parser.add_argument(
+        "--corpus-mode", choices=("full", "sampled"), default="full",
+        help="full扫描所选年份全部业务JD（默认）；sampled保留旧版按年分批行为",
+    )
     parser.add_argument("--batch-per-year", type=int, default=2000)
     parser.add_argument("--max-llm-records", type=int, default=500)
     parser.add_argument("--min-llm-priority", type=int, choices=(1, 2, 3), default=2)
-    parser.add_argument("--max-dictionary-candidates", type=int, default=300)
+    parser.add_argument("--max-dictionary-candidates", type=int, default=1000)
+    parser.add_argument("--max-observation-candidates", type=int, default=5000)
     parser.add_argument("--min-frequency", type=int, default=5)
     parser.add_argument("--min-companies", type=int, default=2)
-    parser.add_argument("--budget-yuan", type=float, default=5.0)
+    parser.add_argument(
+        "--budget-yuan",
+        type=float,
+        default=5.0,
+        help="整轮两个可选DeepSeek阶段共享的总预算；默认仅dry-run，不产生费用",
+    )
     parser.add_argument("--execute-deepseek", action="store_true")
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument("--apply-approved", action="store_true")
@@ -246,6 +308,8 @@ def parse_args() -> argparse.Namespace:
     args = parser.parse_args()
     if args.iteration < 1 or args.batch_per_year < 1:
         parser.error("iteration 和 batch-per-year 必须大于0")
+    if args.budget_yuan < 0:
+        parser.error("budget-yuan 不能小于0")
     return args
 
 

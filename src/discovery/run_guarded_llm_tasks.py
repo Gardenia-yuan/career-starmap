@@ -12,7 +12,7 @@ from typing import Any, Dict, List
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.append(str(ROOT / "src"))
 
 from common.deepseek_client import DeepSeekConfig, DeepSeekJsonClient, run_cached_tasks  # noqa: E402
 from discovery.llm_workflow import SYSTEM_PROMPT  # noqa: E402
