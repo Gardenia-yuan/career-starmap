@@ -29,4 +29,9 @@ def test_scale_metadata_is_part_of_the_orm_contract() -> None:
         "created_count",
         "updated_count",
         "duplicate_count",
+        "processed_count",
+        "file_size_bytes",
+        "queue_task_id",
+        "attempt_count",
+        "error_summary",
     } <= set(UploadBatch.__table__.columns.keys())
