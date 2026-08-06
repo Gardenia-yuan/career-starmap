@@ -15,11 +15,12 @@
 
 ## 上传
 
-- `POST /uploads/jds`：multipart 字段名 `file`；支持 CSV、XLSX、JSON、JSONL 和只含这些格式的 ZIP。
-- `GET /uploads/{upload_id}`：状态、总数、成功数、拒绝数和有界错误列表。
+- `POST /uploads/jds`：multipart 字段名 `file`；流式暂存后返回 `202`。CSV/JSONL 上限 500 MiB；XLSX/JSON/ZIP 上限 25 MiB；ZIP 解压总量上限 100 MiB。
+- `GET /uploads/{upload_id}`：状态、已处理行数、尝试次数、任务 ID、总数、成功数、拒绝数和有界错误列表。
+- `POST /uploads/{upload_id}/retry`：失败任务从最后一个已提交的 500 行检查点重新入队；排队或处理中返回 `409`，已完成任务幂等返回终态。
 - `GET /uploads/{upload_id}/errors`：不含原始坏行内容的 UTF-8 CSV 错误报告。
 
-上传可同时提交 `dataset_name`、`source_url`、`license_name`、`downloaded_at`、`data_time_range` 和 `notes`。状态会区分 `created_count`、`updated_count`、`duplicate_count` 和 `rejected_count`，并返回文件 SHA-256 和来源元数据。
+上传可同时提交 `dataset_name`、`source_url`、`license_name`、`downloaded_at`、`data_time_range` 和 `notes`。状态会区分 `created_count`、`updated_count`、`duplicate_count` 和 `rejected_count`，并返回文件 SHA-256 和来源元数据。文件通过 8 MiB 有界读暂存到对象存储；worker 使用 Redis 可续期租约防止同一上传并发执行，分块事务保证进程中断后不会重复已提交数据。
 
 ## 采集规模
 

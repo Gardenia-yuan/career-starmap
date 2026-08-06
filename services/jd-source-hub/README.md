@@ -52,6 +52,9 @@ ENABLE_TREND_SOURCES=true
 JD_BOARD_REGISTRY_PATH=configs/jd_boards.yaml
 JOB_FAMILY_CATALOG_PATH=configs/job_families.yaml
 UPLOAD_CHUNK_SIZE=500
+UPLOAD_MAX_BYTES=524288000
+UPLOAD_BUFFERED_MAX_BYTES=26214400
+UPLOAD_STREAM_CHUNK_BYTES=8388608
 CURRENT_RECENT_DAYS=365
 ASHBY_BOARD_NAME=
 ASHBY_COMPANY=
@@ -92,7 +95,7 @@ curl -X POST http://localhost:8000/api/v1/uploads/jds \
   -F "data_time_range=2022-2026"
 ```
 
-系统按 500 行一批 flush，逐行隔离错误；相同文件哈希复用原始对象，相同数据集和岗位编号保持幂等。进度统计接口是 `GET /api/v1/stats/acquisition`，会分别展示不同 JD、历史版本、四个岗位族、语言、来源、年份、在招状态以及距离 3,000/10,000 目标的差值。
+接口先按 8 MiB 小块扫描并暂存文件，然后立即返回 `202`；worker 按 500 行一批提交，逐行隔离错误。worker 异常退出后会从最后一次已提交的行继续，相同文件哈希复用原始对象，相同数据集和岗位编号保持幂等。进度统计接口是 `GET /api/v1/stats/acquisition`，会分别展示不同 JD、历史版本、四个岗位族、语言、来源、年份、在招状态以及距离 3,000/10,000 目标的差值。
 
 填写说明见 [NEEDS_USER_INPUT.md](NEEDS_USER_INPUT.md)。保存文件后启动：
 
@@ -132,7 +135,7 @@ curl -X POST http://localhost:8000/api/v1/sources/这里替换成来源ID/run
 
 ## 上传你自己的 JD 文件
 
-CSV/XLSX 可以使用中文 20 字段或对应英文名。JSON 可以是一个对象或对象数组；JSONL 每行一个对象；ZIP 只能包含这四种格式。
+CSV/XLSX 可以使用中文 20 字段或对应英文名。JSON 可以是一个对象或对象数组；JSONL 每行一个对象；ZIP 只能包含这四种格式。CSV 和 JSONL 使用磁盘暂存与流式解析，单文件上限为 500 MiB；需要整体载入解析器的 XLSX、JSON、ZIP 上限为 25 MiB，ZIP 解压后的总大小仍限制为 100 MiB。
 
 在 API 操作页面执行 `POST /api/v1/uploads/jds` 最简单。命令行示例：
 
@@ -141,15 +144,23 @@ curl -X POST http://localhost:8000/api/v1/uploads/jds \
   -F "file=@/你的文件路径/jobs.xlsx"
 ```
 
-接口返回 `upload_id` 和 `status_url`，再查询：
+接口会先返回 `202 Accepted`、`upload_id` 和 `status_url`。这只表示文件已安全暂存并进入后台队列，不代表所有行已经导入。重复查询状态，直到 `status` 变成 `completed` 或 `failed`：
 
 ```bash
 curl http://localhost:8000/api/v1/uploads/这里替换成upload_id
 ```
 
+如果状态是 `failed`，修复数据库、Redis、MinIO 或 worker 问题后可从已提交进度重试：
+
+```bash
+curl -X POST http://localhost:8000/api/v1/uploads/这里替换成upload_id/retry
+```
+
+500 MiB 文件需要本机和 Docker Desktop 保留足够磁盘空间：上传临时文件、MinIO 原始对象和 worker 临时下载可能同时存在，建议至少预留 2 GiB 可用空间。上传过程中不要关闭 API；后台导入期间不要关闭 worker。如 worker 意外退出，重新启动并调用重试接口即可断点继续。
+
 原文件只保存一次；每行成为一个独立 JD 版本。未知列保留在原始结构中，但不会擅自变成业务字段。缺少招聘岗位的行会被拒绝并显示行号。
 
-上传状态同时返回创建、更新、重复和拒绝数量、文件 SHA-256 及数据集许可证信息。错误报告可从 `GET /api/v1/uploads/{upload_id}/errors` 下载为 CSV，不包含原始坏行内容。
+上传状态同时返回已处理行数、尝试次数、队列任务 ID、创建、更新、重复和拒绝数量、文件 SHA-256 及数据集许可证信息。错误报告可从 `GET /api/v1/uploads/{upload_id}/errors` 下载为 CSV，不包含原始坏行内容。
 
 ## 给下游清洗模块使用的接口
 
