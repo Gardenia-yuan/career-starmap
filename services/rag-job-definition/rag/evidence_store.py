@@ -58,9 +58,20 @@ class EvidenceStore:
 
     def retrieve_with_scores(self, query: str, k: int = 12) -> list[tuple[JobRecord, float]]:
         """唯一的召回入口。生成阶段请把返回值传给 ``generate_from_records``。"""
-        
+
+        search_with_scores = getattr(self.retriever, "search_with_scores", None)
+        if callable(search_with_scores):
+            matches = search_with_scores(query, k=k)
+        else:
+            # Backward compatibility for the original retriever contract and
+            # lightweight injected test/offline retrievers.
+            matches = (
+                (document, 1.0 / rank)
+                for rank, document in enumerate(self.retriever.search(query, k=k), start=1)
+            )
+
         seen, records = set(), []
-        for document, score in self.retriever.search_with_scores(query, k=k):
+        for document, score in matches:
             record = JobRecord.from_document(document.metadata, document.page_content)
             if record.evidence_id and record.evidence_id not in seen:
                 seen.add(record.evidence_id)
