@@ -51,9 +51,18 @@ def make_record(jd_id, year, title, job_id, job_name, skills, duty, company):
 
 
 class DiscoveryPipelineTest(unittest.TestCase):
+    def test_skill_anchor_guardrail_maps_known_capability_cluster(self):
+        matched = MODULE.anchored_existing_job({"MCP", "RAG", "LangChain"})
+        self.assertEqual(matched["job_name"], "AI应用开发工程师")
+        self.assertEqual(matched["overlap_count"], 3)
+
     def test_target_window_cluster_becomes_candidate_without_tracking(self):
         old_skills = [("S_JAVA", "Java"), ("S_SQL", "SQL"), ("S_SPRING", "Spring")]
-        new_skills = [("S_AGENT", "Agent"), ("S_RAG", "RAG"), ("S_LANG", "LangChain")]
+        new_skills = [
+            ("S_NOVEL", "NovelAgentKernel"),
+            ("S_CONTEXT", "ContextFabric"),
+            ("S_WORKFLOW", "WorkflowMesh"),
+        ]
         records = []
         for index in range(6):
             records.append(make_record(
@@ -83,7 +92,10 @@ class DiscoveryPipelineTest(unittest.TestCase):
             has_track_output = (output_dir / "跨年能力簇轨迹.json").exists()
             has_definition_tasks = (output_dir / "LLM岗位定义任务.json").exists()
 
-        agent_candidates = [row for row in candidates if "Agent" in row["required_skills"]]
+        agent_candidates = [
+            row for row in candidates
+            if "NovelAgentKernel" in row["required_skills"]
+        ]
         self.assertTrue(agent_candidates)
         candidate = agent_candidates[0]
         self.assertEqual(candidate["target_window"], 2024)
@@ -144,6 +156,52 @@ class DiscoveryPipelineTest(unittest.TestCase):
         self.assertEqual(candidate["classification"], "既有岗位能力更新")
         self.assertEqual(candidate["decision_source"], "llm")
         self.assertTrue(candidate["llm_decision_applied"])
+
+    def test_pending_role_title_evidence_aggregates_case_variants(self):
+        records = []
+        for index, title in enumerate((
+            "具身智能AI工程师", "具身智能ai工程师", "具身智能Ai工程师"
+        )):
+            record = make_record(
+                f"JD{index}", 2026, title, "JOB_PENDING", title,
+                [("S_AI", "AI"), ("S_AGENT", "Agent")],
+                ("D_AI", "AI应用开发"), f"企业{index}",
+            )
+            record["job_is_pending"] = True
+            records.append(record)
+        evidence = MODULE.pending_role_title_evidence(records)
+        self.assertTrue(evidence["role_title_evidence_passed"])
+        self.assertEqual(len(evidence["repeated_cross_company_titles"]), 1)
+        self.assertEqual(
+            evidence["repeated_cross_company_titles"][0]["support_jd_count"], 3
+        )
+
+    def test_generic_pending_title_cannot_validate_multiple_skill_clusters(self):
+        def candidate(candidate_id):
+            return {
+                "candidate_id": candidate_id,
+                "classification": "潜在独立岗位候选",
+                "classification_reason": "模型判断",
+                "decision_source": "llm",
+                "review_status": "待人工审核",
+                "role_title_evidence": {
+                    "repeated_cross_company_titles": [{
+                        "title": "AI工程师",
+                        "title_key": "ai工程师",
+                        "support_jd_count": 4,
+                        "support_company_count": 3,
+                    }],
+                },
+            }
+
+        candidates = [candidate("A"), candidate("B")]
+        MODULE.apply_role_title_collision_guardrail(candidates)
+        self.assertTrue(all(
+            row["classification"] == "既有岗位能力更新" for row in candidates
+        ))
+        self.assertTrue(all(
+            "title_collision_guardrail" in row["decision_source"] for row in candidates
+        ))
 
     def test_weighted_jaccard_uses_idf(self):
         score = MODULE.weighted_jaccard(

@@ -75,8 +75,19 @@ def dictionary_dir(
     version_or_alias: str = "production",
     registry_path: Path = REGISTRY_PATH,
 ) -> Path:
+    registry = load_registry(registry_path)
+    version = resolve_version(version_or_alias, registry_path)
+    entry = registry["versions"][version]
     paths = dictionary_paths(version_or_alias, registry_path)
     parents = {path.parent for path in paths.values()}
+    if entry.get("layout") == "split_components":
+        source_root = (ROOT / str(entry.get("source_run") or "")).resolve()
+        root_resolved = ROOT.resolve()
+        if source_root != root_resolved and root_resolved not in source_root.parents:
+            raise ValueError(f"字典版本根目录越出项目：{source_root}")
+        if any(path != source_root and source_root not in path.parents for path in paths.values()):
+            raise ValueError(f"拆分字典组件不在版本根目录内：{version}")
+        return source_root
     if len(parents) != 1:
         raise ValueError(f"字典版本不在同一目录：{version_or_alias}")
     return parents.pop()

@@ -1,25 +1,17 @@
 # 数据目录说明
 
-> 更新日期：2026-07-23  
-> 当前正式口径：2022—2026 原始招聘数据已经完成三轮字典自举和冻结字典全量重跑，正式处理结果位于 `processed/cross_year_2022_2026_final/`。
+> 更新日期：2026-08-03
 
-- `raw/`：2020—2026 全量原始招聘数据，只读使用；当前正式窗口使用 2022—2026，2020—2021 保留作长期回测和稳健性分析。
-- `processed/cross_year_2022_2026_final/`：第三版冻结字典从头重跑后的正式统一数据，包含 277,213 条去重 JD、低置信池和质量报告。
-- `processed/historical_snapshot_2024/`：严格历史遮罩回测使用的 2024 冻结快照、技能/岗位快照和独立归一化 JSONL。
-- `processed/cross_year_validation_v2_20260718/`：跨年接入验证产物，保留用于追溯，不是正式成果目录。
-- `processed/full_2026/`：旧 2026 单窗口归一化数据，保留作兼容和对照。
-- `samples/2022_2026/raw/`：每年 50 条的小样本 Excel。
-- `samples/2022_2026/structured/`：小样本结构化抽取 JSON。
-- `dictionaries/sample_2022_2026/`：小样本归一化字典，部分职责/场景种子来自这里。
-- `processed/sample_2022_2026/`：由小样本预处理脚本生成的归一化小样本。
+| 目录 | 当前作用 |
+|---|---|
+| `raw/` | 原始招聘数据，只读；不要纳入普通交接包 |
+| `processed/` | 历史全量结构化结果与回测快照 |
+| `dictionaries/` | 唯一字典版本库和 registry |
+| `evaluation/development/` | 允许开发使用的旧开发集 |
+| `evaluation/challenge_cup_2022_2026_200/` | 200 条无标签测试输入 |
+| `evaluation/blind/`、`evaluation/NEWTEST/` | 历史评测材料；使用前先确认是否已揭示 |
+| `raw-out/` | 历史实验来源与产物，已经整理归档，不是现行入口 |
 
-早期 `2026/` 交付已经归档到 `../archive/source_deliveries/legacy_2026/`；当前正式全量成果以 `data/raw/` 的 2022—2026 跨年窗口和冻结字典统一重跑为准。
+JD 工程主流程使用 `data/dictionaries/versions/main_pipeline_candidate_v1/`。200 条最新金标目前保存在带审计 UUID 的 `outputs/.../latest_gold_200_v20260802_freeze2/` 中，属于已揭示冻结回归集，不是未知盲测。
 
-相关表字段解释见 `../docs/project_docs/current/04_CSV表字段说明.md`；完整文档入口见 `../docs/project_docs/README.md`。
-
-## 已知原始数据问题
-
-- 2020、2021、2025 三个 CSV 各有一个空表头的尾列，清洗时应删除空列或 `Unnamed` 列。
-- 2026 DTA 与 CSV 行列数相同，但有 3055 条职位描述被截断，已经移入历史归档；2026 CSV 是当前唯一主版本。
-- 当前结构化小样本没有企业和城市字段；岗位热度算法会自动移除企业、城市维度并重新归一化剩余权重。
-- 第三版冻结字典是当前正式成果使用版本；第四版字典仍是候选验证版，不能直接覆盖 `cross_year_2022_2026_final/`。
+数据与评估口径见 `docs/project_docs/current/03_数据字典与评估口径.md`。

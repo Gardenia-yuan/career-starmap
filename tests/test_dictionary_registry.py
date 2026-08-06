@@ -30,7 +30,9 @@ class DictionaryRegistryTests(unittest.TestCase):
     def test_aliases_keep_production_and_candidate_separate(self) -> None:
         registry = load_registry()
         self.assertEqual(resolve_version("production"), "v3_frozen")
-        self.assertEqual(resolve_version("candidate"), "v4_pro_candidate")
+        self.assertEqual(resolve_version("candidate"), "v5.3_candidate")
+        self.assertEqual(resolve_version("legacy_candidate"), "v4_pro_candidate")
+        self.assertEqual(resolve_version("engineering_main"), "main_pipeline_candidate_v1")
         self.assertNotIn("latest", registry["aliases"])
 
     def test_each_registered_version_is_complete_and_hash_verified(self) -> None:
@@ -44,6 +46,11 @@ class DictionaryRegistryTests(unittest.TestCase):
                 "v3_frozen",
                 "v4_candidate",
                 "v4_pro_candidate",
+                "v5MS",
+                "v5.1_candidate",
+                "v5.2_candidate",
+                "v5.3_candidate",
+                "main_pipeline_candidate_v1",
             },
         )
         for version in registry["versions"]:
@@ -52,7 +59,19 @@ class DictionaryRegistryTests(unittest.TestCase):
                 set(paths),
                 {"position", "skill", "responsibility", "scenario"},
             )
-            self.assertEqual({path.parent for path in paths.values()}, {dictionary_dir(version)})
+            if registry["versions"][version].get("layout") == "split_components":
+                version_root = dictionary_dir(version)
+                self.assertTrue(all(path == version_root or version_root in path.parents for path in paths.values()))
+            else:
+                self.assertEqual({path.parent for path in paths.values()}, {dictionary_dir(version)})
+
+    def test_v5_candidate_lineage_is_complete(self) -> None:
+        registry = load_registry()
+        versions = registry["versions"]
+        self.assertEqual(versions["v5MS"]["parent"], "v4_pro_candidate")
+        self.assertEqual(versions["v5.1_candidate"]["parent"], "v5MS")
+        self.assertEqual(versions["v5.2_candidate"]["parent"], "v5.1_candidate")
+        self.assertEqual(versions["v5.3_candidate"]["parent"], "v5.2_candidate")
 
     def test_hash_mismatch_is_rejected(self) -> None:
         registry = copy.deepcopy(load_registry())

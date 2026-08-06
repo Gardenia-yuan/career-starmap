@@ -1,0 +1,86 @@
+[project]
+name = "jd-source-hub"
+version = "0.1.0"
+description = "职海星图多源 JD 数据采集层"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "alembic>=1.14",
+  "aiosqlite>=0.20",
+  "asyncpg>=0.30",
+  "beautifulsoup4>=4.12",
+  "boto3>=1.35",
+  "celery[redis]>=5.4",
+  "charset-normalizer>=3.4",
+  "defusedxml>=0.7",
+  "fastapi>=0.115",
+  "feedparser>=6.0",
+  "greenlet>=3.1",
+  "httpx>=0.28",
+  "langgraph>=0.2",
+  "pydantic>=2.10",
+  "pydantic-settings>=2.7",
+  "pypdf>=5.1",
+  "python-dateutil>=2.9",
+  "python-multipart>=0.0.20",
+  "pyyaml>=6.0",
+  "redis>=5.2",
+  "selectolax>=0.3",
+  "sqlalchemy>=2.0",
+  "tenacity>=9.0",
+  "uvicorn[standard]>=0.34",
+]
+
+[project.optional-dependencies]
+scrapling = ["scrapling[fetchers]>=0.4.8,<0.5"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[dependency-groups]
+dev = [
+  "freezegun>=1.5",
+  "mypy>=1.14",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.25",
+  "pytest-cov>=6.0",
+  "respx>=0.22",
+  "ruff>=0.9",
+  "types-PyYAML>=6.0",
+]
+browser = ["playwright>=1.49"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["live: explicit external-network smoke tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+check_untyped_defs = true
+warn_unused_ignores = true
+no_implicit_optional = true
+exclude = ["migrations"]
+
+[tool.coverage.run]
+branch = true
+source = ["app"]
+
+[tool.coverage.report]
+show_missing = true
+omit = ["app/workers/*"]

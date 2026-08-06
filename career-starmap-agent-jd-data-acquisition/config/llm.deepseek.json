@@ -1,0 +1,10 @@
+{
+  "provider": "DeepSeek",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "model": "deepseek-v4-flash",
+  "api_key_env": "DEEPSEEK_API_KEY",
+  "thinking": "disabled",
+  "max_tokens": 4096,
+  "timeout": 60,
+  "retries": 2
+}

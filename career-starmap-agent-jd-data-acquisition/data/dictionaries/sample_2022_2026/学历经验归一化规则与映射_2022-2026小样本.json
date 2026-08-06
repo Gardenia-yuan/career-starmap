@@ -1,0 +1,4882 @@
+{
+  "normalization_rules": {
+    "education_level_rules": [
+      {
+        "level": 0,
+        "name": "学历不限"
+      },
+      {
+        "level": 1,
+        "name": "中专/高中"
+      },
+      {
+        "level": 2,
+        "name": "大专"
+      },
+      {
+        "level": 3,
+        "name": "本科"
+      },
+      {
+        "level": 4,
+        "name": "硕士/研究生"
+      },
+      {
+        "level": 5,
+        "name": "博士"
+      }
+    ],
+    "experience_rules": "将不限/无经验/应届生归为min_years=0；N年以上归为min=N,max=null；N-M年归为min=N,max=M。"
+  },
+  "education_mappings": [
+    {
+      "jd_id": "2022_001",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_002",
+      "year": 2022,
+      "raw_education": "学历不限",
+      "normalized_min_education": "学历不限",
+      "education_level": 0,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_003",
+      "year": 2022,
+      "raw_education": "中专",
+      "normalized_min_education": "中专",
+      "education_level": 1,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_004",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_005",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_006",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_007",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_008",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_009",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_010",
+      "year": 2022,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_011",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_012",
+      "year": 2022,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_013",
+      "year": 2022,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_014",
+      "year": 2022,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_015",
+      "year": 2022,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_016",
+      "year": 2022,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_017",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_018",
+      "year": 2022,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_019",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_020",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_021",
+      "year": 2022,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_022",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_023",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_024",
+      "year": 2022,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_025",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_026",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_027",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_028",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_029",
+      "year": 2022,
+      "raw_education": "高中",
+      "normalized_min_education": "高中",
+      "education_level": 1,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_030",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_031",
+      "year": 2022,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_032",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_033",
+      "year": 2022,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_034",
+      "year": 2022,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_035",
+      "year": 2022,
+      "raw_education": "学历不限",
+      "normalized_min_education": "学历不限",
+      "education_level": 0,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_036",
+      "year": 2022,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_037",
+      "year": 2022,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_038",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_039",
+      "year": 2022,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_040",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_041",
+      "year": 2022,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_042",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_043",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_044",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_045",
+      "year": 2022,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_046",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_047",
+      "year": 2022,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_048",
+      "year": 2022,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_049",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_050",
+      "year": 2022,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_001",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_002",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_003",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_004",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_005",
+      "year": 2023,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_006",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_007",
+      "year": 2023,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_008",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_009",
+      "year": 2023,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_010",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_011",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_012",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_013",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_014",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_015",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_016",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_017",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_018",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_019",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_020",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_021",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_022",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_023",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_024",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_025",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_026",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_027",
+      "year": 2023,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_028",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_029",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_030",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_031",
+      "year": 2023,
+      "raw_education": "学历不限",
+      "normalized_min_education": "学历不限",
+      "education_level": 0,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_032",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_033",
+      "year": 2023,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_034",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_035",
+      "year": 2023,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_036",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_037",
+      "year": 2023,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_038",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_039",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_040",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_041",
+      "year": 2023,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_042",
+      "year": 2023,
+      "raw_education": "学历不限",
+      "normalized_min_education": "学历不限",
+      "education_level": 0,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_043",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_044",
+      "year": 2023,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_045",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_046",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_047",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_048",
+      "year": 2023,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_049",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_050",
+      "year": 2023,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0001",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0002",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0003",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0004",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0005",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0006",
+      "year": 2024,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0007",
+      "year": 2024,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0008",
+      "year": 2024,
+      "raw_education": "中技/中专",
+      "normalized_min_education": "中专",
+      "education_level": 1,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0009",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0010",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0011",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0012",
+      "year": 2024,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0013",
+      "year": 2024,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0014",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0015",
+      "year": 2024,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0016",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0017",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0018",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0019",
+      "year": 2024,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0020",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0021",
+      "year": 2024,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0022",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0023",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0024",
+      "year": 2024,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0025",
+      "year": 2024,
+      "raw_education": "学历不限",
+      "normalized_min_education": "学历不限",
+      "education_level": 0,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0026",
+      "year": 2024,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0027",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0028",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0029",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0030",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0031",
+      "year": 2024,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0032",
+      "year": 2024,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0033",
+      "year": 2024,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0034",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0035",
+      "year": 2024,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0036",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0037",
+      "year": 2024,
+      "raw_education": "初中及以下",
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2024_0038",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0039",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0040",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0041",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0042",
+      "year": 2024,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0043",
+      "year": 2024,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0044",
+      "year": 2024,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0045",
+      "year": 2024,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0046",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0047",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0048",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0049",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0050",
+      "year": 2024,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_001",
+      "year": 2025,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_002",
+      "year": 2025,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_003",
+      "year": 2025,
+      "raw_education": "博士",
+      "normalized_min_education": "博士",
+      "education_level": 5,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_004",
+      "year": 2025,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_005",
+      "year": 2025,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_006",
+      "year": 2025,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_007",
+      "year": 2025,
+      "raw_education": "大专及以上",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_008",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_009",
+      "year": 2025,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_010",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_011",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_012",
+      "year": 2025,
+      "raw_education": "博士",
+      "normalized_min_education": "博士",
+      "education_level": 5,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_013",
+      "year": 2025,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_014",
+      "year": 2025,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_015",
+      "year": 2025,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_016",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_017",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_018",
+      "year": 2025,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_019",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_020",
+      "year": 2025,
+      "raw_education": "大专及以上",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_021",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_022",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_023",
+      "year": 2025,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_024",
+      "year": 2025,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_025",
+      "year": 2025,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_026",
+      "year": 2025,
+      "raw_education": "大专及以上",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_027",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_028",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_029",
+      "year": 2025,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_030",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_031",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_032",
+      "year": 2025,
+      "raw_education": "博士",
+      "normalized_min_education": "博士",
+      "education_level": 5,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_033",
+      "year": 2025,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_034",
+      "year": 2025,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_035",
+      "year": 2025,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_036",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_037",
+      "year": 2025,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_038",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_039",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_040",
+      "year": 2025,
+      "raw_education": "博士",
+      "normalized_min_education": "博士",
+      "education_level": 5,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_041",
+      "year": 2025,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_042",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_043",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_044",
+      "year": 2025,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_045",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2025_046",
+      "year": 2025,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_047",
+      "year": 2025,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_048",
+      "year": 2025,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_049",
+      "year": 2025,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_050",
+      "year": 2025,
+      "raw_education": "本科及以上",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_001",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_002",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_003",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_004",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_005",
+      "year": 2026,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_006",
+      "year": 2026,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_007",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_008",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_009",
+      "year": 2026,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_010",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_011",
+      "year": 2026,
+      "raw_education": "博士",
+      "normalized_min_education": "博士",
+      "education_level": 5,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_012",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_013",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_014",
+      "year": 2026,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_015",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_016",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_017",
+      "year": 2026,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_018",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_019",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_020",
+      "year": 2026,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_021",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_022",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_023",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_024",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_025",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_026",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_027",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_028",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_029",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_030",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_031",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_032",
+      "year": 2026,
+      "raw_education": "硕士",
+      "normalized_min_education": "硕士",
+      "education_level": 4,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_033",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_034",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_035",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_036",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_037",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_038",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_039",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_040",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_041",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_042",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_043",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_044",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_045",
+      "year": 2026,
+      "raw_education": "本科",
+      "normalized_min_education": "本科",
+      "education_level": 3,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_046",
+      "year": 2026,
+      "raw_education": "大专",
+      "normalized_min_education": "大专",
+      "education_level": 2,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_047",
+      "year": 2026,
+      "raw_education": "中技/中专",
+      "normalized_min_education": "中专",
+      "education_level": 1,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_048",
+      "year": 2026,
+      "raw_education": "中技/中专",
+      "normalized_min_education": "中专",
+      "education_level": 1,
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "JD_2026_049",
+      "year": 2026,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "JD_2026_050",
+      "year": 2026,
+      "raw_education": null,
+      "normalized_min_education": null,
+      "education_level": null,
+      "confidence": 0.0
+    }
+  ],
+  "experience_mappings": [
+    {
+      "jd_id": "2022_001",
+      "year": 2022,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_002",
+      "year": 2022,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_003",
+      "year": 2022,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "无经验"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "无经验",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_004",
+      "year": 2022,
+      "raw_experience": {
+        "min": 3,
+        "max": null,
+        "raw": "3年以上"
+      },
+      "min_years": 3,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "3年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_005",
+      "year": 2022,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_006",
+      "year": 2022,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "无经验"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "无经验",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_007",
+      "year": 2022,
+      "raw_experience": {
+        "min": 5,
+        "max": 10,
+        "raw": "5-10年"
+      },
+      "min_years": 5,
+      "max_years": 10,
+      "experience_type": "社会招聘",
+      "raw": "5-10年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_008",
+      "year": 2022,
+      "raw_experience": {
+        "min": 1,
+        "max": null,
+        "raw": "1年以下"
+      },
+      "min_years": 1,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "1年以下",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_009",
+      "year": 2022,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_010",
+      "year": 2022,
+      "raw_experience": {
+        "min": 3,
+        "max": null,
+        "raw": "3年以上"
+      },
+      "min_years": 3,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "3年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_011",
+      "year": 2022,
+      "raw_experience": {
+        "min": 3,
+        "max": null,
+        "raw": "3年及以上"
+      },
+      "min_years": 3,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "3年及以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_012",
+      "year": 2022,
+      "raw_experience": {
+        "min": 3,
+        "max": null,
+        "raw": "3年以上"
+      },
+      "min_years": 3,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "3年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_013",
+      "year": 2022,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_014",
+      "year": 2022,
+      "raw_experience": {
+        "min": 1,
+        "max": null,
+        "raw": "1年以上"
+      },
+      "min_years": 1,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "1年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_015",
+      "year": 2022,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_016",
+      "year": 2022,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_017",
+      "year": 2022,
+      "raw_experience": {
+        "min": 1,
+        "max": 3,
+        "raw": "1-3年"
+      },
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_018",
+      "year": 2022,
+      "raw_experience": {
+        "min": 1,
+        "max": 2,
+        "raw": "1-2年"
+      },
+      "min_years": 1,
+      "max_years": 2,
+      "experience_type": "社会招聘",
+      "raw": "1-2年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_019",
+      "year": 2022,
+      "raw_experience": {
+        "min": 5,
+        "max": 10,
+        "raw": "5-10年"
+      },
+      "min_years": 5,
+      "max_years": 10,
+      "experience_type": "社会招聘",
+      "raw": "5-10年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_020",
+      "year": 2022,
+      "raw_experience": {
+        "min": 1,
+        "max": 2,
+        "raw": "1-2年"
+      },
+      "min_years": 1,
+      "max_years": 2,
+      "experience_type": "社会招聘",
+      "raw": "1-2年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_021",
+      "year": 2022,
+      "raw_experience": {
+        "min": 10,
+        "max": null,
+        "raw": "10年以上"
+      },
+      "min_years": 10,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "10年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_022",
+      "year": 2022,
+      "raw_experience": {
+        "min": 5,
+        "max": 10,
+        "raw": "5-10年"
+      },
+      "min_years": 5,
+      "max_years": 10,
+      "experience_type": "社会招聘",
+      "raw": "5-10年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_023",
+      "year": 2022,
+      "raw_experience": {
+        "min": 3,
+        "max": null,
+        "raw": "3年以上"
+      },
+      "min_years": 3,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "3年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_024",
+      "year": 2022,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_025",
+      "year": 2022,
+      "raw_experience": {
+        "min": 8,
+        "max": null,
+        "raw": "8年以上"
+      },
+      "min_years": 8,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "8年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_026",
+      "year": 2022,
+      "raw_experience": {
+        "min": 3,
+        "max": null,
+        "raw": "3年以上"
+      },
+      "min_years": 3,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "3年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_027",
+      "year": 2022,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_028",
+      "year": 2022,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_029",
+      "year": 2022,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_030",
+      "year": 2022,
+      "raw_experience": {
+        "min": 3,
+        "max": null,
+        "raw": "3年以上"
+      },
+      "min_years": 3,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "3年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_031",
+      "year": 2022,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_032",
+      "year": 2022,
+      "raw_experience": {
+        "min": 1,
+        "max": 3,
+        "raw": "1-3年"
+      },
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_033",
+      "year": 2022,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_034",
+      "year": 2022,
+      "raw_experience": {
+        "min": 1,
+        "max": 3,
+        "raw": "1-3年"
+      },
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_035",
+      "year": 2022,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_036",
+      "year": 2022,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_037",
+      "year": 2022,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_038",
+      "year": 2022,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_039",
+      "year": 2022,
+      "raw_experience": {
+        "min": 1,
+        "max": null,
+        "raw": "1年及以上"
+      },
+      "min_years": 1,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "1年及以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_040",
+      "year": 2022,
+      "raw_experience": {
+        "min": 3,
+        "max": null,
+        "raw": "3年以上"
+      },
+      "min_years": 3,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "3年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_041",
+      "year": 2022,
+      "raw_experience": {
+        "min": 1,
+        "max": null,
+        "raw": "1年以上"
+      },
+      "min_years": 1,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "1年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_042",
+      "year": 2022,
+      "raw_experience": {
+        "min": 1,
+        "max": 3,
+        "raw": "1-3年"
+      },
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_043",
+      "year": 2022,
+      "raw_experience": {
+        "min": 2,
+        "max": null,
+        "raw": "2年以上"
+      },
+      "min_years": 2,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "2年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_044",
+      "year": 2022,
+      "raw_experience": {
+        "min": 5,
+        "max": null,
+        "raw": "5年以上"
+      },
+      "min_years": 5,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "5年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_045",
+      "year": 2022,
+      "raw_experience": {
+        "min": 1,
+        "max": null,
+        "raw": "1年以下"
+      },
+      "min_years": 1,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "1年以下",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_046",
+      "year": 2022,
+      "raw_experience": {
+        "min": 3,
+        "max": null,
+        "raw": "3年以上"
+      },
+      "min_years": 3,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "3年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_047",
+      "year": 2022,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_048",
+      "year": 2022,
+      "raw_experience": {
+        "min": 1,
+        "max": null,
+        "raw": "1年以上"
+      },
+      "min_years": 1,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "1年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_049",
+      "year": 2022,
+      "raw_experience": {
+        "min": 5,
+        "max": null,
+        "raw": "5年以上"
+      },
+      "min_years": 5,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "5年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2022_050",
+      "year": 2022,
+      "raw_experience": {
+        "min": 1,
+        "max": 3,
+        "raw": "1-3年"
+      },
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_001",
+      "year": 2023,
+      "raw_experience": {
+        "min": 1,
+        "max": null,
+        "raw": "至少1年以上"
+      },
+      "min_years": 1,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "至少1年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_002",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_003",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_004",
+      "year": 2023,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "经验不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "经验不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_005",
+      "year": 2023,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "经验不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "经验不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_006",
+      "year": 2023,
+      "raw_experience": {
+        "min": 1,
+        "max": 3,
+        "raw": "1-3年"
+      },
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_007",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_008",
+      "year": 2023,
+      "raw_experience": {
+        "min": 1,
+        "max": 3,
+        "raw": "1-3年"
+      },
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_009",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_010",
+      "year": 2023,
+      "raw_experience": {
+        "min": 10,
+        "max": null,
+        "raw": "10年以上"
+      },
+      "min_years": 10,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "10年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_011",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_012",
+      "year": 2023,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "经验不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "经验不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_013",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_014",
+      "year": 2023,
+      "raw_experience": {
+        "min": 5,
+        "max": 10,
+        "raw": "5-10年"
+      },
+      "min_years": 5,
+      "max_years": 10,
+      "experience_type": "社会招聘",
+      "raw": "5-10年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_015",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_016",
+      "year": 2023,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "经验不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "经验不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_017",
+      "year": 2023,
+      "raw_experience": {
+        "min": 1,
+        "max": 3,
+        "raw": "1-3年"
+      },
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_018",
+      "year": 2023,
+      "raw_experience": {
+        "min": 1,
+        "max": 3,
+        "raw": "1-3年"
+      },
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_019",
+      "year": 2023,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "经验不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "经验不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_020",
+      "year": 2023,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2023_021",
+      "year": 2023,
+      "raw_experience": {
+        "min": 5,
+        "max": 10,
+        "raw": "5-10年"
+      },
+      "min_years": 5,
+      "max_years": 10,
+      "experience_type": "社会招聘",
+      "raw": "5-10年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_022",
+      "year": 2023,
+      "raw_experience": {
+        "min": 1,
+        "max": 3,
+        "raw": "1-3年"
+      },
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_023",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_024",
+      "year": 2023,
+      "raw_experience": {
+        "min": 5,
+        "max": 10,
+        "raw": "5-10年"
+      },
+      "min_years": 5,
+      "max_years": 10,
+      "experience_type": "社会招聘",
+      "raw": "5-10年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_025",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_026",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_027",
+      "year": 2023,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2023_028",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_029",
+      "year": 2023,
+      "raw_experience": {
+        "min": 1,
+        "max": 3,
+        "raw": "1-3年"
+      },
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_030",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_031",
+      "year": 2023,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2023_032",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_033",
+      "year": 2023,
+      "raw_experience": {
+        "min": 5,
+        "max": 10,
+        "raw": "5-10年"
+      },
+      "min_years": 5,
+      "max_years": 10,
+      "experience_type": "社会招聘",
+      "raw": "5-10年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_034",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_035",
+      "year": 2023,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "经验不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "经验不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_036",
+      "year": 2023,
+      "raw_experience": {
+        "min": 1,
+        "max": 3,
+        "raw": "1-3年"
+      },
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_037",
+      "year": 2023,
+      "raw_experience": {
+        "min": 5,
+        "max": 10,
+        "raw": "5-10年"
+      },
+      "min_years": 5,
+      "max_years": 10,
+      "experience_type": "社会招聘",
+      "raw": "5-10年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_038",
+      "year": 2023,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "经验不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "经验不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_039",
+      "year": 2023,
+      "raw_experience": {
+        "min": 5,
+        "max": 10,
+        "raw": "5-10年"
+      },
+      "min_years": 5,
+      "max_years": 10,
+      "experience_type": "社会招聘",
+      "raw": "5-10年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_040",
+      "year": 2023,
+      "raw_experience": {
+        "min": 1,
+        "max": 3,
+        "raw": "1-3年"
+      },
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_041",
+      "year": 2023,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2023_042",
+      "year": 2023,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_043",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_044",
+      "year": 2023,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2023_045",
+      "year": 2023,
+      "raw_experience": {
+        "min": 1,
+        "max": 3,
+        "raw": "1-3年"
+      },
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_046",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_047",
+      "year": 2023,
+      "raw_experience": {
+        "min": 5,
+        "max": 10,
+        "raw": "5-10年"
+      },
+      "min_years": 5,
+      "max_years": 10,
+      "experience_type": "社会招聘",
+      "raw": "5-10年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_048",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_049",
+      "year": 2023,
+      "raw_experience": {
+        "min": 0,
+        "max": null,
+        "raw": "经验不限"
+      },
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "经验不限",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2023_050",
+      "year": 2023,
+      "raw_experience": {
+        "min": 3,
+        "max": 5,
+        "raw": "3-5年"
+      },
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0001",
+      "year": 2024,
+      "raw_experience": "3-5年",
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0002",
+      "year": 2024,
+      "raw_experience": "在校生/应届生",
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "在校生/应届生",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0003",
+      "year": 2024,
+      "raw_experience": "1-3年",
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0004",
+      "year": 2024,
+      "raw_experience": "在校/应届",
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "在校/应届",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0005",
+      "year": 2024,
+      "raw_experience": "3-5年",
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0006",
+      "year": 2024,
+      "raw_experience": "1-3年",
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0007",
+      "year": 2024,
+      "raw_experience": "5年及以上",
+      "min_years": 5,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "5年及以上",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0008",
+      "year": 2024,
+      "raw_experience": "1年及以上",
+      "min_years": 1,
+      "max_years": 1,
+      "experience_type": "社会招聘",
+      "raw": "1年及以上",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0009",
+      "year": 2024,
+      "raw_experience": "3年及以上",
+      "min_years": 3,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "3年及以上",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0010",
+      "year": 2024,
+      "raw_experience": "3-5年",
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0011",
+      "year": 2024,
+      "raw_experience": "无需经验",
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "无需经验",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2024_0012",
+      "year": 2024,
+      "raw_experience": "在校/应届",
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "在校/应届",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0013",
+      "year": 2024,
+      "raw_experience": "1-3年",
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0014",
+      "year": 2024,
+      "raw_experience": "在校生/应届生",
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "在校生/应届生",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0015",
+      "year": 2024,
+      "raw_experience": "1年",
+      "min_years": 1,
+      "max_years": 1,
+      "experience_type": "社会招聘",
+      "raw": "1年",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0016",
+      "year": 2024,
+      "raw_experience": "3-5年",
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0017",
+      "year": 2024,
+      "raw_experience": "3-5年",
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0018",
+      "year": 2024,
+      "raw_experience": "1年及以上",
+      "min_years": 1,
+      "max_years": 1,
+      "experience_type": "社会招聘",
+      "raw": "1年及以上",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0019",
+      "year": 2024,
+      "raw_experience": "3-5年",
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0020",
+      "year": 2024,
+      "raw_experience": "5年及以上",
+      "min_years": 5,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "5年及以上",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0021",
+      "year": 2024,
+      "raw_experience": "3年及以上",
+      "min_years": 3,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "3年及以上",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0022",
+      "year": 2024,
+      "raw_experience": "1-3年",
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0023",
+      "year": 2024,
+      "raw_experience": "2年及以上",
+      "min_years": 2,
+      "max_years": 2,
+      "experience_type": "社会招聘",
+      "raw": "2年及以上",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0024",
+      "year": 2024,
+      "raw_experience": "3年及以上",
+      "min_years": 3,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "3年及以上",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0025",
+      "year": 2024,
+      "raw_experience": "1-3年",
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0026",
+      "year": 2024,
+      "raw_experience": "10年以上",
+      "min_years": 10,
+      "max_years": null,
+      "experience_type": "社会招聘",
+      "raw": "10年以上",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0027",
+      "year": 2024,
+      "raw_experience": "3-4年",
+      "min_years": 3,
+      "max_years": 4,
+      "experience_type": "社会招聘",
+      "raw": "3-4年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0028",
+      "year": 2024,
+      "raw_experience": "无需经验",
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "无需经验",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2024_0029",
+      "year": 2024,
+      "raw_experience": "5-10年",
+      "min_years": 5,
+      "max_years": 10,
+      "experience_type": "社会招聘",
+      "raw": "5-10年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0030",
+      "year": 2024,
+      "raw_experience": "在校生/应届生",
+      "min_years": 0,
+      "max_years": null,
+      "experience_type": "应届/不限",
+      "raw": "在校生/应届生",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0031",
+      "year": 2024,
+      "raw_experience": "1年",
+      "min_years": 1,
+      "max_years": 1,
+      "experience_type": "社会招聘",
+      "raw": "1年",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0032",
+      "year": 2024,
+      "raw_experience": "2年",
+      "min_years": 2,
+      "max_years": 2,
+      "experience_type": "社会招聘",
+      "raw": "2年",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0033",
+      "year": 2024,
+      "raw_experience": "2年及以上",
+      "min_years": 2,
+      "max_years": 2,
+      "experience_type": "社会招聘",
+      "raw": "2年及以上",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0034",
+      "year": 2024,
+      "raw_experience": "3-5年",
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0035",
+      "year": 2024,
+      "raw_experience": "3年及以上",
+      "min_years": 3,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "3年及以上",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0036",
+      "year": 2024,
+      "raw_experience": "3-5年",
+      "min_years": 3,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "3-5年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0037",
+      "year": 2024,
+      "raw_experience": "无需经验",
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "无需经验",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2024_0038",
+      "year": 2024,
+      "raw_experience": "5-7年",
+      "min_years": 5,
+      "max_years": 7,
+      "experience_type": "社会招聘",
+      "raw": "5-7年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0039",
+      "year": 2024,
+      "raw_experience": "无需经验",
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "无需经验",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2024_0040",
+      "year": 2024,
+      "raw_experience": "3-4年",
+      "min_years": 3,
+      "max_years": 4,
+      "experience_type": "社会招聘",
+      "raw": "3-4年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0041",
+      "year": 2024,
+      "raw_experience": "3年及以上",
+      "min_years": 3,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "3年及以上",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0042",
+      "year": 2024,
+      "raw_experience": "3年",
+      "min_years": 3,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "3年",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0043",
+      "year": 2024,
+      "raw_experience": "1-3年",
+      "min_years": 1,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "1-3年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0044",
+      "year": 2024,
+      "raw_experience": "3年及以上",
+      "min_years": 3,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "3年及以上",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0045",
+      "year": 2024,
+      "raw_experience": "3年及以上",
+      "min_years": 3,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "3年及以上",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0046",
+      "year": 2024,
+      "raw_experience": "5年及以上",
+      "min_years": 5,
+      "max_years": 5,
+      "experience_type": "社会招聘",
+      "raw": "5年及以上",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0047",
+      "year": 2024,
+      "raw_experience": "5-10年",
+      "min_years": 5,
+      "max_years": 10,
+      "experience_type": "社会招聘",
+      "raw": "5-10年",
+      "confidence": 0.9
+    },
+    {
+      "jd_id": "2024_0048",
+      "year": 2024,
+      "raw_experience": "2年及以上",
+      "min_years": 2,
+      "max_years": 2,
+      "experience_type": "社会招聘",
+      "raw": "2年及以上",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0049",
+      "year": 2024,
+      "raw_experience": "2年",
+      "min_years": 2,
+      "max_years": 2,
+      "experience_type": "社会招聘",
+      "raw": "2年",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2024_0050",
+      "year": 2024,
+      "raw_experience": "3年及以上",
+      "min_years": 3,
+      "max_years": 3,
+      "experience_type": "社会招聘",
+      "raw": "3年及以上",
+      "confidence": 0.75
+    },
+    {
+      "jd_id": "2025_001",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_002",
+      "year": 2025,
+      "raw_experience": 0,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "0",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_003",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_004",
+      "year": 2025,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_005",
+      "year": 2025,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_006",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_007",
+      "year": 2025,
+      "raw_experience": 1,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "1",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_008",
+      "year": 2025,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_009",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_010",
+      "year": 2025,
+      "raw_experience": 1,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "1",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_011",
+      "year": 2025,
+      "raw_experience": 2,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "2",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_012",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_013",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_014",
+      "year": 2025,
+      "raw_experience": 25,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "25",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_015",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_016",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_017",
+      "year": 2025,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_018",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_019",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_020",
+      "year": 2025,
+      "raw_experience": 2016,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "2016",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_021",
+      "year": 2025,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_022",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_023",
+      "year": 2025,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_024",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_025",
+      "year": 2025,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_026",
+      "year": 2025,
+      "raw_experience": 2,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "2",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_027",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_028",
+      "year": 2025,
+      "raw_experience": 0,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "0",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_029",
+      "year": 2025,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_030",
+      "year": 2025,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_031",
+      "year": 2025,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_032",
+      "year": 2025,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_033",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_034",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_035",
+      "year": 2025,
+      "raw_experience": 8,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "8",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_036",
+      "year": 2025,
+      "raw_experience": 10,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "10",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_037",
+      "year": 2025,
+      "raw_experience": 2,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "2",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_038",
+      "year": 2025,
+      "raw_experience": 1,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "1",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_039",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_040",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_041",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_042",
+      "year": 2025,
+      "raw_experience": 0,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "0",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_043",
+      "year": 2025,
+      "raw_experience": 0,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "0",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_044",
+      "year": 2025,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "2025_045",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_046",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_047",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_048",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_049",
+      "year": 2025,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "2025_050",
+      "year": 2025,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_001",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_002",
+      "year": 2026,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_003",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_004",
+      "year": 2026,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_005",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_006",
+      "year": 2026,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_007",
+      "year": 2026,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "JD_2026_008",
+      "year": 2026,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_009",
+      "year": 2026,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_010",
+      "year": 2026,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "JD_2026_011",
+      "year": 2026,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_012",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_013",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_014",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_015",
+      "year": 2026,
+      "raw_experience": 10,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "10",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_016",
+      "year": 2026,
+      "raw_experience": 10,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "10",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_017",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_018",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_019",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_020",
+      "year": 2026,
+      "raw_experience": 7,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "7",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_021",
+      "year": 2026,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "JD_2026_022",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_023",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_024",
+      "year": 2026,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_025",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_026",
+      "year": 2026,
+      "raw_experience": 2,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "2",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_027",
+      "year": 2026,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_028",
+      "year": 2026,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_029",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_030",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_031",
+      "year": 2026,
+      "raw_experience": 1,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "1",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_032",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_033",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_034",
+      "year": 2026,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "JD_2026_035",
+      "year": 2026,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_036",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_037",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_038",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_039",
+      "year": 2026,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_040",
+      "year": 2026,
+      "raw_experience": null,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "confidence": 0.0
+    },
+    {
+      "jd_id": "JD_2026_041",
+      "year": 2026,
+      "raw_experience": 9,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "9",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_042",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_043",
+      "year": 2026,
+      "raw_experience": 5,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "5",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_044",
+      "year": 2026,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_045",
+      "year": 2026,
+      "raw_experience": 3,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "3",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_046",
+      "year": 2026,
+      "raw_experience": 1,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "1",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_047",
+      "year": 2026,
+      "raw_experience": 1,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "1",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_048",
+      "year": 2026,
+      "raw_experience": 1,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "1",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_049",
+      "year": 2026,
+      "raw_experience": 7,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "7",
+      "confidence": 0.3
+    },
+    {
+      "jd_id": "JD_2026_050",
+      "year": 2026,
+      "raw_experience": 4,
+      "min_years": null,
+      "max_years": null,
+      "experience_type": null,
+      "raw": "4",
+      "confidence": 0.3
+    }
+  ]
+}

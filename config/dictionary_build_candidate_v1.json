@@ -1,0 +1,101 @@
+{
+  "workflow_version": "dictionary_build_candidate_v1",
+  "status": "candidate_not_production",
+  "core_engine": "src/preprocessing/dictionary_update_workflow.py",
+  "base_dictionaries": {
+    "position": "data/dictionaries/versions/main_pipeline_candidate_v1/position/position_dictionary_v1_3.json",
+    "skill": "data/dictionaries/versions/main_pipeline_candidate_v1/skill/skill_dict.reviewed.json",
+    "responsibility": "data/dictionaries/versions/main_pipeline_candidate_v1/responsibility/responsibility_dict.v5_3.reviewed.json",
+    "scenario": "data/dictionaries/versions/main_pipeline_candidate_v1/scenario/scenario_dict.v5_4.reviewed.json"
+  },
+  "default_candidate_types": [
+    "skill",
+    "position"
+  ],
+  "deferred_candidate_types": [
+    "responsibility",
+    "scenario"
+  ],
+  "safety": {
+    "default_action": "plan",
+    "default_max_records": 3,
+    "large_run_requires_explicit_flag": true,
+    "api_requires_explicit_flag": true,
+    "registry_alias_update_allowed": false,
+    "automatic_publication_allowed": false,
+    "human_approval_required": true,
+    "blind_or_holdout_input_forbidden": true
+  },
+  "module_destinations": [
+    {
+      "module": "src/preprocessing/dictionary_update_workflow.py",
+      "role": "core_candidate_mining_review_and_human_apply_engine",
+      "destination": "unified_entry_core"
+    },
+    {
+      "module": "src/preprocessing/compare_dictionary_reviews.py",
+      "role": "flash_pro_review_comparison",
+      "destination": "unified_entry_governance_action"
+    },
+    {
+      "module": "src/preprocessing/prepare_consensus_publication.py",
+      "role": "conservative_consensus_review_table",
+      "destination": "unified_entry_governance_action"
+    },
+    {
+      "module": "src/common/deepseek_client.py",
+      "role": "cached_budgeted_model_client",
+      "destination": "shared_internal_component"
+    },
+    {
+      "module": "src/preprocessing/export_skill_extraction_queues.py",
+      "role": "open_skill_routing_queue_builder",
+      "destination": "structured_extraction_internal_component"
+    },
+    {
+      "module": "src/preprocessing/run_routed_open_skill_pipeline.py",
+      "role": "open_skill_extraction_and_normalization_runner",
+      "destination": "structured_extraction_internal_component"
+    },
+    {
+      "module": "src/preprocessing/apply_routed_skill_overlays.py",
+      "role": "validated_skill_overlay_writer",
+      "destination": "structured_extraction_internal_component"
+    },
+    {
+      "module": "src/preprocessing/materialize_hybrid_skill_outputs.py",
+      "role": "hybrid_skill_result_materializer",
+      "destination": "structured_extraction_internal_component"
+    },
+    {
+      "module": "src/preprocessing/hybrid_skill_output.py",
+      "role": "hybrid_skill_output_library",
+      "destination": "shared_internal_component"
+    },
+    {
+      "module": "src/preprocessing/open_skill_recall.py",
+      "role": "open_skill_task_and_validation_library",
+      "destination": "shared_internal_component"
+    },
+    {
+      "module": "src/preprocessing/tiered_semantic_extraction.py",
+      "role": "semantic_candidate_and_validation_library",
+      "destination": "shared_internal_component"
+    },
+    {
+      "module": "src/preprocessing/deepseek_low_confidence_workflow.py",
+      "role": "legacy_low_confidence_joint_extraction_fallback",
+      "destination": "maintenance_compatibility_not_default"
+    },
+    {
+      "module": "src/preprocessing/prepare_2026_full_data.py",
+      "role": "legacy_single_year_data_preparation",
+      "destination": "data_preparation_compatibility_not_dictionary_entry"
+    },
+    {
+      "module": "src/preprocessing/auto_dictionary_update.py",
+      "role": "historical_v4_pro_automatic_candidate_publication_experiment",
+      "destination": "historical_compatibility_blocked_from_unified_entry"
+    }
+  ]
+}

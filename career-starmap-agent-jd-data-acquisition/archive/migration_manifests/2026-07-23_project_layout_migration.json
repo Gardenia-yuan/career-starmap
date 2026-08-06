@@ -1,0 +1,1111 @@
+﻿{
+    "schema_version":  "1.0",
+    "created_at":  "2026-07-23T12:33:28.8706232+08:00",
+    "project_root":  "D:\\ChallengeCup_TalentGraph2026",
+    "policy":  {
+                   "raw_and_processed":  "kept_in_place",
+                   "outputs":  "kept_as_audit_evidence",
+                   "blind_test":  "isolated_and_not_used",
+                   "source_deliveries":  "moved_intact"
+               },
+    "total_files":  137,
+    "total_size_bytes":  1205779844,
+    "entries":  [
+                    {
+                        "action":  "move",
+                        "role":  "legacy_source_delivery",
+                        "old_path":  "2026/人工智能招聘大数据2026_能力图谱.csv",
+                        "new_path":  "archive/source_deliveries/legacy_2026/人工智能招聘大数据2026_能力图谱.csv",
+                        "size_bytes":  44524060,
+                        "sha256":  "fe4baa37c57bfb405cd404a912cb9b4e10d68cf74543b25a8f70ae56752d16f5"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "legacy_source_delivery",
+                        "old_path":  "2026/人工标注测试集_2026.csv",
+                        "new_path":  "archive/source_deliveries/legacy_2026/人工标注测试集_2026.csv",
+                        "size_bytes":  554955,
+                        "sha256":  "3e8a7ff073c3439f890067b8b590df859d3d5e4627bf07532d730d4a9fba36e5"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "legacy_source_delivery",
+                        "old_path":  "2026/dictionaries2026/position_dict.json",
+                        "new_path":  "archive/source_deliveries/legacy_2026/dictionaries2026/position_dict.json",
+                        "size_bytes":  5613,
+                        "sha256":  "a67bee6e8ef5b1848e39c6ffe310cc636455697829a17459a338c13b72b42ae7"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "legacy_source_delivery",
+                        "old_path":  "2026/dictionaries2026/skill_dict.json",
+                        "new_path":  "archive/source_deliveries/legacy_2026/dictionaries2026/skill_dict.json",
+                        "size_bytes":  6285,
+                        "sha256":  "9e6ba9a00dc514df4592739752aee4b28fc968198cf979439c9c7eb4140a2c2d"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/.env",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/.env",
+                        "size_bytes":  86,
+                        "sha256":  "1bc080f5bbf7b0f28ca30ac2472a697c63b37cdd60c860d8cc9a3a77c70e4c68"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/readme.md",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/readme.md",
+                        "size_bytes":  20354,
+                        "sha256":  "0648cf41edadb0ea6072d8bacf9f92b026fa4c83bc7ba81fa7c54906a3b65ed1"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/.vscode/settings.json",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/.vscode/settings.json",
+                        "size_bytes":  135,
+                        "sha256":  "b48be4a0808834c155006634c1f3e4c32f577ce9e52b30ee608372c4d89850cb"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/__pycache__/agent_core.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/__pycache__/agent_core.cpython-313.pyc",
+                        "size_bytes":  65727,
+                        "sha256":  "1fb16403d6f0a517e3d9cd32faaf8c29bed0d7b661410adb9b7bae0fd681ce56"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/__pycache__/dict_loader.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/__pycache__/dict_loader.cpython-313.pyc",
+                        "size_bytes":  19150,
+                        "sha256":  "1320ab041a624587bf39e326260faeff1144aa8960e94f789ea0f41264d67d5d"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/__pycache__/dynamic_dict.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/__pycache__/dynamic_dict.cpython-313.pyc",
+                        "size_bytes":  21658,
+                        "sha256":  "7563bd482f995335bccfc0a5238d95094a28e56933bd54f38786d0a99ef459fd"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/__pycache__/evaluator.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/__pycache__/evaluator.cpython-313.pyc",
+                        "size_bytes":  60709,
+                        "sha256":  "3130007737080a9b3b8f808d3618174b3425d6fd149b675a6d7626723b9ff201"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/__pycache__/main.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/__pycache__/main.cpython-313.pyc",
+                        "size_bytes":  21648,
+                        "sha256":  "0e8945524cc54c352a2b9b39c1fda183bdf82f713998e4a537729210cb897c82"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/__pycache__/pipeline.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/__pycache__/pipeline.cpython-313.pyc",
+                        "size_bytes":  28821,
+                        "sha256":  "0ea2d953d07f5eaa0e07e27190f0b75af5ec530048de8fa7ed5c0b28b1a5d9d5"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/__pycache__/spark_client.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/__pycache__/spark_client.cpython-313.pyc",
+                        "size_bytes":  4086,
+                        "sha256":  "9ea3e2521c3d448a5d647dc8142720e8d34edd4fcd0972d080c7d517adf6d89d"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/agent_core.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/agent_core.py",
+                        "size_bytes":  62744,
+                        "sha256":  "3711ed09c351189270f3833e6e5ec6a37888d3b3b8779f8c75bf1f6d16ae4615"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/data_cleaner.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/data_cleaner.py",
+                        "size_bytes":  44480,
+                        "sha256":  "2eef56024be6b0bb3a27b5ba8d5c3ca3a22cd7b6c1a5ed169f9f8a2a7b75e8a8"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/delivery.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/delivery.py",
+                        "size_bytes":  21532,
+                        "sha256":  "0df7549c7811d099e74b259aa245e56694e3157f213996ecf7d9abb5e645e043"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/dict_loader.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/dict_loader.py",
+                        "size_bytes":  20653,
+                        "sha256":  "ffe563cd9206a777a23ab1832a278ab9a982b161785a6b9992c79990dd3a9f9a"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/dict_updater.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/dict_updater.py",
+                        "size_bytes":  8159,
+                        "sha256":  "118414c42bcd811c9ce83757b5628ef2ee6e12b10a25730b62098c161770d9a2"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/diff_samples.json",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/diff_samples.json",
+                        "size_bytes":  31356,
+                        "sha256":  "436574843651fba2f61197cf7993eb95730580f04b4c3a3e848097ebc614af86"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/dynamic_dict.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/dynamic_dict.py",
+                        "size_bytes":  33768,
+                        "sha256":  "343433ee4b5c82a6f2d86eed0b6063e4e2c8d767c216178811cd33b28458bfe4"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/evaluation_report.json",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/evaluation_report.json",
+                        "size_bytes":  232115,
+                        "sha256":  "8c9df8fb0bead9bd741d2663b5a1adbf73aaac377dd02ed477189d2c9090a7d3"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/evaluator.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/evaluator.py",
+                        "size_bytes":  51339,
+                        "sha256":  "67082698cb4fcc6d712dd6a3629e43127f6c41ff5ba3c42f6695fea258197ebf"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/main.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/main.py",
+                        "size_bytes":  19215,
+                        "sha256":  "f2ef6c9c496f4c4b840ffcd295df9172caf735d4722fa3695dcc7706618d1d44"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/pipeline.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/pipeline.py",
+                        "size_bytes":  27448,
+                        "sha256":  "98b1039f28b24773c657c098a162556342d9ebd64a79ed2ad3937e04876859b7"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/spark_client.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/spark_client.py",
+                        "size_bytes":  6635,
+                        "sha256":  "a8cbc6f5fc840327e064f97128490e2827490aac9a17b4acdb67e810c83a22de"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/人工标注测试集.csv",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/人工标注测试集.csv",
+                        "size_bytes":  183408,
+                        "sha256":  "200eb901e3f19e17f5824c203c574ba08f0709c32314d295372c2db1eb5eb193"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/__pycache__/agent_core.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/__pycache__/agent_core.cpython-313.pyc",
+                        "size_bytes":  80748,
+                        "sha256":  "6b124860ddaf809daacf5e195baf3ea646f9bcb6decc245b9faf8834cde731ca"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/__pycache__/delivery.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/__pycache__/delivery.cpython-313.pyc",
+                        "size_bytes":  28514,
+                        "sha256":  "e1d864d72e7cfa1d36ebe5c0c024788962ea9a2f3ba20de70e80a703ca9004bf"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/__pycache__/dict_loader.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/__pycache__/dict_loader.cpython-313.pyc",
+                        "size_bytes":  22861,
+                        "sha256":  "09e072f366709094613f0c887e51f234c4605394975fbbcfabe8aa4fa117556d"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/__pycache__/dict_updater.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/__pycache__/dict_updater.cpython-313.pyc",
+                        "size_bytes":  9662,
+                        "sha256":  "2f19c7768a5e0f70b1ffdb96a85bbf5abb239b7eb318e8a2dd4888af241add8a"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/__pycache__/dynamic_dict.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/__pycache__/dynamic_dict.cpython-313.pyc",
+                        "size_bytes":  43298,
+                        "sha256":  "444ea849429d940de5addba409e5b897097cb63009e070a8131e498902d61bbc"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/__pycache__/evaluator.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/__pycache__/evaluator.cpython-313.pyc",
+                        "size_bytes":  60819,
+                        "sha256":  "b454d115c9c1d7f1507443a1e7bce83903b1353e3033936fdcb295b1d89cab91"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/__pycache__/pipeline.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/__pycache__/pipeline.cpython-313.pyc",
+                        "size_bytes":  31830,
+                        "sha256":  "944fb34e590c3e80a7210727f329663da7f2bf953bc1929c0382ff489afe47d4"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/代码/__pycache__/spark_client.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/代码/__pycache__/spark_client.cpython-313.pyc",
+                        "size_bytes":  8104,
+                        "sha256":  "ea65ca143b327ea64daa60ea84dda953956d65968e4b6ea4d16d26564c72a062"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/原始数据/人工智能招聘大数据2020.xlsx",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/原始数据/人工智能招聘大数据2020.xlsx",
+                        "size_bytes":  124292741,
+                        "sha256":  "2b76162a34fb15745de4ce8c8c5403512e7af0c28fee7905ddec05bb6f7fe1ce"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/原始数据/人工智能招聘大数据2021.xlsx",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/原始数据/人工智能招聘大数据2021.xlsx",
+                        "size_bytes":  120154395,
+                        "sha256":  "027319a729aab269be2511b0207797a958501531d27227440a4dd720cb101239"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/原始数据/人工智能招聘大数据2022.csv",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/原始数据/人工智能招聘大数据2022.csv",
+                        "size_bytes":  71625527,
+                        "sha256":  "b2a5b67ba1e0a7fd0ac59c45832138026b275335071dcba4dc523f7895e2ebe8"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/原始数据/人工智能招聘大数据2023.csv",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/原始数据/人工智能招聘大数据2023.csv",
+                        "size_bytes":  98766228,
+                        "sha256":  "471ccc55e9c166404451959d89e333ebd93b200905ff8cea8168fd0c940e6da3"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/原始数据/人工智能招聘大数据2024.xlsx",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/原始数据/人工智能招聘大数据2024.xlsx",
+                        "size_bytes":  42913749,
+                        "sha256":  "586f3fb79af6395bed6cd41c46400c01b0884e5704c2bcffff955e6f238780e8"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/原始数据/人工智能招聘大数据2025.xlsx",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/原始数据/人工智能招聘大数据2025.xlsx",
+                        "size_bytes":  72515504,
+                        "sha256":  "735a7110abfa72e2ac93a642759d4b8ee849a9429eb4ebead92258b37e252f10"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/原始数据/人工智能招聘大数据2026.csv",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/原始数据/人工智能招聘大数据2026.csv",
+                        "size_bytes":  23775651,
+                        "sha256":  "a9be22bd1a6c022d0114fa3d9d8a94a5d1176556cb5ff61611e299fbacd8da89"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/词典/position_dict.reviewed.json",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/词典/position_dict.reviewed.json",
+                        "size_bytes":  15676,
+                        "sha256":  "c1505eddbb2629a22ddcc4339e5cd2b78ce7e82dc0e08a73be6e96878fc1fc00"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/词典/responsibility_dict.reviewed.json",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/词典/responsibility_dict.reviewed.json",
+                        "size_bytes":  340165,
+                        "sha256":  "f03bea0aeacc061b461ef1b7ecac1a82a2262dc803cb02bbe710e942b910cbe5"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/词典/scenario_dict.reviewed.json",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/词典/scenario_dict.reviewed.json",
+                        "size_bytes":  81685,
+                        "sha256":  "8bd454338ca5daa0ddb99c293e0786816dff790d3edde6404f60c221672cb8fb"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_experimental_delivery",
+                        "old_path":  "tzb/词典/skill_dict.reviewed.json",
+                        "new_path":  "archive/source_deliveries/teammate_tzb/词典/skill_dict.reviewed.json",
+                        "size_bytes":  40543,
+                        "sha256":  "b817f09d8c0cd12d0aa40bbb6ada386b434a3b938c3d2b245dafd08398e365a3"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/.env",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/.env",
+                        "size_bytes":  119,
+                        "sha256":  "b90f5942bbdbd8879b9f54baee5d3f57968e0aaca711affe442952f95d320911"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/.env.example",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/.env.example",
+                        "size_bytes":  100,
+                        "sha256":  "328fc43918301906751508d508186abe6cad7565e43356d4ae69a9e3755c3175"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/readme.md",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/readme.md",
+                        "size_bytes":  5373,
+                        "sha256":  "acb9aab862eef96628e59d56eef1a160094e25d52f27b7120e96cf7e6cfb8633"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/人工智能招聘大数据2020_2026_能力图谱_multiagent.csv",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/人工智能招聘大数据2020_2026_能力图谱_multiagent.csv",
+                        "size_bytes":  45922462,
+                        "sha256":  "851cd4fdeee9f9c07617f880fae3f48154ea2b919818f323cabb3ed6206c3f20"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/人工标注测试集_2026_llm_test.csv",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/人工标注测试集_2026_llm_test.csv",
+                        "size_bytes":  26579,
+                        "sha256":  "acea0666b02904e6b4e63aca2f9f0b890f34eb83d0cb601d5d14577824e5f016"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/__pycache__/agent_core.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/__pycache__/agent_core.cpython-313.pyc",
+                        "size_bytes":  65727,
+                        "sha256":  "1fb16403d6f0a517e3d9cd32faaf8c29bed0d7b661410adb9b7bae0fd681ce56"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/__pycache__/dict_loader.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/__pycache__/dict_loader.cpython-313.pyc",
+                        "size_bytes":  19150,
+                        "sha256":  "1320ab041a624587bf39e326260faeff1144aa8960e94f789ea0f41264d67d5d"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/__pycache__/dynamic_dict.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/__pycache__/dynamic_dict.cpython-313.pyc",
+                        "size_bytes":  21658,
+                        "sha256":  "7563bd482f995335bccfc0a5238d95094a28e56933bd54f38786d0a99ef459fd"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/__pycache__/evaluator.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/__pycache__/evaluator.cpython-313.pyc",
+                        "size_bytes":  60709,
+                        "sha256":  "3130007737080a9b3b8f808d3618174b3425d6fd149b675a6d7626723b9ff201"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/__pycache__/main.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/__pycache__/main.cpython-313.pyc",
+                        "size_bytes":  21648,
+                        "sha256":  "0e8945524cc54c352a2b9b39c1fda183bdf82f713998e4a537729210cb897c82"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/__pycache__/pipeline.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/__pycache__/pipeline.cpython-313.pyc",
+                        "size_bytes":  28821,
+                        "sha256":  "0ea2d953d07f5eaa0e07e27190f0b75af5ec530048de8fa7ed5c0b28b1a5d9d5"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/__pycache__/spark_client.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/__pycache__/spark_client.cpython-313.pyc",
+                        "size_bytes":  4086,
+                        "sha256":  "9ea3e2521c3d448a5d647dc8142720e8d34edd4fcd0972d080c7d517adf6d89d"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/agent_core.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/agent_core.py",
+                        "size_bytes":  49263,
+                        "sha256":  "2aa57fe66e1128ab4bf07f1ab899f74a9fcfe2bddc3f8bc7eca4fbf2a3eb976a"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/data_cleaner.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/data_cleaner.py",
+                        "size_bytes":  44480,
+                        "sha256":  "2eef56024be6b0bb3a27b5ba8d5c3ca3a22cd7b6c1a5ed169f9f8a2a7b75e8a8"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/dict_loader.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/dict_loader.py",
+                        "size_bytes":  19680,
+                        "sha256":  "1660863dc4f90e8bc7e9261bc90f7c5f8658777468e6e2eb3ffe7ead68bfbbed"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/dynamic_dict.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/dynamic_dict.py",
+                        "size_bytes":  15998,
+                        "sha256":  "32308de5447417b2223b862083154241f9aaf290d4d379cf81374367320bfe61"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/evaluator.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/evaluator.py",
+                        "size_bytes":  51179,
+                        "sha256":  "6203b073dbb0f31d231e541a5c18506df4e5b75db3cf05b8670413601813a0d3"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/main.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/main.py",
+                        "size_bytes":  14940,
+                        "sha256":  "9e51b1127eadbcea9ad3ddc539ccc0a4137481e1071474d28d65aa7d9b4e2e62"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/pipeline.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/pipeline.py",
+                        "size_bytes":  20031,
+                        "sha256":  "63e88ec39776fedc81722d2c808b7c1a544296051a7105485ac424cd48b367f1"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/spark_client.py",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/spark_client.py",
+                        "size_bytes":  2451,
+                        "sha256":  "c714c22f672543605ec840fc649b21988317d8be03a570571ee7954b8edb22a1"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/__pycache__/agent_core.cpython-312.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/__pycache__/agent_core.cpython-312.pyc",
+                        "size_bytes":  67168,
+                        "sha256":  "919a780df63ca2551f638fc6d30e2f3ba6631ae78b694b2652c4b8133eaade98"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/__pycache__/agent_core.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/__pycache__/agent_core.cpython-313.pyc",
+                        "size_bytes":  65734,
+                        "sha256":  "0109c75efb1f4f7104bddfdcaf8a3f470801bae66d5ef3dff22fcdb7f0fd47e9"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/__pycache__/data_cleaner.cpython-312.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/__pycache__/data_cleaner.cpython-312.pyc",
+                        "size_bytes":  56503,
+                        "sha256":  "7d47734c413e99c874fe46904a3414e8d760c77a121c012c9385577563f0ae17"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/__pycache__/dict_loader.cpython-312.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/__pycache__/dict_loader.cpython-312.pyc",
+                        "size_bytes":  19103,
+                        "sha256":  "ca7b95f7c5ea59703bb6311e67ae46fff95fa06cc5e7db160fde03c070a8a7e9"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/__pycache__/dict_loader.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/__pycache__/dict_loader.cpython-313.pyc",
+                        "size_bytes":  19258,
+                        "sha256":  "6e6b2f4a98a124055f0a5571ab5c55b85c42ff40ed76a49dabb75c5a856a2003"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/__pycache__/dynamic_dict.cpython-312.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/__pycache__/dynamic_dict.cpython-312.pyc",
+                        "size_bytes":  21275,
+                        "sha256":  "d85e86799c97a363654a4a0a3c137586aaf1f59af9c80a0451f778c016f71e4d"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/__pycache__/dynamic_dict.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/__pycache__/dynamic_dict.cpython-313.pyc",
+                        "size_bytes":  21665,
+                        "sha256":  "93f77ac48d04956dc119cd30420fed9fe60b9cf70e72d70f5af768f4a06d4a18"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/__pycache__/evaluator.cpython-312.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/__pycache__/evaluator.cpython-312.pyc",
+                        "size_bytes":  59916,
+                        "sha256":  "0b38082847b3f2e7e8e01a18bdb18c643b293db80efc6b77b5b95b3b7ad597f5"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/__pycache__/evaluator.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/__pycache__/evaluator.cpython-313.pyc",
+                        "size_bytes":  60716,
+                        "sha256":  "ee1584106e3a3321b6fc15d06eb02171df7c617039e056acf0a10767f1cc597f"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/__pycache__/main.cpython-312.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/__pycache__/main.cpython-312.pyc",
+                        "size_bytes":  20885,
+                        "sha256":  "c9806c6c32a8c5d4ccad881ac84a4c03cf6834b02dffabdbaf934f2fc8218a3f"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/__pycache__/pipeline.cpython-312.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/__pycache__/pipeline.cpython-312.pyc",
+                        "size_bytes":  28464,
+                        "sha256":  "43226ae086ea33de581c7a7c4ff8557c9482bba9ce7eded12e90812ebdf5a295"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/__pycache__/pipeline.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/__pycache__/pipeline.cpython-313.pyc",
+                        "size_bytes":  28828,
+                        "sha256":  "930cc9715685e2a7b399b294a97dca3cb63a2dec20c36efba1a53ad7fc49e8c8"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/__pycache__/spark_client.cpython-312.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/__pycache__/spark_client.cpython-312.pyc",
+                        "size_bytes":  4196,
+                        "sha256":  "fc3414fc31d152d3faebc1aa2a4338fd4e98fca5bce4ac394c232ad1896a1f55"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/代码/__pycache__/spark_client.cpython-313.pyc",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/代码/__pycache__/spark_client.cpython-313.pyc",
+                        "size_bytes":  4371,
+                        "sha256":  "06c96c75d911af3db06cc16735443b60e7804f23ab8a1ef66321e3f3eb43498c"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/原始数据/人工智能招聘大数据2020.xlsx",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/原始数据/人工智能招聘大数据2020.xlsx",
+                        "size_bytes":  124292741,
+                        "sha256":  "2b76162a34fb15745de4ce8c8c5403512e7af0c28fee7905ddec05bb6f7fe1ce"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/原始数据/人工智能招聘大数据2021.xlsx",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/原始数据/人工智能招聘大数据2021.xlsx",
+                        "size_bytes":  120154395,
+                        "sha256":  "027319a729aab269be2511b0207797a958501531d27227440a4dd720cb101239"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/原始数据/人工智能招聘大数据2022.csv",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/原始数据/人工智能招聘大数据2022.csv",
+                        "size_bytes":  71625527,
+                        "sha256":  "b2a5b67ba1e0a7fd0ac59c45832138026b275335071dcba4dc523f7895e2ebe8"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/原始数据/人工智能招聘大数据2023.csv",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/原始数据/人工智能招聘大数据2023.csv",
+                        "size_bytes":  98766228,
+                        "sha256":  "471ccc55e9c166404451959d89e333ebd93b200905ff8cea8168fd0c940e6da3"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/原始数据/人工智能招聘大数据2024.xlsx",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/原始数据/人工智能招聘大数据2024.xlsx",
+                        "size_bytes":  42913749,
+                        "sha256":  "586f3fb79af6395bed6cd41c46400c01b0884e5704c2bcffff955e6f238780e8"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/原始数据/人工智能招聘大数据2025.xlsx",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/原始数据/人工智能招聘大数据2025.xlsx",
+                        "size_bytes":  72515504,
+                        "sha256":  "735a7110abfa72e2ac93a642759d4b8ee849a9429eb4ebead92258b37e252f10"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/原始数据/人工智能招聘大数据2026.csv",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/原始数据/人工智能招聘大数据2026.csv",
+                        "size_bytes":  23775651,
+                        "sha256":  "a9be22bd1a6c022d0114fa3d9d8a94a5d1176556cb5ff61611e299fbacd8da89"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/测评报告与差异明细/diff_samples.json",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/测评报告与差异明细/diff_samples.json",
+                        "size_bytes":  54443,
+                        "sha256":  "2462ed3954d0725b353049c9673638ceda327fb2169f0b7ad3ceb96c379f6a5f"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/测评报告与差异明细/evaluation_report.json",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/测评报告与差异明细/evaluation_report.json",
+                        "size_bytes":  20115,
+                        "sha256":  "f1e866ee23127492e9b0c984805ab3f5c17ce1b482cdd92d0a178f9af9590310"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/词典/position_dict.json",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/词典/position_dict.json",
+                        "size_bytes":  5613,
+                        "sha256":  "a67bee6e8ef5b1848e39c6ffe310cc636455697829a17459a338c13b72b42ae7"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "teammate_early_incomplete_delivery",
+                        "old_path":  "tzb2026try/词典/skill_dict.json",
+                        "new_path":  "archive/source_deliveries/teammate_tzb2026try/词典/skill_dict.json",
+                        "size_bytes":  5684,
+                        "sha256":  "9d7a1edd67b561de79fe3555db9dcdab8938d20c898645f6e8396209e5defa80"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/README_归档说明.md",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/README_归档说明.md",
+                        "size_bytes":  1325,
+                        "sha256":  "31973e89903c9f4a2f547d40d140affd972967f414e66c26a8edc95e88f67767"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/outputs/崔树鑫_新岗位发现与动态演化交付/JD证据样例表.csv",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/outputs/崔树鑫_新岗位发现与动态演化交付/JD证据样例表.csv",
+                        "size_bytes":  15305,
+                        "sha256":  "f1225c0e9eef319c54641b262f4163bdb7a828ed08ce56ddd2708ba46e6f3e2a"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/outputs/崔树鑫_新岗位发现与动态演化交付/交付说明.md",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/outputs/崔树鑫_新岗位发现与动态演化交付/交付说明.md",
+                        "size_bytes":  668,
+                        "sha256":  "d5b7311a38191cf9b3cccb6e9124cd019fc8ca2599d3eebf5faf3fa587a13a51"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/outputs/崔树鑫_新岗位发现与动态演化交付/候选新岗位发现结果表.csv",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/outputs/崔树鑫_新岗位发现与动态演化交付/候选新岗位发现结果表.csv",
+                        "size_bytes":  8525,
+                        "sha256":  "42da7391060beddd95662413594f18d2435ff68c75faeba4f2a923862141251f"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/outputs/崔树鑫_新岗位发现与动态演化交付/候选新岗位发现结果表.json",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/outputs/崔树鑫_新岗位发现与动态演化交付/候选新岗位发现结果表.json",
+                        "size_bytes":  12303,
+                        "sha256":  "3c30c1e1fe58d08a7750b9e9fc485781c49488b0e7468e5dcc7082608b75d862"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/outputs/崔树鑫_新岗位发现与动态演化交付/崔树鑫模块_动态演化分析报告.md",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/outputs/崔树鑫_新岗位发现与动态演化交付/崔树鑫模块_动态演化分析报告.md",
+                        "size_bytes":  5256,
+                        "sha256":  "7d3058a13ec0b9cdc5e8d262a422a0bd0e8d89c8307f5404d493b7370e436436"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/outputs/崔树鑫_新岗位发现与动态演化交付/既有岗位能力演化结果表.csv",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/outputs/崔树鑫_新岗位发现与动态演化交付/既有岗位能力演化结果表.csv",
+                        "size_bytes":  7641,
+                        "sha256":  "005665b5616110cce585ec0ad4a4202dedfce1e13c5863279d21936ad49a7edb"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/outputs/崔树鑫_新岗位发现与动态演化交付/既有岗位能力演化结果表.json",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/outputs/崔树鑫_新岗位发现与动态演化交付/既有岗位能力演化结果表.json",
+                        "size_bytes":  11782,
+                        "sha256":  "8e2eb396290aa7e6a82a47f112cd2f89f1a9a0972ac04a0c68a3a90880aa5576"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/tmp/pdfs/extracted.txt",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/tmp/pdfs/extracted.txt",
+                        "size_bytes":  15935,
+                        "sha256":  "0fb647f99b69e96465d1c44d47cacdb3d94b9999dfd4669ff4296909953683cd"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/tmp/pdfs/visual-1.png",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/tmp/pdfs/visual-1.png",
+                        "size_bytes":  204019,
+                        "sha256":  "a764e76b5eb25b50edd89f858088c6f6754aa55d33894417078d9a66bedfcdf5"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/tmp/pdfs/visual-10.png",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/tmp/pdfs/visual-10.png",
+                        "size_bytes":  127049,
+                        "sha256":  "bdf375329c6348adfdc3c966219001349b01021223aa7a99ff0f3f8f9dcf21b3"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/tmp/pdfs/visual-11.png",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/tmp/pdfs/visual-11.png",
+                        "size_bytes":  258331,
+                        "sha256":  "d4a3508ef63c619524a8a77a36b19d0e6c96140c52c3c15bbd522cf6cbcf7552"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/tmp/pdfs/visual-2.png",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/tmp/pdfs/visual-2.png",
+                        "size_bytes":  256002,
+                        "sha256":  "ae96abac066fcc425d58c132bd9d40d4d66ec05067393c1cb80a8a17c51d4e9e"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/tmp/pdfs/visual-3.png",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/tmp/pdfs/visual-3.png",
+                        "size_bytes":  219980,
+                        "sha256":  "9dfd29c16f314c7e3b051aa7d0fb7f3247ff9ae4fed00684c3dc164c5161b2be"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/tmp/pdfs/visual-4.png",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/tmp/pdfs/visual-4.png",
+                        "size_bytes":  237066,
+                        "sha256":  "fcf32aa8926f59d54f60fef04a502bcd9ecbf7ed71ba3496c00f685f10408782"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/tmp/pdfs/visual-5.png",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/tmp/pdfs/visual-5.png",
+                        "size_bytes":  240796,
+                        "sha256":  "5075a1dad839ce029636a7353b51ebfe8a1ee5bc172ae8ef569a70ebe6961929"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/tmp/pdfs/visual-6.png",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/tmp/pdfs/visual-6.png",
+                        "size_bytes":  245822,
+                        "sha256":  "d0061f8ba0319af3de936f3c586aa16b853ed27e441c0423773be92e4f3181a9"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/tmp/pdfs/visual-7.png",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/tmp/pdfs/visual-7.png",
+                        "size_bytes":  238860,
+                        "sha256":  "99f9b19dd84720028d72e0099fbc71b6d58eadae4ad4bc88e8410dc9ff0544cd"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/tmp/pdfs/visual-8.png",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/tmp/pdfs/visual-8.png",
+                        "size_bytes":  209135,
+                        "sha256":  "c988dec078c43b7aba832273e9d398731a4e38a4c9c569ab4da2c6b253d1a9a9"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/tmp/pdfs/visual-9.png",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/tmp/pdfs/visual-9.png",
+                        "size_bytes":  216584,
+                        "sha256":  "79d66deb9597af291e861775e5774aff89bfeabe8ec9a1bc2fc6b18c6a5d91dc"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/小样本目录说明.md",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/小样本目录说明.md",
+                        "size_bytes":  2747,
+                        "sha256":  "c1b58e6ea7c0549bf54b72b049491e9031c7f15063e9594c9bf9c88764e78c39"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/04_处理脚本/生成崔树鑫模块交付材料.py",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/04_处理脚本/生成崔树鑫模块交付材料.py",
+                        "size_bytes":  29204,
+                        "sha256":  "042e638c5747322a1a2ba87064d28f24e23c5f44b7d46dca37f57f6862a9cc73"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/JD证据样例表.csv",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/JD证据样例表.csv",
+                        "size_bytes":  15305,
+                        "sha256":  "f1225c0e9eef319c54641b262f4163bdb7a828ed08ce56ddd2708ba46e6f3e2a"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/JD证据表.csv",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/JD证据表.csv",
+                        "size_bytes":  57107,
+                        "sha256":  "551c8ac4ad1117f2d8d8df0b3672c020e2ebbd1419b34f65cd362ead094ca9db"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/JD证据表.json",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/JD证据表.json",
+                        "size_bytes":  107554,
+                        "sha256":  "79c1b96d90bb95929c94609402e1fab42b7bebafa7c5f8367b4f34702dd9b74b"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/交付说明.md",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/交付说明.md",
+                        "size_bytes":  357,
+                        "sha256":  "5ec9202c130a57907a4b884b190b02bede5b563becf961b76ca315429fcd53ad"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/人工审核队列.csv",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/人工审核队列.csv",
+                        "size_bytes":  4289,
+                        "sha256":  "8223c69b678eeffd5dcaee705c236d1a6ec05616ff96a82da13bc3068da3d654"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/候选新岗位发现结果表.csv",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/候选新岗位发现结果表.csv",
+                        "size_bytes":  34017,
+                        "sha256":  "c37409977291eddc12dba6b387ee54a8833cce6e6f4e1662119f3d7be58301c9"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/候选新岗位发现结果表.json",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/候选新岗位发现结果表.json",
+                        "size_bytes":  70227,
+                        "sha256":  "5dbee65ae2518360c665ac1cf74f82443bd46ecf8de32825dcf121637583c7f5"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/历史回测结果.csv",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/历史回测结果.csv",
+                        "size_bytes":  175,
+                        "sha256":  "a379d931522d1a4373ca78014c97f92b24af6ef342a482f469cf249fb29e19d6"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/历史回测结果.json",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/历史回测结果.json",
+                        "size_bytes":  2,
+                        "sha256":  "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/岗位技能职责基线.csv",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/岗位技能职责基线.csv",
+                        "size_bytes":  38055,
+                        "sha256":  "7fa33fb64d24630b85f05ef6a369c348d30ffa77fe879a4a9edd535b3ab2f011"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/崔树鑫模块_动态演化分析报告.md",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/崔树鑫模块_动态演化分析报告.md",
+                        "size_bytes":  266,
+                        "sha256":  "73b3e2b3e6674ad04fd7d2d449eb70fa30a33f6c5115ccd814cac6f6e1c50734"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/年度技能共现图.json",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/年度技能共现图.json",
+                        "size_bytes":  158060,
+                        "sha256":  "1d10936a473f4a754c1506b498fb1237f1e30d6b2277dbd0a379a78c51a0bcb4"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/年度能力簇.csv",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/年度能力簇.csv",
+                        "size_bytes":  18979,
+                        "sha256":  "403d9783787a8c70ba75367c2a21646947f6ed5f31cd2a6ba0c0edd428cd7398"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/年度能力簇.json",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/年度能力簇.json",
+                        "size_bytes":  27574,
+                        "sha256":  "da0945d5c8610a423e17cfb45b4e9caddf4eb37bf3449e1030cc40aa5cdb17c0"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/既有岗位能力演化结果表.csv",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/既有岗位能力演化结果表.csv",
+                        "size_bytes":  7641,
+                        "sha256":  "005665b5616110cce585ec0ad4a4202dedfce1e13c5863279d21936ad49a7edb"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/既有岗位能力演化结果表.json",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/既有岗位能力演化结果表.json",
+                        "size_bytes":  11782,
+                        "sha256":  "8e2eb396290aa7e6a82a47f112cd2f89f1a9a0972ac04a0c68a3a90880aa5576"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/结果说明.md",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/结果说明.md",
+                        "size_bytes":  1442,
+                        "sha256":  "821d0af4108f1ea8f3f998cca2aa029932008f3963d878781bcb6495647770e3"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/跨年能力簇轨迹.json",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/跨年能力簇轨迹.json",
+                        "size_bytes":  33950,
+                        "sha256":  "c2b73400e09108de8c4b922fccb06497483eea87e85cc94506fdb54a8201eaa3"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/运行元数据.json",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/07_最终交付/崔树鑫_新岗位发现与动态演化交付/运行元数据.json",
+                        "size_bytes":  1283,
+                        "sha256":  "5d1d4a505c094c1f350f54c73417e8bb88ba70bf213264317171cf48977f2c57"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/99_临时文件/临时测试脚本.py",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/99_临时文件/临时测试脚本.py",
+                        "size_bytes":  398,
+                        "sha256":  "f4011d0902754c6b50336eba3d2d7640824dfae56e86c9cdde8fc2e8c05d8b0c"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_workflows",
+                        "old_path":  "历史数据/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/99_临时文件/示例数据.json",
+                        "new_path":  "archive/legacy_workflows/2026-07-15_旧流程归档/人工智能招聘小样本数据小样本/99_临时文件/示例数据.json",
+                        "size_bytes":  819,
+                        "sha256":  "8df88f86ecdea9e5237e54301dfc128a25f12ffa7f6f663e35885e532694abed"
+                    },
+                    {
+                        "action":  "move",
+                        "role":  "deprecated_registry",
+                        "old_path":  "data/dictionaries/dictionary_registry.json",
+                        "new_path":  "archive/legacy_metadata/dictionary_registry_v1_deprecated.json",
+                        "size_bytes":  1839,
+                        "sha256":  "4f53e62c22858db31d12493df222efd1c73ffe5e645a13a67a533be5d0481767"
+                    },
+                    {
+                        "action":  "copy",
+                        "role":  "development_update_set",
+                        "old_path":  "2026/人工标注测试集_2026.csv",
+                        "new_path":  "data/evaluation/development/legacy_2026_150.csv",
+                        "size_bytes":  554955,
+                        "sha256":  "3e8a7ff073c3439f890067b8b590df859d3d5e4627bf07532d730d4a9fba36e5"
+                    },
+                    {
+                        "action":  "copy",
+                        "role":  "development_update_set",
+                        "old_path":  "tzb/代码/人工标注测试集.csv",
+                        "new_path":  "data/evaluation/development/teammate_tzb_50.csv",
+                        "size_bytes":  183408,
+                        "sha256":  "200eb901e3f19e17f5824c203c574ba08f0709c32314d295372c2db1eb5eb193"
+                    }
+                ]
+}

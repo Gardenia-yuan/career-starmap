@@ -1,0 +1,151 @@
+{
+  "pipeline_version": "main_pipeline_candidate_v1",
+  "status": "engineering_main_frozen_v1_not_production",
+  "position": {
+    "dictionary": "data/dictionaries/versions/main_pipeline_candidate_v1/position/position_dictionary_v1_3.json",
+    "flash_config": "config/llm.deepseek.json",
+    "semantic_seed_cache": "data/dictionaries/versions/main_pipeline_candidate_v1/provenance/position_v13_semantic_seed_200.json",
+    "rules": "position_parser_v1.3_hard_alias_plus_flash_then_v1.4_boundary_calibrated",
+    "evaluation_warning": "最新版同一200条冻结回归集主岗位准确率95.00%、含第二合理岗位98.50%；该集合参与过V1.4校准，不是未知盲测。新JD实时入口仅完成3条与历史结果一致的跑通验证。"
+  },
+  "skill": {
+    "dictionary_dir": "data/dictionaries/versions/main_pipeline_candidate_v1/skill",
+    "dictionary_version": "v3_2_contextual_match_policy_candidate",
+    "semantic_seed_cache": "data/dictionaries/versions/main_pipeline_candidate_v1/provenance/skill_v33_semantic_seed_200.csv",
+    "semantic_seed_input_sha256": "de1d7f1b5a05718c68144c698d915ae129004941f9c1eabbcf36b73f6ec10f5a",
+    "rules": "v3.2_contextual_dictionary_plus_v3.3_entity_verifier_and_academic_gate",
+    "open_extraction": "keyword_bge_full_flash_selective_pro_threshold_0.85",
+    "flash_global_max_rate": 0.10,
+    "flash_high_risk_max_rate": 0.08,
+    "pro_global_max_rate": 0.02,
+    "extraction_min_confidence": 0.90,
+    "normalization_min_confidence": 0.90,
+    "default_api_budget_cny": 20.0,
+    "evaluation_warning": "恢复链路在同一200条冻结回归集上复现精确实体F1=77.41%。统一后的对称增强标准ID口径为P=78.10%、R=88.61%、F1=83.02%，全量端到端归一F1=80.87%。历史83.24%保留为SentenceTransformer旧运行时记录，不再与当前FastEmbed复算值混用；该集合不是未知盲测。"
+  },
+  "responsibility": {
+    "dictionary": "data/dictionaries/versions/main_pipeline_candidate_v1/responsibility/responsibility_dict.v5_3.reviewed.json",
+    "matching": "conservative_exact_alias_with_evidence",
+    "evaluation_warning": "尚无独立量化抽取评测。"
+  },
+  "scenario": {
+    "dictionary": "data/dictionaries/versions/main_pipeline_candidate_v1/scenario/scenario_dict.v5_4.reviewed.json",
+    "matching": "conservative_exact_alias_with_evidence",
+    "evaluation_warning": "V5.4来自二审金标融合，尚无独立抽取效果评测。"
+  },
+  "output_contract": {
+    "format": "jsonl",
+    "entity_and_standard_layers_separate": true,
+    "retain_oov_open_skills": true,
+    "retain_evidence": true,
+    "retain_routing_decision": true
+  },
+  "workflow": {
+    "policy": "local_analysis_can_be_explicitly_enabled; candidate_governance_is_review_gated; no_candidate_is_published_automatically",
+    "stages": [
+      {
+        "stage": "career_data_acquisition",
+        "status": "offline_contract_integrated",
+        "service": "career-starmap-agent-jd-data-acquisition/services/jd-source-hub",
+        "entry": "src/acquisition/career_source_adapter.py",
+        "config": "config/career_source_integration_v1.json",
+        "execution": "opt_in_offline_export_no_external_request"
+      },
+      {
+        "stage": "dictionary_build",
+        "status": "unified_candidate_entry_ready",
+        "entry": "src/preprocessing/dictionary_build_main.py",
+        "config": "config/dictionary_build_candidate_v1.json",
+        "execution": "maintenance_only"
+      },
+      {
+        "stage": "jd_structured_extraction",
+        "status": "candidate_main",
+        "entry": "src/pipeline/jd_structured_main.py",
+        "execution": "explicit"
+      },
+      {
+        "stage": "skill_trends",
+        "status": "formal_local_downstream",
+        "entry": "src/analytics/skill_trend_metrics.py",
+        "execution": "opt_in_no_api"
+      },
+      {
+        "stage": "job_heat",
+        "status": "formal_local_downstream",
+        "entry": "src/analytics/job_heat_metrics.py",
+        "execution": "opt_in_no_api"
+      },
+      {
+        "stage": "new_job_discovery",
+        "status": "formal_candidate_generation",
+        "entry": "src/discovery/new_job_discovery.py",
+        "execution": "opt_in_no_api"
+      },
+      {
+        "stage": "new_job_governance",
+        "status": "formal_review_gated",
+        "entry": "src/discovery/job_governance_main.py",
+        "execution": "candidate_only_api_requires_separate_approval"
+      },
+      {
+        "stage": "job_ability_evolution",
+        "status": "formal_local_downstream",
+        "entry": "src/analytics/job_ability_evolution.py",
+        "execution": "opt_in_no_api"
+      }
+    ],
+    "audited_module_destinations": [
+      {
+        "module": "src/analytics/job_heat_metrics.py",
+        "destination": "formal_main_local_analysis",
+        "recommendation": "connect"
+      },
+      {
+        "module": "src/analytics/skill_trend_metrics.py",
+        "destination": "formal_main_local_analysis",
+        "recommendation": "connect"
+      },
+      {
+        "module": "src/discovery/run_guarded_llm_tasks.py",
+        "destination": "formal_governance_api_gate",
+        "recommendation": "connect_only_after_explicit_budget_approval"
+      },
+      {
+        "module": "src/discovery/merge_dual_model_decisions.py",
+        "destination": "formal_governance_local_stage",
+        "recommendation": "connect"
+      },
+      {
+        "module": "src/discovery/validate_role_definitions.py",
+        "destination": "formal_governance_local_stage",
+        "recommendation": "connect"
+      },
+      {
+        "module": "src/discovery/apply_definition_collision_guardrail.py",
+        "destination": "formal_governance_local_stage",
+        "recommendation": "connect"
+      },
+      {
+        "module": "src/discovery/consolidate_role_definitions.py",
+        "destination": "formal_governance_local_stage",
+        "recommendation": "connect"
+      },
+      {
+        "module": "src/discovery/llm_workflow.py",
+        "destination": "internal_prompt_and_compatibility_component",
+        "recommendation": "retain_but_do_not_expose_as_main_entry"
+      }
+    ],
+    "deferred_last": [
+      "scenario_standard_integration",
+      "responsibility_standard_integration"
+    ]
+  },
+  "safety": {
+    "default_max_records": 3,
+    "large_run_requires_explicit_flag": true,
+    "api_execution_requires_explicit_flag": true,
+    "gold_files_forbidden_as_input": true
+  }
+}

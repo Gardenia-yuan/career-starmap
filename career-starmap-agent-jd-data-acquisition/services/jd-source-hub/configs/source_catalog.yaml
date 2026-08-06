@@ -1,0 +1,209 @@
+schema_version: "1.0"
+scope: [人工智能, 大数据, 智能系统, 物联网]
+default_policy:
+  enabled: false
+  robots_policy: respect
+  max_concurrency: 1
+  rate_limit_per_minute: 10
+  user_agent: CareerStarMap/1.0 (+public-research-collector)
+  prohibited: [绕过登录, 绕过验证码, 绕过访问控制, 反检测, 采集招聘者个人信息]
+
+categories:
+  - id: enterprise_careers
+    name: 企业官方招聘网站
+    data_kind: jd
+    pipeline_target: jd_cleaning
+    collection_policy: 仅公开职位详情、Sitemap 或 JSON-LD；逐站核对 robots.txt 与条款
+    sources:
+      - {name: 科大讯飞, status: site_review_required}
+      - {name: 百度, status: site_review_required}
+      - {name: 阿里巴巴, status: site_review_required}
+      - {name: 腾讯, status: site_review_required}
+      - {name: 字节跳动, status: site_review_required}
+      - {name: 华为, status: site_review_required}
+      - {name: 商汤科技, status: site_review_required}
+      - {name: 海康威视, status: site_review_required}
+      - {name: 大疆, status: site_review_required}
+      - {name: 地平线, status: site_review_required}
+
+  - id: commercial_recruitment
+    name: 商业招聘平台
+    data_kind: jd
+    pipeline_target: jd_cleaning
+    collection_policy: 仅使用正式开放 API、数据授权或用户合法导出文件
+    sources:
+      - {name: BOSS直聘, status: authorization_required}
+      - {name: 智联招聘, status: authorization_required}
+      - {name: 前程无忧, status: authorization_required}
+      - {name: 猎聘, status: authorization_required}
+      - {name: 拉勾, status: authorization_required}
+      - {name: 脉脉招聘, status: authorization_required}
+      - {name: 国聘, status: authorization_required}
+
+  - id: university_careers
+    name: 高校就业网站
+    data_kind: jd
+    pipeline_target: jd_cleaning
+    collection_policy: 优先高校公开招聘公告、RSS、Sitemap 和 JSON-LD
+    sources:
+      - {name: 清华大学, status: site_review_required}
+      - {name: 北京大学, status: site_review_required}
+      - {name: 上海交通大学, status: site_review_required}
+      - {name: 浙江大学, status: site_review_required}
+      - {name: 中国科学技术大学, status: site_review_required}
+      - {name: 电子科技大学, status: site_review_required}
+      - {name: 西安电子科技大学, status: site_review_required}
+      - {name: 北京邮电大学, status: site_review_required}
+      - {name: 华中科技大学, status: site_review_required}
+      - {name: 哈尔滨工业大学, status: site_review_required}
+
+  - id: public_employment
+    name: 国家及地方公共招聘平台
+    data_kind: jd
+    pipeline_target: jd_cleaning
+    collection_policy: 公开数据优先；地方站逐站确认转载、下载和自动访问规则
+    sources:
+      - {name: 国家大学生就业服务平台, status: site_review_required}
+      - {name: 中国公共招聘网, status: site_review_required}
+      - {name: 就业在线, status: site_review_required}
+      - {name: 各省市公共招聘平台, status: site_review_required}
+      - {name: 高新区招聘平台, status: site_review_required}
+
+  - id: overseas_ats
+    name: 海外企业 ATS
+    data_kind: jd
+    pipeline_target: jd_cleaning
+    collection_policy: 优先公开 ATS JSON API；HTML 才使用 Scrapling
+    sources:
+      - name: Greenhouse
+        status: executable
+        adapter: greenhouse
+        transport: http_api
+        endpoint_pattern: https://boards-api.greenhouse.io/v1/boards/{board}/jobs
+        verified_seed: figure_ai_greenhouse_public
+      - name: Lever
+        status: executable
+        adapter: lever
+        transport: http_api
+        endpoint_pattern: https://api.lever.co/v0/postings/{site}
+        verified_seeds:
+          - rivr_lever_public
+          - field_ai_lever_public
+          - burro_lever_public
+      - {name: Ashby, status: adapter_required}
+      - {name: SmartRecruiters, status: adapter_required}
+      - {name: Workable, status: authorization_or_adapter_required}
+      - {name: Workday, status: tenant_specific_adapter_required}
+
+  - id: national_occupation_standards
+    name: 国家职业分类与职业技能标准
+    data_kind: occupation_standard
+    pipeline_target: taxonomy_reference
+    collection_policy: 只使用政府发布的正式文本并记录版本、发布日期和文件哈希
+    sources:
+      - {name: 中华人民共和国职业分类大典, status: manual_document_import}
+      - {name: 人工智能工程技术人员职业标准, status: manual_document_import}
+      - {name: 大数据工程技术人员职业标准, status: manual_document_import}
+      - {name: 物联网工程技术人员职业标准, status: manual_document_import}
+      - {name: 云计算工业互联网智能制造职业标准, status: manual_document_import}
+
+  - id: industry_competency_standards
+    name: 行业岗位能力标准
+    data_kind: competency_standard
+    pipeline_target: taxonomy_reference
+    collection_policy: 仅采纳可追溯的发布机构、标准编号和版本
+    sources:
+      - {name: 工信人才岗位能力评价体系, status: manual_document_import}
+      - {name: 人工智能从业人员能力要求, status: manual_document_import}
+      - {name: 大数据从业人员能力要求, status: manual_document_import}
+      - {name: 物联网从业人员能力要求, status: manual_document_import}
+
+  - id: international_standards
+    name: 国际职业与技能标准
+    data_kind: occupation_standard
+    pipeline_target: taxonomy_reference
+    collection_policy: 使用官方开放下载/API并保留许可和版本
+    sources:
+      - {name: O*NET, status: adapter_required, transport: official_download_or_api}
+      - {name: ESCO, status: adapter_required, transport: official_download_or_api}
+
+  - id: github_open_data
+    name: GitHub 开源数据
+    data_kind: trend_signal
+    pipeline_target: trend_analysis
+    collection_policy: 使用 GitHub API；令牌仅通过环境变量注入，遵守 API 限额
+    sources:
+      - {name: GitHub Repository与Topic, status: adapter_required, transport: official_api}
+      - {name: GitHub Release, status: adapter_required, transport: official_api}
+      - {name: GitHub README, status: adapter_required, transport: official_api}
+      - {name: GitHub Trending, status: site_review_required, transport: scrapling}
+
+  - id: academic_papers
+    name: 学术论文数据
+    data_kind: trend_signal
+    pipeline_target: trend_analysis
+    collection_policy: 优先官方 API/OAI/开放数据集，不抓取搜索结果页
+    sources:
+      - {name: arXiv, status: adapter_required, transport: official_api}
+      - {name: OpenAlex, status: adapter_required, transport: official_api}
+      - {name: Semantic Scholar, status: adapter_required, transport: official_api}
+      - {name: DBLP, status: adapter_required, transport: official_api}
+      - {name: Papers with Code, status: adapter_required, transport: official_api_or_dataset}
+
+  - id: official_tech_releases
+    name: 官方技术文档与版本发布记录
+    data_kind: trend_signal
+    pipeline_target: trend_analysis
+    collection_policy: 优先 RSS、GitHub Release 和官方版本 API
+    sources:
+      - {name: PyTorch与TensorFlow, status: adapter_required}
+      - {name: Hugging Face与LangChain与LlamaIndex, status: adapter_required}
+      - {name: Spark与Flink与Kafka与Iceberg与ClickHouse, status: adapter_required}
+      - {name: ROS与MQTT与KubeEdge与OpenHarmony与FreeRTOS, status: adapter_required}
+
+  - id: university_curricula
+    name: 高校培养方案与课程大纲
+    data_kind: curriculum
+    pipeline_target: learning_path
+    collection_policy: 公开培养方案或学校授权文件；记录学校、专业和版本年份
+    sources:
+      - {name: 人工智能专业, status: manual_document_import}
+      - {name: 数据科学与大数据技术专业, status: manual_document_import}
+      - {name: 智能科学与技术专业, status: manual_document_import}
+      - {name: 物联网工程专业, status: manual_document_import}
+      - {name: 机器人工程专业, status: manual_document_import}
+
+  - id: certifications
+    name: 企业认证与培训体系
+    data_kind: certification
+    pipeline_target: learning_path
+    collection_policy: 使用官方认证目录，记录等级、先修项、有效期和版本
+    sources:
+      - {name: 华为认证与阿里云认证与腾讯云认证, status: adapter_required}
+      - {name: AWS与Azure与Google Cloud, status: adapter_required}
+      - {name: NVIDIA与Databricks与Confluent与Linux Foundation, status: adapter_required}
+
+  - id: online_courses
+    name: 在线课程平台
+    data_kind: learning_resource
+    pipeline_target: learning_path
+    collection_policy: 优先开放目录/API；保存课程链接和元数据，不复制受版权保护内容
+    sources:
+      - {name: 中国大学MOOC, status: authorization_or_site_review_required}
+      - {name: 学堂在线, status: authorization_or_site_review_required}
+      - {name: 国家高等教育智慧教育平台, status: site_review_required}
+      - {name: Coursera与edX, status: authorization_or_adapter_required}
+      - {name: Hugging Face Course, status: adapter_required}
+      - {name: Kaggle Learn, status: adapter_required}
+
+  - id: search_and_structured_web
+    name: 搜索引擎与网页结构化数据
+    data_kind: discovery_index
+    pipeline_target: source_discovery
+    collection_policy: 搜索引擎仅使用正式 API；Sitemap/JSON-LD 仍须检查目标站规则
+    sources:
+      - {name: 百度搜索, status: official_api_or_authorization_required}
+      - {name: 必应搜索, status: official_api_required}
+      - {name: Google搜索, status: official_api_required}
+      - {name: 企业招聘页Sitemap, status: adapter_required, transport: scrapling}
+      - {name: JSON-LD JobPosting, status: executable, adapter: generic_job_posting, transport: scrapling}

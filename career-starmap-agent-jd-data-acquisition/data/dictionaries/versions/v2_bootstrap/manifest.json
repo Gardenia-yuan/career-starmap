@@ -1,0 +1,36 @@
+{
+  "status": "historical",
+  "parent": "v1_bootstrap",
+  "method": "bootstrap_iteration_02",
+  "canonicalized_at": "2026-07-23",
+  "source_run": "outputs/dictionary_bootstrap_2022_2026/iteration_02",
+  "approval_method": "flash_pro_reviewed_bootstrap",
+  "blind_test_status": "not_applicable",
+  "extractor_compatibility": "reviewed_dictionary_schema_v1",
+  "files": {
+    "position": {
+      "path": "data/dictionaries/versions/v2_bootstrap/position_dict.reviewed.json",
+      "sha256": "57919cd1ef1235cd14ad8b3e719d8142f3e6142ad90206c0013b6db2f63b7d5e",
+      "standard_count": 88,
+      "source_snapshot": "outputs/dictionary_bootstrap_2022_2026/iteration_02/reviewed_dictionaries/position_dict.reviewed.json"
+    },
+    "skill": {
+      "path": "data/dictionaries/versions/v2_bootstrap/skill_dict.reviewed.json",
+      "sha256": "6400729d3b09022a53f8afd0e6103223b42f34937e8905d002e734f1c5310bc0",
+      "standard_count": 148,
+      "source_snapshot": "outputs/dictionary_bootstrap_2022_2026/iteration_02/reviewed_dictionaries/skill_dict.reviewed.json"
+    },
+    "responsibility": {
+      "path": "data/dictionaries/versions/v2_bootstrap/responsibility_dict.reviewed.json",
+      "sha256": "383777cc2fb6a7d369a3c71ebda0949a0fa3b674d02a42889d36fcbc25843a53",
+      "standard_count": 63,
+      "source_snapshot": "outputs/dictionary_bootstrap_2022_2026/iteration_02/reviewed_dictionaries/responsibility_dict.reviewed.json"
+    },
+    "scenario": {
+      "path": "data/dictionaries/versions/v2_bootstrap/scenario_dict.reviewed.json",
+      "sha256": "8d8dcccb28998f5995b44fac57e9bb929eabd0652dfff049e6ece8b6e7ded0ba",
+      "standard_count": 13,
+      "source_snapshot": "outputs/dictionary_bootstrap_2022_2026/iteration_02/reviewed_dictionaries/scenario_dict.reviewed.json"
+    }
+  }
+}

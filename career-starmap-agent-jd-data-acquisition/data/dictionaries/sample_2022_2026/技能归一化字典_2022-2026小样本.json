@@ -1,0 +1,3223 @@
+{
+  "skill_dictionary": [
+    {
+      "skill_id": "SKILL_001",
+      "standard_name": "C",
+      "aliases": [
+        "C",
+        "C语言"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_002",
+      "standard_name": "C#",
+      "aliases": [
+        "C#"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_003",
+      "standard_name": "C++",
+      "aliases": [
+        "C++"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_004",
+      "standard_name": "C/C++",
+      "aliases": [
+        "C/C++"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_005",
+      "standard_name": "CSS",
+      "aliases": [
+        "CSS"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_006",
+      "standard_name": "CSS3",
+      "aliases": [
+        "CSS3"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_007",
+      "standard_name": "Go",
+      "aliases": [
+        "Go",
+        "Golang"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_008",
+      "standard_name": "Haskell",
+      "aliases": [
+        "Haskell"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_009",
+      "standard_name": "HTML",
+      "aliases": [
+        "HTML"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_010",
+      "standard_name": "HTML5",
+      "aliases": [
+        "HTML5"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_011",
+      "standard_name": "Java",
+      "aliases": [
+        "Java"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_012",
+      "standard_name": "JavaScript",
+      "aliases": [
+        "JavaScript",
+        "js"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_013",
+      "standard_name": "Matlab",
+      "aliases": [
+        "Matlab"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_014",
+      "standard_name": "Python",
+      "aliases": [
+        "Python"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_015",
+      "standard_name": "Scala",
+      "aliases": [
+        "Scala"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_016",
+      "standard_name": "Shell",
+      "aliases": [
+        "Shell"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_017",
+      "standard_name": "SQL",
+      "aliases": [
+        "SQL",
+        "SQL语言"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_018",
+      "standard_name": "TypeScript",
+      "aliases": [
+        "TypeScript"
+      ],
+      "category": "编程语言",
+      "parent_skill": null,
+      "related_skills": [
+        "代码编写"
+      ],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_019",
+      "standard_name": "Caffe",
+      "aliases": [
+        "Caffe"
+      ],
+      "category": "框架",
+      "parent_skill": "深度学习",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_020",
+      "standard_name": "Django",
+      "aliases": [
+        "Django"
+      ],
+      "category": "框架",
+      "parent_skill": "Python",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_021",
+      "standard_name": "Dubbo",
+      "aliases": [
+        "Dubbo"
+      ],
+      "category": "框架",
+      "parent_skill": "Java",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_022",
+      "standard_name": "FastAPI",
+      "aliases": [
+        "FastAPI"
+      ],
+      "category": "框架",
+      "parent_skill": "Python",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_023",
+      "standard_name": "Flask",
+      "aliases": [
+        "Flask"
+      ],
+      "category": "框架",
+      "parent_skill": "Python",
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_024",
+      "standard_name": "J2EE",
+      "aliases": [
+        "J2EE"
+      ],
+      "category": "框架",
+      "parent_skill": "Java",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_025",
+      "standard_name": "LangChain",
+      "aliases": [
+        "LangChain"
+      ],
+      "category": "框架",
+      "parent_skill": "大模型",
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_026",
+      "standard_name": "LangGraph",
+      "aliases": [
+        "LangGraph"
+      ],
+      "category": "框架",
+      "parent_skill": "智能体",
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_027",
+      "standard_name": "MVC",
+      "aliases": [
+        "MVC"
+      ],
+      "category": "框架",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_028",
+      "standard_name": "MyBatis",
+      "aliases": [
+        "MyBatis"
+      ],
+      "category": "框架",
+      "parent_skill": "Java",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_029",
+      "standard_name": "NumPy",
+      "aliases": [
+        "NumPy"
+      ],
+      "category": "框架",
+      "parent_skill": "Python",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_030",
+      "standard_name": "OpenCV",
+      "aliases": [
+        "OpenCV"
+      ],
+      "category": "框架",
+      "parent_skill": "计算机视觉",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_031",
+      "standard_name": "Pandas",
+      "aliases": [
+        "Pandas"
+      ],
+      "category": "框架",
+      "parent_skill": "Python",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_032",
+      "standard_name": "Pytest",
+      "aliases": [
+        "Pytest"
+      ],
+      "category": "框架",
+      "parent_skill": "Python",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_033",
+      "standard_name": "PyTorch",
+      "aliases": [
+        "PyTorch"
+      ],
+      "category": "框架",
+      "parent_skill": "深度学习",
+      "related_skills": [
+        "深度学习",
+        "TensorFlow"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_034",
+      "standard_name": "React",
+      "aliases": [
+        "React",
+        "React.js"
+      ],
+      "category": "框架",
+      "parent_skill": "前端开发",
+      "related_skills": [
+        "JavaScript",
+        "前端开发"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_035",
+      "standard_name": "Redux",
+      "aliases": [
+        "Redux"
+      ],
+      "category": "框架",
+      "parent_skill": "React",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_036",
+      "standard_name": "SASS",
+      "aliases": [
+        "SASS"
+      ],
+      "category": "框架",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_037",
+      "standard_name": "Spring",
+      "aliases": [
+        "Spring"
+      ],
+      "category": "框架",
+      "parent_skill": "Java",
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_038",
+      "standard_name": "Spring AI",
+      "aliases": [
+        "Spring AI"
+      ],
+      "category": "框架",
+      "parent_skill": "大模型",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_039",
+      "standard_name": "Spring Boot",
+      "aliases": [
+        "Spring Boot",
+        "Springboot"
+      ],
+      "category": "框架",
+      "parent_skill": "Java",
+      "related_skills": [
+        "Spring",
+        "Java"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_040",
+      "standard_name": "Spring Cloud",
+      "aliases": [
+        "Spring Cloud",
+        "SpringCloud"
+      ],
+      "category": "框架",
+      "parent_skill": "Java",
+      "related_skills": [
+        "微服务",
+        "Spring Boot"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_041",
+      "standard_name": "TensorFlow",
+      "aliases": [
+        "TensorFlow"
+      ],
+      "category": "框架",
+      "parent_skill": "深度学习",
+      "related_skills": [
+        "深度学习",
+        "PyTorch"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_042",
+      "standard_name": "Tornado",
+      "aliases": [
+        "Tornado"
+      ],
+      "category": "框架",
+      "parent_skill": "Python",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_043",
+      "standard_name": "Vue",
+      "aliases": [
+        "Vue"
+      ],
+      "category": "框架",
+      "parent_skill": "前端开发",
+      "related_skills": [
+        "JavaScript",
+        "前端开发"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_044",
+      "standard_name": "Agent",
+      "aliases": [
+        "Agent",
+        "智能体"
+      ],
+      "category": "模型算法",
+      "parent_skill": "大模型应用",
+      "related_skills": [
+        "大模型",
+        "LangGraph",
+        "LangChain"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_045",
+      "standard_name": "AI",
+      "aliases": [
+        "AI",
+        "人工智能"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [
+        "模型"
+      ],
+      "confidence": 0.86
+    },
+    {
+      "skill_id": "SKILL_046",
+      "standard_name": "AI模型",
+      "aliases": [
+        "AI模型"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_047",
+      "standard_name": "BERT",
+      "aliases": [
+        "BERT"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_048",
+      "standard_name": "ChatGPT",
+      "aliases": [
+        "ChatGPT"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_049",
+      "standard_name": "GPT",
+      "aliases": [
+        "GPT"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_050",
+      "standard_name": "RAG",
+      "aliases": [
+        "RAG"
+      ],
+      "category": "模型算法",
+      "parent_skill": "大模型应用",
+      "related_skills": [
+        "大模型",
+        "向量数据库",
+        "LangChain"
+      ],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_051",
+      "standard_name": "决策树",
+      "aliases": [
+        "决策树"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_052",
+      "standard_name": "凸优化",
+      "aliases": [
+        "凸优化"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_053",
+      "standard_name": "图像处理",
+      "aliases": [
+        "图像处理"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_054",
+      "standard_name": "图像识别",
+      "aliases": [
+        "图像识别"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_055",
+      "standard_name": "图论",
+      "aliases": [
+        "图论"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_056",
+      "standard_name": "复杂事件处理",
+      "aliases": [
+        "复杂事件处理"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_057",
+      "standard_name": "多模态",
+      "aliases": [
+        "多模态"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_058",
+      "standard_name": "多模态学习",
+      "aliases": [
+        "多模态学习"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_059",
+      "standard_name": "大模型",
+      "aliases": [
+        "大模型",
+        "LLM"
+      ],
+      "category": "模型算法",
+      "parent_skill": "大模型",
+      "related_skills": [
+        "大模型",
+        "GPT"
+      ],
+      "confidence": 0.89
+    },
+    {
+      "skill_id": "SKILL_060",
+      "standard_name": "建模",
+      "aliases": [
+        "建模"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.78
+    },
+    {
+      "skill_id": "SKILL_061",
+      "standard_name": "异常检测",
+      "aliases": [
+        "异常检测"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_062",
+      "standard_name": "强化学习",
+      "aliases": [
+        "强化学习"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_063",
+      "standard_name": "排序算法",
+      "aliases": [
+        "排序算法"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_064",
+      "standard_name": "推理",
+      "aliases": [
+        "推理"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_065",
+      "standard_name": "推理算法",
+      "aliases": [
+        "推理算法"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_066",
+      "standard_name": "推荐算法",
+      "aliases": [
+        "推荐算法"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_067",
+      "standard_name": "数据挖掘",
+      "aliases": [
+        "数据挖掘"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_068",
+      "standard_name": "数据模型",
+      "aliases": [
+        "数据模型"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.86
+    },
+    {
+      "skill_id": "SKILL_069",
+      "standard_name": "数据结构",
+      "aliases": [
+        "数据结构"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_070",
+      "standard_name": "整数规划",
+      "aliases": [
+        "整数规划"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_071",
+      "standard_name": "智能优化算法",
+      "aliases": [
+        "智能优化算法"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_072",
+      "standard_name": "智能算法",
+      "aliases": [
+        "智能算法"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_073",
+      "standard_name": "智能语音",
+      "aliases": [
+        "智能语音"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_074",
+      "standard_name": "有向图",
+      "aliases": [
+        "有向图"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_075",
+      "standard_name": "机器学习",
+      "aliases": [
+        "机器学习"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [
+        "模型"
+      ],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_076",
+      "standard_name": "机器视觉",
+      "aliases": [
+        "机器视觉"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_077",
+      "standard_name": "模型训练",
+      "aliases": [
+        "模型训练"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_078",
+      "standard_name": "深度学习",
+      "aliases": [
+        "深度学习"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [
+        "模型"
+      ],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_079",
+      "standard_name": "目标检测",
+      "aliases": [
+        "目标检测"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_080",
+      "standard_name": "知识图谱",
+      "aliases": [
+        "知识图谱"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_081",
+      "standard_name": "神经网络",
+      "aliases": [
+        "神经网络"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_082",
+      "standard_name": "算法",
+      "aliases": [
+        "算法"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.78
+    },
+    {
+      "skill_id": "SKILL_083",
+      "standard_name": "算法开发",
+      "aliases": [
+        "算法开发"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_084",
+      "standard_name": "算法模型",
+      "aliases": [
+        "算法模型"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.86
+    },
+    {
+      "skill_id": "SKILL_085",
+      "standard_name": "统计分析",
+      "aliases": [
+        "统计分析"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_086",
+      "standard_name": "聚类",
+      "aliases": [
+        "聚类"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_087",
+      "standard_name": "自然语言处理",
+      "aliases": [
+        "自然语言处理",
+        "NLP"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_088",
+      "standard_name": "蒙特卡洛树",
+      "aliases": [
+        "蒙特卡洛树"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_089",
+      "standard_name": "视觉算法",
+      "aliases": [
+        "视觉算法"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_090",
+      "standard_name": "计算机视觉",
+      "aliases": [
+        "计算机视觉"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_091",
+      "standard_name": "训练",
+      "aliases": [
+        "训练"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_092",
+      "standard_name": "语音合成",
+      "aliases": [
+        "语音合成"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_093",
+      "standard_name": "语音处理",
+      "aliases": [
+        "语音处理"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_094",
+      "standard_name": "语音识别",
+      "aliases": [
+        "语音识别"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_095",
+      "standard_name": "路径规划",
+      "aliases": [
+        "路径规划"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_096",
+      "standard_name": "运筹优化",
+      "aliases": [
+        "运筹优化"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_097",
+      "standard_name": "逻辑回归",
+      "aliases": [
+        "逻辑回归"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_098",
+      "standard_name": "预测",
+      "aliases": [
+        "预测"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_099",
+      "standard_name": "预测分析",
+      "aliases": [
+        "预测分析"
+      ],
+      "category": "模型算法",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_100",
+      "standard_name": "ClickHouse",
+      "aliases": [
+        "ClickHouse"
+      ],
+      "category": "数据库",
+      "parent_skill": "数据库",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_101",
+      "standard_name": "Elasticsearch",
+      "aliases": [
+        "Elasticsearch",
+        "ES"
+      ],
+      "category": "数据库",
+      "parent_skill": "数据库",
+      "related_skills": [],
+      "confidence": 0.82
+    },
+    {
+      "skill_id": "SKILL_102",
+      "standard_name": "MongoDB",
+      "aliases": [
+        "MongoDB",
+        "mongo"
+      ],
+      "category": "数据库",
+      "parent_skill": "数据库",
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_103",
+      "standard_name": "MySQL",
+      "aliases": [
+        "MySQL"
+      ],
+      "category": "数据库",
+      "parent_skill": "数据库",
+      "related_skills": [
+        "SQL",
+        "数据库"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_104",
+      "standard_name": "Oracle",
+      "aliases": [
+        "Oracle"
+      ],
+      "category": "数据库",
+      "parent_skill": "数据库",
+      "related_skills": [
+        "SQL",
+        "数据库"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_105",
+      "standard_name": "PostgreSQL",
+      "aliases": [
+        "PostgreSQL"
+      ],
+      "category": "数据库",
+      "parent_skill": "数据库",
+      "related_skills": [
+        "SQL",
+        "数据库"
+      ],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_106",
+      "standard_name": "Redis",
+      "aliases": [
+        "Redis"
+      ],
+      "category": "数据库",
+      "parent_skill": "数据库",
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_107",
+      "standard_name": "SQL Server",
+      "aliases": [
+        "SQL Server",
+        "MSSQL"
+      ],
+      "category": "数据库",
+      "parent_skill": "数据库",
+      "related_skills": [
+        "SQL",
+        "数据库"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_108",
+      "standard_name": "SQL调优",
+      "aliases": [
+        "SQL调优"
+      ],
+      "category": "数据库",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_109",
+      "standard_name": "数据仓库",
+      "aliases": [
+        "数据仓库"
+      ],
+      "category": "数据库",
+      "parent_skill": "大数据",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_110",
+      "standard_name": "数据库",
+      "aliases": [
+        "数据库"
+      ],
+      "category": "数据库",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.78
+    },
+    {
+      "skill_id": "SKILL_111",
+      "standard_name": "数据库设计",
+      "aliases": [
+        "数据库设计"
+      ],
+      "category": "数据库",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_112",
+      "standard_name": "Android",
+      "aliases": [
+        "Android",
+        "安卓"
+      ],
+      "category": "平台工具",
+      "parent_skill": "移动端开发",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_113",
+      "standard_name": "APP",
+      "aliases": [
+        "APP"
+      ],
+      "category": "平台工具",
+      "parent_skill": "移动端开发",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_114",
+      "standard_name": "AWS",
+      "aliases": [
+        "AWS"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_115",
+      "standard_name": "Axure",
+      "aliases": [
+        "Axure"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_116",
+      "standard_name": "Azure",
+      "aliases": [
+        "Azure"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_117",
+      "standard_name": "BI",
+      "aliases": [
+        "BI"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_118",
+      "standard_name": "CI/CD",
+      "aliases": [
+        "CI/CD"
+      ],
+      "category": "平台工具",
+      "parent_skill": "开发运维",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_119",
+      "standard_name": "CUDA",
+      "aliases": [
+        "CUDA"
+      ],
+      "category": "平台工具",
+      "parent_skill": "深度学习",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_120",
+      "standard_name": "DevOps",
+      "aliases": [
+        "DevOps"
+      ],
+      "category": "平台工具",
+      "parent_skill": "开发运维",
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_121",
+      "standard_name": "Dify",
+      "aliases": [
+        "Dify"
+      ],
+      "category": "平台工具",
+      "parent_skill": "大模型应用",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_122",
+      "standard_name": "Docker",
+      "aliases": [
+        "Docker"
+      ],
+      "category": "平台工具",
+      "parent_skill": "云原生",
+      "related_skills": [
+        "Kubernetes",
+        "部署"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_123",
+      "standard_name": "EViews",
+      "aliases": [
+        "EViews"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_124",
+      "standard_name": "Excel",
+      "aliases": [
+        "Excel"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_125",
+      "standard_name": "Flink",
+      "aliases": [
+        "Flink"
+      ],
+      "category": "平台工具",
+      "parent_skill": "大数据",
+      "related_skills": [
+        "Kafka",
+        "实时计算"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_126",
+      "standard_name": "Git",
+      "aliases": [
+        "Git"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_127",
+      "standard_name": "Grafana",
+      "aliases": [
+        "Grafana"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_128",
+      "standard_name": "Hadoop",
+      "aliases": [
+        "Hadoop"
+      ],
+      "category": "平台工具",
+      "parent_skill": "大数据",
+      "related_skills": [
+        "Hive",
+        "Spark",
+        "HDFS"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_129",
+      "standard_name": "HBase",
+      "aliases": [
+        "HBase"
+      ],
+      "category": "平台工具",
+      "parent_skill": "大数据",
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_130",
+      "standard_name": "HDFS",
+      "aliases": [
+        "HDFS"
+      ],
+      "category": "平台工具",
+      "parent_skill": "大数据",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_131",
+      "standard_name": "Hive",
+      "aliases": [
+        "Hive"
+      ],
+      "category": "平台工具",
+      "parent_skill": "大数据",
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_132",
+      "standard_name": "INFOR WMS",
+      "aliases": [
+        "INFOR WMS"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_133",
+      "standard_name": "IO-Link",
+      "aliases": [
+        "IO-Link"
+      ],
+      "category": "平台工具",
+      "parent_skill": "工业通信",
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_134",
+      "standard_name": "iOS",
+      "aliases": [
+        "iOS"
+      ],
+      "category": "平台工具",
+      "parent_skill": "移动端开发",
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_135",
+      "standard_name": "JVM",
+      "aliases": [
+        "JVM"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_136",
+      "standard_name": "Kafka",
+      "aliases": [
+        "Kafka"
+      ],
+      "category": "平台工具",
+      "parent_skill": "大数据",
+      "related_skills": [
+        "Flink",
+        "消息队列"
+      ],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_137",
+      "standard_name": "Kubernetes",
+      "aliases": [
+        "Kubernetes",
+        "K8s"
+      ],
+      "category": "平台工具",
+      "parent_skill": "云原生",
+      "related_skills": [
+        "Docker",
+        "云原生"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_138",
+      "standard_name": "Linux",
+      "aliases": [
+        "Linux"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_139",
+      "standard_name": "MapReduce",
+      "aliases": [
+        "MapReduce"
+      ],
+      "category": "平台工具",
+      "parent_skill": "大数据",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_140",
+      "standard_name": "Maven",
+      "aliases": [
+        "Maven"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_141",
+      "standard_name": "MindManager",
+      "aliases": [
+        "MindManager"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_142",
+      "standard_name": "Office",
+      "aliases": [
+        "Office",
+        "办公"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_143",
+      "standard_name": "OpenShift",
+      "aliases": [
+        "OpenShift"
+      ],
+      "category": "平台工具",
+      "parent_skill": "云原生",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_144",
+      "standard_name": "PaaS",
+      "aliases": [
+        "PaaS"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_145",
+      "standard_name": "Photoshop",
+      "aliases": [
+        "Photoshop",
+        "PS"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_146",
+      "standard_name": "PPT",
+      "aliases": [
+        "PPT"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_147",
+      "standard_name": "Prometheus",
+      "aliases": [
+        "Prometheus"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_148",
+      "standard_name": "RabbitMQ",
+      "aliases": [
+        "RabbitMQ"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_149",
+      "standard_name": "Restful API",
+      "aliases": [
+        "Restful API"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_150",
+      "standard_name": "SAS",
+      "aliases": [
+        "SAS"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_151",
+      "standard_name": "Sketch",
+      "aliases": [
+        "Sketch"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_152",
+      "standard_name": "Spark",
+      "aliases": [
+        "Spark"
+      ],
+      "category": "平台工具",
+      "parent_skill": "大数据",
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_153",
+      "standard_name": "SPSS",
+      "aliases": [
+        "SPSS"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_154",
+      "standard_name": "SVN",
+      "aliases": [
+        "SVN"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_155",
+      "standard_name": "Tableau",
+      "aliases": [
+        "Tableau"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_156",
+      "standard_name": "Visio",
+      "aliases": [
+        "Visio"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_157",
+      "standard_name": "WiFi",
+      "aliases": [
+        "WiFi"
+      ],
+      "category": "平台工具",
+      "parent_skill": "无线通信",
+      "related_skills": [],
+      "confidence": 0.95
+    },
+    {
+      "skill_id": "SKILL_158",
+      "standard_name": "YARN",
+      "aliases": [
+        "YARN"
+      ],
+      "category": "平台工具",
+      "parent_skill": "大数据",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_159",
+      "standard_name": "云原生",
+      "aliases": [
+        "云原生"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_160",
+      "standard_name": "云大数据服务",
+      "aliases": [
+        "云大数据服务"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_161",
+      "standard_name": "云计算",
+      "aliases": [
+        "云计算"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.86
+    },
+    {
+      "skill_id": "SKILL_162",
+      "standard_name": "云计算平台",
+      "aliases": [
+        "云计算平台"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.78
+    },
+    {
+      "skill_id": "SKILL_163",
+      "standard_name": "传感器",
+      "aliases": [
+        "传感器"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_164",
+      "standard_name": "大数据",
+      "aliases": [
+        "大数据"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.86
+    },
+    {
+      "skill_id": "SKILL_165",
+      "standard_name": "大数据平台",
+      "aliases": [
+        "大数据平台"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_166",
+      "standard_name": "嵌入式Linux",
+      "aliases": [
+        "嵌入式Linux"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_167",
+      "standard_name": "数据平台",
+      "aliases": [
+        "数据平台"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_168",
+      "standard_name": "星闪技术",
+      "aliases": [
+        "星闪技术"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_169",
+      "standard_name": "消息队列",
+      "aliases": [
+        "消息队列"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_170",
+      "standard_name": "脑图",
+      "aliases": [
+        "脑图"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_171",
+      "standard_name": "蓝牙",
+      "aliases": [
+        "蓝牙"
+      ],
+      "category": "平台工具",
+      "parent_skill": "无线通信",
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_172",
+      "standard_name": "阿里云",
+      "aliases": [
+        "阿里云"
+      ],
+      "category": "平台工具",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_173",
+      "standard_name": "AOP",
+      "aliases": [
+        "AOP"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_174",
+      "standard_name": "CEP",
+      "aliases": [
+        "CEP"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_175",
+      "standard_name": "ETL",
+      "aliases": [
+        "ETL"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_176",
+      "standard_name": "IOC",
+      "aliases": [
+        "IOC"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_177",
+      "standard_name": "PRD",
+      "aliases": [
+        "PRD"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_178",
+      "standard_name": "中间件",
+      "aliases": [
+        "中间件"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_179",
+      "standard_name": "主数据管理",
+      "aliases": [
+        "主数据管理"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_180",
+      "standard_name": "交互设计",
+      "aliases": [
+        "交互设计"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_181",
+      "standard_name": "交付实施",
+      "aliases": [
+        "交付实施"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_182",
+      "standard_name": "产品原型",
+      "aliases": [
+        "产品原型"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_183",
+      "standard_name": "代码能力",
+      "aliases": [
+        "代码能力"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_184",
+      "standard_name": "元数据管理",
+      "aliases": [
+        "元数据管理"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_185",
+      "standard_name": "全文检索",
+      "aliases": [
+        "全文检索"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_186",
+      "standard_name": "分布式",
+      "aliases": [
+        "分布式"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_187",
+      "standard_name": "单元测试",
+      "aliases": [
+        "单元测试"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_188",
+      "standard_name": "反射",
+      "aliases": [
+        "反射"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_189",
+      "standard_name": "响应式编程",
+      "aliases": [
+        "响应式编程"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_190",
+      "standard_name": "多线程",
+      "aliases": [
+        "多线程"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_191",
+      "standard_name": "多进程",
+      "aliases": [
+        "多进程"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_192",
+      "standard_name": "嵌入式",
+      "aliases": [
+        "嵌入式"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_193",
+      "standard_name": "嵌入式软件",
+      "aliases": [
+        "嵌入式软件"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_194",
+      "standard_name": "平台搭建",
+      "aliases": [
+        "平台搭建"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_195",
+      "standard_name": "广告投放",
+      "aliases": [
+        "广告投放"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_196",
+      "standard_name": "应用软件开发",
+      "aliases": [
+        "应用软件开发"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_197",
+      "standard_name": "开发运维",
+      "aliases": [
+        "开发运维"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_198",
+      "standard_name": "异步编程",
+      "aliases": [
+        "异步编程"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_199",
+      "standard_name": "微服务",
+      "aliases": [
+        "微服务"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_200",
+      "standard_name": "性能优化",
+      "aliases": [
+        "性能优化"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_201",
+      "standard_name": "性能调优",
+      "aliases": [
+        "性能调优"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_202",
+      "standard_name": "技术架构设计",
+      "aliases": [
+        "技术架构设计"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_203",
+      "standard_name": "报表",
+      "aliases": [
+        "报表"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_204",
+      "standard_name": "搜索索引",
+      "aliases": [
+        "搜索索引"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_205",
+      "standard_name": "数据分析",
+      "aliases": [
+        "数据分析"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.86
+    },
+    {
+      "skill_id": "SKILL_206",
+      "standard_name": "数据处理",
+      "aliases": [
+        "数据处理"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_207",
+      "standard_name": "数据建模",
+      "aliases": [
+        "数据建模"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_208",
+      "standard_name": "数据标准管理",
+      "aliases": [
+        "数据标准管理"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_209",
+      "standard_name": "数据治理",
+      "aliases": [
+        "数据治理"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_210",
+      "standard_name": "数据清洗",
+      "aliases": [
+        "数据清洗"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_211",
+      "standard_name": "数据质量管理",
+      "aliases": [
+        "数据质量管理"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_212",
+      "standard_name": "数据采集",
+      "aliases": [
+        "数据采集"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_213",
+      "standard_name": "数据驱动",
+      "aliases": [
+        "数据驱动"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.78
+    },
+    {
+      "skill_id": "SKILL_214",
+      "standard_name": "架构设计",
+      "aliases": [
+        "架构设计"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_215",
+      "standard_name": "测试",
+      "aliases": [
+        "测试"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_216",
+      "standard_name": "测试方案",
+      "aliases": [
+        "测试方案"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_217",
+      "standard_name": "爬虫",
+      "aliases": [
+        "爬虫"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_218",
+      "standard_name": "用户增长",
+      "aliases": [
+        "用户增长"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_219",
+      "standard_name": "硬件调试",
+      "aliases": [
+        "硬件调试"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_220",
+      "standard_name": "系统设计",
+      "aliases": [
+        "系统设计"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_221",
+      "standard_name": "自动化测试",
+      "aliases": [
+        "自动化测试"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_222",
+      "standard_name": "设计模式",
+      "aliases": [
+        "设计模式"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_223",
+      "standard_name": "调优",
+      "aliases": [
+        "调优"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.78
+    },
+    {
+      "skill_id": "SKILL_224",
+      "standard_name": "软件开发",
+      "aliases": [
+        "软件开发"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.78
+    },
+    {
+      "skill_id": "SKILL_225",
+      "standard_name": "软硬件联调",
+      "aliases": [
+        "软硬件联调"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_226",
+      "standard_name": "部署",
+      "aliases": [
+        "部署"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.78
+    },
+    {
+      "skill_id": "SKILL_227",
+      "standard_name": "集合类",
+      "aliases": [
+        "集合类"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_228",
+      "standard_name": "需求分析",
+      "aliases": [
+        "需求分析"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_229",
+      "standard_name": "项目管理",
+      "aliases": [
+        "项目管理"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_230",
+      "standard_name": "高并发",
+      "aliases": [
+        "高并发"
+      ],
+      "category": "工程能力",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_231",
+      "standard_name": "AI产品",
+      "aliases": [
+        "AI产品"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_232",
+      "standard_name": "C端",
+      "aliases": [
+        "C端"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_233",
+      "standard_name": "C端App",
+      "aliases": [
+        "C端App"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_234",
+      "standard_name": "ERP",
+      "aliases": [
+        "ERP"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_235",
+      "standard_name": "TMS",
+      "aliases": [
+        "TMS"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_236",
+      "standard_name": "WMS",
+      "aliases": [
+        "WMS"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_237",
+      "standard_name": "互联网业务",
+      "aliases": [
+        "互联网业务"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_238",
+      "standard_name": "产品设计",
+      "aliases": [
+        "产品设计"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_239",
+      "standard_name": "人力",
+      "aliases": [
+        "人力"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_240",
+      "standard_name": "保险",
+      "aliases": [
+        "保险"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_241",
+      "standard_name": "化工",
+      "aliases": [
+        "化工"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_242",
+      "standard_name": "区域医疗",
+      "aliases": [
+        "区域医疗"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_243",
+      "standard_name": "医疗",
+      "aliases": [
+        "医疗"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_244",
+      "standard_name": "医疗大数据",
+      "aliases": [
+        "医疗大数据"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_245",
+      "standard_name": "城市生命线",
+      "aliases": [
+        "城市生命线"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_246",
+      "standard_name": "客户服务",
+      "aliases": [
+        "客户服务"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_247",
+      "standard_name": "工业控制",
+      "aliases": [
+        "工业控制"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_248",
+      "standard_name": "市场分析",
+      "aliases": [
+        "市场分析"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_249",
+      "standard_name": "广告平台",
+      "aliases": [
+        "广告平台"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_250",
+      "standard_name": "建筑特种机器人",
+      "aliases": [
+        "建筑特种机器人"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_251",
+      "standard_name": "教育",
+      "aliases": [
+        "教育"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_252",
+      "standard_name": "数字政府",
+      "aliases": [
+        "数字政府"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_253",
+      "standard_name": "数据领域",
+      "aliases": [
+        "数据领域"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_254",
+      "standard_name": "无线通信",
+      "aliases": [
+        "无线通信"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_255",
+      "standard_name": "智慧交通",
+      "aliases": [
+        "智慧交通"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_256",
+      "standard_name": "智慧医院",
+      "aliases": [
+        "智慧医院"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_257",
+      "standard_name": "智慧园区",
+      "aliases": [
+        "智慧园区"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_258",
+      "standard_name": "智慧城市",
+      "aliases": [
+        "智慧城市"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_259",
+      "standard_name": "智慧社区",
+      "aliases": [
+        "智慧社区"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_260",
+      "standard_name": "智能化客服系统",
+      "aliases": [
+        "智能化客服系统"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_261",
+      "standard_name": "智能客服",
+      "aliases": [
+        "智能客服"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_262",
+      "standard_name": "智能家居",
+      "aliases": [
+        "智能家居"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_263",
+      "standard_name": "智能油气田",
+      "aliases": [
+        "智能油气田"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_264",
+      "standard_name": "有色金属",
+      "aliases": [
+        "有色金属"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_265",
+      "standard_name": "机器人",
+      "aliases": [
+        "机器人"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_266",
+      "standard_name": "海外投放",
+      "aliases": [
+        "海外投放"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_267",
+      "standard_name": "物联网",
+      "aliases": [
+        "物联网"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_268",
+      "standard_name": "用户行为",
+      "aliases": [
+        "用户行为"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_269",
+      "standard_name": "电商",
+      "aliases": [
+        "电商"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_270",
+      "standard_name": "电商平台",
+      "aliases": [
+        "电商平台"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_271",
+      "standard_name": "纺织",
+      "aliases": [
+        "纺织"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_272",
+      "standard_name": "绿色金融",
+      "aliases": [
+        "绿色金融"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_273",
+      "standard_name": "自动化施工",
+      "aliases": [
+        "自动化施工"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_274",
+      "standard_name": "自动驾驶",
+      "aliases": [
+        "自动驾驶"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_275",
+      "standard_name": "营销",
+      "aliases": [
+        "营销"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_276",
+      "standard_name": "财务",
+      "aliases": [
+        "财务"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_277",
+      "standard_name": "车载系统",
+      "aliases": [
+        "车载系统"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_278",
+      "standard_name": "边缘计算",
+      "aliases": [
+        "边缘计算"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_279",
+      "standard_name": "运营",
+      "aliases": [
+        "运营"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_280",
+      "standard_name": "金融",
+      "aliases": [
+        "金融"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_281",
+      "standard_name": "铝电",
+      "aliases": [
+        "铝电"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    },
+    {
+      "skill_id": "SKILL_282",
+      "standard_name": "风控",
+      "aliases": [
+        "风控"
+      ],
+      "category": "业务领域",
+      "parent_skill": null,
+      "related_skills": [],
+      "confidence": 0.92
+    }
+  ]
+}

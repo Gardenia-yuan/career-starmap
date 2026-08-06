@@ -13,6 +13,7 @@ import argparse
 import csv
 import json
 import math
+import sys
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -21,6 +22,8 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 WORKSPACE_ROOT = SCRIPT_DIR.parents[1]
+sys.path.insert(0, str(WORKSPACE_ROOT / "src"))
+from common.data_isolation import assert_allowed_path  # noqa: E402
 DEFAULT_INPUT = WORKSPACE_ROOT / "data" / "processed" / "sample_2022_2026" / "normalized_jds_2022_2026.json"
 DEFAULT_OUTPUT = WORKSPACE_ROOT / "outputs" / "sample_2022_2026" / "job_evolution"
 
@@ -169,6 +172,20 @@ def extract_evidence(
                 "raw_job_title": str(record.get("raw_job_title") or ""),
                 "evidence_text": str(item.get("evidence") or ""),
                 "extraction_confidence": item.get("confidence"),
+                "source_names": sorted({
+                    str(source.get("source_name") or "")
+                    for source in record.get("source_provenance") or []
+                    if str(source.get("source_name") or "")
+                }),
+                "source_urls": sorted({
+                    str(source.get("source_url") or "")
+                    for source in record.get("source_provenance") or []
+                    if str(source.get("source_url") or "")
+                }),
+                "source_version_id": record.get("source_version_id"),
+                "content_hash": record.get("content_hash"),
+                "publish_time": record.get("publish_time"),
+                "fetched_at": record.get("fetched_at"),
             })
             if len(evidence) >= limit:
                 return evidence
@@ -522,6 +539,7 @@ def run_pipeline(
     target_year: Optional[int],
     partial_years: Sequence[int],
 ) -> Dict[str, Any]:
+    assert_allowed_path(input_path, "既有岗位能力更新")
     result = calculate_evolution(load_records(input_path), config, target_year, partial_years)
     output_dir.mkdir(parents=True, exist_ok=True)
     write_json(output_dir / "岗位能力变化明细.json", result["changes"])
@@ -556,7 +574,8 @@ def run_pipeline(
     write_csv(output_dir / "JD证据表.csv", result["evidence"], [
         "evidence_id", "change_id", "standard_job_id", "standard_job_name", "item_type",
         "item_id", "item_name", "jd_id", "year", "raw_job_title", "evidence_text",
-        "extraction_confidence",
+        "extraction_confidence", "source_names", "source_urls", "source_version_id",
+        "content_hash", "publish_time", "fetched_at",
     ])
     (output_dir / "结果说明.md").write_text(result_readme(result), encoding="utf-8")
     return result

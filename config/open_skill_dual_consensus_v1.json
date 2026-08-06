@@ -1,0 +1,27 @@
+{
+  "version": "open_skill_dual_consensus_v1",
+  "dictionary_dir": "data/dictionaries/versions/v5.3_candidate",
+  "architecture": [
+    "literal dictionary matching",
+    "deepseek-v4-flash open literal extraction",
+    "BAAI/bge-small-zh-v1.5 top-5 normalization recall",
+    "deepseek-v4-pro evidence verification and normalization",
+    "independent deepseek-v4-pro open extraction",
+    "independent deepseek-v4-flash evidence verification and normalization",
+    "union literal dictionary matches with intersection of the two open chains"
+  ],
+  "extraction_min_confidence": 0.9,
+  "normalization_min_confidence": 0.9,
+  "accepted_requirement_status": [
+    "required",
+    "preferred",
+    "mentioned"
+  ],
+  "rejected_requirement_status": [
+    "negated"
+  ],
+  "embedding_top_k": 5,
+  "max_open_skills_per_jd": null,
+  "unmapped_policy": "observation_pool_only",
+  "gold_scope_warning": "NEWTEST was used to rebuild and validate the evidence-consensus acceptance set; these are not blind generalization metrics."
+}
