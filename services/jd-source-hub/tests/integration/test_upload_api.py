@@ -200,6 +200,22 @@ async def test_upload_enforces_large_and_buffered_format_limits(upload_client) -
         assert await session.scalar(select(func.count()).select_from(UploadBatch)) == 0
 
 
+@pytest.mark.asyncio
+async def test_csv_upload_accepts_more_than_the_legacy_25_mib_limit(upload_client) -> None:
+    client, _, dispatcher = upload_client
+    body = b"job_title\n" + (b"x" * (26 * 1024 * 1024))
+
+    response = await client.post(
+        "/api/v1/uploads/jds",
+        files={"file": ("large-jobs.csv", body, "text/csv")},
+    )
+
+    assert response.status_code == 202
+    status_response = await client.get(response.json()["status_url"])
+    assert status_response.json()["file_size_bytes"] == len(body)
+    assert dispatcher.upload_ids == [response.json()["upload_id"]]
+
+
 async def _stage_upload(client: httpx.AsyncClient) -> str:
     response = await client.post(
         "/api/v1/uploads/jds",
