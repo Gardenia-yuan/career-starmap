@@ -16,6 +16,7 @@ class SourceCreate(BaseModel):
     source_name: str = Field(pattern=r"^[a-zA-Z0-9_-]+$")
     display_name: str
     source_type: str
+    data_kind: Literal["jd", "trend_signal"] = "jd"
     base_url: str | None = None
     enabled: bool = False
     adapter_name: str

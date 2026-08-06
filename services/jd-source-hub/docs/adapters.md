@@ -1,5 +1,24 @@
 # Adapter 指南
 
-Adapter 只做目标发现、请求构建、来源字段浅层映射。已提供 Greenhouse、Lever、Configurable HTML、Generic JobPosting JSON-LD、BOSS Public 和 File Import。新增 Adapter 不得复制通用 HTTP、存储、版本或重试逻辑，也不得调用 LLM。
+Adapter 只做目标发现、请求构建和确定性浅层映射，不调用 LLM，不做实体标准化、技能抽取或跨来源去重。
 
-公开静态网页可在 `ConfigurableHTMLAdapter` 或 `GenericJobPostingAdapter` 配置 `fetcher_type: scrapling`。Scrapling 只替换传输与 HTML 获取能力，原文存储、候选映射、校验、版本和 Outbox 仍走统一服务。该抓取器始终尊重 robots.txt，不接受非 GET 请求，不启用 stealth headers、浏览器指纹模拟、代理或访问控制绕过；公开 ATS JSON API 继续使用 `http`，无需为了“统一技术栈”把结构化 API 改成网页抓取。
+| Adapter | 数据 | 传输 | 说明 |
+|---|---|---|---|
+| `greenhouse` | JD | HTTP | Greenhouse 公开 Job Board API |
+| `lever` | JD | HTTP | Lever 公开 postings API |
+| `ashby` | JD | HTTP | Ashby 官方 Public Job Posting API；只允许官方 host |
+| `boss_public` | JD | safe Scrapling | 公开授权页面；robots、限速、无伪装，挑战即停止 |
+| `file_import` | JD | 本地 | CSV/XLSX/JSON/JSONL/安全 ZIP |
+| `github_search` | 趋势 | HTTP | GitHub REST Search/Repository API |
+| `arxiv` | 趋势 | HTTP | arXiv Atom API，配置 3 秒礼貌间隔 |
+| `openalex` | 趋势 | HTTP | OpenAlex API；必须配置 API key，通过 `api_key` 查询参数认证；`mailto` 已弃用且不发送 |
+
+ATS 数值薪资只按明确周期做月化，不换汇。日期只接受明确格式。主题分类只使用配置关键词。无法可靠映射的字段留空。
+
+## 多企业注册表与分页
+
+`configs/jd_boards.yaml` 是 Greenhouse、Lever、Ashby 的版本化注册表。加载时拒绝重复来源名、未知 ATS、路径字符和越界限流值。Lever 使用官方 `skip/limit` 分页，每页原始响应、任务和检查点落库后才推进偏移量；失败重试从最后成功偏移量继续。Ashby 的公开 API 一次返回整个招聘板，发现阶段只请求一次，每个岗位任务复用同一原始列表 URI 和嵌入的单条岗位 JSON。
+
+`configs/job_families.yaml` 只做确定性的岗位族浅层命中。实际技能抽取、岗位标准化和跨来源合并属于下游模块。
+
+Scrapling 包装层固定 `stealthy_headers=False`、`impersonate=None`，使用可识别 User-Agent、safe 重定向、robots.txt、频率/并发/响应大小限制。禁止登录/CAPTCHA/访问控制绕过、凭据注入、账号池、代理池或反检测。

@@ -83,6 +83,10 @@ def content_hash(candidate: RawJDCandidate | dict[str, Any]) -> str:
             "publish_time_raw",
             "full_text",
             "structured_data",
+            "business_fields",
+            "salary_currency",
+            "salary_interval",
+            "matched_categories",
         )
     }
     for key in fields:

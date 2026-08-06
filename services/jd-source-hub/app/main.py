@@ -7,7 +7,20 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
-from app.api.v1 import agents, batches, dead_letters, events, metrics, raw_jobs, sources, tasks
+from app.api.v1 import (
+    agents,
+    batches,
+    dead_letters,
+    events,
+    jds,
+    metrics,
+    raw_jobs,
+    signals,
+    sources,
+    stats,
+    tasks,
+    uploads,
+)
 from app.core.config import get_settings
 from app.core.database import SessionFactory
 from app.core.logging import configure_logging
@@ -29,6 +42,10 @@ for router in (
     events.router,
     dead_letters.router,
     metrics.router,
+    uploads.router,
+    jds.router,
+    signals.router,
+    stats.router,
 ):
     app.include_router(router, prefix="/api/v1")
 

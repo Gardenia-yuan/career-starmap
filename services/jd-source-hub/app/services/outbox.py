@@ -34,7 +34,7 @@ class RedisStreamPublisher:
         for event in events:
             try:
                 await self.redis.xadd(
-                    self.stream,
+                    event.stream_name or self.stream,
                     {
                         "outbox_event_id": event.id,
                         "event_id": event.event_id,
@@ -56,3 +56,15 @@ class RedisStreamPublisher:
         except Exception as exc:
             if "BUSYGROUP" not in str(exc):
                 raise
+
+    async def ensure_groups(self, groups: dict[str, str] | None = None) -> None:
+        configured = groups or {
+            "jd.collected.events": "jd-downstream-group",
+            "trend_signal.collected.events": "trend-downstream-group",
+        }
+        for stream, group in configured.items():
+            try:
+                await self.redis.xgroup_create(stream, group, id="0", mkstream=True)
+            except Exception as exc:
+                if "BUSYGROUP" not in str(exc):
+                    raise
