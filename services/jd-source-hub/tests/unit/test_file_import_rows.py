@@ -2,6 +2,7 @@ import io
 import json
 import zipfile
 from itertools import islice
+from pathlib import Path
 
 import pytest
 from openpyxl import Workbook
@@ -121,3 +122,28 @@ def test_jsonl_iteration_does_not_parse_unconsumed_rows() -> None:
         "Job 3",
         "Job 4",
     ]
+
+
+def test_csv_path_iteration_does_not_buffer_the_whole_file(tmp_path: Path) -> None:
+    path = tmp_path / "jobs.csv"
+    path.write_text(
+        "job_title,job_description\nA,first\nB," + ("x" * 1024 * 1024) + "\n",
+        encoding="utf-8",
+    )
+    adapter = FileImportAdapter(max_uncompressed_bytes=32)
+
+    first = next(adapter.iter_records_path(path.name, path))
+
+    assert first == (2, {"job_title": "A", "job_description": "first"})
+
+
+def test_csv_path_resume_skips_committed_records(tmp_path: Path) -> None:
+    path = tmp_path / "jobs.csv"
+    path.write_text(
+        "job_title,job_description\nA,first\nB,second\nC,third\n",
+        encoding="utf-8",
+    )
+
+    resumed = list(FileImportAdapter().iter_records_path(path.name, path, start_after=2))
+
+    assert resumed == [(4, {"job_title": "C", "job_description": "third"})]

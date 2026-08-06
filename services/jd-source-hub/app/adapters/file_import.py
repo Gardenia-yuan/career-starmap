@@ -4,7 +4,7 @@ import io
 import json
 import zipfile
 from collections.abc import Iterator
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from app.adapters.base import DiscoveredTarget, FetchRequest, FetchResult, SourceAdapter
@@ -171,6 +171,52 @@ class FileImportAdapter(SourceAdapter):
                 yield output_row, value
         if output_row == 0:
             raise AdapterParseError("empty ZIP archive")
+
+    def iter_records_path(
+        self, name: str, path: Path, start_after: int = 0
+    ) -> Iterator[tuple[int, ImportValue]]:
+        suffix = PurePosixPath(name).suffix.lower()
+        committed = max(0, start_after)
+        if suffix == ".csv":
+            reader = None
+            try:
+                with path.open("r", encoding="utf-8-sig", newline="") as input_file:
+                    reader = csv.DictReader(input_file)
+                    for record_index, value in enumerate(reader, start=1):
+                        if record_index <= committed:
+                            continue
+                        yield reader.line_num, dict(value)
+            except (UnicodeDecodeError, csv.Error):
+                yield reader.line_num if reader is not None else 1, AdapterParseError(
+                    f"could not parse {name}"
+                )
+            return
+        if suffix == ".jsonl":
+            row_number = 0
+            record_index = 0
+            try:
+                with path.open("r", encoding="utf-8-sig") as input_file:
+                    for row_number, line in enumerate(input_file, start=1):
+                        if not line.strip():
+                            continue
+                        record_index += 1
+                        if record_index <= committed:
+                            continue
+                        try:
+                            value = json.loads(line)
+                            if not isinstance(value, dict):
+                                raise ValueError("JSONL row must be an object")
+                            yield row_number, value
+                        except (json.JSONDecodeError, ValueError):
+                            yield row_number, AdapterParseError(f"could not parse {name} row")
+            except UnicodeDecodeError:
+                yield row_number or 1, AdapterParseError(f"could not decode {name}")
+            return
+        if path.stat().st_size > self.max_uncompressed_bytes:
+            raise PayloadTooLargeError("uploaded file exceeds size limit")
+        for record_index, item in enumerate(self.iter_records(name, path.read_bytes()), start=1):
+            if record_index > committed:
+                yield item
 
     def parse_records(self, name: str, body: bytes) -> list[dict[str, Any]]:
         records: list[dict[str, Any]] = []
