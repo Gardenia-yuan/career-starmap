@@ -35,3 +35,12 @@ archive/legacy_workflows/
 # Local app/agent state
 .agents/
 .claude/
+
+# Resume matching and learning-path runtime state
+build/
+dist/
+wheels/
+data/chroma_db/
+data/resume_uploads/
+data/pjf_baseline.db
+output/

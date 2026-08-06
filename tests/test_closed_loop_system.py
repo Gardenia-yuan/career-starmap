@@ -104,7 +104,10 @@ class ClosedLoopApiTests(unittest.TestCase):
                 "expected_version": item["version"],
                 "status": "approved",
                 "reviewer_note": "已逐项核对岗位能力和来源证据",
-                "payload_patch": {},
+                # The bundled demo deliberately contains one pending bonus skill.
+                # Exclude it explicitly before formal graph publication; approving
+                # the outer review item must not auto-promote nested candidate data.
+                "payload_patch": {"bonus_skills": []},
             },
         )
         self.assertEqual(approved.status_code, 200, approved.text)

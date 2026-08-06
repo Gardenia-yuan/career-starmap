@@ -199,9 +199,6 @@ class PositionV14Extractor:
         if cls._bge_model is not None:
             return cls._bge_model
         try:
-            from sentence_transformers import SentenceTransformer
-            cls._bge_model = SentenceTransformer(cls.MODEL_NAME)
-        except ImportError:
             from fastembed import TextEmbedding
             cache_dir = Path(__file__).resolve().parents[2] / ".cache" / "fastembed"
 
@@ -221,6 +218,10 @@ class PositionV14Extractor:
                     )
 
             cls._bge_model = _FastEmbedAdapter()
+        except ImportError:
+            from sentence_transformers import SentenceTransformer
+
+            cls._bge_model = SentenceTransformer(cls.MODEL_NAME)
         return cls._bge_model
 
     @classmethod

@@ -1,0 +1,294 @@
+"""Unit and integration tests for resume parser service."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from app.services.parser import (
+    _extract_markdown_dates,
+    restore_dates_from_markdown,
+)
+from app.models import ResumeData
+
+
+# ---------------------------------------------------------------------------
+# Unit: date extraction
+# ---------------------------------------------------------------------------
+
+
+class TestDateExtraction:
+    """Test _extract_markdown_dates with various date patterns."""
+
+    def test_full_month_range(self):
+        text = "Worked from Jun 2020 - Aug 2023 at Company X."
+        dates = _extract_markdown_dates(text)
+        assert len(dates) >= 1
+        assert any("Jun" in d for d in dates)
+        assert any("Aug" in d or "Present" not in d for d in dates)
+
+    def test_present(self):
+        text = "Senior Engineer | Tech Corp\n*Jan 2022 - Present*"
+        dates = _extract_markdown_dates(text)
+        assert len(dates) >= 1
+        assert any("Jan" in d for d in dates)
+
+    def test_no_dates(self):
+        dates = _extract_markdown_dates("No dates at all here.")
+        assert len(dates) == 0
+
+    def test_multiple_ranges(self):
+        text = (
+            "Company A: Mar 2019 - Feb 2021\n"
+            "Company B: Apr 2021 - Dec 2023\n"
+            "Company C: Jan 2024 - Present"
+        )
+        dates = _extract_markdown_dates(text)
+        assert len(dates) == 3
+
+
+# ---------------------------------------------------------------------------
+# Unit: date restoration
+# ---------------------------------------------------------------------------
+
+
+class TestDateRestoration:
+    """Test restore_dates_from_markdown."""
+
+    def test_restore_year_only(self):
+        parsed = {
+            "work_experience": [
+                {"company": "X", "role": "Engineer", "years": "2020 - 2023"},
+            ]
+        }
+        markdown = "Company X | Engineer\n*Jun 2020 - Aug 2023*"
+        result = restore_dates_from_markdown(parsed, markdown)
+        restored = result["work_experience"][0]["years"]
+        assert "Jun" in restored, f"Expected Jun in {restored}"
+        assert "Aug" in restored, f"Expected Aug in {restored}"
+
+    def test_already_has_months(self):
+        parsed = {
+            "work_experience": [
+                {"company": "X", "role": "Engineer", "years": "Jan 2020 - Present"},
+            ]
+        }
+        result = restore_dates_from_markdown(parsed, "Jan 2020 - Present")
+        assert result["work_experience"][0]["years"] == "Jan 2020 - Present"
+
+    def test_no_markdown_dates(self):
+        parsed = {"work_experience": [{"company": "X", "years": "2020"}]}
+        result = restore_dates_from_markdown(parsed, "No dates here")
+        assert result["work_experience"][0]["years"] == "2020"
+
+    def test_empty_parsed(self):
+        result = restore_dates_from_markdown({}, "Some date Jun 2020")
+        assert result == {}
+
+
+# ---------------------------------------------------------------------------
+# Unit: ResumeData model validation
+# ---------------------------------------------------------------------------
+
+
+class TestResumeDataModel:
+    """Test ResumeData Pydantic model."""
+
+    def test_minimal_valid(self):
+        data = ResumeData(
+            summary="Test",
+            technical_skills=["Python"],
+            work_experience=[{"company": "Co", "role": "Dev", "years": "2020-2023", "description": []}],
+        )
+        assert data.summary == "Test"
+        assert "Python" in data.technical_skills
+
+    def test_empty_defaults(self):
+        data = ResumeData()
+        assert data.summary == ""
+        assert data.technical_skills == []
+        assert data.work_experience == []
+
+    def test_full_construction(self):
+        data = ResumeData(
+            summary="Senior Engineer",
+            technical_skills=["Python", "PyTorch", "Docker"],
+            work_experience=[{"company": "AI Corp", "role": "Sr Eng", "years": "Jun 2022 - Present", "description": ["Built ML platform"]}],
+            education=[{"institution": "Beihang", "degree": "M.S.", "field": "CS", "years": "2016-2018"}],
+            projects=[{"name": "LLM App", "description": "Chatbot", "technologies": ["LangChain"]}],
+            certifications=["AWS ML"],
+        )
+        assert len(data.technical_skills) == 3
+        assert len(data.work_experience) == 1
+        assert len(data.education) == 1
+
+
+# ---------------------------------------------------------------------------
+# Integration tests (require LLM, skipped by default)
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.integration
+class TestLLMExtraction:
+    """Integration: parse markdown to ResumeData via LLM."""
+
+    def test_parse_ai_engineer(self, resume_ai_engineer):
+        from app.services.parser import parse_markdown_to_resume
+        result = parse_markdown_to_resume(resume_ai_engineer)
+        assert isinstance(result, ResumeData)
+        assert "Python" in result.technical_skills
+        assert len(result.work_experience) >= 1
+        assert len(result.education) >= 1
+
+    def test_parse_data_scientist(self, resume_data_scientist):
+        from app.services.parser import parse_markdown_to_resume
+        result = parse_markdown_to_resume(resume_data_scientist)
+        assert isinstance(result, ResumeData)
+        assert len(result.technical_skills) >= 5
+
+    def test_parse_full_stack(self, resume_full_stack):
+        from app.services.parser import parse_markdown_to_resume
+        result = parse_markdown_to_resume(resume_full_stack)
+        assert isinstance(result, ResumeData)
+        assert any(s in result.technical_skills for s in ["React", "TypeScript", "Vue.js"])
+
+
+# ---------------------------------------------------------------------------
+# MinerU client tests (mocked)
+# ---------------------------------------------------------------------------
+
+
+class TestMinerUClient:
+    """Test the MinerU signed local-file upload API with mocked HTTP."""
+
+    def test_submit_file_creates_task_and_uploads_bytes(self, tmp_path):
+        from app.services.mineru_client import MinerUClient
+
+        file_path = tmp_path / "resume.pdf"
+        file_path.write_bytes(b"%PDF-1.4 mock")
+
+        class MockResponse:
+            def __init__(self, payload=None, status_code=200):
+                self.payload = payload
+                self.status_code = status_code
+
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return self.payload
+
+        class MockSession:
+            def post(self, url, **kwargs):
+                assert url == "https://test.api/api/v1/agent/parse/file"
+                assert kwargs["json"] == {
+                    "file_name": "resume.pdf",
+                    "language": "ch",
+                    "enable_table": True,
+                    "is_ocr": False,
+                    "enable_formula": True,
+                }
+                assert "Authorization" not in kwargs["headers"]
+                return MockResponse(
+                    {
+                        "code": 0,
+                        "data": {
+                            "task_id": "task_123",
+                            "file_url": "https://oss.example/upload",
+                        },
+                    }
+                )
+
+            def put(self, url, **kwargs):
+                assert url == "https://oss.example/upload"
+                assert kwargs["data"].read() == b"%PDF-1.4 mock"
+                return MockResponse(status_code=200)
+
+        client = MinerUClient(base_url="https://test.api")
+        client._session = MockSession()
+        task = client.submit_file(file_path)
+        assert task["task_id"] == "task_123"
+
+    def test_base_url_accepts_legacy_v4_task_endpoint(self):
+        from app.services.mineru_client import MinerUClient
+
+        client = MinerUClient(
+            base_url="https://mineru.net/api/v4/extract/task",
+        )
+        assert client.base_url == "https://mineru.net/api/v1/agent"
+        assert client._parse_file_url == "https://mineru.net/api/v1/agent/parse/file"
+
+    def test_extract_polls_and_downloads_markdown(self, tmp_path):
+        from app.services.mineru_client import MinerUClient
+
+        file_path = tmp_path / "resume.docx"
+        file_path.write_bytes(b"mock-docx")
+
+        class MockResponse:
+            def __init__(self, payload=None, status_code=200, text=""):
+                self.payload = payload
+                self.status_code = status_code
+                self.text = text
+
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return self.payload
+
+        class MockSession:
+            def post(self, *args, **kwargs):
+                return MockResponse(
+                    {
+                        "code": 0,
+                        "data": {
+                            "task_id": "task_123",
+                            "file_url": "https://oss.example/upload",
+                        },
+                    }
+                )
+
+            def put(self, *args, **kwargs):
+                return MockResponse(status_code=201)
+
+            def get(self, url, **kwargs):
+                if url.endswith("/parse/task_123"):
+                    return MockResponse(
+                        {
+                            "code": 0,
+                            "data": {
+                                "task_id": "task_123",
+                                "state": "done",
+                                "markdown_url": "https://cdn.example/resume.md",
+                            },
+                        }
+                    )
+                assert url == "https://cdn.example/resume.md"
+                return MockResponse(text="# Resume\nPython engineer")
+
+        client = MinerUClient(
+            base_url="https://test.api/api/v1/agent",
+            poll_interval=0,
+        )
+        client._session = MockSession()
+        assert client.extract(file_path) == "# Resume\nPython engineer"
+
+    def test_mineru_failure_falls_back_to_markitdown(self, monkeypatch, tmp_path):
+        from app.services.parser import _convert_via_mineru
+
+        file_path = tmp_path / "resume.pdf"
+        file_path.write_bytes(b"%PDF-1.4")
+
+        class FailingClient:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                pass
+
+            def extract(self, path):
+                raise RuntimeError("network unavailable")
+
+        monkeypatch.setattr("app.services.mineru_client.MinerUClient", FailingClient)
+        assert _convert_via_mineru(file_path) is None

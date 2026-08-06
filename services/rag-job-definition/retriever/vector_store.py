@@ -5,8 +5,6 @@ os.environ["ANONYMIZED_TELEMETRY"] = "False"
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 import json
-from dotenv import load_dotenv, find_dotenv
-load_dotenv(find_dotenv())
 
 class ChromaRetriever:
     """

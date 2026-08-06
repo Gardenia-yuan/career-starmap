@@ -19,6 +19,24 @@ Neo4j 知识图谱、简历解析、人岗匹配和学习路径等模块整合�
 冻结回归证据，不能当作未知盲测成绩。详细说明见
 [`docs/main_pipeline_candidate_v1.md`](docs/main_pipeline_candidate_v1.md)。
 
+## 简历匹配与学习路径模块
+
+`feat/rag-module` 的 FastAPI 后端、Streamlit 页面、简历解析、人岗匹配、能力差距和学习路径
+代码已汇入 `app/` 与 `frontend/`，并复用 `services/rag-job-definition/` 的 JD 证据库。默认可
+使用规则解析与 ATS 降级路径；调用聊天模型、Embedding 或 MinerU 前，需要在本机 `.env`
+配置对应服务，真实密钥不得提交。
+
+```bash
+uv sync --extra test
+uv run uvicorn app.main:app --host 127.0.0.1 --port 8000
+# 另一个终端
+uv run streamlit run frontend/main.py --server.address 127.0.0.1 --server.port 8501
+```
+
+后端文档位于 <http://127.0.0.1:8000/docs>，前端位于 <http://127.0.0.1:8501>。本地 Chroma
+索引、上传简历和 SQLite 状态位于 `data/chroma_db/`、`data/resume_uploads/`、
+`data/pjf_baseline.db`，均不会提交 Git。
+
 > **当前定位**：七层已由统一编排器接成可重复闭环。统一页面可一键执行多源输入、清洗
 > 与可信度、岗位能力抽取、新岗位发现、既有岗位演化、证据约束 RAG、技能级图谱、简历
 > 匹配和学习路径，并自动创建两个待人工审核项。批准内容会幂等写入本地可审计图谱；使用

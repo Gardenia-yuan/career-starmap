@@ -36,6 +36,7 @@ class BM25RetrieverWrapper:
         根据当前文档列表重建 BM25 检索器
         """
         print(f"🔄 正在构建 BM25 检索器，当前文档数: {len(self.all_documents)}")
+        # print(f"Building BM25 retriever; documents: {len(self.all_documents)}")
         self.retriever = BM25Retriever.from_documents(
             documents=self.all_documents,
             k=self.k,
@@ -59,6 +60,7 @@ class BM25RetrieverWrapper:
         """
         if not self.retriever:
             print("⚠️ 警告：BM25 检索器未初始化，无法执行检索。")
+            # print("Warning: BM25 retriever is not initialized.")
             return []
         
         # 设置检索结果数量

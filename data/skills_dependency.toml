@@ -1,0 +1,3249 @@
+# Generated from skill_dependencies_evidence.json and skill_groups_evidence.json.
+# Runtime sections are [prerequisites] and [clusters]; evidence is retained below.
+
+[prerequisites]
+"NumPy" = ["Python"]
+"Pandas" = ["Python", "NumPy"]
+"PyTorch" = ["Python", "Machine Learning"]
+"TensorFlow" = ["Python", "Machine Learning"]
+"Keras" = ["Python"]
+"Django" = ["Python"]
+"Flask" = ["Python"]
+"FastAPI" = ["Python", "RESTful"]
+"OpenCV" = ["Python"]
+"NLP" = ["Python"]
+"pytest" = ["Python"]
+"MLOps" = ["Python"]
+"Spring Boot" = ["Java"]
+"Spring MVC" = ["Java"]
+"Spring Cloud" = ["Spring Boot", "Java"]
+"MyBatis" = ["Java"]
+"Hibernate" = ["Java"]
+"JUnit" = ["Java"]
+"TypeScript" = ["JavaScript"]
+"React" = ["JavaScript", "CSS3"]
+"Vue" = ["JavaScript", "CSS3"]
+"Angular" = ["JavaScript", "TypeScript"]
+"Node.js" = ["JavaScript"]
+"MySQL" = ["SQL", "PHP"]
+"PostgreSQL" = ["SQL"]
+"Oracle" = ["SQL"]
+"SQL Server" = ["SQL"]
+"DB2" = ["SQL"]
+"Hive" = ["SQL", "Hadoop"]
+"ClickHouse" = ["SQL"]
+"Docker" = ["Linux基础"]
+"Kubernetes" = ["Docker"]
+"Jenkins" = ["Git", "CI/CD"]
+"CI/CD" = ["DevOps"]
+"Prometheus" = ["Kubernetes"]
+"Grafana" = ["Prometheus"]
+"MapReduce" = ["Hadoop"]
+"Deep Learning" = ["Machine Learning", "MNN"]
+"CNN" = ["Deep Learning", "Caffe"]
+"Transformer" = ["Deep Learning"]
+"LLM" = ["Transformer"]
+"RAG" = ["LLM", "Knowledge Graph"]
+"Spark" = ["Python", "Scala", "Java", "Hadoop", "Kafka"]
+"Selenium" = ["Python"]
+"Tomcat" = ["Java", "Spring Boot"]
+"Dubbo" = ["Java", "SOA"]
+"Kafka" = ["Java"]
+"RabbitMQ" = ["Java"]
+"ZooKeeper" = ["Java"]
+"CSS3" = ["HTML5"]
+"JavaScript" = ["HTML5"]
+"Socket" = ["TCP/IP", "Rust", "C++"]
+"Shell" = ["Linux"]
+"Bash" = ["Shell", "Linux"]
+"Nginx" = ["Linux"]
+"Doris" = ["SQL"]
+"HBase" = ["Hadoop"]
+"Sqoop" = ["Hadoop"]
+"Flume" = ["Hadoop"]
+"Flink" = ["Kafka"]
+"Apache Hudi" = ["Spark", "Flink"]
+"OLAP" = ["SQL", "Data Modeling"]
+"Tableau" = ["SQL"]
+"Power BI" = ["SQL"]
+"Data Modeling" = ["SQL"]
+"Data Governance" = ["Data Modeling", "ETL"]
+"SVM" = ["Machine Learning"]
+"GBDT" = ["Machine Learning"]
+"XGBoost" = ["Machine Learning", "Feature Engineering"]
+"Recommendation System" = ["Machine Learning", "Search Algorithm"]
+"Time Series Forecasting" = ["Machine Learning"]
+"Speech Recognition" = ["Machine Learning"]
+"OCR" = ["Computer Vision"]
+"SLAM" = ["Computer Vision", "ROS", "IMU"]
+"YOLO" = ["CNN"]
+"GAN" = ["Deep Learning"]
+"LSTM" = ["Deep Learning"]
+"BERT" = ["Deep Learning", "Transformer"]
+"Stable Diffusion" = ["Deep Learning"]
+"AIGC" = ["Stable Diffusion"]
+"Prompt Engineering" = ["LLM"]
+"Tool Calling" = ["LLM", "MCP"]
+"MCP" = ["LLM"]
+"Model Fine-tuning" = ["LLM"]
+"LoRA" = ["Model Fine-tuning"]
+"SFT" = ["Model Fine-tuning"]
+"RLHF" = ["SFT", "Reinforcement Learning"]
+"vLLM" = ["LLM", "GPU", "Inference Optimization"]
+"TensorRT" = ["GPU", "Deep Learning", "Inference Optimization"]
+"LangChain" = ["Python", "LLM"]
+"LangGraph" = ["LangChain", "Agent", "Workflow Orchestration"]
+"Milvus" = ["RAG", "Python"]
+"Qt" = ["C++"]
+"Eigen" = ["C++"]
+"PCL" = ["C++"]
+"ROS" = ["C++", "AGV"]
+"GIS" = ["GPS"]
+"STM32" = ["MCU", "ARM"]
+"RTOS" = ["STM32"]
+"CANoe" = ["AUTOSAR"]
+"HIL" = ["CANoe", "ADAS"]
+"OpenStack" = ["KVM", "Linux"]
+"ArcGIS" = ["GIS"]
+"QGIS" = ["GIS"]
+"PostGIS" = ["QGIS", "PostgreSQL"]
+"Figma" = ["UI"]
+"Axure" = ["UI"]
+"Visio" = ["UI"]
+"DNS" = ["TCP/IP"]
+"OSPF" = ["TCP/IP"]
+"Elasticsearch" = ["Linux"]
+"Redis" = ["Linux"]
+"JVM" = ["Java"]
+"JMeter" = ["Java"]
+"unittest" = ["Python"]
+"CVAT" = ["Data Annotation"]
+"Label Studio" = ["Data Annotation"]
+"LabelMe" = ["Data Annotation"]
+"Unity" = ["C#", "UI"]
+"WPF" = ["C#"]
+"UE4" = ["C++"]
+"Caffe" = ["C++", "Python"]
+"AWS" = ["Linux", "PaaS", "CDN"]
+"Azure" = ["Linux", "PaaS"]
+"MQTT" = ["IoT", "TCP/IP"]
+"HMI" = ["PLC"]
+"PCB Layout" = ["FPGA"]
+"SoC" = ["ARM"]
+"MCU" = ["SPI", "USB"]
+"ARM" = ["DSP"]
+"DSP" = ["FPGA", "Matlab"]
+"ADAS" = ["AUTOSAR"]
+"Leaflet" = ["GIS"]
+"BIM" = ["AutoCAD"]
+"UEFI" = ["BIOS"]
+"VR" = ["Unity"]
+"3DGS" = ["Computer Vision"]
+"MANO" = ["SMPL"]
+"Optimization" = ["Operations Research", "Matlab"]
+"Search Algorithm" = ["SEO", "Knowledge Graph"]
+"UI" = ["PRD"]
+"MES" = ["ERP", "APS"]
+"PLC" = ["MES", "PID", "BMS"]
+"ERP" = ["RPA"]
+"ChatGPT" = ["LLM"]
+"DeepSeek" = ["LLM"]
+"Qwen" = ["LLM"]
+"Workflow Orchestration" = ["Agent"]
+"Reinforcement Learning" = ["Machine Learning"]
+"Halcon" = ["Computer Vision"]
+"VisionPro" = ["Computer Vision", "Unity"]
+"ISP" = ["Computer Vision"]
+"DevOps" = ["Jira"]
+"PRD" = ["Jira"]
+"HTML5" = ["PHP"]
+"NPU" = ["ARM"]
+"MongoDB" = ["Python", "Node.js", "Java"]
+"Flutter" = ["UI"]
+"Photoshop" = ["UI"]
+"Machine Learning" = ["SAS"]
+"Hadoop" = ["Impala"]
+"SDN" = ["NFV"]
+"SaaS" = ["PaaS"]
+"Java" = ["UML"]
+"IoT" = ["RFID", "BMS"]
+"Computer Vision" = ["AOI", "CVPR", "ICCV"]
+"AutoCAD" = ["CAE"]
+"Python" = ["NGS", "SDK"]
+"POC" = ["PRD"]
+"C++" = ["MNN"]
+"Linux" = ["Perl"]
+"BIOS" = ["BMC"]
+"FPGA" = ["CPLD"]
+"RESTful" = ["Go"]
+
+[clusters]
+"编程语言与运行时" = ["Java", "Python", "C++", "C#", "Go", "Rust", "PHP", "JavaScript", "TypeScript", "Shell", "Bash", "Scala", "Matlab", "Perl", "VBA", "JVM"]
+"Web 前端与跨平台界面" = ["HTML5", "CSS3", "Vue", "React", "Angular", "Node.js", "Flutter", "UI", "Figma", "Axure", "Visio", "WPF"]
+"Web 后端与企业应用" = ["Spring Boot", "Spring Cloud", "Spring MVC", "MyBatis", "Hibernate", "Dubbo", "Django", "Flask", "FastAPI", "Tomcat", "RESTful", "Socket", "SOA", "SDK"]
+"数据库与检索系统" = ["SQL", "MySQL", "Oracle", "PostgreSQL", "SQL Server", "MongoDB", "Redis", "Elasticsearch", "HBase", "ClickHouse", "DB2", "Doris", "Milvus", "PostGIS"]
+"大数据与数据工程" = ["Hadoop", "Spark", "Flink", "Hive", "Kafka", "MapReduce", "Flume", "Sqoop", "Apache Hudi", "Impala", "ETL", "Data Modeling", "Data Governance", "OLAP", "ZooKeeper"]
+"云计算、云原生与运维" = ["Docker", "Kubernetes", "Jenkins", "Git", "Linux", "Nginx", "RabbitMQ", "AWS", "Azure", "OpenStack", "KVM", "Prometheus", "Grafana", "CDN", "PaaS", "SaaS", "CI/CD", "DevOps", "MLOps", "ITIL"]
+"机器学习与优化" = ["Machine Learning", "Deep Learning", "Reinforcement Learning", "Optimization", "Feature Engineering", "SVM", "GBDT", "XGBoost", "Recommendation System", "Search Algorithm", "Speech Recognition", "Time Series Forecasting", "Operations Research", "SAS", "Pandas", "NumPy", "NGS"]
+"深度学习与生成式模型" = ["TensorFlow", "PyTorch", "Keras", "Caffe", "CNN", "LSTM", "GAN", "Transformer", "BERT", "YOLO", "Stable Diffusion", "AIGC", "3DGS", "DeepSeek", "Qwen", "LLM", "ChatGPT", "LoRA", "SFT", "RLHF", "vLLM", "Inference Optimization", "GPU", "TensorRT", "MNN"]
+"NLP、RAG 与智能体" = ["NLP", "LangChain", "LangGraph", "RAG", "Agent", "Prompt Engineering", "Model Fine-tuning", "Tool Calling", "Workflow Orchestration", "MCP", "Knowledge Graph"]
+"计算机视觉与数据标注" = ["Computer Vision", "OpenCV", "OCR", "Halcon", "VisionPro", "SLAM", "AOI", "CVAT", "Label Studio", "LabelMe", "Data Annotation", "ISP", "ICCV", "CVPR", "MANO", "SMPL", "激光雷达", "Eigen", "PCL"]
+"机器人、嵌入式与工业控制" = ["ROS", "IoT", "ARM", "MCU", "STM32", "RTOS", "PLC", "PID", "IMU", "GPS", "AGV", "ADAS", "AUTOSAR", "CANoe", "HIL", "HMI", "BMS", "MQTT", "RFID", "SPI", "USB", "DSP", "NPU", "FPGA", "CPLD", "SoC", "PCB Layout", "APS", "MES", "BMC", "BIOS", "UEFI"]
+"网络协议与安全运营" = ["TCP/IP", "DNS", "OSPF", "SDN", "NFV", "SOC"]
+"图形、游戏与三维交互" = ["Photoshop", "AE", "AutoCAD", "CAE", "BIM", "Unity", "UE4", "VR", "Qt"]
+"测试与质量工程" = ["JUnit", "Selenium", "JMeter", "unittest", "pytest"]
+"产品、项目与工程管理" = ["ERP", "Jira", "PRD", "POC", "UML", "RPA"]
+"GIS、地图与商业分析" = ["GIS", "ArcGIS", "QGIS", "Leaflet", "Tableau", "Power BI", "SEO"]
+
+# Evidence for prerequisite relations.
+
+[[dependency_evidence]]
+"id" = "dep-001"
+"prerequisite" = "Python"
+"dependent" = "NumPy"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.98
+"evidence_title" = "NumPy User Guide - Quickstart"
+"evidence_url" = "https://numpy.org/doc/stable/user/quickstart.html"
+"evidence" = "NumPy 的官方 Quickstart 将 Python 基础作为使用数组、索引和通用函数的学习基础。"
+
+[[dependency_evidence]]
+"id" = "dep-002"
+"prerequisite" = "Python"
+"dependent" = "Pandas"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.98
+"evidence_title" = "pandas - 10 minutes to pandas"
+"evidence_url" = "https://pandas.pydata.org/docs/user_guide/10min.html"
+"evidence" = "pandas 官方入门材料以 Python 代码演示 DataFrame、Series 和数据处理操作。"
+
+[[dependency_evidence]]
+"id" = "dep-003"
+"prerequisite" = "NumPy"
+"dependent" = "Pandas"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.93
+"evidence_title" = "pandas - 10 minutes to pandas"
+"evidence_url" = "https://pandas.pydata.org/docs/user_guide/10min.html"
+"evidence" = "pandas 官方用户指南将 NumPy 数组作为数据处理生态中的基础对象，许多 pandas 操作与 NumPy 类型和函数互操作。"
+
+[[dependency_evidence]]
+"id" = "dep-004"
+"prerequisite" = "Python"
+"dependent" = "PyTorch"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.98
+"evidence_title" = "PyTorch - Learn the Basics"
+"evidence_url" = "https://docs.pytorch.org/tutorials/beginner/basics/intro.html"
+"evidence" = "PyTorch 官方 Basics 教程使用 Python 完成张量、数据加载、模型构建、优化和保存等全部示例。"
+
+[[dependency_evidence]]
+"id" = "dep-005"
+"prerequisite" = "Machine Learning"
+"dependent" = "PyTorch"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "PyTorch - Learn the Basics"
+"evidence_url" = "https://docs.pytorch.org/tutorials/beginner/basics/intro.html"
+"evidence" = "PyTorch 官方入门路线围绕完整机器学习工作流组织内容，先介绍数据、模型、优化和训练，再进入具体任务。"
+
+[[dependency_evidence]]
+"id" = "dep-006"
+"prerequisite" = "Python"
+"dependent" = "TensorFlow"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.97
+"evidence_title" = "TensorFlow - Basic classification"
+"evidence_url" = "https://www.tensorflow.org/tutorials/quickstart/beginner"
+"evidence" = "TensorFlow 官方快速入门使用 Python、NumPy 和 Keras API 构建并训练第一个模型。"
+
+[[dependency_evidence]]
+"id" = "dep-007"
+"prerequisite" = "Machine Learning"
+"dependent" = "TensorFlow"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "TensorFlow Learn"
+"evidence_url" = "https://www.tensorflow.org/learn"
+"evidence" = "TensorFlow 官方学习路径先覆盖机器学习基础，再进入神经网络、视觉和自然语言等 TensorFlow 任务。"
+
+[[dependency_evidence]]
+"id" = "dep-008"
+"prerequisite" = "Python"
+"dependent" = "Keras"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.96
+"evidence_title" = "Keras - Getting started"
+"evidence_url" = "https://keras.io/getting_started/"
+"evidence" = "Keras 官方入门文档以 Python API 展示模型创建、编译、训练和预测。"
+
+[[dependency_evidence]]
+"id" = "dep-009"
+"prerequisite" = "Python"
+"dependent" = "Django"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.99
+"evidence_title" = "Django - Writing your first Django app"
+"evidence_url" = "https://docs.djangoproject.com/en/5.2/intro/tutorial01/"
+"evidence" = "Django 官方教程明确要求读者具备 Python 基础，并使用 Python 创建项目、模型和视图。"
+
+[[dependency_evidence]]
+"id" = "dep-010"
+"prerequisite" = "Python"
+"dependent" = "Flask"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.99
+"evidence_title" = "Flask - Quickstart"
+"evidence_url" = "https://flask.palletsprojects.com/en/stable/quickstart/"
+"evidence" = "Flask 官方 Quickstart 以 Python 模块和装饰器构建最小 Web 应用。"
+
+[[dependency_evidence]]
+"id" = "dep-011"
+"prerequisite" = "Python"
+"dependent" = "FastAPI"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.99
+"evidence_title" = "FastAPI - First Steps"
+"evidence_url" = "https://fastapi.tiangolo.com/tutorial/first-steps/"
+"evidence" = "FastAPI 官方第一步教程使用 Python 类型标注、函数和装饰器定义 API。"
+
+[[dependency_evidence]]
+"id" = "dep-012"
+"prerequisite" = "Python"
+"dependent" = "OpenCV"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.92
+"evidence_title" = "OpenCV-Python Tutorials"
+"evidence_url" = "https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html"
+"evidence" = "OpenCV 官方 Python 教程以 Python 绑定讲解图像读写、绘图、视频和计算机视觉算法。"
+
+[[dependency_evidence]]
+"id" = "dep-013"
+"prerequisite" = "Python"
+"dependent" = "NLP"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.94
+"evidence_title" = "NLTK Book"
+"evidence_url" = "https://www.nltk.org/book/"
+"evidence" = "NLTK 官方书籍使用 Python 代码介绍文本处理、分词、分类和语言数据。"
+
+[[dependency_evidence]]
+"id" = "dep-014"
+"prerequisite" = "Python"
+"dependent" = "pytest"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.98
+"evidence_title" = "pytest - Get Started"
+"evidence_url" = "https://docs.pytest.org/en/stable/getting-started.html"
+"evidence" = "pytest 官方入门文档用 Python 文件、函数和断言编写第一个测试。"
+
+[[dependency_evidence]]
+"id" = "dep-015"
+"prerequisite" = "Python"
+"dependent" = "MLOps"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.84
+"evidence_title" = "MLflow - Getting Started"
+"evidence_url" = "https://mlflow.org/docs/latest/ml/getting-started/quickstart/"
+"evidence" = "MLflow 官方快速入门使用 Python 记录机器学习实验、指标、模型和运行结果。"
+
+[[dependency_evidence]]
+"id" = "dep-016"
+"prerequisite" = "Java"
+"dependent" = "Spring Boot"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.98
+"evidence_title" = "Spring - Quickstart"
+"evidence_url" = "https://spring.io/quickstart"
+"evidence" = "Spring 官方 Quickstart 使用 Java 创建 Spring Boot 应用并运行第一个接口。"
+
+[[dependency_evidence]]
+"id" = "dep-017"
+"prerequisite" = "Java"
+"dependent" = "Spring MVC"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.97
+"evidence_title" = "Spring Framework - Web MVC"
+"evidence_url" = "https://docs.spring.io/spring-framework/reference/web/webmvc.html"
+"evidence" = "Spring MVC 官方参考文档围绕 Java 控制器、注解、请求映射和 Web 应用配置展开。"
+
+[[dependency_evidence]]
+"id" = "dep-018"
+"prerequisite" = "Spring Boot"
+"dependent" = "Spring Cloud"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.96
+"evidence_title" = "Spring Cloud Project"
+"evidence_url" = "https://spring.io/projects/spring-cloud"
+"evidence" = "Spring Cloud 官方项目说明将其定位为基于 Spring Boot 的微服务开发工具集。"
+
+[[dependency_evidence]]
+"id" = "dep-019"
+"prerequisite" = "Java"
+"dependent" = "Spring Cloud"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.93
+"evidence_title" = "Spring Cloud Project"
+"evidence_url" = "https://spring.io/projects/spring-cloud"
+"evidence" = "Spring Cloud 的官方示例和依赖体系建立在 Spring/Java 应用之上，因此 Java 是其上游基础。"
+
+[[dependency_evidence]]
+"id" = "dep-020"
+"prerequisite" = "Java"
+"dependent" = "MyBatis"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.98
+"evidence_title" = "MyBatis - Getting Started"
+"evidence_url" = "https://mybatis.org/mybatis-3/getting-started.html"
+"evidence" = "MyBatis 官方 Getting Started 使用 Java 配置、Mapper 接口和 SQL 映射。"
+
+[[dependency_evidence]]
+"id" = "dep-021"
+"prerequisite" = "Java"
+"dependent" = "Hibernate"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.98
+"evidence_title" = "Hibernate ORM Documentation"
+"evidence_url" = "https://hibernate.org/orm/documentation/6.6/"
+"evidence" = "Hibernate ORM 官方文档围绕 Java 持久化 API、实体和 Java 配置示例展开。"
+
+[[dependency_evidence]]
+"id" = "dep-022"
+"prerequisite" = "Java"
+"dependent" = "JUnit"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.98
+"evidence_title" = "JUnit 5 User Guide"
+"evidence_url" = "https://docs.junit.org/current/user-guide/"
+"evidence" = "JUnit 官方用户指南以 Java 测试类、注解和断言说明单元测试。"
+
+[[dependency_evidence]]
+"id" = "dep-023"
+"prerequisite" = "JavaScript"
+"dependent" = "TypeScript"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.99
+"evidence_title" = "TypeScript Handbook - TypeScript for JavaScript Programmers"
+"evidence_url" = "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html"
+"evidence" = "TypeScript 官方手册明确从 JavaScript 程序员的知识出发，说明 TypeScript 是 JavaScript 的类型化超集。"
+
+[[dependency_evidence]]
+"id" = "dep-024"
+"prerequisite" = "JavaScript"
+"dependent" = "React"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.98
+"evidence_title" = "React - Learn"
+"evidence_url" = "https://react.dev/learn"
+"evidence" = "React 官方 Learn 教程使用 JavaScript 函数、组件、状态和事件构建 UI。"
+
+[[dependency_evidence]]
+"id" = "dep-025"
+"prerequisite" = "JavaScript"
+"dependent" = "Vue"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.98
+"evidence_title" = "Vue - Introduction"
+"evidence_url" = "https://vuejs.org/guide/introduction.html"
+"evidence" = "Vue 官方指南以 JavaScript 基础和单文件组件语法介绍响应式 UI 开发。"
+
+[[dependency_evidence]]
+"id" = "dep-026"
+"prerequisite" = "JavaScript"
+"dependent" = "Angular"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.95
+"evidence_title" = "Angular - What is Angular?"
+"evidence_url" = "https://angular.dev/overview"
+"evidence" = "Angular 官方概览介绍其用于构建 Web 应用，并以 JavaScript/TypeScript 组件模型为基础。"
+
+[[dependency_evidence]]
+"id" = "dep-027"
+"prerequisite" = "TypeScript"
+"dependent" = "Angular"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.98
+"evidence_title" = "Angular - TypeScript configuration"
+"evidence_url" = "https://angular.dev/tools/cli/setup-local"
+"evidence" = "Angular 官方本地设置和 CLI 示例以 TypeScript 项目为默认开发路径。"
+
+[[dependency_evidence]]
+"id" = "dep-028"
+"prerequisite" = "JavaScript"
+"dependent" = "Node.js"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.99
+"evidence_title" = "Node.js - Introduction to Node.js"
+"evidence_url" = "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+"evidence" = "Node.js 官方入门文档介绍在浏览器外运行 JavaScript，并使用 JavaScript 编写服务器程序。"
+
+[[dependency_evidence]]
+"id" = "dep-029"
+"prerequisite" = "SQL"
+"dependent" = "MySQL"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.97
+"evidence_title" = "MySQL Tutorial"
+"evidence_url" = "https://dev.mysql.com/doc/mysql-tutorial-excerpt/8.0/en/"
+"evidence" = "MySQL 官方教程以 CREATE、SELECT、JOIN 等 SQL 语句讲解数据库操作。"
+
+[[dependency_evidence]]
+"id" = "dep-030"
+"prerequisite" = "SQL"
+"dependent" = "PostgreSQL"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.97
+"evidence_title" = "PostgreSQL Tutorial"
+"evidence_url" = "https://www.postgresql.org/docs/current/tutorial.html"
+"evidence" = "PostgreSQL 官方教程从 SQL 语法、表、查询和事务开始介绍 PostgreSQL。"
+
+[[dependency_evidence]]
+"id" = "dep-031"
+"prerequisite" = "SQL"
+"dependent" = "Oracle"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.96
+"evidence_title" = "Oracle Database SQL Language Reference"
+"evidence_url" = "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+"evidence" = "Oracle 官方 SQL Language Reference 以 SQL 语句、表达式和数据定义说明 Oracle 数据库开发。"
+
+[[dependency_evidence]]
+"id" = "dep-032"
+"prerequisite" = "SQL"
+"dependent" = "SQL Server"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.97
+"evidence_title" = "Microsoft Learn - Transact-SQL reference"
+"evidence_url" = "https://learn.microsoft.com/en-us/sql/t-sql/language-reference"
+"evidence" = "Microsoft 官方 T-SQL 参考以 SQL Server 的 SQL 语言元素、语句和函数为主体。"
+
+[[dependency_evidence]]
+"id" = "dep-033"
+"prerequisite" = "SQL"
+"dependent" = "DB2"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.95
+"evidence_title" = "IBM Db2 SQL Reference"
+"evidence_url" = "https://www.ibm.com/docs/en/db2/11.5?topic=reference-sql"
+"evidence" = "IBM Db2 官方 SQL Reference 以 SQL 语句和表达式说明 Db2 数据库访问。"
+
+[[dependency_evidence]]
+"id" = "dep-034"
+"prerequisite" = "SQL"
+"dependent" = "Hive"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "Apache Hive - LanguageManual"
+"evidence_url" = "https://cwiki.apache.org/confluence/display/Hive/LanguageManual"
+"evidence" = "Apache Hive 官方 LanguageManual 以 HiveQL 的 SELECT、JOIN、DDL 和函数介绍大数据查询。"
+
+[[dependency_evidence]]
+"id" = "dep-035"
+"prerequisite" = "SQL"
+"dependent" = "ClickHouse"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.91
+"evidence_title" = "ClickHouse - SQL Reference"
+"evidence_url" = "https://clickhouse.com/docs/en/sql-reference"
+"evidence" = "ClickHouse 官方 SQL Reference 将 SELECT、INSERT、DDL 和函数作为核心查询入口。"
+
+[[dependency_evidence]]
+"id" = "dep-036"
+"prerequisite" = "Linux"
+"dependent" = "Docker"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.93
+"evidence_title" = "Docker Engine on Ubuntu"
+"evidence_url" = "https://docs.docker.com/engine/install/ubuntu/"
+"evidence" = "Docker 官方 Linux 安装文档要求在 Ubuntu 上配置软件源、服务和命令行环境，Linux 运维基础有助于掌握 Docker。"
+
+[[dependency_evidence]]
+"id" = "dep-037"
+"prerequisite" = "Docker"
+"dependent" = "Kubernetes"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.91
+"evidence_title" = "Kubernetes Basics - Create a Cluster"
+"evidence_url" = "https://kubernetes.io/docs/tutorials/kubernetes-basics/create-cluster/"
+"evidence" = "Kubernetes 官方基础教程先创建并运行容器集群，再讲解 Pod、Deployment 和 Service；容器概念是其直接上游。"
+
+[[dependency_evidence]]
+"id" = "dep-038"
+"prerequisite" = "Linux"
+"dependent" = "Kubernetes"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.84
+"evidence_title" = "Kubernetes - Install kubectl on Linux"
+"evidence_url" = "https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/"
+"evidence" = "Kubernetes 官方工具安装文档提供 Linux 环境下的 kubectl、权限和命令行操作，Linux 是常见学习和部署环境基础。"
+
+[[dependency_evidence]]
+"id" = "dep-039"
+"prerequisite" = "Git"
+"dependent" = "Jenkins"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "Jenkins Pipeline Syntax - Jenkinsfile"
+"evidence_url" = "https://www.jenkins.io/doc/book/pipeline/jenkinsfile/"
+"evidence" = "Jenkins 官方 Pipeline 文档用 Jenkinsfile 配置从 Git 仓库 checkout 源码并执行自动化流水线。"
+
+[[dependency_evidence]]
+"id" = "dep-040"
+"prerequisite" = "CI/CD"
+"dependent" = "Jenkins"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.92
+"evidence_title" = "Jenkins - Pipeline"
+"evidence_url" = "https://www.jenkins.io/doc/book/pipeline/"
+"evidence" = "Jenkins 官方 Pipeline 文档将持续集成、持续交付和自动化流水线作为 Jenkins 的核心使用场景。"
+
+[[dependency_evidence]]
+"id" = "dep-041"
+"prerequisite" = "DevOps"
+"dependent" = "CI/CD"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.87
+"evidence_title" = "Atlassian - DevOps and CI/CD"
+"evidence_url" = "https://www.atlassian.com/devops"
+"evidence" = "DevOps 官方项目说明将持续集成、持续交付和自动化作为开发与运维协作的核心实践。"
+
+[[dependency_evidence]]
+"id" = "dep-042"
+"prerequisite" = "Kubernetes"
+"dependent" = "Prometheus"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.88
+"evidence_title" = "Prometheus - Running Prometheus on Kubernetes"
+"evidence_url" = "https://prometheus.io/docs/prometheus/latest/getting_started/"
+"evidence" = "Prometheus 官方入门材料将 Kubernetes 服务发现和集群指标采集作为常见部署与监控场景。"
+
+[[dependency_evidence]]
+"id" = "dep-043"
+"prerequisite" = "Prometheus"
+"dependent" = "Grafana"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.96
+"evidence_title" = "Grafana - Getting started with Prometheus"
+"evidence_url" = "https://grafana.com/docs/grafana/latest/getting-started/getting-started-prometheus/"
+"evidence" = "Grafana 官方教程先配置 Prometheus 数据源，再用查询和仪表板可视化 Prometheus 指标。"
+
+[[dependency_evidence]]
+"id" = "dep-044"
+"prerequisite" = "Hadoop"
+"dependent" = "MapReduce"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.96
+"evidence_title" = "Apache Hadoop - MapReduce Tutorial"
+"evidence_url" = "https://hadoop.apache.org/docs/current/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html"
+"evidence" = "Hadoop 官方 MapReduce Tutorial 直接使用 Hadoop MapReduce API、作业配置和集群执行模型。"
+
+[[dependency_evidence]]
+"id" = "dep-045"
+"prerequisite" = "Hadoop"
+"dependent" = "Hive"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.89
+"evidence_title" = "Apache Hive - LanguageManual"
+"evidence_url" = "https://cwiki.apache.org/confluence/display/Hive/LanguageManual"
+"evidence" = "Hive 官方文档说明 Hive 面向 Hadoop 数据仓库和分布式数据处理场景，Hadoop 是其常见基础平台。"
+
+[[dependency_evidence]]
+"id" = "dep-046"
+"prerequisite" = "Machine Learning"
+"dependent" = "Deep Learning"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "Google Machine Learning Crash Course - Neural networks"
+"evidence_url" = "https://developers.google.com/machine-learning/crash-course/neural-networks/overview"
+"evidence" = "Google 官方课程把神经网络作为机器学习课程中的进阶模块，并在其前置学习路径中安排回归、分类和损失等机器学习基础。"
+
+[[dependency_evidence]]
+"id" = "dep-047"
+"prerequisite" = "Deep Learning"
+"dependent" = "CNN"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.94
+"evidence_title" = "TensorFlow - Convolutional neural network"
+"evidence_url" = "https://www.tensorflow.org/tutorials/images/cnn"
+"evidence" = "TensorFlow 官方 CNN 教程在神经网络、训练和图像分类基础上介绍卷积层、池化层和 CNN 模型。"
+
+[[dependency_evidence]]
+"id" = "dep-048"
+"prerequisite" = "Deep Learning"
+"dependent" = "Transformer"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.91
+"evidence_title" = "Hugging Face - Transformers documentation"
+"evidence_url" = "https://huggingface.co/docs/transformers/en/llm_tutorial"
+"evidence" = "Hugging Face 官方 Transformers 文档从神经网络模型、预训练和推理流程进入 Transformer 模型使用。"
+
+[[dependency_evidence]]
+"id" = "dep-049"
+"prerequisite" = "Transformer"
+"dependent" = "LLM"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.92
+"evidence_title" = "Hugging Face - LLM tutorial"
+"evidence_url" = "https://huggingface.co/docs/transformers/en/llm_tutorial"
+"evidence" = "Hugging Face 官方 LLM 教程以 Transformer 模型加载、生成和推理为核心，说明 Transformer 是理解 LLM 的上游基础。"
+
+[[dependency_evidence]]
+"id" = "dep-050"
+"prerequisite" = "LLM"
+"dependent" = "RAG"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "LangChain - Build a Retrieval Augmented Generation (RAG) app"
+"evidence_url" = "https://python.langchain.com/docs/tutorials/rag/"
+"evidence" = "LangChain 官方 RAG 教程先配置聊天模型，再加入文档加载、向量检索和上下文生成；LLM 是 RAG 生成环节的直接基础。"
+
+[[dependency_evidence]]
+"id" = "dep-051"
+"prerequisite" = "Python"
+"dependent" = "Spark"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.91
+"evidence_title" = "Apache Spark - PySpark documentation"
+"evidence_url" = "https://spark.apache.org/docs/latest/api/python/"
+"evidence" = "Spark 官方 PySpark API 以 Python 编写 Spark 应用、转换和作业。"
+
+[[dependency_evidence]]
+"id" = "dep-052"
+"prerequisite" = "Scala"
+"dependent" = "Spark"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.93
+"evidence_title" = "Apache Spark - Quick Start"
+"evidence_url" = "https://spark.apache.org/docs/latest/quick-start.html"
+"evidence" = "Spark 官方 Quick Start 直接提供 Scala shell 和 Scala 示例，Scala 是 Spark 原生 API 的重要入口。"
+
+[[dependency_evidence]]
+"id" = "dep-053"
+"prerequisite" = "Java"
+"dependent" = "Spark"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "Apache Spark - Java programming guide"
+"evidence_url" = "https://spark.apache.org/docs/latest/rdd-programming-guide.html"
+"evidence" = "Spark 官方 RDD 编程指南提供 Java API 示例和 Java 编译运行方式。"
+
+[[dependency_evidence]]
+"id" = "dep-054"
+"prerequisite" = "Hadoop"
+"dependent" = "Spark"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.87
+"evidence_title" = "Apache Spark - Running on YARN"
+"evidence_url" = "https://spark.apache.org/docs/latest/running-on-yarn.html"
+"evidence" = "Spark 官方文档说明 Spark 可运行在 Hadoop YARN 上，并使用 Hadoop 配置和集群资源。"
+
+[[dependency_evidence]]
+"id" = "dep-055"
+"prerequisite" = "Python"
+"dependent" = "Selenium"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.93
+"evidence_title" = "Selenium - First script"
+"evidence_url" = "https://www.selenium.dev/documentation/webdriver/getting_started/first_script/"
+"evidence" = "Selenium 官方 WebDriver 入门教程以 Python 编写第一个浏览器自动化脚本。"
+
+[[dependency_evidence]]
+"id" = "dep-056"
+"prerequisite" = "Java"
+"dependent" = "Tomcat"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.93
+"evidence_title" = "Apache Tomcat Documentation"
+"evidence_url" = "https://tomcat.apache.org/tomcat-10.1-doc/"
+"evidence" = "Tomcat 官方文档围绕 Java Servlet、JSP 和 Java Web 应用部署展开。"
+
+[[dependency_evidence]]
+"id" = "dep-057"
+"prerequisite" = "Spring Boot"
+"dependent" = "Tomcat"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.89
+"evidence_title" = "Spring Boot - Embedded Web Servers"
+"evidence_url" = "https://docs.spring.io/spring-boot/reference/web/servlet.html"
+"evidence" = "Spring Boot 官方文档说明 Web 应用可使用嵌入式 Tomcat 运行。"
+
+[[dependency_evidence]]
+"id" = "dep-058"
+"prerequisite" = "Java"
+"dependent" = "Dubbo"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.94
+"evidence_title" = "Apache Dubbo - What is Dubbo?"
+"evidence_url" = "https://dubbo.apache.org/en/overview/what-is-dubbo/"
+"evidence" = "Apache Dubbo 官方介绍和示例以 Java 服务接口、Provider、Consumer 和 RPC 配置为核心。"
+
+[[dependency_evidence]]
+"id" = "dep-059"
+"prerequisite" = "Java"
+"dependent" = "Kafka"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "Apache Kafka - Quick Start"
+"evidence_url" = "https://kafka.apache.org/quickstart"
+"evidence" = "Kafka 官方 Quick Start 使用 Java 客户端创建 Producer、Consumer 和 Topic。"
+
+[[dependency_evidence]]
+"id" = "dep-060"
+"prerequisite" = "Java"
+"dependent" = "RabbitMQ"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "RabbitMQ - Hello World Java"
+"evidence_url" = "https://www.rabbitmq.com/tutorials/tutorial-one-java"
+"evidence" = "RabbitMQ 官方 Java 教程使用 Java 客户端完成连接、发送和接收消息。"
+
+[[dependency_evidence]]
+"id" = "dep-061"
+"prerequisite" = "Java"
+"dependent" = "ZooKeeper"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "Apache ZooKeeper - Programmer's Guide"
+"evidence_url" = "https://zookeeper.apache.org/doc/current/zookeeperProgrammers.html"
+"evidence" = "ZooKeeper 官方编程指南提供 Java API、客户端会话、Watcher 和数据节点示例。"
+
+[[dependency_evidence]]
+"id" = "dep-062"
+"prerequisite" = "HTML5"
+"dependent" = "CSS3"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.92
+"evidence_title" = "MDN - HTML basics"
+"evidence_url" = "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content"
+"evidence" = "MDN Web 文档先用 HTML 组织页面结构，再使用 CSS 为结构添加样式。"
+
+[[dependency_evidence]]
+"id" = "dep-063"
+"prerequisite" = "HTML5"
+"dependent" = "JavaScript"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.93
+"evidence_title" = "MDN - JavaScript first steps"
+"evidence_url" = "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
+"evidence" = "MDN JavaScript 学习路径在 HTML 页面结构基础上加入脚本、事件和 DOM 操作。"
+
+[[dependency_evidence]]
+"id" = "dep-064"
+"prerequisite" = "CSS3"
+"dependent" = "React"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.8
+"evidence_title" = "React - Describing the UI"
+"evidence_url" = "https://react.dev/learn/describing-the-ui"
+"evidence" = "React 官方 UI 教程将组件渲染为 Web UI，样式和布局仍依赖 CSS 基础。"
+
+[[dependency_evidence]]
+"id" = "dep-065"
+"prerequisite" = "CSS3"
+"dependent" = "Vue"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.8
+"evidence_title" = "Vue - Single-File Components"
+"evidence_url" = "https://vuejs.org/guide/scaling-up/sfc.html"
+"evidence" = "Vue 官方单文件组件文档将 template、script 和 style 组合在一起，组件样式需要 CSS 基础。"
+
+[[dependency_evidence]]
+"id" = "dep-066"
+"prerequisite" = "RESTful"
+"dependent" = "FastAPI"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "FastAPI - Features"
+"evidence_url" = "https://fastapi.tiangolo.com/features/"
+"evidence" = "FastAPI 官方特性页将 OpenAPI、HTTP 操作、路径参数和 JSON API 作为核心能力，REST API 概念是直接上游。"
+
+[[dependency_evidence]]
+"id" = "dep-067"
+"prerequisite" = "TCP/IP"
+"dependent" = "Socket"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.96
+"evidence_title" = "Python socket library"
+"evidence_url" = "https://docs.python.org/3/library/socket.html"
+"evidence" = "Python 官方 socket 文档说明 socket 是通信端点，并涉及 TCP/IP 地址族和流式连接。"
+
+[[dependency_evidence]]
+"id" = "dep-068"
+"prerequisite" = "Linux"
+"dependent" = "Shell"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.95
+"evidence_title" = "The Linux command line"
+"evidence_url" = "https://www.gnu.org/software/bash/manual/bash.html"
+"evidence" = "GNU Bash 官方手册以 Unix/Linux 命令解释器、脚本、管道和进程环境为内容。"
+
+[[dependency_evidence]]
+"id" = "dep-069"
+"prerequisite" = "Shell"
+"dependent" = "Bash"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.97
+"evidence_title" = "GNU Bash Reference Manual"
+"evidence_url" = "https://www.gnu.org/software/bash/manual/bash.html"
+"evidence" = "Bash 官方手册将 Bash 定义为兼容 sh 的 shell，并介绍命令、变量、控制结构和脚本。"
+
+[[dependency_evidence]]
+"id" = "dep-070"
+"prerequisite" = "Linux"
+"dependent" = "Bash"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.94
+"evidence_title" = "GNU Bash Reference Manual"
+"evidence_url" = "https://www.gnu.org/software/bash/manual/bash.html"
+"evidence" = "Bash 官方文档以 Unix shell 环境和命令行工作流为使用背景，Linux 基础有助于学习 Bash。"
+
+[[dependency_evidence]]
+"id" = "dep-071"
+"prerequisite" = "Linux"
+"dependent" = "Nginx"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.91
+"evidence_title" = "NGINX - Installing NGINX Open Source"
+"evidence_url" = "https://docs.nginx.com/nginx/admin-guide/installing-nginx/installing-nginx-open-source/"
+"evidence" = "NGINX 官方安装指南以 Linux 软件包、服务、配置文件和进程管理为主要操作环境。"
+
+[[dependency_evidence]]
+"id" = "dep-072"
+"prerequisite" = "SQL"
+"dependent" = "Doris"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.93
+"evidence_title" = "Apache Doris - SQL Manual"
+"evidence_url" = "https://doris.apache.org/docs/sql-manual/basic-element/sql-data-types/overview"
+"evidence" = "Apache Doris 官方 SQL 手册以 SQL 数据类型、表、查询和聚合为核心。"
+
+[[dependency_evidence]]
+"id" = "dep-073"
+"prerequisite" = "Hadoop"
+"dependent" = "HBase"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.91
+"evidence_title" = "Apache HBase - Reference Guide"
+"evidence_url" = "https://hbase.apache.org/book.html"
+"evidence" = "HBase 官方参考指南说明 HBase 运行在 Hadoop/HDFS 生态上，并介绍 RegionServer、HDFS 和表模型。"
+
+[[dependency_evidence]]
+"id" = "dep-074"
+"prerequisite" = "Hadoop"
+"dependent" = "Sqoop"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.94
+"evidence_title" = "Apache Sqoop User Guide"
+"evidence_url" = "https://sqoop.apache.org/docs/1.4.7/SqoopUserGuide.html"
+"evidence" = "Sqoop 官方用户指南围绕 Hadoop 与关系数据库之间的数据导入导出。"
+
+[[dependency_evidence]]
+"id" = "dep-075"
+"prerequisite" = "Hadoop"
+"dependent" = "Flume"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.88
+"evidence_title" = "Apache Flume User Guide"
+"evidence_url" = "https://flume.apache.org/FlumeUserGuide.html"
+"evidence" = "Flume 官方用户指南将事件采集、Source/Channel/Sink 和 Hadoop 数据流作为主要使用场景。"
+
+[[dependency_evidence]]
+"id" = "dep-076"
+"prerequisite" = "Kafka"
+"dependent" = "Flink"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.84
+"evidence_title" = "Apache Flink - Kafka connector"
+"evidence_url" = "https://nightlies.apache.org/flink/flink-docs-stable/docs/connectors/datastream/kafka/"
+"evidence" = "Flink 官方 Kafka connector 文档展示从 Kafka 读取和写入流数据，Kafka 流式消息概念是有益前置。"
+
+[[dependency_evidence]]
+"id" = "dep-077"
+"prerequisite" = "Kafka"
+"dependent" = "Spark"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.83
+"evidence_title" = "Spark Structured Streaming - Kafka Integration"
+"evidence_url" = "https://spark.apache.org/docs/latest/structured-streaming-kafka-integration.html"
+"evidence" = "Spark 官方结构化流文档使用 Kafka source/sink 进行流处理，Kafka topic、partition 和 offset 是直接相关基础。"
+
+[[dependency_evidence]]
+"id" = "dep-078"
+"prerequisite" = "Spark"
+"dependent" = "Apache Hudi"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "Apache Hudi - Quick Start"
+"evidence_url" = "https://hudi.apache.org/docs/quick-start-guide/"
+"evidence" = "Hudi 官方 Quick Start 使用 Spark 写入、查询和增量处理 Hudi 表。"
+
+[[dependency_evidence]]
+"id" = "dep-079"
+"prerequisite" = "Flink"
+"dependent" = "Apache Hudi"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "Apache Hudi - Flink guide"
+"evidence_url" = "https://hudi.apache.org/docs/flink_guide/"
+"evidence" = "Hudi 官方 Flink 指南使用 Flink 流批任务读写 Hudi 数据集。"
+
+[[dependency_evidence]]
+"id" = "dep-080"
+"prerequisite" = "SQL"
+"dependent" = "OLAP"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "Apache Doris - OLAP database"
+"evidence_url" = "https://doris.apache.org/docs/gettingStarted/what-is-apache-doris"
+"evidence" = "Apache Doris 官方介绍将其定位为分析型 OLAP 数据库，查询和聚合主要通过 SQL 完成。"
+
+[[dependency_evidence]]
+"id" = "dep-081"
+"prerequisite" = "Data Modeling"
+"dependent" = "OLAP"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.88
+"evidence_title" = "Apache Doris - Data modeling"
+"evidence_url" = "https://doris.apache.org/docs/table-design/data-model/overview"
+"evidence" = "Doris 官方数据模型文档将明细、聚合和主键模型与分析查询性能联系起来。"
+
+[[dependency_evidence]]
+"id" = "dep-082"
+"prerequisite" = "SQL"
+"dependent" = "Tableau"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.84
+"evidence_title" = "Tableau - Connect to data"
+"evidence_url" = "https://help.tableau.com/current/pro/desktop/en-us/basic-connect-overview.htm"
+"evidence" = "Tableau 官方连接数据指南从关系数据库和 SQL 查询导入数据并创建可视化。"
+
+[[dependency_evidence]]
+"id" = "dep-083"
+"prerequisite" = "SQL"
+"dependent" = "Power BI"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.84
+"evidence_title" = "Power BI - Get data from SQL Server"
+"evidence_url" = "https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-connect-sql-server"
+"evidence" = "Microsoft Power BI 官方教程使用 SQL Server、表和 SQL 查询作为报表数据源。"
+
+[[dependency_evidence]]
+"id" = "dep-084"
+"prerequisite" = "SQL"
+"dependent" = "Data Modeling"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "Microsoft Learn - Data modeling"
+"evidence_url" = "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
+"evidence" = "Microsoft 官方星型模型指南以事实表、维度表和关系查询为核心，SQL 是理解数据模型的基础。"
+
+[[dependency_evidence]]
+"id" = "dep-085"
+"prerequisite" = "Data Modeling"
+"dependent" = "Data Governance"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.82
+"evidence_title" = "Microsoft Purview - Data governance"
+"evidence_url" = "https://learn.microsoft.com/en-us/purview/data-governance"
+"evidence" = "Microsoft 官方数据治理文档将数据资产、元数据、分类和责任管理建立在清晰的数据结构与模型之上。"
+
+[[dependency_evidence]]
+"id" = "dep-086"
+"prerequisite" = "ETL"
+"dependent" = "Data Governance"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.78
+"evidence_title" = "AWS - Data governance"
+"evidence_url" = "https://docs.aws.amazon.com/whitepapers/latest/data-mesh/data-governance.html"
+"evidence" = "AWS 官方数据治理材料讨论数据采集、转换、目录、质量和访问控制，ETL 是其中的数据处理基础。"
+
+[[dependency_evidence]]
+"id" = "dep-087"
+"prerequisite" = "Machine Learning"
+"dependent" = "SVM"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.95
+"evidence_title" = "scikit-learn - Support Vector Machines"
+"evidence_url" = "https://scikit-learn.org/stable/modules/svm.html"
+"evidence" = "scikit-learn 官方 SVM 文档从监督学习、分类、回归和核函数概念介绍 SVM。"
+
+[[dependency_evidence]]
+"id" = "dep-088"
+"prerequisite" = "Machine Learning"
+"dependent" = "GBDT"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.94
+"evidence_title" = "scikit-learn - Gradient Boosting"
+"evidence_url" = "https://scikit-learn.org/stable/modules/ensemble.html#gradient-boosting"
+"evidence" = "scikit-learn 官方集成学习文档在监督学习基础上介绍梯度提升树和损失优化。"
+
+[[dependency_evidence]]
+"id" = "dep-089"
+"prerequisite" = "Machine Learning"
+"dependent" = "XGBoost"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.95
+"evidence_title" = "XGBoost - Learning to use XGBoost"
+"evidence_url" = "https://xgboost.readthedocs.io/en/stable/tutorials/model.html"
+"evidence" = "XGBoost 官方模型教程围绕监督学习数据、目标函数、评估指标和梯度提升训练。"
+
+[[dependency_evidence]]
+"id" = "dep-090"
+"prerequisite" = "Feature Engineering"
+"dependent" = "XGBoost"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.82
+"evidence_title" = "XGBoost - Input data format"
+"evidence_url" = "https://xgboost.readthedocs.io/en/stable/tutorials/input_format.html"
+"evidence" = "XGBoost 官方输入格式文档要求将特征整理为训练矩阵、DMatrix 或 DataFrame。"
+
+[[dependency_evidence]]
+"id" = "dep-091"
+"prerequisite" = "Machine Learning"
+"dependent" = "Recommendation System"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.92
+"evidence_title" = "Google - Recommendation systems"
+"evidence_url" = "https://developers.google.com/machine-learning/recommendation"
+"evidence" = "Google 官方推荐系统课程从机器学习基础进入候选生成、评分和重排。"
+
+[[dependency_evidence]]
+"id" = "dep-092"
+"prerequisite" = "Machine Learning"
+"dependent" = "Time Series Forecasting"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "TensorFlow - Time series forecasting"
+"evidence_url" = "https://www.tensorflow.org/tutorials/structured_data/time_series"
+"evidence" = "TensorFlow 官方时间序列教程先介绍监督学习窗口、特征和预测，再比较线性模型、DNN 和 RNN。"
+
+[[dependency_evidence]]
+"id" = "dep-093"
+"prerequisite" = "Machine Learning"
+"dependent" = "Speech Recognition"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.87
+"evidence_title" = "TensorFlow - Speech recognition"
+"evidence_url" = "https://www.tensorflow.org/tutorials/audio/simple_audio"
+"evidence" = "TensorFlow 官方语音识别教程使用音频特征、训练集、分类模型和评估流程。"
+
+[[dependency_evidence]]
+"id" = "dep-094"
+"prerequisite" = "Computer Vision"
+"dependent" = "OCR"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "Tesseract documentation"
+"evidence_url" = "https://tesseract-ocr.github.io/tessdoc/"
+"evidence" = "Tesseract 官方文档将 OCR 定位为从图像识别文字的计算机视觉应用。"
+
+[[dependency_evidence]]
+"id" = "dep-095"
+"prerequisite" = "Computer Vision"
+"dependent" = "SLAM"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.91
+"evidence_title" = "ORB-SLAM3 documentation"
+"evidence_url" = "https://github.com/UZ-SLAMLab/ORB_SLAM3"
+"evidence" = "ORB-SLAM3 官方项目以视觉、视觉惯性和多地图 SLAM 为核心，要求图像特征和相机模型等计算机视觉基础。"
+
+[[dependency_evidence]]
+"id" = "dep-096"
+"prerequisite" = "CNN"
+"dependent" = "YOLO"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "Ultralytics - YOLO tasks"
+"evidence_url" = "https://docs.ultralytics.com/tasks/"
+"evidence" = "Ultralytics 官方 YOLO 文档围绕目标检测、分类和分割网络，CNN 表征与检测基础是其上游知识。"
+
+[[dependency_evidence]]
+"id" = "dep-097"
+"prerequisite" = "Deep Learning"
+"dependent" = "GAN"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.94
+"evidence_title" = "TensorFlow - DCGAN tutorial"
+"evidence_url" = "https://www.tensorflow.org/tutorials/generative/dcgan"
+"evidence" = "TensorFlow 官方 DCGAN 教程使用生成器、判别器、反向传播和训练循环等深度学习概念。"
+
+[[dependency_evidence]]
+"id" = "dep-098"
+"prerequisite" = "Deep Learning"
+"dependent" = "LSTM"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.94
+"evidence_title" = "Keras - LSTM sequence classification"
+"evidence_url" = "https://keras.io/examples/nlp/bidirectional_lstm_imdb/"
+"evidence" = "Keras 官方 LSTM 示例使用神经网络训练、序列张量、嵌入和反向传播完成文本分类。"
+
+[[dependency_evidence]]
+"id" = "dep-099"
+"prerequisite" = "Deep Learning"
+"dependent" = "BERT"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.92
+"evidence_title" = "Hugging Face - BERT documentation"
+"evidence_url" = "https://huggingface.co/docs/transformers/en/model_doc/bert"
+"evidence" = "Hugging Face 官方 BERT 文档围绕 Transformer 编码器、预训练和微调任务展开。"
+
+[[dependency_evidence]]
+"id" = "dep-100"
+"prerequisite" = "Transformer"
+"dependent" = "BERT"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.97
+"evidence_title" = "BERT model documentation"
+"evidence_url" = "https://huggingface.co/docs/transformers/en/model_doc/bert"
+"evidence" = "BERT 官方模型说明将 BERT 定义为基于 Transformer 的双向编码器模型。"
+
+[[dependency_evidence]]
+"id" = "dep-101"
+"prerequisite" = "Deep Learning"
+"dependent" = "Stable Diffusion"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.89
+"evidence_title" = "Hugging Face Diffusers - Stable Diffusion"
+"evidence_url" = "https://huggingface.co/docs/diffusers/using-diffusers/conditional_image_generation"
+"evidence" = "Diffusers 官方图像生成教程使用扩散模型、U-Net、编码器和推理过程等深度学习概念。"
+
+[[dependency_evidence]]
+"id" = "dep-102"
+"prerequisite" = "Stable Diffusion"
+"dependent" = "AIGC"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.88
+"evidence_title" = "Hugging Face Diffusers - Text-to-image"
+"evidence_url" = "https://huggingface.co/docs/diffusers/using-diffusers/conditional_image_generation"
+"evidence" = "Diffusers 官方文档将 Stable Diffusion 用于文本生成图像，这类生成式模型属于 AIGC 的典型实现。"
+
+[[dependency_evidence]]
+"id" = "dep-103"
+"prerequisite" = "LLM"
+"dependent" = "Prompt Engineering"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "Anthropic - Prompt engineering overview"
+"evidence_url" = "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+"evidence" = "Anthropic 官方提示工程文档围绕 Claude 等大语言模型的指令、上下文和输出控制展开。"
+
+[[dependency_evidence]]
+"id" = "dep-104"
+"prerequisite" = "LLM"
+"dependent" = "Tool Calling"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.91
+"evidence_title" = "OpenAI - Function calling"
+"evidence_url" = "https://platform.openai.com/docs/guides/function-calling"
+"evidence" = "OpenAI 官方函数调用指南说明模型先选择工具并生成参数，再由应用执行工具并返回结果。"
+
+[[dependency_evidence]]
+"id" = "dep-105"
+"prerequisite" = "LLM"
+"dependent" = "MCP"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.87
+"evidence_title" = "Model Context Protocol - Introduction"
+"evidence_url" = "https://modelcontextprotocol.io/introduction"
+"evidence" = "MCP 官方介绍将其定位为连接 AI 应用、数据源和工具的协议，理解 LLM 工具使用有助于学习 MCP。"
+
+[[dependency_evidence]]
+"id" = "dep-106"
+"prerequisite" = "LLM"
+"dependent" = "Model Fine-tuning"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.93
+"evidence_title" = "Hugging Face - Fine-tuning a pretrained model"
+"evidence_url" = "https://huggingface.co/docs/transformers/en/training"
+"evidence" = "Hugging Face 官方训练文档以预训练 Transformer/语言模型为对象，介绍数据、损失和微调流程。"
+
+[[dependency_evidence]]
+"id" = "dep-107"
+"prerequisite" = "Model Fine-tuning"
+"dependent" = "LoRA"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.94
+"evidence_title" = "Hugging Face PEFT - LoRA"
+"evidence_url" = "https://huggingface.co/docs/peft/en/developer_guides/lora"
+"evidence" = "PEFT 官方 LoRA 指南将 LoRA 作为参数高效微调方法，并配置目标模块、秩和训练参数。"
+
+[[dependency_evidence]]
+"id" = "dep-108"
+"prerequisite" = "Model Fine-tuning"
+"dependent" = "SFT"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.93
+"evidence_title" = "Hugging Face TRL - SFT Trainer"
+"evidence_url" = "https://huggingface.co/docs/trl/en/sft_trainer"
+"evidence" = "TRL 官方 SFTTrainer 文档将监督微调作为语言模型训练步骤，并配置数据集、模型和训练参数。"
+
+[[dependency_evidence]]
+"id" = "dep-109"
+"prerequisite" = "SFT"
+"dependent" = "RLHF"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "Hugging Face TRL - RLHF methods"
+"evidence_url" = "https://huggingface.co/docs/trl/en/index"
+"evidence" = "TRL 官方文档将 SFT、奖励建模和 PPO/DPO 等对齐方法作为连续的语言模型后训练流程。"
+
+[[dependency_evidence]]
+"id" = "dep-110"
+"prerequisite" = "LLM"
+"dependent" = "vLLM"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "vLLM - Quickstart"
+"evidence_url" = "https://docs.vllm.ai/en/latest/getting_started/quickstart.html"
+"evidence" = "vLLM 官方 Quickstart 以加载语言模型、启动 OpenAI-compatible server 和生成文本为主线。"
+
+[[dependency_evidence]]
+"id" = "dep-111"
+"prerequisite" = "GPU"
+"dependent" = "TensorRT"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.96
+"evidence_title" = "NVIDIA TensorRT - Quick Start"
+"evidence_url" = "https://docs.nvidia.com/deeplearning/tensorrt/latest/quick-start-guide.html"
+"evidence" = "NVIDIA 官方 TensorRT Quick Start 围绕 NVIDIA GPU、CUDA 环境和推理引擎构建。"
+
+[[dependency_evidence]]
+"id" = "dep-112"
+"prerequisite" = "Deep Learning"
+"dependent" = "TensorRT"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "NVIDIA TensorRT - Working with TensorRT"
+"evidence_url" = "https://docs.nvidia.com/deeplearning/tensorrt/latest/architecture/architecture-overview.html"
+"evidence" = "TensorRT 官方架构文档围绕神经网络模型转换、层、张量、优化和推理部署。"
+
+[[dependency_evidence]]
+"id" = "dep-113"
+"prerequisite" = "GPU"
+"dependent" = "vLLM"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "vLLM - Installation"
+"evidence_url" = "https://docs.vllm.ai/en/latest/getting_started/installation/gpu.html"
+"evidence" = "vLLM 官方 GPU 安装文档要求兼容的 GPU、CUDA/PyTorch 环境和显存配置。"
+
+[[dependency_evidence]]
+"id" = "dep-114"
+"prerequisite" = "Python"
+"dependent" = "LangChain"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.96
+"evidence_title" = "LangChain - Quickstart"
+"evidence_url" = "https://python.langchain.com/docs/tutorials/llm_chain/"
+"evidence" = "LangChain 官方 Python 教程使用 Python 安装包、链、提示模板和模型调用。"
+
+[[dependency_evidence]]
+"id" = "dep-115"
+"prerequisite" = "LLM"
+"dependent" = "LangChain"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "LangChain - LLM chain tutorial"
+"evidence_url" = "https://python.langchain.com/docs/tutorials/llm_chain/"
+"evidence" = "LangChain 官方教程以提示模板连接聊天模型并生成结果，LLM 是链式应用的核心组件。"
+
+[[dependency_evidence]]
+"id" = "dep-116"
+"prerequisite" = "LangChain"
+"dependent" = "LangGraph"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "LangGraph - Introduction"
+"evidence_url" = "https://langchain-ai.github.io/langgraph/tutorials/introduction/"
+"evidence" = "LangGraph 官方介绍将其定位为构建有状态 Agent 工作流的图框架，并与 LangChain 模型和工具集成。"
+
+[[dependency_evidence]]
+"id" = "dep-117"
+"prerequisite" = "Agent"
+"dependent" = "LangGraph"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.87
+"evidence_title" = "LangGraph - Workflows and agents"
+"evidence_url" = "https://langchain-ai.github.io/langgraph/concepts/low_level/"
+"evidence" = "LangGraph 官方概念文档围绕 Agent 状态、节点、边、工具和循环工作流组织内容。"
+
+[[dependency_evidence]]
+"id" = "dep-118"
+"prerequisite" = "RAG"
+"dependent" = "Milvus"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "Milvus - Build RAG with Milvus"
+"evidence_url" = "https://milvus.io/docs/build-rag-with-milvus.md"
+"evidence" = "Milvus 官方 RAG 教程先拆分文档并生成向量，再检索相关片段交给语言模型生成答案。"
+
+[[dependency_evidence]]
+"id" = "dep-119"
+"prerequisite" = "Python"
+"dependent" = "Milvus"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "Milvus - Python SDK"
+"evidence_url" = "https://milvus.io/docs/install-pymilvus.md"
+"evidence" = "Milvus 官方 Python SDK 安装和快速入门使用 Python 创建连接、集合、插入和查询。"
+
+[[dependency_evidence]]
+"id" = "dep-120"
+"prerequisite" = "C++"
+"dependent" = "Qt"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.94
+"evidence_title" = "Qt - Getting started"
+"evidence_url" = "https://doc.qt.io/qt-6/gettingstarted.html"
+"evidence" = "Qt 官方入门路径使用 C++ 创建窗口、对象、信号槽和应用程序。"
+
+[[dependency_evidence]]
+"id" = "dep-121"
+"prerequisite" = "C++"
+"dependent" = "Eigen"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.94
+"evidence_title" = "Eigen - Getting started"
+"evidence_url" = "https://eigen.tuxfamily.org/dox/GettingStarted.html"
+"evidence" = "Eigen 官方 Getting Started 以 C++ 头文件、矩阵和向量运算示例为基础。"
+
+[[dependency_evidence]]
+"id" = "dep-122"
+"prerequisite" = "C++"
+"dependent" = "PCL"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.94
+"evidence_title" = "Point Cloud Library - Tutorials"
+"evidence_url" = "https://pointclouds.org/documentation/tutorials/"
+"evidence" = "PCL 官方教程使用 C++ 点云对象、模板、滤波、分割和可视化 API。"
+
+[[dependency_evidence]]
+"id" = "dep-123"
+"prerequisite" = "C++"
+"dependent" = "ROS"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "ROS 2 - Writing a simple publisher and subscriber"
+"evidence_url" = "https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Cpp-Publisher-And-Subscriber.html"
+"evidence" = "ROS 2 官方 C++ 初学者教程使用 rclcpp、节点、Topic、Publisher 和 Subscriber。"
+
+[[dependency_evidence]]
+"id" = "dep-124"
+"prerequisite" = "ROS"
+"dependent" = "SLAM"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.91
+"evidence_title" = "Nav2 - Navigation with SLAM"
+"evidence_url" = "https://docs.nav2.org/tutorials/docs/navigation2_with_slam.html"
+"evidence" = "Nav2 官方教程在 ROS 2 导航栈上配置 SLAM Toolbox、地图和机器人导航。"
+
+[[dependency_evidence]]
+"id" = "dep-125"
+"prerequisite" = "IMU"
+"dependent" = "SLAM"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.84
+"evidence_title" = "ORB-SLAM3 - Visual-inertial SLAM"
+"evidence_url" = "https://github.com/UZ-SLAMLab/ORB_SLAM3"
+"evidence" = "ORB-SLAM3 官方项目支持视觉惯性 SLAM，使用 IMU 与相机观测联合估计位姿。"
+
+[[dependency_evidence]]
+"id" = "dep-126"
+"prerequisite" = "GPS"
+"dependent" = "GIS"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.88
+"evidence_title" = "QGIS - GPS tools"
+"evidence_url" = "https://docs.qgis.org/latest/en/docs/training_manual/complete_analysis/gps.html"
+"evidence" = "QGIS 官方训练手册使用 GPS 轨迹、坐标和空间图层进行 GIS 分析。"
+
+[[dependency_evidence]]
+"id" = "dep-127"
+"prerequisite" = "MCU"
+"dependent" = "STM32"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.92
+"evidence_title" = "STMicroelectronics - STM32 overview"
+"evidence_url" = "https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html"
+"evidence" = "ST 官方将 STM32 定义为基于 Arm Cortex-M/R/A 的微控制器产品系列，MCU 是其上位概念。"
+
+[[dependency_evidence]]
+"id" = "dep-128"
+"prerequisite" = "ARM"
+"dependent" = "STM32"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.95
+"evidence_title" = "STMicroelectronics - STM32 Cortex MCUs"
+"evidence_url" = "https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html"
+"evidence" = "STM32 官方产品页说明 STM32 基于 Arm Cortex-M 微控制器架构。"
+
+[[dependency_evidence]]
+"id" = "dep-129"
+"prerequisite" = "STM32"
+"dependent" = "RTOS"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.87
+"evidence_title" = "STMicroelectronics - STM32 RTOS integration"
+"evidence_url" = "https://www.st.com/en/embedded-software/x-cube-freertos.html"
+"evidence" = "ST 官方 X-CUBE-FREERTOS 文档展示在 STM32 微控制器上集成实时操作系统和任务调度。"
+
+[[dependency_evidence]]
+"id" = "dep-130"
+"prerequisite" = "AUTOSAR"
+"dependent" = "CANoe"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.84
+"evidence_title" = "Vector - CANoe and AUTOSAR"
+"evidence_url" = "https://www.vector.com/int/en/products/products-a-z/software/canoe/"
+"evidence" = "Vector 官方 CANoe 产品资料将 AUTOSAR 网络、节点和协议测试作为 CANoe 的应用场景。"
+
+[[dependency_evidence]]
+"id" = "dep-131"
+"prerequisite" = "CANoe"
+"dependent" = "HIL"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "Vector - CANoe test and simulation"
+"evidence_url" = "https://www.vector.com/int/en/products/products-a-z/software/canoe/"
+"evidence" = "CANoe 官方产品页涵盖仿真、测试和硬件在环测试流程，CANoe 是学习 HIL 自动化的常见工具基础。"
+
+[[dependency_evidence]]
+"id" = "dep-132"
+"prerequisite" = "KVM"
+"dependent" = "OpenStack"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.91
+"evidence_title" = "OpenStack - Compute virtualization"
+"evidence_url" = "https://docs.openstack.org/nova/latest/admin/configuration/hypervisor-kvm.html"
+"evidence" = "OpenStack Nova 官方文档说明使用 KVM hypervisor 创建和管理计算实例。"
+
+[[dependency_evidence]]
+"id" = "dep-133"
+"prerequisite" = "Linux"
+"dependent" = "OpenStack"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.91
+"evidence_title" = "OpenStack Installation Guide"
+"evidence_url" = "https://docs.openstack.org/install-guide/"
+"evidence" = "OpenStack 官方安装指南以 Linux 控制节点、计算节点、网络节点和服务配置为基础。"
+
+[[dependency_evidence]]
+"id" = "dep-134"
+"prerequisite" = "GIS"
+"dependent" = "ArcGIS"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.94
+"evidence_title" = "Esri - What is GIS?"
+"evidence_url" = "https://www.esri.com/en-us/what-is-gis/overview"
+"evidence" = "Esri 官方将 ArcGIS 定位为用于创建、管理、分析和可视化地理信息的 GIS 平台。"
+
+[[dependency_evidence]]
+"id" = "dep-135"
+"prerequisite" = "GIS"
+"dependent" = "QGIS"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.94
+"evidence_title" = "QGIS - Documentation"
+"evidence_url" = "https://docs.qgis.org/latest/en/docs/"
+"evidence" = "QGIS 官方文档围绕图层、坐标参考系、空间分析和地图制图等 GIS 基础能力展开。"
+
+[[dependency_evidence]]
+"id" = "dep-136"
+"prerequisite" = "QGIS"
+"dependent" = "PostGIS"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.82
+"evidence_title" = "QGIS - PostGIS layers"
+"evidence_url" = "https://docs.qgis.org/latest/en/docs/training_manual/spatial_databases/spatial_queries.html"
+"evidence" = "QGIS 官方训练手册使用 PostGIS 空间数据库图层、空间查询和几何字段。"
+
+[[dependency_evidence]]
+"id" = "dep-137"
+"prerequisite" = "PostgreSQL"
+"dependent" = "PostGIS"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.97
+"evidence_title" = "PostGIS - Introduction"
+"evidence_url" = "https://postgis.net/docs/using_postgis_dbmanagement.html"
+"evidence" = "PostGIS 官方文档将 PostGIS 定义为 PostgreSQL 的空间数据库扩展，并使用 PostgreSQL 数据库管理命令。"
+
+[[dependency_evidence]]
+"id" = "dep-138"
+"prerequisite" = "UI"
+"dependent" = "Figma"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.85
+"evidence_title" = "Figma - Design basics"
+"evidence_url" = "https://help.figma.com/hc/en-us/categories/360002051613"
+"evidence" = "Figma 官方帮助中心围绕界面、组件、布局、原型和协作设计，UI 基础是其直接学习背景。"
+
+[[dependency_evidence]]
+"id" = "dep-139"
+"prerequisite" = "UI"
+"dependent" = "Axure"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.84
+"evidence_title" = "Axure - Prototyping documentation"
+"evidence_url" = "https://docs.axure.com/axure-rp/reference/"
+"evidence" = "Axure 官方参考文档围绕页面、组件、交互和原型展开，UI 信息架构是其上游基础。"
+
+[[dependency_evidence]]
+"id" = "dep-140"
+"prerequisite" = "UI"
+"dependent" = "Visio"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.78
+"evidence_title" = "Microsoft Visio - Create a basic diagram"
+"evidence_url" = "https://www.microsoft.com/en-us/microsoft-365/visio/flowchart-software"
+"evidence" = "Microsoft Visio 官方教程以界面布局、形状、连接线和信息可视化为内容，UI 表达基础有助于学习。"
+
+[[dependency_evidence]]
+"id" = "dep-141"
+"prerequisite" = "TCP/IP"
+"dependent" = "DNS"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.95
+"evidence_title" = "Cloudflare - What is DNS?"
+"evidence_url" = "https://www.cloudflare.com/learning/dns/what-is-dns/"
+"evidence" = "DNS 官方技术说明将 DNS 解析、IP 地址和网络通信作为互联网协议栈中的基础概念。"
+
+[[dependency_evidence]]
+"id" = "dep-142"
+"prerequisite" = "TCP/IP"
+"dependent" = "OSPF"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.96
+"evidence_title" = "RFC 2328 - OSPF Version 2"
+"evidence_url" = "https://www.rfc-editor.org/rfc/rfc2328"
+"evidence" = "OSPF RFC 以 IP 网络、路由器、链路状态和自治系统为基础描述 OSPF 协议。"
+
+[[dependency_evidence]]
+"id" = "dep-143"
+"prerequisite" = "Linux"
+"dependent" = "Elasticsearch"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.87
+"evidence_title" = "Elastic - Install Elasticsearch"
+"evidence_url" = "https://www.elastic.co/guide/en/elasticsearch/reference/current/install-elasticsearch.html"
+"evidence" = "Elastic 官方安装文档以 Linux tar/deb/rpm、进程、端口和配置管理为主要操作路径。"
+
+[[dependency_evidence]]
+"id" = "dep-144"
+"prerequisite" = "Linux"
+"dependent" = "Redis"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "Redis - Install Redis on Linux"
+"evidence_url" = "https://redis.io/docs/latest/operate/oss_and_stack/install/install-redis/"
+"evidence" = "Redis 官方安装文档以 Linux 服务、配置、启动和命令行为主。"
+
+[[dependency_evidence]]
+"id" = "dep-145"
+"prerequisite" = "Java"
+"dependent" = "JVM"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.85
+"evidence_title" = "Oracle - Java Virtual Machine"
+"evidence_url" = "https://docs.oracle.com/javase/specs/jvms/se21/html/"
+"evidence" = "Java 虚拟机规范说明 JVM 执行 Java 字节码，Java 语言和编译结果是理解 JVM 的常见上游。"
+
+[[dependency_evidence]]
+"id" = "dep-146"
+"prerequisite" = "Java"
+"dependent" = "JMeter"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.88
+"evidence_title" = "Apache JMeter - Getting Started"
+"evidence_url" = "https://jmeter.apache.org/usermanual/get-started.html"
+"evidence" = "JMeter 官方入门文档说明 JMeter 是 Java 应用，并使用 Java 运行环境启动。"
+
+[[dependency_evidence]]
+"id" = "dep-147"
+"prerequisite" = "Python"
+"dependent" = "unittest"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.98
+"evidence_title" = "Python - unittest documentation"
+"evidence_url" = "https://docs.python.org/3/library/unittest.html"
+"evidence" = "Python 官方 unittest 文档直接使用 Python 测试用例、TestCase、断言和测试运行器。"
+
+[[dependency_evidence]]
+"id" = "dep-148"
+"prerequisite" = "Data Annotation"
+"dependent" = "CVAT"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.93
+"evidence_title" = "CVAT - Documentation"
+"evidence_url" = "https://docs.cvat.ai/docs/"
+"evidence" = "CVAT 官方文档围绕图像、视频、3D 数据标注、任务、标签和导出格式展开。"
+
+[[dependency_evidence]]
+"id" = "dep-149"
+"prerequisite" = "Data Annotation"
+"dependent" = "Label Studio"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.93
+"evidence_title" = "Label Studio - Documentation"
+"evidence_url" = "https://labelstud.io/guide/"
+"evidence" = "Label Studio 官方指南从数据项目、标注界面、标签配置和导出流程开始。"
+
+[[dependency_evidence]]
+"id" = "dep-150"
+"prerequisite" = "Data Annotation"
+"dependent" = "LabelMe"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "LabelMe - Image annotation tool"
+"evidence_url" = "https://github.com/wkentaro/labelme"
+"evidence" = "LabelMe 官方项目将其定位为图像多边形、矩形、圆形和语义分割标注工具。"
+
+[[dependency_evidence]]
+"id" = "dep-151"
+"prerequisite" = "C#"
+"dependent" = "Unity"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.96
+"evidence_title" = "Unity - Create and use scripts"
+"evidence_url" = "https://docs.unity3d.com/Manual/CreatingAndUsingScripts.html"
+"evidence" = "Unity 官方脚本文档使用 C# 创建 MonoBehaviour、组件和游戏逻辑。"
+
+[[dependency_evidence]]
+"id" = "dep-152"
+"prerequisite" = "C#"
+"dependent" = "WPF"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.97
+"evidence_title" = "Microsoft Learn - WPF overview"
+"evidence_url" = "https://learn.microsoft.com/en-us/dotnet/desktop/wpf/overview/"
+"evidence" = "Microsoft 官方 WPF 概览以 .NET、XAML 和 C# 桌面应用开发为主要内容。"
+
+[[dependency_evidence]]
+"id" = "dep-153"
+"prerequisite" = "C++"
+"dependent" = "UE4"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.94
+"evidence_title" = "Unreal Engine - Programming with C++"
+"evidence_url" = "https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-with-cplusplus-in-unreal-engine"
+"evidence" = "Unreal Engine 官方文档使用 C++ 类、Actor、组件和模块进行游戏开发。"
+
+[[dependency_evidence]]
+"id" = "dep-154"
+"prerequisite" = "C++"
+"dependent" = "Caffe"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.91
+"evidence_title" = "Caffe - Tutorial"
+"evidence_url" = "https://caffe.berkeleyvision.org/tutorial/"
+"evidence" = "Caffe 官方教程包含 C++ API、网络定义、Solver 和模型训练流程。"
+
+[[dependency_evidence]]
+"id" = "dep-155"
+"prerequisite" = "Python"
+"dependent" = "Caffe"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.88
+"evidence_title" = "Caffe - Python interface"
+"evidence_url" = "https://caffe.berkeleyvision.org/tutorial/interfaces.html"
+"evidence" = "Caffe 官方接口教程使用 Python 接口加载网络、Blob、Solver 和模型。"
+
+[[dependency_evidence]]
+"id" = "dep-156"
+"prerequisite" = "Linux"
+"dependent" = "AWS"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.82
+"evidence_title" = "AWS - Linux instances"
+"evidence_url" = "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstancesLinux.html"
+"evidence" = "AWS 官方 EC2 文档以 Linux 实例、SSH、用户和命令行为云服务器操作基础。"
+
+[[dependency_evidence]]
+"id" = "dep-157"
+"prerequisite" = "Linux"
+"dependent" = "Azure"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.82
+"evidence_title" = "Microsoft Azure - Linux virtual machines"
+"evidence_url" = "https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-cli"
+"evidence" = "Azure 官方 Linux VM 快速入门使用 Linux 镜像、SSH 和命令行创建云资源。"
+
+[[dependency_evidence]]
+"id" = "dep-158"
+"prerequisite" = "IoT"
+"dependent" = "MQTT"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.95
+"evidence_title" = "MQTT - OASIS standard"
+"evidence_url" = "https://mqtt.org/mqtt-specification/"
+"evidence" = "MQTT 官方标准将其定义为面向物联网的轻量级发布/订阅消息协议。"
+
+[[dependency_evidence]]
+"id" = "dep-159"
+"prerequisite" = "TCP/IP"
+"dependent" = "MQTT"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "MQTT - Protocol basics"
+"evidence_url" = "https://mqtt.org/mqtt-specification/"
+"evidence" = "MQTT 官方规范定义基于 TCP/IP 的客户端、Broker、连接和发布订阅通信。"
+
+[[dependency_evidence]]
+"id" = "dep-160"
+"prerequisite" = "PLC"
+"dependent" = "HMI"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.9
+"evidence_title" = "Siemens - HMI and PLC"
+"evidence_url" = "https://www.siemens.com/global/en/products/automation/topic-areas/hmi.html"
+"evidence" = "Siemens 官方 HMI 资料围绕操作员面板与 PLC 控制器的数据交互和监控。"
+
+[[dependency_evidence]]
+"id" = "dep-161"
+"prerequisite" = "FPGA"
+"dependent" = "PCB Layout"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.78
+"evidence_title" = "Intel FPGA - Board design resources"
+"evidence_url" = "https://www.intel.com/content/www/us/en/support/programmable/support-resources/design-guidance.html"
+"evidence" = "Intel 官方 FPGA 设计资料涉及器件封装、引脚、电源和板级布局约束。"
+
+[[dependency_evidence]]
+"id" = "dep-162"
+"prerequisite" = "ARM"
+"dependent" = "SoC"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.84
+"evidence_title" = "Arm - System-on-chip design"
+"evidence_url" = "https://www.arm.com/architecture/cpu"
+"evidence" = "Arm 官方架构资料将 CPU、互连、内存和加速器等 IP 集成到 SoC 设计中。"
+
+[[dependency_evidence]]
+"id" = "dep-163"
+"prerequisite" = "SPI"
+"dependent" = "MCU"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.8
+"evidence_title" = "STMicroelectronics - SPI peripheral"
+"evidence_url" = "https://dev.st.com/stm32cube-docs/stm32u5-hal2/2.0.0-beta.1.1/docs/drivers/hal_drivers/spi/hal_spi_overview.html"
+"evidence" = "STM32 HAL 官方文档将 SPI 作为 MCU 外设通信接口，介绍主从、时钟和数据传输配置。"
+
+[[dependency_evidence]]
+"id" = "dep-164"
+"prerequisite" = "USB"
+"dependent" = "MCU"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.78
+"evidence_title" = "STMicroelectronics - USB device"
+"evidence_url" = "https://www.st.com/en/embedded-software/stsw-stm32121.html"
+"evidence" = "ST 官方 STM32 USB 软件包展示 USB 外设、设备类和 MCU 固件集成。"
+
+[[dependency_evidence]]
+"id" = "dep-165"
+"prerequisite" = "DSP"
+"dependent" = "ARM"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.8
+"evidence_title" = "Arm - DSP extensions"
+"evidence_url" = "https://developer.arm.com/Architectures/Neon"
+"evidence" = "Arm 官方 Neon/DSP 资料介绍向量指令、信号处理和 Arm 处理器优化。"
+
+[[dependency_evidence]]
+"id" = "dep-166"
+"prerequisite" = "FPGA"
+"dependent" = "DSP"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.8
+"evidence_title" = "AMD FPGA - DSP design"
+"evidence_url" = "https://www.amd.com/en/products/adaptive-socs-and-fpgas/technologies/dsp.html"
+"evidence" = "AMD 官方 FPGA DSP 资料围绕乘加单元、滤波、FFT 和信号处理设计。"
+
+[[dependency_evidence]]
+"id" = "dep-167"
+"prerequisite" = "AUTOSAR"
+"dependent" = "ADAS"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.82
+"evidence_title" = "AUTOSAR - Adaptive Platform"
+"evidence_url" = "https://www.autosar.org/standards/adaptive-platform"
+"evidence" = "AUTOSAR 官方 Adaptive Platform 资料将车载软件平台、服务和自动驾驶应用作为目标场景。"
+
+[[dependency_evidence]]
+"id" = "dep-168"
+"prerequisite" = "ADAS"
+"dependent" = "HIL"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "dSPACE - ADAS testing"
+"evidence_url" = "https://www.dspace.com/en/ltd/home/applicationfields/ind/adas.cfm"
+"evidence" = "dSPACE 官方 ADAS 测试资料使用硬件在环、传感器仿真和实时验证流程。"
+
+[[dependency_evidence]]
+"id" = "dep-169"
+"prerequisite" = "AGV"
+"dependent" = "ROS"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.78
+"evidence_title" = "ROS 2 - Navigation concepts"
+"evidence_url" = "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Navigation/Navigation2.html"
+"evidence" = "ROS 2 导航资料涵盖移动机器人、路径规划、定位和控制，AGV 是典型应用对象。"
+
+[[dependency_evidence]]
+"id" = "dep-170"
+"prerequisite" = "GIS"
+"dependent" = "Leaflet"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.88
+"evidence_title" = "Leaflet - Quick start"
+"evidence_url" = "https://leafletjs.com/examples/quick-start/"
+"evidence" = "Leaflet 官方 Quick Start 使用地图、图层、坐标、标记和 GeoJSON 等 GIS 概念。"
+
+[[dependency_evidence]]
+"id" = "dep-171"
+"prerequisite" = "AutoCAD"
+"dependent" = "BIM"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.8
+"evidence_title" = "Autodesk - CAD and BIM"
+"evidence_url" = "https://www.autodesk.com/solutions/bim"
+"evidence" = "Autodesk 官方 BIM 资料以 CAD 图形、建筑构件和工程信息模型为基础。"
+
+[[dependency_evidence]]
+"id" = "dep-172"
+"prerequisite" = "BIOS"
+"dependent" = "UEFI"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.82
+"evidence_title" = "UEFI Forum - UEFI specifications"
+"evidence_url" = "https://uefi.org/specifications"
+"evidence" = "UEFI 官方规范说明 UEFI 固件接口用于替代和扩展传统 BIOS 启动流程。"
+
+[[dependency_evidence]]
+"id" = "dep-173"
+"prerequisite" = "UI"
+"dependent" = "Unity"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.82
+"evidence_title" = "Unity - UI system"
+"evidence_url" = "https://docs.unity3d.com/Manual/UIToolkits.html"
+"evidence" = "Unity 官方 UI Toolkit 文档围绕视觉元素、布局、样式、事件和运行时界面构建。"
+
+[[dependency_evidence]]
+"id" = "dep-174"
+"prerequisite" = "Unity"
+"dependent" = "VR"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.87
+"evidence_title" = "Unity - XR development"
+"evidence_url" = "https://docs.unity3d.com/Manual/XR.html"
+"evidence" = "Unity 官方 XR 文档在 Unity 场景、输入、相机和渲染基础上介绍 VR/AR 应用。"
+
+[[dependency_evidence]]
+"id" = "dep-175"
+"prerequisite" = "Computer Vision"
+"dependent" = "3DGS"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "3D Gaussian Splatting project"
+"evidence_url" = "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/"
+"evidence" = "3D Gaussian Splatting 官方项目从多视图图像、相机位姿和新视角合成等计算机视觉任务构建 3D 场景。"
+
+[[dependency_evidence]]
+"id" = "dep-176"
+"prerequisite" = "SMPL"
+"dependent" = "MANO"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.92
+"evidence_title" = "MANO hand model"
+"evidence_url" = "https://mano.is.tue.mpg.de/"
+"evidence" = "MANO 官方项目将 MANO 描述为基于 SMPL 方法的三维手部参数模型。"
+
+[[dependency_evidence]]
+"id" = "dep-177"
+"prerequisite" = "Operations Research"
+"dependent" = "Optimization"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "INFORMS - Operations research"
+"evidence_url" = "https://www.informs.org/Explore/Operations-Research-Analytics"
+"evidence" = "INFORMS 官方介绍将优化、决策、资源分配和数学建模作为运筹学核心方法。"
+
+[[dependency_evidence]]
+"id" = "dep-178"
+"prerequisite" = "Search Algorithm"
+"dependent" = "Recommendation System"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "Google - Recommendation systems"
+"evidence_url" = "https://developers.google.com/machine-learning/recommendation"
+"evidence" = "Google 官方推荐系统课程包含候选生成、检索和排序，搜索/检索算法是推荐系统的重要前置。"
+
+[[dependency_evidence]]
+"id" = "dep-179"
+"prerequisite" = "SEO"
+"dependent" = "Search Algorithm"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.78
+"evidence_title" = "Google Search Central - SEO starter guide"
+"evidence_url" = "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+"evidence" = "Google 官方 SEO 指南解释搜索系统如何抓取、索引和呈现网页，SEO 学习需要理解搜索算法与排序。"
+
+[[dependency_evidence]]
+"id" = "dep-180"
+"prerequisite" = "PRD"
+"dependent" = "UI"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.8
+"evidence_title" = "Atlassian - Product requirements"
+"evidence_url" = "https://www.atlassian.com/software/confluence/templates/product-requirements"
+"evidence" = "Atlassian 官方产品需求模板将用户、需求、验收标准和界面方案作为产品设计输入。"
+
+[[dependency_evidence]]
+"id" = "dep-181"
+"prerequisite" = "ERP"
+"dependent" = "MES"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.78
+"evidence_title" = "Siemens - ERP and MES"
+"evidence_url" = "https://www.siemens.com/global/en/products/automation/topic-areas/industrial-operations-x/mes.html"
+"evidence" = "Siemens 官方 MES 资料说明 MES 连接企业 ERP 计划与生产现场执行。"
+
+[[dependency_evidence]]
+"id" = "dep-182"
+"prerequisite" = "MES"
+"dependent" = "PLC"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.78
+"evidence_title" = "Siemens - Manufacturing execution"
+"evidence_url" = "https://www.siemens.com/global/en/products/automation/topic-areas/industrial-operations-x/mes.html"
+"evidence" = "MES 官方工业执行资料连接生产订单、设备状态和车间控制系统，PLC 是现场控制层基础。"
+
+[[dependency_evidence]]
+"id" = "dep-183"
+"prerequisite" = "RPA"
+"dependent" = "ERP"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.78
+"evidence_title" = "UiPath - ERP automation"
+"evidence_url" = "https://www.uipath.com/solutions/industry/finance"
+"evidence" = "UiPath 官方自动化案例将 RPA 用于 ERP 数据录入、对账和财务流程。"
+
+[[dependency_evidence]]
+"id" = "dep-184"
+"prerequisite" = "LLM"
+"dependent" = "ChatGPT"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.88
+"evidence_title" = "OpenAI - ChatGPT overview"
+"evidence_url" = "https://openai.com/chatgpt/overview/"
+"evidence" = "OpenAI 官方 ChatGPT 介绍其对话、推理、文件和工具能力，LLM 是理解其工作机制的上游概念。"
+
+[[dependency_evidence]]
+"id" = "dep-185"
+"prerequisite" = "LLM"
+"dependent" = "DeepSeek"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.82
+"evidence_title" = "DeepSeek - Models"
+"evidence_url" = "https://github.com/deepseek-ai/DeepSeek-V3"
+"evidence" = "DeepSeek 官方模型项目介绍大语言模型架构、预训练、推理和模型服务。"
+
+[[dependency_evidence]]
+"id" = "dep-186"
+"prerequisite" = "LLM"
+"dependent" = "Qwen"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.82
+"evidence_title" = "Qwen - Model documentation"
+"evidence_url" = "https://qwen.readthedocs.io/en/latest/"
+"evidence" = "Qwen 官方文档围绕预训练语言模型、推理、微调和部署展开。"
+
+[[dependency_evidence]]
+"id" = "dep-187"
+"prerequisite" = "Knowledge Graph"
+"dependent" = "RAG"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.8
+"evidence_title" = "Microsoft GraphRAG"
+"evidence_url" = "https://microsoft.github.io/graphrag/"
+"evidence" = "Microsoft GraphRAG 官方项目将知识图谱、实体关系和社区摘要用于增强检索生成。"
+
+[[dependency_evidence]]
+"id" = "dep-188"
+"prerequisite" = "MCP"
+"dependent" = "Tool Calling"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.84
+"evidence_title" = "Model Context Protocol - Tools"
+"evidence_url" = "https://modelcontextprotocol.io/specification/2025-06-18/server/tools"
+"evidence" = "MCP 官方规范定义 tools/list 和 tools/call，用于向模型暴露工具并执行工具调用。"
+
+[[dependency_evidence]]
+"id" = "dep-189"
+"prerequisite" = "Agent"
+"dependent" = "Workflow Orchestration"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.82
+"evidence_title" = "LangGraph - Workflows and agents"
+"evidence_url" = "https://langchain-ai.github.io/langgraph/concepts/workflows/"
+"evidence" = "LangGraph 官方概念文档将 Agent 的状态、节点、边和循环组织为可编排工作流。"
+
+[[dependency_evidence]]
+"id" = "dep-190"
+"prerequisite" = "Workflow Orchestration"
+"dependent" = "LangGraph"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.84
+"evidence_title" = "LangGraph - Workflows"
+"evidence_url" = "https://langchain-ai.github.io/langgraph/concepts/workflows/"
+"evidence" = "LangGraph 官方工作流文档使用顺序、并行、路由和循环等编排模式构建 Agent 应用。"
+
+[[dependency_evidence]]
+"id" = "dep-191"
+"prerequisite" = "Inference Optimization"
+"dependent" = "vLLM"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "vLLM - Performance"
+"evidence_url" = "https://docs.vllm.ai/en/latest/performance/optimization.html"
+"evidence" = "vLLM 官方性能文档围绕连续批处理、PagedAttention、吞吐和显存优化展开。"
+
+[[dependency_evidence]]
+"id" = "dep-192"
+"prerequisite" = "Inference Optimization"
+"dependent" = "TensorRT"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "NVIDIA TensorRT - Performance best practices"
+"evidence_url" = "https://docs.nvidia.com/deeplearning/tensorrt/latest/performance/best-practices.html"
+"evidence" = "TensorRT 官方性能最佳实践围绕图优化、精度、内存和推理吞吐进行配置。"
+
+[[dependency_evidence]]
+"id" = "dep-193"
+"prerequisite" = "Machine Learning"
+"dependent" = "Reinforcement Learning"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "Google DeepMind - Reinforcement learning"
+"evidence_url" = "https://deepmind.google/discover/blog/rl/"
+"evidence" = "DeepMind 官方材料将强化学习描述为通过状态、动作、奖励和策略学习决策的机器学习方法。"
+
+[[dependency_evidence]]
+"id" = "dep-194"
+"prerequisite" = "Reinforcement Learning"
+"dependent" = "RLHF"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.94
+"evidence_title" = "Hugging Face - RLHF course"
+"evidence_url" = "https://huggingface.co/learn/llm-course/chapter11/1"
+"evidence" = "Hugging Face 官方课程将 RLHF 拆分为奖励模型、强化学习和策略优化步骤。"
+
+[[dependency_evidence]]
+"id" = "dep-195"
+"prerequisite" = "Caffe"
+"dependent" = "CNN"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "Caffe - ImageNet classification"
+"evidence_url" = "https://caffe.berkeleyvision.org/gathered/examples/imagenet.html"
+"evidence" = "Caffe 官方 ImageNet 示例使用卷积网络进行图像分类，CNN 是其核心模型结构。"
+
+[[dependency_evidence]]
+"id" = "dep-196"
+"prerequisite" = "Computer Vision"
+"dependent" = "Halcon"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.84
+"evidence_title" = "MVTec HALCON - Machine vision"
+"evidence_url" = "https://www.mvtec.com/products/halcon"
+"evidence" = "MVTec 官方 HALCON 产品定位为机器视觉软件，覆盖图像采集、测量、匹配和识别。"
+
+[[dependency_evidence]]
+"id" = "dep-197"
+"prerequisite" = "Computer Vision"
+"dependent" = "VisionPro"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.84
+"evidence_title" = "Cognex VisionPro"
+"evidence_url" = "https://www.cognex.com/products/machine-vision/vision-software/visionpro"
+"evidence" = "Cognex 官方 VisionPro 产品围绕工业视觉、图像处理、定位和检测任务。"
+
+[[dependency_evidence]]
+"id" = "dep-198"
+"prerequisite" = "Computer Vision"
+"dependent" = "ISP"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.8
+"evidence_title" = "Arm - Image signal processing"
+"evidence_url" = "https://www.arm.com/products/silicon-ip-multimedia/image-signal-processing"
+"evidence" = "Arm 官方 ISP 资料介绍相机输入、图像增强、降噪和计算机视觉前处理。"
+
+[[dependency_evidence]]
+"id" = "dep-199"
+"prerequisite" = "PaaS"
+"dependent" = "AWS"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.76
+"evidence_title" = "AWS - Cloud computing models"
+"evidence_url" = "https://aws.amazon.com/types-of-cloud-computing/"
+"evidence" = "AWS 官方云计算模型说明 IaaS、PaaS 和 SaaS 的服务边界，PaaS 概念有助于理解 AWS 托管服务。"
+
+[[dependency_evidence]]
+"id" = "dep-200"
+"prerequisite" = "PaaS"
+"dependent" = "Azure"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.76
+"evidence_title" = "Microsoft Azure - Cloud service models"
+"evidence_url" = "https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-platform-as-a-service-paas"
+"evidence" = "Microsoft 官方 PaaS 说明将平台服务、运行时、数据库和部署能力与 Azure 云产品联系起来。"
+
+[[dependency_evidence]]
+"id" = "dep-201"
+"prerequisite" = "Jira"
+"dependent" = "DevOps"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.74
+"evidence_title" = "Atlassian - Jira and DevOps"
+"evidence_url" = "https://www.atlassian.com/software/jira/devops"
+"evidence" = "Atlassian 官方 DevOps 页面将 Jira 工作项、代码、构建、部署和反馈连接到 DevOps 流程。"
+
+[[dependency_evidence]]
+"id" = "dep-202"
+"prerequisite" = "Jira"
+"dependent" = "PRD"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.75
+"evidence_title" = "Atlassian - Product requirements in Jira"
+"evidence_url" = "https://www.atlassian.com/software/jira/product-discovery"
+"evidence" = "Atlassian 官方产品发现资料使用 Jira 管理需求、优先级、路线图和产品决策。"
+
+[[dependency_evidence]]
+"id" = "dep-203"
+"prerequisite" = "SOA"
+"dependent" = "Dubbo"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.83
+"evidence_title" = "Apache Dubbo - Architecture"
+"evidence_url" = "https://dubbo.apache.org/en/overview/what-is-dubbo/"
+"evidence" = "Dubbo 官方架构说明围绕服务接口、注册发现、远程调用和服务治理，SOA 服务化思想是其上游概念。"
+
+[[dependency_evidence]]
+"id" = "dep-204"
+"prerequisite" = "PHP"
+"dependent" = "HTML5"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.78
+"evidence_title" = "PHP Manual - Basic syntax"
+"evidence_url" = "https://www.php.net/manual/en/language.basic-syntax.php"
+"evidence" = "PHP 官方语言手册展示 PHP 代码嵌入 HTML 文档并生成 Web 页面。"
+
+[[dependency_evidence]]
+"id" = "dep-205"
+"prerequisite" = "PHP"
+"dependent" = "MySQL"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.8
+"evidence_title" = "PHP Manual - MySQL PDO"
+"evidence_url" = "https://www.php.net/manual/en/ref.pdo-mysql.php"
+"evidence" = "PHP 官方 PDO MySQL 文档展示 PHP 连接、查询和操作 MySQL 数据库。"
+
+[[dependency_evidence]]
+"id" = "dep-206"
+"prerequisite" = "Rust"
+"dependent" = "Socket"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.78
+"evidence_title" = "Rust - std::net"
+"evidence_url" = "https://doc.rust-lang.org/std/net/index.html"
+"evidence" = "Rust 标准库官方文档使用 TcpListener、TcpStream 和 UDP socket 进行网络编程。"
+
+[[dependency_evidence]]
+"id" = "dep-207"
+"prerequisite" = "C++"
+"dependent" = "Socket"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.84
+"evidence_title" = "Boost.Asio - Tutorial"
+"evidence_url" = "https://www.boost.org/doc/libs/release/doc/html/boost_asio/tutorial.html"
+"evidence" = "Boost.Asio 官方 C++ 教程使用 TCP/UDP socket、异步连接和网络 I/O。"
+
+[[dependency_evidence]]
+"id" = "dep-208"
+"prerequisite" = "Unity"
+"dependent" = "VisionPro"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.72
+"evidence_title" = "Unity - visionOS development"
+"evidence_url" = "https://docs.unity3d.com/Manual/visionOS.html"
+"evidence" = "Unity 官方 visionOS 文档说明 Unity 项目可面向 Apple Vision Pro 构建空间计算体验。"
+
+[[dependency_evidence]]
+"id" = "dep-209"
+"prerequisite" = "ARM"
+"dependent" = "NPU"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.78
+"evidence_title" = "Arm - Ethos NPU"
+"evidence_url" = "https://www.arm.com/products/silicon-ip-cpu/ethos"
+"evidence" = "Arm 官方 Ethos 资料介绍面向边缘 AI 的 NPU、神经网络加速和 Arm SoC 集成。"
+
+[[dependency_evidence]]
+"id" = "dep-210"
+"prerequisite" = "Knowledge Graph"
+"dependent" = "Search Algorithm"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.76
+"evidence_title" = "Microsoft GraphRAG - Search"
+"evidence_url" = "https://microsoft.github.io/graphrag/query/overview/"
+"evidence" = "GraphRAG 官方查询文档使用知识图谱实体、社区和关系进行全局与局部检索。"
+
+[[dependency_evidence]]
+"id" = "dep-211"
+"prerequisite" = "Python"
+"dependent" = "MongoDB"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.85
+"evidence_title" = "MongoDB - Python driver"
+"evidence_url" = "https://www.mongodb.com/docs/languages/python/pymongo-driver/current/"
+"evidence" = "MongoDB 官方 PyMongo 文档使用 Python 建立连接、写入、查询和聚合。"
+
+[[dependency_evidence]]
+"id" = "dep-212"
+"prerequisite" = "Node.js"
+"dependent" = "MongoDB"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.82
+"evidence_title" = "MongoDB - Node.js driver"
+"evidence_url" = "https://www.mongodb.com/docs/drivers/node/current/"
+"evidence" = "MongoDB 官方 Node.js Driver 文档使用 Node.js 连接数据库、操作集合和执行查询。"
+
+[[dependency_evidence]]
+"id" = "dep-213"
+"prerequisite" = "Java"
+"dependent" = "MongoDB"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.8
+"evidence_title" = "MongoDB - Java driver"
+"evidence_url" = "https://www.mongodb.com/docs/drivers/java/sync/current/"
+"evidence" = "MongoDB 官方 Java Driver 文档使用 Java 客户端进行连接、CRUD 和聚合操作。"
+
+[[dependency_evidence]]
+"id" = "dep-214"
+"prerequisite" = "UI"
+"dependent" = "Flutter"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.82
+"evidence_title" = "Flutter - UI basics"
+"evidence_url" = "https://docs.flutter.dev/ui"
+"evidence" = "Flutter 官方 UI 文档围绕 Widget、布局、手势、动画和响应式界面构建。"
+
+[[dependency_evidence]]
+"id" = "dep-215"
+"prerequisite" = "UI"
+"dependent" = "Photoshop"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.72
+"evidence_title" = "Adobe Photoshop - Learn"
+"evidence_url" = "https://helpx.adobe.com/photoshop/tutorials.html"
+"evidence" = "Adobe 官方 Photoshop 教程涉及图层、版式、图形和界面视觉设计，UI 基础有助于学习。"
+
+[[dependency_evidence]]
+"id" = "dep-216"
+"prerequisite" = "Matlab"
+"dependent" = "DSP"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.86
+"evidence_title" = "MATLAB - Digital signal processing"
+"evidence_url" = "https://www.mathworks.com/discovery/digital-signal-processing.html"
+"evidence" = "MathWorks 官方 DSP 资料使用 MATLAB 进行滤波、频谱、采样和信号分析。"
+
+[[dependency_evidence]]
+"id" = "dep-217"
+"prerequisite" = "Matlab"
+"dependent" = "Optimization"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.84
+"evidence_title" = "MATLAB - Optimization Toolbox"
+"evidence_url" = "https://www.mathworks.com/products/optimization.html"
+"evidence" = "MathWorks 官方 Optimization Toolbox 文档以 MATLAB 建模、约束、求解器和优化算法为核心。"
+
+[[dependency_evidence]]
+"id" = "dep-218"
+"prerequisite" = "SAS"
+"dependent" = "Machine Learning"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.76
+"evidence_title" = "SAS - Machine learning"
+"evidence_url" = "https://www.sas.com/en_us/insights/analytics/machine-learning.html"
+"evidence" = "SAS 官方机器学习资料以 SAS 数据、统计建模、分类、回归和预测流程为例。"
+
+[[dependency_evidence]]
+"id" = "dep-219"
+"prerequisite" = "Impala"
+"dependent" = "Hadoop"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.72
+"evidence_title" = "Apache Impala - Overview"
+"evidence_url" = "https://impala.apache.org/docs/build/html/topics/impala_intro.html"
+"evidence" = "Impala 官方介绍其在 Hadoop 分布式文件系统和集群上执行 SQL 查询。"
+
+[[dependency_evidence]]
+"id" = "dep-220"
+"prerequisite" = "NFV"
+"dependent" = "SDN"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.76
+"evidence_title" = "ETSI - NFV and SDN"
+"evidence_url" = "https://www.etsi.org/technologies/nfv"
+"evidence" = "ETSI 官方 NFV 资料讨论虚拟化网络功能与软件定义网络的协同架构。"
+
+[[dependency_evidence]]
+"id" = "dep-221"
+"prerequisite" = "CDN"
+"dependent" = "AWS"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.72
+"evidence_title" = "AWS CloudFront - CDN"
+"evidence_url" = "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+"evidence" = "AWS 官方 CloudFront 文档将 CDN、边缘节点、缓存和 AWS 源站服务结合起来。"
+
+[[dependency_evidence]]
+"id" = "dep-222"
+"prerequisite" = "PaaS"
+"dependent" = "SaaS"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.78
+"evidence_title" = "AWS - Cloud service models"
+"evidence_url" = "https://aws.amazon.com/types-of-cloud-computing/"
+"evidence" = "AWS 官方云服务模型说明 IaaS、PaaS 和 SaaS 的抽象层次，PaaS 是理解 SaaS 平台交付的上游概念。"
+
+[[dependency_evidence]]
+"id" = "dep-223"
+"prerequisite" = "UML"
+"dependent" = "Java"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.68
+"evidence_title" = "OMG - UML specification"
+"evidence_url" = "https://www.omg.org/spec/UML/"
+"evidence" = "OMG 官方 UML 规范定义类、对象、序列和状态模型，面向对象设计建模可作为 Java 实现前的基础。"
+
+[[dependency_evidence]]
+"id" = "dep-224"
+"prerequisite" = "RFID"
+"dependent" = "IoT"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.82
+"evidence_title" = "GS1 - RFID and IoT"
+"evidence_url" = "https://www.gs1.org/standards/epc-rfid"
+"evidence" = "GS1 官方 RFID 标准用于物品识别、感知和数据采集，是物联网感知层的典型技术。"
+
+[[dependency_evidence]]
+"id" = "dep-225"
+"prerequisite" = "BMS"
+"dependent" = "IoT"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.7
+"evidence_title" = "Siemens - Building management"
+"evidence_url" = "https://www.siemens.com/global/en/products/buildings/automation.html"
+"evidence" = "Siemens 官方建筑管理资料将传感器、控制器、网络和数据平台连接为建筑物联网系统。"
+
+[[dependency_evidence]]
+"id" = "dep-226"
+"prerequisite" = "AOI"
+"dependent" = "Computer Vision"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.78
+"evidence_title" = "Cognex - Automated optical inspection"
+"evidence_url" = "https://www.cognex.com/what-is/automated-optical-inspection"
+"evidence" = "Cognex 官方 AOI 资料将自动光学检测建立在图像采集、视觉算法和缺陷识别上。"
+
+[[dependency_evidence]]
+"id" = "dep-227"
+"prerequisite" = "APS"
+"dependent" = "MES"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.72
+"evidence_title" = "Siemens - Production planning and MES"
+"evidence_url" = "https://www.siemens.com/global/en/products/automation/topic-areas/industrial-operations-x/mes.html"
+"evidence" = "Siemens 官方工业执行资料将高级计划排程与 MES 生产执行、工单和现场反馈衔接。"
+
+[[dependency_evidence]]
+"id" = "dep-228"
+"prerequisite" = "CAE"
+"dependent" = "AutoCAD"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.68
+"evidence_title" = "Autodesk - CAD and engineering design"
+"evidence_url" = "https://www.autodesk.com/solutions/cad-software"
+"evidence" = "Autodesk 官方 CAD 资料将几何建模、工程图和仿真协同作为工程设计流程。"
+
+[[dependency_evidence]]
+"id" = "dep-229"
+"prerequisite" = "CVPR"
+"dependent" = "Computer Vision"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.7
+"evidence_title" = "CVPR - Conference scope"
+"evidence_url" = "https://cvpr.thecvf.com/"
+"evidence" = "CVPR 官方会议覆盖视觉识别、学习、三维视觉和图像理解等计算机视觉研究主题。"
+
+[[dependency_evidence]]
+"id" = "dep-230"
+"prerequisite" = "ICCV"
+"dependent" = "Computer Vision"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.7
+"evidence_title" = "ICCV - Conference scope"
+"evidence_url" = "https://iccv.thecvf.com/"
+"evidence" = "ICCV 官方会议聚焦计算机视觉的识别、理解、几何、三维和视频分析。"
+
+[[dependency_evidence]]
+"id" = "dep-231"
+"prerequisite" = "NGS"
+"dependent" = "Python"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.68
+"evidence_title" = "Biopython - Sequence analysis"
+"evidence_url" = "https://biopython.org/wiki/Documentation"
+"evidence" = "Biopython 官方文档使用 Python 处理 FASTA、测序结果和基因组分析数据。"
+
+[[dependency_evidence]]
+"id" = "dep-232"
+"prerequisite" = "PRD"
+"dependent" = "POC"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.74
+"evidence_title" = "Atlassian - Proof of concept"
+"evidence_url" = "https://www.atlassian.com/work-management/project-management/proof-of-concept"
+"evidence" = "Atlassian 官方 POC 说明以需求、目标、成功标准和范围定义为验证项目输入。"
+
+[[dependency_evidence]]
+"id" = "dep-233"
+"prerequisite" = "PID"
+"dependent" = "PLC"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.76
+"evidence_title" = "Siemens - PID control"
+"evidence_url" = "https://support.industry.siemens.com/cs/document/1137087/pid-control-with-simatic-s7?dti=0&lc=en-WW"
+"evidence" = "Siemens 官方 PID 控制资料展示在 PLC 控制器中配置比例、积分和微分控制。"
+
+[[dependency_evidence]]
+"id" = "dep-234"
+"prerequisite" = "MNN"
+"dependent" = "Deep Learning"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.7
+"evidence_title" = "MNN - Deep learning inference engine"
+"evidence_url" = "https://github.com/alibaba/MNN"
+"evidence" = "MNN 官方项目将其定位为深度学习推理框架，支持模型转换、部署和端侧推理。"
+
+[[dependency_evidence]]
+"id" = "dep-235"
+"prerequisite" = "MNN"
+"dependent" = "C++"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.72
+"evidence_title" = "MNN - C++ API"
+"evidence_url" = "https://github.com/alibaba/MNN"
+"evidence" = "MNN 官方项目提供 C++ 运行时、Interpreter、Session 和 Tensor API。"
+
+[[dependency_evidence]]
+"id" = "dep-236"
+"prerequisite" = "SDK"
+"dependent" = "Python"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.62
+"evidence_title" = "AWS SDK for Python"
+"evidence_url" = "https://boto3.amazonaws.com/v1/documentation/api/latest/guide/quickstart.html"
+"evidence" = "Boto3 官方 Quickstart 以 Python SDK 调用 AWS 服务、客户端和资源对象。"
+
+[[dependency_evidence]]
+"id" = "dep-237"
+"prerequisite" = "Perl"
+"dependent" = "Linux"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.62
+"evidence_title" = "Perl - Perl on Unix"
+"evidence_url" = "https://perldoc.perl.org/perlrun"
+"evidence" = "Perl 官方运行文档涉及 Unix/Linux 命令行、脚本执行和环境变量。"
+
+[[dependency_evidence]]
+"id" = "dep-238"
+"prerequisite" = "BMC"
+"dependent" = "BIOS"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.64
+"evidence_title" = "Redfish - Baseboard management"
+"evidence_url" = "https://www.dmtf.org/standards/redfish"
+"evidence" = "DMTF 官方 Redfish 标准涉及 BMC 管理、固件、启动和 BIOS 配置。"
+
+[[dependency_evidence]]
+"id" = "dep-239"
+"prerequisite" = "CPLD"
+"dependent" = "FPGA"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.62
+"evidence_title" = "Intel - CPLD and FPGA"
+"evidence_url" = "https://www.intel.com/content/www/us/en/products/details/fpga/cpld.html"
+"evidence" = "Intel 官方产品资料将 CPLD 与 FPGA 归入可编程逻辑器件，并比较容量、结构和应用。"
+
+[[dependency_evidence]]
+"id" = "dep-240"
+"prerequisite" = "BMS"
+"dependent" = "PLC"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.64
+"evidence_title" = "Siemens - Building automation controllers"
+"evidence_url" = "https://www.siemens.com/global/en/products/buildings/automation.html"
+"evidence" = "Siemens 建筑自动化资料将管理系统、控制器、传感器和现场 PLC 控制联系起来。"
+
+[[dependency_evidence]]
+"id" = "dep-241"
+"prerequisite" = "Go"
+"dependent" = "RESTful"
+"relation" = "recommended_prerequisite"
+"strength" = "recommended"
+"confidence" = 0.68
+"evidence_title" = "Go - net/http package"
+"evidence_url" = "https://pkg.go.dev/net/http"
+"evidence" = "Go 官方 net/http 文档使用 Go 编写 HTTP 客户端、服务器、路由和 REST 风格接口。"
+
+# Evidence and descriptions for skill clusters.
+
+[group_evidence."group-01"]
+"name" = "编程语言与运行时"
+"description" = "覆盖通用编程语言、脚本语言、语言运行时和基础开发能力，是后端、数据、嵌入式和 AI 学习的语言基础。"
+"skills" = ["Java", "Python", "C++", "C#", "Go", "Rust", "PHP", "JavaScript", "TypeScript", "Shell", "Bash", "Scala", "Matlab", "Perl", "VBA", "JVM"]
+
+[[group_evidence."group-01".evidence]]
+"title" = "dev.java Learn"
+"url" = "https://dev.java/learn/"
+"source_type" = "official_documentation"
+"evidence" = "Java 官方学习路径覆盖语言、面向对象、集合、并发和工具链。"
+
+[[group_evidence."group-01".evidence]]
+"title" = "Python Tutorial"
+"url" = "https://docs.python.org/zh-cn/3/tutorial/"
+"source_type" = "official_documentation"
+"evidence" = "Python 官方教程覆盖语法、数据结构、模块、异常和类。"
+
+[[group_evidence."group-01".evidence]]
+"title" = "ISO C++ Get Started"
+"url" = "https://isocpp.org/get-started"
+"source_type" = "official_community"
+"evidence" = "ISO C++ 官方社区提供标准、编译器和语言学习入口。"
+
+[group_evidence."group-02"]
+"name" = "Web 前端与跨平台界面"
+"description" = "覆盖页面结构、样式、浏览器脚本、前端框架、跨平台 UI 和原型设计。"
+"skills" = ["HTML5", "CSS3", "Vue", "React", "Angular", "Node.js", "Flutter", "UI", "Figma", "Axure", "Visio", "WPF"]
+
+[[group_evidence."group-02".evidence]]
+"title" = "MDN Web 学习路径"
+"url" = "https://developer.mozilla.org/zh-CN/docs/Learn_web_development"
+"source_type" = "official_documentation"
+"evidence" = "MDN 官方路径按 HTML、CSS、JavaScript 和 Web API 组织前端学习。"
+
+[[group_evidence."group-02".evidence]]
+"title" = "React Learn"
+"url" = "https://react.dev/learn"
+"source_type" = "official_documentation"
+"evidence" = "React 官方教程覆盖组件、状态、事件和 UI 组合。"
+
+[[group_evidence."group-02".evidence]]
+"title" = "Flutter UI"
+"url" = "https://docs.flutter.dev/ui"
+"source_type" = "official_documentation"
+"evidence" = "Flutter 官方文档覆盖 Widget、布局、手势和跨平台界面。"
+
+[group_evidence."group-03"]
+"name" = "Web 后端与企业应用"
+"description" = "覆盖 Web 服务、API、企业框架、RPC、服务化和桌面/服务器端应用。"
+"skills" = ["Spring Boot", "Spring Cloud", "Spring MVC", "MyBatis", "Hibernate", "Dubbo", "Django", "Flask", "FastAPI", "Tomcat", "RESTful", "Socket", "SOA", "SDK"]
+
+[[group_evidence."group-03".evidence]]
+"title" = "Spring Guides"
+"url" = "https://spring.io/guides"
+"source_type" = "official_documentation"
+"evidence" = "Spring 官方 Guides 覆盖 Boot、MVC、数据访问和服务开发。"
+
+[[group_evidence."group-03".evidence]]
+"title" = "Django Tutorial"
+"url" = "https://docs.djangoproject.com/en/5.2/intro/tutorial01/"
+"source_type" = "official_documentation"
+"evidence" = "Django 官方教程覆盖模型、视图、模板、路由和测试。"
+
+[[group_evidence."group-03".evidence]]
+"title" = "FastAPI Tutorial"
+"url" = "https://fastapi.tiangolo.com/tutorial/"
+"source_type" = "official_documentation"
+"evidence" = "FastAPI 官方教程覆盖类型标注、依赖注入、异步和 OpenAPI。"
+
+[group_evidence."group-04"]
+"name" = "数据库与检索系统"
+"description" = "覆盖关系数据库、NoSQL、搜索引擎、列式分析数据库、空间数据库和向量检索。"
+"skills" = ["SQL", "MySQL", "Oracle", "PostgreSQL", "SQL Server", "MongoDB", "Redis", "Elasticsearch", "HBase", "ClickHouse", "DB2", "Doris", "Milvus", "PostGIS"]
+
+[[group_evidence."group-04".evidence]]
+"title" = "PostgreSQL Documentation"
+"url" = "https://www.postgresql.org/docs/current/"
+"source_type" = "official_documentation"
+"evidence" = "PostgreSQL 官方文档覆盖 SQL、事务、索引、扩展和性能。"
+
+[[group_evidence."group-04".evidence]]
+"title" = "MongoDB Documentation"
+"url" = "https://www.mongodb.com/docs/"
+"source_type" = "official_documentation"
+"evidence" = "MongoDB 官方文档覆盖文档模型、CRUD、聚合、索引和驱动。"
+
+[[group_evidence."group-04".evidence]]
+"title" = "Milvus Documentation"
+"url" = "https://milvus.io/docs"
+"source_type" = "official_documentation"
+"evidence" = "Milvus 官方文档覆盖向量集合、索引、相似度检索和 RAG。"
+
+[group_evidence."group-05"]
+"name" = "大数据与数据工程"
+"description" = "覆盖分布式存储、批流计算、消息系统、数据湖、ETL、数据建模和治理。"
+"skills" = ["Hadoop", "Spark", "Flink", "Hive", "Kafka", "MapReduce", "Flume", "Sqoop", "Apache Hudi", "Impala", "ETL", "Data Modeling", "Data Governance", "OLAP", "ZooKeeper"]
+
+[[group_evidence."group-05".evidence]]
+"title" = "Apache Hadoop Documentation"
+"url" = "https://hadoop.apache.org/docs/"
+"source_type" = "official_documentation"
+"evidence" = "Hadoop 官方文档覆盖 HDFS、YARN、MapReduce 和集群管理。"
+
+[[group_evidence."group-05".evidence]]
+"title" = "Apache Spark Documentation"
+"url" = "https://spark.apache.org/docs/latest/"
+"source_type" = "official_documentation"
+"evidence" = "Spark 官方文档覆盖 RDD、DataFrame、SQL、流处理和作业部署。"
+
+[[group_evidence."group-05".evidence]]
+"title" = "Apache Flink Documentation"
+"url" = "https://nightlies.apache.org/flink/flink-docs-stable/"
+"source_type" = "official_documentation"
+"evidence" = "Flink 官方文档覆盖状态、事件时间、DataStream 和 Table API。"
+
+[group_evidence."group-06"]
+"name" = "云计算、云原生与运维"
+"description" = "覆盖云平台、容器、编排、CI/CD、配置与监控、网络边缘和服务运维。"
+"skills" = ["Docker", "Kubernetes", "Jenkins", "Git", "Linux", "Nginx", "RabbitMQ", "AWS", "Azure", "OpenStack", "KVM", "Prometheus", "Grafana", "CDN", "PaaS", "SaaS", "CI/CD", "DevOps", "MLOps", "ITIL"]
+
+[[group_evidence."group-06".evidence]]
+"title" = "Docker Get Started"
+"url" = "https://docs.docker.com/get-started/"
+"source_type" = "official_documentation"
+"evidence" = "Docker 官方教程覆盖镜像、容器、网络、卷和 Compose。"
+
+[[group_evidence."group-06".evidence]]
+"title" = "Kubernetes Basics"
+"url" = "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
+"source_type" = "official_documentation"
+"evidence" = "Kubernetes 官方教程覆盖 Pod、Deployment、Service 和集群操作。"
+
+[[group_evidence."group-06".evidence]]
+"title" = "AWS Skill Builder"
+"url" = "https://skillbuilder.aws/"
+"source_type" = "official_training"
+"evidence" = "AWS 官方学习平台覆盖云计算、存储、网络、数据库和架构。"
+
+[group_evidence."group-07"]
+"name" = "机器学习与优化"
+"description" = "覆盖机器学习基础、特征工程、经典模型、预测、推荐、检索和优化决策。"
+"skills" = ["Machine Learning", "Deep Learning", "Reinforcement Learning", "Optimization", "Feature Engineering", "SVM", "GBDT", "XGBoost", "Recommendation System", "Search Algorithm", "Speech Recognition", "Time Series Forecasting", "Operations Research", "SAS", "Pandas", "NumPy", "NGS"]
+
+[[group_evidence."group-07".evidence]]
+"title" = "Google Machine Learning Crash Course"
+"url" = "https://developers.google.com/machine-learning/crash-course"
+"source_type" = "official_training"
+"evidence" = "Google 官方课程覆盖监督学习、特征、损失、泛化和神经网络。"
+
+[[group_evidence."group-07".evidence]]
+"title" = "scikit-learn User Guide"
+"url" = "https://scikit-learn.org/stable/user_guide.html"
+"source_type" = "official_documentation"
+"evidence" = "scikit-learn 官方指南覆盖预处理、SVM、集成学习、模型选择和评估。"
+
+[[group_evidence."group-07".evidence]]
+"title" = "INFORMS Operations Research"
+"url" = "https://www.informs.org/Explore/Operations-Research-Analytics"
+"source_type" = "authoritative_organization"
+"evidence" = "INFORMS 官方资料覆盖优化、建模、决策和资源分配。"
+
+[group_evidence."group-08"]
+"name" = "深度学习与生成式模型"
+"description" = "覆盖深度学习框架、神经网络结构、生成模型、基础模型、微调和推理优化。"
+"skills" = ["TensorFlow", "PyTorch", "Keras", "Caffe", "CNN", "LSTM", "GAN", "Transformer", "BERT", "YOLO", "Stable Diffusion", "AIGC", "3DGS", "DeepSeek", "Qwen", "LLM", "ChatGPT", "LoRA", "SFT", "RLHF", "vLLM", "Inference Optimization", "GPU", "TensorRT", "MNN"]
+
+[[group_evidence."group-08".evidence]]
+"title" = "PyTorch Tutorials"
+"url" = "https://docs.pytorch.org/tutorials/"
+"source_type" = "official_documentation"
+"evidence" = "PyTorch 官方教程覆盖张量、数据、模型、训练、部署和分布式。"
+
+[[group_evidence."group-08".evidence]]
+"title" = "Hugging Face Learn"
+"url" = "https://huggingface.co/learn"
+"source_type" = "official_training"
+"evidence" = "Hugging Face 官方课程覆盖 Transformer、LLM、微调和推理。"
+
+[[group_evidence."group-08".evidence]]
+"title" = "NVIDIA TensorRT Documentation"
+"url" = "https://docs.nvidia.com/deeplearning/tensorrt/latest/"
+"source_type" = "official_documentation"
+"evidence" = "NVIDIA 官方文档覆盖 GPU 推理、图优化、精度和性能。"
+
+[group_evidence."group-09"]
+"name" = "NLP、RAG 与智能体"
+"description" = "覆盖自然语言处理、知识图谱、检索增强生成、提示、工具调用和 Agent 工作流。"
+"skills" = ["NLP", "LangChain", "LangGraph", "RAG", "Agent", "Prompt Engineering", "Model Fine-tuning", "Tool Calling", "Workflow Orchestration", "MCP", "Knowledge Graph"]
+
+[[group_evidence."group-09".evidence]]
+"title" = "Hugging Face NLP Course"
+"url" = "https://huggingface.co/learn/nlp-course/chapter1/1"
+"source_type" = "official_training"
+"evidence" = "Hugging Face 官方课程覆盖文本处理、Transformer、微调和评估。"
+
+[[group_evidence."group-09".evidence]]
+"title" = "LangChain RAG Tutorial"
+"url" = "https://python.langchain.com/docs/tutorials/rag/"
+"source_type" = "official_documentation"
+"evidence" = "LangChain 官方教程覆盖文档加载、切分、向量检索和上下文生成。"
+
+[[group_evidence."group-09".evidence]]
+"title" = "Model Context Protocol"
+"url" = "https://modelcontextprotocol.io/introduction"
+"source_type" = "official_specification"
+"evidence" = "MCP 官方文档覆盖资源、工具、提示和客户端协议。"
+
+[[group_evidence."group-09".evidence]]
+"title" = "Neo4j GraphAcademy"
+"url" = "https://graphacademy.neo4j.com/"
+"source_type" = "official_training"
+"evidence" = "Neo4j 官方课程覆盖图模型、Cypher、关系和图检索。"
+
+[group_evidence."group-10"]
+"name" = "计算机视觉与数据标注"
+"description" = "覆盖图像处理、视觉识别、OCR、工业视觉、三维视觉、SLAM 和数据标注。"
+"skills" = ["Computer Vision", "OpenCV", "OCR", "Halcon", "VisionPro", "SLAM", "AOI", "CVAT", "Label Studio", "LabelMe", "Data Annotation", "ISP", "ICCV", "CVPR", "MANO", "SMPL", "激光雷达", "Eigen", "PCL"]
+
+[[group_evidence."group-10".evidence]]
+"title" = "OpenCV Documentation"
+"url" = "https://docs.opencv.org/4.x/d9/df8/tutorial_root.html"
+"source_type" = "official_documentation"
+"evidence" = "OpenCV 官方教程覆盖图像处理、特征、检测、几何和视觉应用。"
+
+[[group_evidence."group-10".evidence]]
+"title" = "CVPR Conference"
+"url" = "https://cvpr.thecvf.com/"
+"source_type" = "authoritative_community"
+"evidence" = "CVPR 官方会议覆盖视觉识别、学习、三维视觉和图像理解。"
+
+[[group_evidence."group-10".evidence]]
+"title" = "CVAT Documentation"
+"url" = "https://docs.cvat.ai/docs/"
+"source_type" = "official_documentation"
+"evidence" = "CVAT 官方文档覆盖图像、视频、3D 数据标注和导出。"
+
+[[group_evidence."group-10".evidence]]
+"title" = "SMPL/MANO Projects"
+"url" = "https://smpl.is.tue.mpg.de/"
+"source_type" = "official_project"
+"evidence" = "SMPL/MANO 官方项目覆盖参数化人体和手部模型。"
+
+[group_evidence."group-11"]
+"name" = "机器人、嵌入式与工业控制"
+"description" = "覆盖机器人中间件、物联网、芯片与 MCU、实时系统、工业控制、汽车电子和传感器。"
+"skills" = ["ROS", "IoT", "ARM", "MCU", "STM32", "RTOS", "PLC", "PID", "IMU", "GPS", "AGV", "ADAS", "AUTOSAR", "CANoe", "HIL", "HMI", "BMS", "MQTT", "RFID", "SPI", "USB", "DSP", "NPU", "FPGA", "CPLD", "SoC", "PCB Layout", "APS", "MES", "BMC", "BIOS", "UEFI"]
+
+[[group_evidence."group-11".evidence]]
+"title" = "ROS 2 Tutorials"
+"url" = "https://docs.ros.org/en/jazzy/Tutorials.html"
+"source_type" = "official_documentation"
+"evidence" = "ROS 2 官方教程覆盖节点、Topic、Service、Action 和机器人应用。"
+
+[[group_evidence."group-11".evidence]]
+"title" = "STMicroelectronics STM32"
+"url" = "https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html"
+"source_type" = "official_documentation"
+"evidence" = "ST 官方资料覆盖 STM32、外设、HAL 和嵌入式开发。"
+
+[[group_evidence."group-11".evidence]]
+"title" = "AUTOSAR Standards"
+"url" = "https://www.autosar.org/standards"
+"source_type" = "official_specification"
+"evidence" = "AUTOSAR 官方标准覆盖 Classic、Adaptive 和车载软件架构。"
+
+[[group_evidence."group-11".evidence]]
+"title" = "DMTF Redfish"
+"url" = "https://www.dmtf.org/standards/redfish"
+"source_type" = "official_specification"
+"evidence" = "DMTF 官方标准覆盖 BMC、服务器管理和固件。"
+
+[group_evidence."group-12"]
+"name" = "网络协议与安全运营"
+"description" = "覆盖 TCP/IP、域名、路由、软件定义网络、网络功能虚拟化和安全运营。"
+"skills" = ["TCP/IP", "DNS", "OSPF", "SDN", "NFV", "SOC"]
+
+[[group_evidence."group-12".evidence]]
+"title" = "Cloudflare Learning Center"
+"url" = "https://www.cloudflare.com/learning/network-layer/"
+"source_type" = "authoritative_training"
+"evidence" = "Cloudflare 官方学习中心覆盖 IP、TCP、DNS、路由和网络层。"
+
+[[group_evidence."group-12".evidence]]
+"title" = "RFC 2328 OSPF"
+"url" = "https://www.rfc-editor.org/rfc/rfc2328"
+"source_type" = "official_specification"
+"evidence" = "IETF RFC 定义 OSPF 的链路状态、区域、邻居和路由计算。"
+
+[[group_evidence."group-12".evidence]]
+"title" = "NIST Cybersecurity Framework"
+"url" = "https://www.nist.gov/cyberframework"
+"source_type" = "official_framework"
+"evidence" = "NIST 官方框架覆盖识别、防护、检测、响应和恢复，适合作为 SOC 学习入口。"
+
+[group_evidence."group-13"]
+"name" = "图形、游戏与三维交互"
+"description" = "覆盖图像创作、CAD/CAE/BIM、游戏引擎、虚拟现实和三维交互。"
+"skills" = ["Photoshop", "AE", "AutoCAD", "CAE", "BIM", "Unity", "UE4", "VR", "Qt"]
+
+[[group_evidence."group-13".evidence]]
+"title" = "Adobe Tutorials"
+"url" = "https://helpx.adobe.com/creative-cloud/tutorials-explore.html"
+"source_type" = "official_training"
+"evidence" = "Adobe 官方教程覆盖图像、视频、合成和视觉创作。"
+
+[[group_evidence."group-13".evidence]]
+"title" = "Autodesk BIM and CAD"
+"url" = "https://www.autodesk.com/solutions/bim"
+"source_type" = "official_documentation"
+"evidence" = "Autodesk 官方资料覆盖 CAD、BIM、工程模型和协同设计。"
+
+[[group_evidence."group-13".evidence]]
+"title" = "Unity Learn"
+"url" = "https://learn.unity.com/"
+"source_type" = "official_training"
+"evidence" = "Unity 官方课程覆盖场景、组件、脚本、物理和 XR。"
+
+[[group_evidence."group-13".evidence]]
+"title" = "Qt Getting Started"
+"url" = "https://doc.qt.io/qt-6/gettingstarted.html"
+"source_type" = "official_documentation"
+"evidence" = "Qt 官方入门覆盖 C++、窗口、信号槽和跨平台应用。"
+
+[group_evidence."group-14"]
+"name" = "测试与质量工程"
+"description" = "覆盖单元测试、自动化测试、性能测试和测试工具链。"
+"skills" = ["JUnit", "Selenium", "JMeter", "unittest", "pytest"]
+
+[[group_evidence."group-14".evidence]]
+"title" = "JUnit User Guide"
+"url" = "https://docs.junit.org/current/user-guide/"
+"source_type" = "official_documentation"
+"evidence" = "JUnit 官方指南覆盖测试类、断言、参数化和扩展。"
+
+[[group_evidence."group-14".evidence]]
+"title" = "Selenium Documentation"
+"url" = "https://www.selenium.dev/documentation/"
+"source_type" = "official_documentation"
+"evidence" = "Selenium 官方文档覆盖 WebDriver、定位、等待和浏览器自动化。"
+
+[[group_evidence."group-14".evidence]]
+"title" = "Apache JMeter Manual"
+"url" = "https://jmeter.apache.org/usermanual/"
+"source_type" = "official_documentation"
+"evidence" = "JMeter 官方手册覆盖测试计划、线程组、采样器、断言和报告。"
+
+[group_evidence."group-15"]
+"name" = "产品、项目与工程管理"
+"description" = "覆盖企业资源、项目协作、需求、验证、建模和流程自动化。"
+"skills" = ["ERP", "Jira", "PRD", "POC", "UML", "RPA"]
+
+[[group_evidence."group-15".evidence]]
+"title" = "Atlassian Jira Documentation"
+"url" = "https://support.atlassian.com/jira-software-cloud/"
+"source_type" = "official_documentation"
+"evidence" = "Atlassian 官方文档覆盖项目、Issue、工作流和看板。"
+
+[[group_evidence."group-15".evidence]]
+"title" = "Atlassian Product Requirements"
+"url" = "https://www.atlassian.com/software/confluence/templates/product-requirements"
+"source_type" = "official_template"
+"evidence" = "Atlassian 官方模板覆盖目标、需求、验收标准和优先级。"
+
+[[group_evidence."group-15".evidence]]
+"title" = "SAP Learning"
+"url" = "https://learning.sap.com/"
+"source_type" = "official_training"
+"evidence" = "SAP 官方学习平台覆盖 ERP、财务、供应链和企业流程。"
+
+[group_evidence."group-16"]
+"name" = "GIS、地图与商业分析"
+"description" = "覆盖地理信息、空间数据库、地图组件、商业智能和搜索可见性分析。"
+"skills" = ["GIS", "ArcGIS", "QGIS", "Leaflet", "Tableau", "Power BI", "SEO"]
+
+[[group_evidence."group-16".evidence]]
+"title" = "QGIS Documentation"
+"url" = "https://docs.qgis.org/latest/en/docs/"
+"source_type" = "official_documentation"
+"evidence" = "QGIS 官方文档覆盖图层、坐标系、空间分析和制图。"
+
+[[group_evidence."group-16".evidence]]
+"title" = "Esri ArcGIS Documentation"
+"url" = "https://doc.arcgis.com/en/"
+"source_type" = "official_documentation"
+"evidence" = "Esri 官方文档覆盖地图、图层、空间分析和 ArcGIS 产品。"
+
+[[group_evidence."group-16".evidence]]
+"title" = "Microsoft Power BI Learning"
+"url" = "https://learn.microsoft.com/en-us/training/powerplatform/power-bi"
+"source_type" = "official_training"
+"evidence" = "Microsoft 官方学习路径覆盖数据连接、模型、可视化和报表。"
+
+[[group_evidence."group-16".evidence]]
+"title" = "Google Search Central SEO"
+"url" = "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+"source_type" = "official_documentation"
+"evidence" = "Google 官方 SEO 指南覆盖抓取、索引、结构化数据和搜索呈现。"

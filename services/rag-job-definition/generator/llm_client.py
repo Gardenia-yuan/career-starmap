@@ -9,17 +9,10 @@ from typing import Any, Iterable, Optional
 try:
     from langchain_openai import ChatOpenAI
     from langchain_openai import OpenAIEmbeddings
-    from dotenv import load_dotenv, find_dotenv
     from langchain_core.messages import HumanMessage, SystemMessage
 except ImportError:
     ChatOpenAI = None
     OpenAIEmbeddings = None
-
-    def load_dotenv(*_args, **_kwargs):
-        return False
-
-    def find_dotenv(*_args, **_kwargs):
-        return ""
 
     @dataclass
     class _Message:
@@ -57,9 +50,6 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).parent.parent
 sys.path.append(str(ROOT_DIR))
 from rag.io import write_chain_log, write_agent_log  # 引入全局函数
-
-# 加载环境变量
-load_dotenv(find_dotenv())
 
 # 设置日志级别，减少不必要的输出
 logging.getLogger("httpx").setLevel(logging.WARNING)

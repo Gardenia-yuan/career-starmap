@@ -56,19 +56,23 @@ class EvidenceStore:
         self.records.append(record)
         return True
 
-    def retrieve(self, query: str, k: int = 12) -> list[JobRecord]:
+    def retrieve_with_scores(self, query: str, k: int = 12) -> list[tuple[JobRecord, float]]:
         """唯一的召回入口。生成阶段请把返回值传给 ``generate_from_records``。"""
         
         seen, records = set(), []
-        for document in self.retriever.search(query, k=k):
+        for document, score in self.retriever.search_with_scores(query, k=k):
             record = JobRecord.from_document(document.metadata, document.page_content)
             if record.evidence_id and record.evidence_id not in seen:
                 seen.add(record.evidence_id)
-                records.append(record)
+                records.append((record, score))
         return records
 
     extract_skills = staticmethod(extract_skills)
     _canonical_skill_name = staticmethod(canonical_skill_name)
+
+    def retrieve(self, query: str, k: int = 12) -> list[JobRecord]:
+        """仅返回 JobRecord 列表，忽略相关性分数。"""
+        return [record for record, _ in self.retrieve_with_scores(query, k=k)]
 
     @classmethod
     def build_skill_evidence(
@@ -241,11 +245,23 @@ class EvidenceStore:
     @classmethod
     def from_jsonl(cls, path: str | Path, **kwargs: Any) -> "EvidenceStore":
         with Path(path).open("r", encoding="utf-8") as handle:
-            records = (JobRecord(**json.loads(line)) for line in handle if line.strip())
+            def parse_record(line: str) -> JobRecord:
+                data = json.loads(line)
+                # "text" was persisted by an older build, but it is a
+                # computed JobRecord property rather than a constructor field.
+                data.pop("text", None)
+                return JobRecord(**data)
+
+            records = (parse_record(line) for line in handle if line.strip())
             return cls(records, **kwargs)
 
 
-def _validated_agent_snippets(value: Any, evidence_ids: Sequence[str], by_id: dict[str, JobRecord]) -> list[str]:
+def _validated_agent_snippets(
+    value: Any,
+    evidence_ids:
+    Sequence[str],
+    by_id: dict[str, JobRecord]
+) -> list[str]:
     """仅保存验证智能体返回且可在对应 JD 原文中定位的 evidence snippet。"""
 
     if not isinstance(value, list):
