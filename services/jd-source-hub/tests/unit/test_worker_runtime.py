@@ -2,7 +2,7 @@ import asyncio
 from types import SimpleNamespace
 
 from app.core.config import Settings
-from app.workers.tasks import build_http_fetcher, embedded_fetch_result, run_async
+from app.workers.tasks import build_http_fetcher, embedded_fetch_result, import_upload, run_async
 
 
 async def current_loop() -> asyncio.AbstractEventLoop:
@@ -30,6 +30,11 @@ def test_worker_http_fetcher_uses_configured_response_limit() -> None:
     assert fetcher.timeout == 12
     assert fetcher.max_response_bytes == 20_971_520
     assert fetcher.max_retries == 1
+
+
+def test_upload_import_task_acknowledges_only_after_processing() -> None:
+    assert import_upload.acks_late is True
+    assert import_upload.reject_on_worker_lost is True
 
 
 def test_embedded_ashby_task_uses_saved_listing_without_an_http_request() -> None:

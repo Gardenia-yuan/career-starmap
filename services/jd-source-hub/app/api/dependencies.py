@@ -13,6 +13,11 @@ class TaskDispatcher:
 
         return str(fetch_and_process_target.delay(task_id).id)
 
+    def import_upload(self, upload_id: str) -> str:
+        from app.workers.tasks import import_upload
+
+        return str(import_upload.delay(upload_id).id)
+
 
 def get_object_storage() -> ObjectStorage:
     return build_object_storage()

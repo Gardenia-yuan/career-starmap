@@ -2,6 +2,7 @@ import asyncio
 import hashlib
 import json
 import os
+import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
@@ -14,17 +15,31 @@ from app.adapters.factory import build_adapter, build_trend_adapter
 from app.adapters.trend_base import TrendSourceAdapter
 from app.core.config import get_settings
 from app.core.database import SessionFactory
-from app.domain.errors import AcquisitionError, AdapterParseError, SourceDisabledError
+from app.domain.errors import (
+    AcquisitionError,
+    AdapterParseError,
+    SourceAlreadyRunningError,
+    SourceDisabledError,
+)
 from app.fetchers import BrowserFetcher, FileFetcher, HTTPFetcher, ScraplingFetcher
 from app.fetchers.base import Fetcher
-from app.models import CrawlBatch, CrawlTask, DataSource, DeadLetter, ParserDiagnostic
+from app.models import (
+    CrawlBatch,
+    CrawlTask,
+    DataSource,
+    DeadLetter,
+    ParserDiagnostic,
+    UploadBatch,
+)
 from app.services.batch_finalizer import BatchFinalizer
 from app.services.collection import CollectionService
 from app.services.discovery import DiscoveryCoordinator, apply_discovery_policy
 from app.services.distributed_limiter import DistributedRateLimiter
 from app.services.outbox import RedisStreamPublisher
+from app.services.redis_lease import RedisLease
 from app.services.source_lock import RedisSourceLock
 from app.services.trend_collection import TrendCollectionService
+from app.services.upload_importer import UploadImporter
 from app.storage.factory import build_object_storage
 from app.workers.celery_app import celery_app
 
@@ -40,6 +55,57 @@ def run_async(coro: Any) -> Any:
         _worker_loop_pid = pid
         asyncio.set_event_loop(_worker_loop)
     return _worker_loop.run_until_complete(coro)
+
+
+@celery_app.task(
+    name="import_upload",
+    acks_late=True,
+    reject_on_worker_lost=True,
+)
+def import_upload(upload_id: str) -> dict[str, int | str]:
+    return run_async(_import_upload(upload_id))
+
+
+async def _import_upload(upload_id: str) -> dict[str, int | str]:
+    settings = get_settings()
+    redis = from_url(settings.redis_url)
+    try:
+        async with RedisLease(redis, "upload").acquire(upload_id):
+            async with SessionFactory() as session:
+                upload = await session.get(UploadBatch, upload_id)
+                if upload is None:
+                    raise KeyError(upload_id)
+                raw_payload_uri = upload.raw_payload_uri
+                suffix = Path(upload.filename).suffix.lower()
+            storage = build_object_storage(settings)
+            with tempfile.TemporaryDirectory(prefix="jd-upload-") as directory:
+                destination = Path(directory) / f"payload{suffix}"
+                await storage.download_to_path(
+                    raw_payload_uri,
+                    destination,
+                    chunk_size=settings.upload_stream_chunk_bytes,
+                )
+                return await UploadImporter(chunk_size=settings.upload_chunk_size).import_path(
+                    SessionFactory, upload_id, destination
+                )
+    except SourceAlreadyRunningError:
+        return {
+            "status": "already_running",
+            "processed_count": 0,
+            "accepted_count": 0,
+            "rejected_count": 0,
+        }
+    except Exception as exc:
+        async with SessionFactory() as session:
+            upload = await session.get(UploadBatch, upload_id)
+            if upload is not None:
+                upload.status = "failed"
+                upload.error_summary = f"upload import failed: {type(exc).__name__}"
+                upload.finished_at = datetime.now(UTC)
+                await session.commit()
+        raise
+    finally:
+        await redis.aclose()
 
 
 def build_http_fetcher(source: DataSource, settings: Any | None = None) -> HTTPFetcher:

@@ -1,6 +1,7 @@
 import hashlib
 from datetime import UTC, datetime
 from pathlib import PurePosixPath
+from typing import BinaryIO
 
 from pydantic import ValidationError
 from sqlalchemy import select
@@ -32,6 +33,46 @@ class UploadService:
         self.chunk_size = max(1, chunk_size)
         self.versioning = VersioningService()
         self.validator = RawJDValidator()
+
+    async def stage_file(
+        self,
+        session: AsyncSession,
+        source: DataSource,
+        filename: str,
+        fileobj: BinaryIO,
+        file_size_bytes: int,
+        file_sha256: str,
+        content_type: str,
+        dataset_metadata: dict[str, str] | None = None,
+    ) -> UploadBatch:
+        upload_id = new_id("upload")
+        suffix = PurePosixPath(filename).suffix.lower().lstrip(".") or "bin"
+        key = (
+            f"raw-data/local_upload/{datetime.now(UTC):%Y/%m/%d}/{upload_id}/{file_sha256}.{suffix}"
+        )
+        previous = await session.scalar(
+            select(UploadBatch)
+            .where(UploadBatch.file_sha256 == file_sha256)
+            .order_by(UploadBatch.created_at.asc())
+        )
+        uri = (
+            previous.raw_payload_uri
+            if previous is not None
+            else await self.storage.put_fileobj(key, fileobj, content_type, sha256=file_sha256)
+        )
+        upload = UploadBatch(
+            id=upload_id,
+            source_id=source.id,
+            filename=filename,
+            raw_payload_uri=uri,
+            file_sha256=file_sha256,
+            file_size_bytes=file_size_bytes,
+            dataset_metadata=dataset_metadata or {},
+            status="queued",
+        )
+        session.add(upload)
+        await session.flush()
+        return upload
 
     async def import_bytes(
         self,

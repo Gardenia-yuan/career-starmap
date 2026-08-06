@@ -1,15 +1,21 @@
 import csv
+import hashlib
 import io
+from datetime import UTC, datetime
 from pathlib import PurePosixPath
 from urllib.parse import urlsplit, urlunsplit
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
-from fastapi.responses import Response
+from fastapi.responses import JSONResponse, Response
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.adapters.file_import import ALLOWED
-from app.api.dependencies import get_object_storage
+from app.api.dependencies import (
+    TaskDispatcher,
+    get_object_storage,
+    get_task_dispatcher,
+)
 from app.core.config import get_settings
 from app.core.database import get_session
 from app.domain.errors import AcquisitionError
@@ -18,6 +24,37 @@ from app.services.uploads import UploadService
 from app.storage.base import ObjectStorage
 
 router = APIRouter(tags=["uploads"])
+
+
+def _queue_response(upload: UploadBatch) -> dict[str, str | None]:
+    return {
+        "upload_id": upload.id,
+        "status": upload.status,
+        "queue_task_id": upload.queue_task_id,
+        "status_url": f"/api/v1/uploads/{upload.id}",
+    }
+
+
+async def scan_upload(file: UploadFile, max_bytes: int, chunk_size: int) -> tuple[int, str]:
+    total = 0
+    digest = hashlib.sha256()
+    try:
+        while True:
+            request_size = min(chunk_size, max_bytes + 1 - total)
+            if request_size <= 0:
+                raise HTTPException(413, "uploaded file exceeds size limit")
+            chunk = await file.read(request_size)
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > max_bytes:
+                raise HTTPException(413, "uploaded file exceeds size limit")
+            digest.update(chunk)
+            if len(chunk) < request_size:
+                break
+    finally:
+        await file.seek(0)
+    return total, digest.hexdigest()
 
 
 async def _local_source(session: AsyncSession) -> DataSource:
@@ -51,6 +88,7 @@ async def upload_jds(
     notes: str = Form(default=""),
     session: AsyncSession = Depends(get_session),
     storage: ObjectStorage = Depends(get_object_storage),
+    dispatcher: TaskDispatcher = Depends(get_task_dispatcher),
 ):
     filename = file.filename or ""
     path = PurePosixPath(filename)
@@ -60,9 +98,14 @@ async def upload_jds(
     if suffix not in ALLOWED | {".zip"}:
         raise HTTPException(400, f"unsupported upload type: {suffix or 'none'}")
     settings = get_settings()
-    body = await file.read(settings.upload_max_bytes + 1)
-    if len(body) > settings.upload_max_bytes:
-        raise HTTPException(413, "uploaded file exceeds size limit")
+    max_bytes = (
+        settings.upload_max_bytes
+        if suffix in {".csv", ".jsonl"}
+        else settings.upload_buffered_max_bytes
+    )
+    file_size_bytes, file_sha256 = await scan_upload(
+        file, max_bytes=max_bytes, chunk_size=settings.upload_stream_chunk_bytes
+    )
     try:
         safe_source_url = ""
         if source_url.strip():
@@ -84,23 +127,68 @@ async def upload_jds(
             max_uncompressed_bytes=settings.upload_max_uncompressed_bytes,
             max_file_count=settings.upload_max_file_count,
             chunk_size=settings.upload_chunk_size,
-        ).import_bytes(
+        ).stage_file(
             session,
             source,
             filename,
-            body,
+            file.file,
+            file_size_bytes,
+            file_sha256,
             file.content_type or "application/octet-stream",
             dataset_metadata=dataset_metadata,
         )
         await session.commit()
+        try:
+            upload.queue_task_id = dispatcher.import_upload(upload.id)
+            await session.commit()
+        except Exception as exc:
+            upload.status = "failed"
+            upload.error_summary = "upload task dispatch failed"
+            upload.finished_at = datetime.now(UTC)
+            await session.commit()
+            raise HTTPException(
+                503,
+                {"code": "upload_dispatch_failed", "upload_id": upload.id},
+            ) from exc
     except AcquisitionError as exc:
         await session.rollback()
         raise HTTPException(400, str(exc)) from exc
-    return {
-        "upload_id": upload.id,
-        "status": upload.status,
-        "status_url": f"/api/v1/uploads/{upload.id}",
-    }
+    return _queue_response(upload)
+
+
+@router.post("/uploads/{upload_id}/retry", status_code=status.HTTP_202_ACCEPTED)
+async def retry_upload(
+    upload_id: str,
+    session: AsyncSession = Depends(get_session),
+    dispatcher: TaskDispatcher = Depends(get_task_dispatcher),
+):
+    upload = await session.scalar(
+        select(UploadBatch).where(UploadBatch.id == upload_id).with_for_update()
+    )
+    if upload is None:
+        raise HTTPException(404, "upload not found")
+    if upload.status in {"queued", "processing"}:
+        raise HTTPException(409, f"upload is already {upload.status}")
+    if upload.status == "completed":
+        return JSONResponse(_queue_response(upload), status_code=status.HTTP_200_OK)
+
+    upload.status = "queued"
+    upload.error_summary = None
+    upload.finished_at = None
+    await session.commit()
+    try:
+        upload.queue_task_id = dispatcher.import_upload(upload.id)
+        await session.commit()
+    except Exception as exc:
+        upload.status = "failed"
+        upload.error_summary = "upload task dispatch failed"
+        upload.finished_at = datetime.now(UTC)
+        await session.commit()
+        raise HTTPException(
+            503,
+            {"code": "upload_dispatch_failed", "upload_id": upload.id},
+        ) from exc
+    return _queue_response(upload)
 
 
 @router.get("/uploads/{upload_id}")
@@ -118,6 +206,11 @@ async def upload_status(upload_id: str, session: AsyncSession = Depends(get_sess
         "created_count": upload.created_count,
         "updated_count": upload.updated_count,
         "duplicate_count": upload.duplicate_count,
+        "processed_count": upload.processed_count,
+        "file_size_bytes": upload.file_size_bytes,
+        "queue_task_id": upload.queue_task_id,
+        "attempt_count": upload.attempt_count,
+        "error_summary": upload.error_summary,
         "errors": upload.errors,
         "file_sha256": upload.file_sha256,
         "dataset_metadata": upload.dataset_metadata,
