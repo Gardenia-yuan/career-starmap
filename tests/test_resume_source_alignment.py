@@ -16,6 +16,8 @@ def test_skills_are_supported_by_source_and_aliases_are_normalized() -> None:
 
     assert report["components"]["skill_evidence"]["precision"] == 1.0
     assert report["components"]["skill_discoverable_recall"] == 1.0
+    assert report["comprehensive_score"] == 1.0
+    assert report["comprehensive_score_percent"] == 100.0
     assert report["evidence_items"][0]["supported"] is True
 
 
@@ -31,6 +33,52 @@ def test_unsupported_skill_is_counted_as_false_positive() -> None:
     assert metric["tp"] == 1
     assert metric["fp"] == 1
     assert metric["precision"] == 0.5
+    assert report["components"]["skill_discoverable_recall"] == 1.0
+
+
+def test_free_form_skill_is_supported_by_normalized_source_text() -> None:
+    resume = ResumeData(
+        technical_skills=["跨时钟域CDC同步处理", "异步FIFO"],
+        raw_text="核心能力：跨时钟域 CDC 同步处理；异步 FIFO。",
+    )
+
+    report = evaluate_resume_source(resume)
+
+    assert report["components"]["skill_evidence"]["precision"] == 1.0
+
+
+def test_skill_word_order_variation_is_supported() -> None:
+    resume = ResumeData(
+        technical_skills=["建立/保持时序违例解决"],
+        raw_text="时序约束：解决建立 / 保持时序违例。",
+    )
+
+    report = evaluate_resume_source(resume)
+
+    assert report["components"]["skill_evidence"]["precision"] == 1.0
+
+
+def test_global_and_project_skill_overlap_is_not_structural_duplicate() -> None:
+    resume = ResumeData(
+        technical_skills=["Python", "UVM"],
+        projects=[Project(name="验证项目", technologies=["Python", "UVM"])],
+        raw_text="专业技能：Python、UVM。项目技术：Python、UVM。",
+    )
+
+    report = evaluate_resume_source(resume)
+
+    assert report["components"]["schema_consistency"] == 1.0
+
+
+def test_source_candidates_ignore_summary_only_generic_platform_terms() -> None:
+    resume = ResumeData(
+        technical_skills=["Python"],
+        raw_text="熟悉 MCU、SoC 和 UVM agent。\n## 专业技能\nPython。",
+    )
+
+    report = evaluate_resume_source(resume)
+
+    assert report["source_candidate_counts"]["skill_elements"] == 1
     assert report["components"]["skill_discoverable_recall"] == 1.0
 
 

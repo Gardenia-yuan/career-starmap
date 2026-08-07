@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-source_path = Path(r"D:\Downloads\learning_path (3).json")
+source_path = Path(r"D:\Downloads\learning_path (1).json")
 target_path = Path(
     r"D:\BUAA\MyCodeFiles\python\挑战杯\PJF_Baseline"
     r"\data\evaluation\resume_source_outputs.jsonl"
@@ -12,7 +12,7 @@ source = json.loads(source_path.read_text(encoding="utf-8"))
 resume = source["gap_analysis"]["resume"]
 
 record = {
-    "id": "learning_path_3",
+    "id": "learning_path_1",
     "resume": resume,
 }
 

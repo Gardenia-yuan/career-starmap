@@ -25,6 +25,8 @@ from collections.abc import Iterable, Sequence
 from pathlib import Path
 from typing import Any
 
+import jieba
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
@@ -39,6 +41,11 @@ DEFAULT_MIN_SAMPLES = 100
 SKILL_WEIGHT = 0.60
 PROFILE_WEIGHT = 0.25
 SCHEMA_WEIGHT = 0.15
+GENERIC_SKILL_TERMS = {"agent"}
+SKILL_SECTION_MARKERS = (
+    "技能", "技术栈", "专业技能", "skill", "technical skill", "tool stack", "eda 工具"
+)
+SECTION_END_MARKERS = ("工作经历", "教育背景", "项目经历", "项目经验", "自我评价", "证书")
 
 
 def _normalise(value: str) -> str:
@@ -58,6 +65,20 @@ def _unique(values: Iterable[str]) -> set[str]:
     return {value for value in values if value}
 
 
+def _token_overlap_supported(source_text: str, value: str, threshold: float = 0.75) -> bool:
+    """Allow harmless Chinese word-order and punctuation variation."""
+    tokens = {
+        _normalise(token)
+        for token in jieba.lcut(_display_normalise(value))
+        if len(_normalise(token)) >= 2
+    }
+    if not tokens:
+        return False
+    source = _normalise(source_text)
+    covered = sum(token in source for token in tokens)
+    return covered / len(tokens) >= threshold
+
+
 def _date_normalise(value: str) -> str:
     """Normalize common date ranges before searching source text."""
     value = _display_normalise(value)
@@ -74,10 +95,37 @@ def _source_candidates(source_text: str) -> dict[str, set[str]]:
     out of scope instead of being silently counted as false negatives.
     """
     candidates: set[str] = set()
+    skill_source = _extract_skill_section(source_text)
     for canonical, aliases in SKILL_PATTERNS.items():
-        if any(contains_term(source_text, alias) for alias in (canonical, *aliases)):
+        canonical_key = _canonical_skill(canonical)
+        if canonical_key in GENERIC_SKILL_TERMS:
+            continue
+        if any(contains_term(skill_source, alias) for alias in (canonical, *aliases)):
             candidates.add(_canonical_skill(canonical))
     return {"skill_elements": candidates}
+
+
+def _extract_skill_section(source_text: str) -> str:
+    """Return likely skill/tool sections, avoiding summary-only platform terms.
+
+    The fallback to the full source keeps plain-text resumes evaluable. In a
+    headed Markdown resume, scanning only the skill section prevents words such
+    as ``MCU``/``SoC`` from the summary or project prose being treated as
+    mandatory skill omissions.
+    """
+    lines = source_text.splitlines()
+    started = False
+    collected: list[str] = []
+    for line in lines:
+        compact = _display_normalise(line).lstrip("#*- ").casefold()
+        if any(marker.casefold() in compact for marker in SECTION_END_MARKERS):
+            if started:
+                break
+        if any(marker.casefold() in compact for marker in SKILL_SECTION_MARKERS):
+            started = True
+        if started:
+            collected.append(line)
+    return "\n".join(collected) if collected else source_text
 
 
 def _skill_values(resume: ResumeData) -> list[tuple[str, str]]:
@@ -131,6 +179,14 @@ def _find_span(source_text: str, value: str, *, skill: bool = False) -> tuple[bo
             if contains_term(source_text, alias):
                 position = source_text.casefold().find(alias.casefold())
                 return True, "alias" if alias.casefold() != canonical.casefold() else "exact", _span(source_text, position, len(alias))
+        # Skills outside the controlled catalog still count as supported when
+        # their normalized literal text is present in the source.
+        normalized_source = _normalise(source_text)
+        normalized_value = _normalise(value)
+        if normalized_value and normalized_value in normalized_source:
+            return True, "exact_normalized", _span(source_text, 0, len(value))
+        if _token_overlap_supported(source_text, value):
+            return True, "token_overlap", _span(source_text, 0, len(value))
         return False, "unsupported", ""
 
     normalized_source = _normalise(source_text)
@@ -175,10 +231,29 @@ def _metric(tp: int, fp: int, fn: int) -> dict[str, Any]:
     }
 
 
+def _comprehensive_score(
+    skill_f1: float | None,
+    profile_precision: float | None,
+    schema_consistency: float | None,
+) -> float | None:
+    """Calculate the normalized 0-1 comprehensive source-alignment score."""
+    available = [
+        (SKILL_WEIGHT, skill_f1),
+        (PROFILE_WEIGHT, profile_precision),
+        (SCHEMA_WEIGHT, schema_consistency),
+    ]
+    available = [(weight, float(value)) for weight, value in available if value is not None]
+    weight_sum = sum(weight for weight, _ in available)
+    return sum(weight * value for weight, value in available) / weight_sum if weight_sum else None
+
+
 def _schema_checks(resume: ResumeData) -> tuple[int, int, list[str]]:
     checks: list[tuple[bool, str]] = []
-    skill_keys = [_canonical_skill(value) for _, value in _skill_values(resume)]
-    checks.append((len(skill_keys) == len(set(skill_keys)), "duplicate skills"))
+    # The same skill may legitimately appear in the global skill inventory and
+    # in a project's technology list. Only duplicates within one list are
+    # structural errors.
+    skill_keys = [_canonical_skill(value) for value in resume.technical_skills]
+    checks.append((len(skill_keys) == len(set(skill_keys)), "duplicate technical skills"))
     for group_name, records in (
         ("work_experience", resume.work_experience),
         ("education", resume.education),
@@ -193,6 +268,9 @@ def _schema_checks(resume: ResumeData) -> tuple[int, int, list[str]]:
             else:
                 keys.append((_normalise(record.name), tuple(sorted(_canonical_skill(value) for value in record.technologies))))
         checks.append((len(keys) == len(set(keys)), f"duplicate {group_name}"))
+    for index, project in enumerate(resume.projects):
+        technology_keys = [_canonical_skill(value) for value in project.technologies]
+        checks.append((len(technology_keys) == len(set(technology_keys)), f"duplicate project technologies[{index}]"))
     for item in resume.work_experience:
         years = re.findall(r"(?:19|20)\d{2}", item.years)
         if len(years) >= 2:
@@ -236,19 +314,25 @@ def evaluate_resume_source(resume: ResumeData, *, max_evidence_items: int = 200)
             evidence_items.append({"field": field, "value": value, "supported": supported, "match_type": match_type, "source_span": span})
 
     schema_passed, schema_total, schema_errors = _schema_checks(resume)
+    skill_metric = _metric(**skill_totals)
+    profile_metric = _metric(**profile_totals)
+    schema_score = round(schema_passed / schema_total, 4) if schema_total else None
+    comprehensive = _comprehensive_score(skill_metric["f1"], profile_metric["precision"], schema_score)
     return {
         "source_characters": len(source_text),
         "source_sha256": hashlib.sha256(source_text.encode("utf-8")).hexdigest(),
         "source_candidate_counts": {"skill_elements": len(source_skills)},
         "source_candidate_hits": len(source_skills & predicted_skills),
         "components": {
-            "skill_evidence": _metric(**skill_totals),
-            "profile_evidence": _metric(**profile_totals),
+            "skill_evidence": skill_metric,
+            "profile_evidence": profile_metric,
             "skill_discoverable_recall": round(
                 len(source_skills & predicted_skills) / len(source_skills), 4
             ) if source_skills else None,
-            "schema_consistency": round(schema_passed / schema_total, 4) if schema_total else None,
+            "schema_consistency": schema_score,
         },
+        "comprehensive_score": round(comprehensive, 4) if comprehensive is not None else None,
+        "comprehensive_score_percent": round(comprehensive * 100, 2) if comprehensive is not None else None,
         "schema_errors": schema_errors,
         "evidence_items": evidence_items,
     }
@@ -281,14 +365,7 @@ def _aggregate(reports: Sequence[dict[str, Any]], threshold: float, min_samples:
     profile_precision = components.get("profile_evidence", {}).get("precision")
     discoverable_recall = recall_hits / recall_candidates if recall_candidates else None
     schema_score = schema_passed / schema_total if schema_total else None
-    available = [
-        (SKILL_WEIGHT, skill_f1),
-        (PROFILE_WEIGHT, profile_precision),
-        (SCHEMA_WEIGHT, schema_score),
-    ]
-    available = [(weight, float(value)) for weight, value in available if value is not None]
-    weight_sum = sum(weight for weight, _ in available)
-    overall = sum(weight * value for weight, value in available) / weight_sum if weight_sum else None
+    overall = _comprehensive_score(skill_f1, profile_precision, schema_score)
     sample_count = len(reports)
     quality_gate = {
         "minimum_samples_passed": sample_count >= min_samples,
@@ -306,6 +383,8 @@ def _aggregate(reports: Sequence[dict[str, Any]], threshold: float, min_samples:
         "skill_discoverable_recall": round(discoverable_recall, 4) if discoverable_recall is not None else None,
         "schema_consistency": round(schema_score, 4) if schema_score is not None else None,
         "source_extraction_score": round(overall, 4) if overall is not None else None,
+        "comprehensive_score": round(overall, 4) if overall is not None else None,
+        "comprehensive_score_percent": round(overall * 100, 2) if overall is not None else None,
         "quality_gate": quality_gate,
         "sample_reports": list(reports),
     }
