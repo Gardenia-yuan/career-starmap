@@ -269,6 +269,16 @@ curl.exe -X POST http://127.0.0.1:8000/api/v1/plan/learning-path `
 
 建议在 Windows PowerShell 中保留 `-X utf8`，避免第三方库输出 emoji 时触发 GBK 控制台编码异常。
 
+简历提取的无标注原文证据评测命令如下：
+
+```powershell
+.venv\Scripts\python.exe -X utf8 scripts\evaluate_resume_source_alignment.py `
+  data\evaluation\resume_source_outputs.jsonl `
+  --output output\resume_source_alignment_report.json
+```
+
+该评测使用 `ResumeData.raw_text` 做证据对齐，不依赖人工结构化答案；默认要求 100 份独立样本，完整指标和边界说明见 [`docs/简历提取原文证据评测实施记录.md`](docs/简历提取原文证据评测实施记录.md)。
+
 ## 主要依赖
 
 - FastAPI、Uvicorn、Pydantic Settings
