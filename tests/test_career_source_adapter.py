@@ -7,7 +7,12 @@ import sys
 import tempfile
 import unittest
 
-from src.acquisition.career_source_adapter import adapt_file
+from src.acquisition.career_source_adapter import (
+    adapt_file,
+    cross_source_risk_signals,
+    merge_exact_cross_source,
+    merge_near_cross_source_duplicates,
+)
 from src.analytics.job_ability_evolution import extract_evidence
 from src.discovery.new_job_discovery import evidence_for_candidate
 from src.pipeline.jd_structured_main import DEFAULT_CONFIG, MainPipeline
@@ -79,6 +84,88 @@ class CareerSourceAdapterTests(unittest.TestCase):
             self.assertEqual(output[0]["source_count"], 2)
             self.assertEqual(output[0]["content_hash"], "hash-current")
             self.assertEqual(len(output[0]["source_provenance"]), 2)
+            self.assertTrue(output[0]["collection_quality"]["cross_source_validated"])
+            self.assertEqual(report["cross_source_validated_rows"], 1)
+
+    def test_near_duplicate_cross_source_confirmation_is_conservative(self) -> None:
+        rows = []
+        for source, jd_id, text in (
+            ("source-a", "a", "负责模型部署、监控和模型生命周期管理。"),
+            ("source-b", "b", "负责模型部署，监控和模型生命周期管理"),
+        ):
+            rows.append({
+                "jd_id": jd_id,
+                "company": "示例企业",
+                "raw_job_title": "MLOps工程师",
+                "location": "上海",
+                "jd_text": text,
+                "source_provenance": [{"source_name": source, "version_id": jd_id}],
+                "source_count": 1,
+                "collection_quality": {"fetch_warnings": []},
+            })
+        merged, comparisons = merge_near_cross_source_duplicates(rows)
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(len(comparisons), 1)
+        self.assertEqual(merged[0]["source_names"], ["source-a", "source-b"])
+        self.assertEqual(
+            merged[0]["collection_quality"]["cross_source_confirmation_kind"],
+            "near_content",
+        )
+
+    def test_near_duplicate_does_not_merge_different_companies(self) -> None:
+        base = {
+            "raw_job_title": "MLOps工程师",
+            "location": "上海",
+            "jd_text": "负责模型部署、监控和模型生命周期管理。",
+            "source_count": 1,
+            "collection_quality": {"fetch_warnings": []},
+        }
+        rows = [
+            {**base, "jd_id": "a", "company": "企业甲", "source_provenance": [{"source_name": "source-a"}]},
+            {**base, "jd_id": "b", "company": "企业乙", "source_provenance": [{"source_name": "source-b"}]},
+        ]
+        merged, comparisons = merge_near_cross_source_duplicates(rows)
+        self.assertEqual(len(merged), 2)
+        self.assertEqual(comparisons, [])
+
+    def test_exact_copied_text_does_not_merge_different_companies(self) -> None:
+        rows = [
+            {
+                "jd_id": key,
+                "company": company,
+                "raw_job_title": "MLOps工程师",
+                "location": "上海",
+                "jd_text": "负责模型部署和监控。",
+                "content_hash": "same-content",
+                "source_provenance": [{"source_name": source}],
+            }
+            for key, company, source in (
+                ("a", "企业甲", "source-a"),
+                ("b", "企业乙", "source-b"),
+            )
+        ]
+        self.assertEqual(len(merge_exact_cross_source(rows)), 2)
+        signals = cross_source_risk_signals(rows)
+        self.assertEqual(signals[0]["signal_type"], "cross_company_copy_risk")
+
+    def test_conflicting_cross_source_locations_go_to_review(self) -> None:
+        rows = [
+            {
+                "jd_id": key,
+                "company": "示例企业",
+                "raw_job_title": "MLOps工程师",
+                "location": location,
+                "jd_text": text,
+                "source_provenance": [{"source_name": source}],
+            }
+            for key, location, text, source in (
+                ("a", "上海", "负责模型部署。", "source-a"),
+                ("b", "北京", "负责模型监控。", "source-b"),
+            )
+        ]
+        signals = cross_source_risk_signals(rows)
+        self.assertEqual(len(signals), 1)
+        self.assertEqual(signals[0]["signal_type"], "cross_source_location_conflict")
 
     def test_partial_record_goes_to_review_queue(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

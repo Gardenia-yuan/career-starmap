@@ -40,6 +40,9 @@ class SourceAdapter(ABC):
     @abstractmethod
     async def discover(self, context: dict[str, Any]) -> list[DiscoveredTarget]: ...
 
+    def build_discovery_request(self, url: str) -> FetchRequest:
+        return FetchRequest(url=url, fetcher_type=self.fetcher_type)
+
     @abstractmethod
     def build_fetch_request(self, target: DiscoveredTarget) -> FetchRequest: ...
 

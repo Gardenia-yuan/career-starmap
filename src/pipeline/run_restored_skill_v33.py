@@ -7,6 +7,7 @@ import argparse
 import asyncio
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,18 @@ from src.pipeline.restored_skill_v33 import verify_skill_predictions_v33 as veri
 
 
 DEFAULT_DICTIONARY = ROOT / "data/dictionaries/versions/main_pipeline_candidate_v1/skill"
+SHORT_ASCII_TOKEN = re.compile(r"^[A-Za-z0-9_.+#-]{1,8}$")
+
+
+def reject_unsafe_short_ascii_bge(raw_skill: Any, mapping: dict[str, Any]) -> bool:
+    """短英文/缩写禁止仅凭BGE映射到名称完全不同的标准技能。"""
+    raw = str(raw_skill or "").strip()
+    standard_name = str(mapping.get("standard_name") or "").strip()
+    return bool(
+        mapping.get("method") == "bge_vector"
+        and SHORT_ASCII_TOKEN.fullmatch(raw)
+        and raw.casefold() != standard_name.casefold()
+    )
 
 
 def read_jsonl(path: Path, limit: int) -> list[dict[str, Any]]:
@@ -90,6 +103,17 @@ def materialize(
                 mappings = skill.get("_standard_mappings") or []
                 if mappings:
                     for mapping in mappings:
+                        if reject_unsafe_short_ascii_bge(skill.get("raw_span"), mapping):
+                            open_entities.append({
+                                "raw_span": skill.get("raw_span", ""),
+                                "normalized_key": skill.get("normalized_key", ""),
+                                "label_type": skill.get("label_type", ""),
+                                "confidence": skill.get("confidence", 0),
+                                "source": skill.get("source", ""),
+                                "reason": "short_ascii_bge_requires_exact_alias",
+                            })
+                            open_count += 1
+                            continue
                         normalized.append({
                             "skill_id": mapping["standard_id"],
                             "standard_name": mapping["standard_name"],
@@ -128,11 +152,28 @@ def main() -> None:
     parser.add_argument("--max-records", type=int, default=3)
     parser.add_argument("--budget-cny", type=float, default=1.0)
     parser.add_argument("--execute-api", action="store_true")
+    parser.add_argument(
+        "--enable-entity-verifier",
+        action="store_true",
+        help="可选启用Flash实体校验；默认关闭，避免在标准ID口径下过度删减召回",
+    )
+    parser.add_argument(
+        "--enable-academic-gate",
+        action="store_true",
+        help="可选移除仅作为专业/学历背景出现的技能；默认关闭以匹配当前金标范围",
+    )
+    parser.add_argument(
+        "--allow-large-run",
+        action="store_true",
+        help="显式允许4至200条的已授权评测运行；默认仍只允许1至3条冒烟",
+    )
     args = parser.parse_args()
-    if args.max_records < 1 or args.max_records > 3:
-        raise ValueError("实时恢复链路当前只允许1至3条跑通测试")
-    if args.budget_cny <= 0 or args.budget_cny > 3:
-        raise ValueError("跑通测试预算必须在0至3元之间")
+    upper_limit = 200 if args.allow_large_run else 3
+    if args.max_records < 1 or args.max_records > upper_limit:
+        raise ValueError(f"当前运行最多允许{upper_limit}条")
+    budget_limit = 10.0 if args.allow_large_run else 3.0
+    if args.budget_cny <= 0 or args.budget_cny > budget_limit:
+        raise ValueError(f"本次预算必须在0至{budget_limit:g}元之间")
 
     output = Path(args.output_dir).resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -161,16 +202,18 @@ def main() -> None:
     asyncio.run(tiered.run_flash())
     asyncio.run(tiered.run_low_confidence_review())
     source_predictions = tiered.RESCUED_FINAL_OUTPUT
-    verify_output = output / "entity_verifier"
-    jobs, source_payload = verifier.build_jobs(test_csv, source_predictions)
-    flash_report = asyncio.run(verifier.run_stage(jobs, verify_output, "flash", 3))
-    verifier.finalize(jobs, source_payload, verify_output)
-    gate_output = output / "academic_gate"
-    gate_report = academic.run(
-        test_csv,
-        verify_output / "flash_accept" / "tiered_predictions.json",
-        gate_output,
-    )
+    flash_report: dict[str, Any] = {"estimated_cost_cny": 0, "status": "disabled"}
+    if args.enable_entity_verifier:
+        verify_output = output / "entity_verifier"
+        jobs, source_payload = verifier.build_jobs(test_csv, source_predictions)
+        flash_report = asyncio.run(verifier.run_stage(jobs, verify_output, "flash", 3))
+        verifier.finalize(jobs, source_payload, verify_output)
+        source_predictions = verify_output / "flash_accept" / "tiered_predictions.json"
+    gate_report: dict[str, Any] = {"status": "disabled", "gold_consulted": False}
+    if args.enable_academic_gate:
+        gate_output = output / "academic_gate"
+        gate_report = academic.run(test_csv, source_predictions, gate_output)
+        source_predictions = gate_output / "tiered_predictions.json"
     flash_payload = json.loads(tiered.FLASH_OUTPUT.read_text(encoding="utf-8"))
     review_payload = json.loads(tiered.RESCUE_OUTPUT.read_text(encoding="utf-8"))
     total_cost = (
@@ -181,14 +224,19 @@ def main() -> None:
     if total_cost > args.budget_cny:
         raise RuntimeError(f"实际估算费用{total_cost:.4f}元超过预算{args.budget_cny:.4f}元")
     materialized = materialize(
-        gate_output / "tiered_predictions.json",
+        source_predictions,
         dictionary,
         output / "normalization_cache",
         output / "skill_predictions.jsonl",
     )
     report = {
         **preflight,
-        "pipeline": "keyword+bge+flash+low_confidence_pro+flash_entity_verifier+academic_gate+normalization",
+        "pipeline": "+".join([
+            "keyword", "bge", "flash", "low_confidence_pro",
+            *( ["flash_entity_verifier"] if args.enable_entity_verifier else [] ),
+            *( ["academic_gate"] if args.enable_academic_gate else [] ),
+            "short_ascii_bge_guard", "normalization",
+        ]),
         "cost_cny": round(total_cost, 6),
         "flash_extraction_cost_cny": flash_payload.get("estimated_cost_cny", 0),
         "pro_review_cost_cny": review_payload.get("estimated_cost_cny", 0),

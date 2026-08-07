@@ -1,77 +1,146 @@
 import asyncio
 import hashlib
 import json
-import re
+import os
+import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from redis.asyncio import from_url
 from sqlalchemy import or_, select
 
-from app.adapters.base import DiscoveredTarget, FetchRequest
-from app.adapters.factory import build_adapter
+from app.adapters.base import DiscoveredTarget, FetchResult, SourceAdapter
+from app.adapters.factory import build_adapter, build_trend_adapter
+from app.adapters.trend_base import TrendSourceAdapter
 from app.core.config import get_settings
 from app.core.database import SessionFactory
-from app.domain.errors import AcquisitionError, AdapterParseError, SourceDisabledError
+from app.domain.errors import (
+    AcquisitionError,
+    AdapterParseError,
+    SourceAlreadyRunningError,
+    SourceDisabledError,
+)
 from app.fetchers import BrowserFetcher, FileFetcher, HTTPFetcher, ScraplingFetcher
 from app.fetchers.base import Fetcher
-from app.models import CrawlBatch, CrawlTask, DataSource, DeadLetter, ParserDiagnostic
+from app.models import (
+    CrawlBatch,
+    CrawlTask,
+    DataSource,
+    DeadLetter,
+    ParserDiagnostic,
+    UploadBatch,
+)
 from app.services.batch_finalizer import BatchFinalizer
 from app.services.collection import CollectionService
+from app.services.discovery import DiscoveryCoordinator, apply_discovery_policy
+from app.services.distributed_limiter import DistributedRateLimiter
 from app.services.outbox import RedisStreamPublisher
+from app.services.redis_lease import RedisLease
 from app.services.source_lock import RedisSourceLock
+from app.services.trend_collection import TrendCollectionService
+from app.services.upload_importer import UploadImporter
 from app.storage.factory import build_object_storage
 from app.workers.celery_app import celery_app
 
+_worker_loop: asyncio.AbstractEventLoop | None = None
+_worker_loop_pid: int | None = None
+
 
 def run_async(coro: Any) -> Any:
-    return asyncio.run(coro)
+    global _worker_loop, _worker_loop_pid
+    pid = os.getpid()
+    if _worker_loop is None or _worker_loop.is_closed() or _worker_loop_pid != pid:
+        _worker_loop = asyncio.new_event_loop()
+        _worker_loop_pid = pid
+        asyncio.set_event_loop(_worker_loop)
+    return _worker_loop.run_until_complete(coro)
 
 
-def _target_discovery_text(target: DiscoveredTarget) -> str:
-    summary = target.metadata.get("summary")
-    values = [target.metadata.get("listing_title")]
-    if isinstance(summary, dict):
-        values.extend((summary.get("title"), summary.get("text"), summary.get("name")))
-    return " ".join(str(value or "") for value in values).lower()
+@celery_app.task(
+    name="import_upload",
+    acks_late=True,
+    reject_on_worker_lost=True,
+)
+def import_upload(upload_id: str) -> dict[str, int | str]:
+    return run_async(_import_upload(upload_id))
 
 
-def _discovery_terms(config: dict[str, Any], key: str) -> list[str]:
-    raw_terms = config.get(key, [])
-    if not isinstance(raw_terms, list):
-        return []
-    return [str(value).strip().lower() for value in raw_terms[:100] if str(value).strip()]
-
-
-def _term_matches(term: str, discovery_text: str) -> bool:
-    if term.isascii() and term.isalnum() and len(term) <= 3:
-        pattern = rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])"
-        return re.search(pattern, discovery_text) is not None
-    return term in discovery_text
-
-
-def apply_discovery_policy(
-    targets: list[DiscoveredTarget], config: dict[str, Any]
-) -> list[DiscoveredTarget]:
-    """Apply bounded, shallow title filtering before detail-page requests."""
-
-    include_terms = _discovery_terms(config, "discovery_include_terms")
-    exclude_terms = _discovery_terms(config, "discovery_exclude_terms")
-    selected: list[DiscoveredTarget] = []
-    for target in targets:
-        discovery_text = _target_discovery_text(target)
-        if include_terms and not any(_term_matches(term, discovery_text) for term in include_terms):
-            continue
-        if exclude_terms and any(_term_matches(term, discovery_text) for term in exclude_terms):
-            continue
-        selected.append(target)
-    raw_limit = config.get("max_targets_per_run", 2000)
+async def _import_upload(upload_id: str) -> dict[str, int | str]:
+    settings = get_settings()
+    redis = from_url(settings.redis_url)
     try:
-        limit = max(1, min(int(raw_limit), 5000))
-    except (TypeError, ValueError):
-        limit = 2000
-    return selected[:limit]
+        async with RedisLease(redis, "upload").acquire(upload_id):
+            async with SessionFactory() as session:
+                upload = await session.get(UploadBatch, upload_id)
+                if upload is None:
+                    raise KeyError(upload_id)
+                raw_payload_uri = upload.raw_payload_uri
+                suffix = Path(upload.filename).suffix.lower()
+            storage = build_object_storage(settings)
+            with tempfile.TemporaryDirectory(prefix="jd-upload-") as directory:
+                destination = Path(directory) / f"payload{suffix}"
+                await storage.download_to_path(
+                    raw_payload_uri,
+                    destination,
+                    chunk_size=settings.upload_stream_chunk_bytes,
+                )
+                return await UploadImporter(chunk_size=settings.upload_chunk_size).import_path(
+                    SessionFactory, upload_id, destination
+                )
+    except SourceAlreadyRunningError:
+        return {
+            "status": "already_running",
+            "processed_count": 0,
+            "accepted_count": 0,
+            "rejected_count": 0,
+        }
+    except Exception as exc:
+        async with SessionFactory() as session:
+            upload = await session.get(UploadBatch, upload_id)
+            if upload is not None:
+                upload.status = "failed"
+                upload.error_summary = f"upload import failed: {type(exc).__name__}"
+                upload.finished_at = datetime.now(UTC)
+                await session.commit()
+        raise
+    finally:
+        await redis.aclose()
+
+
+def build_http_fetcher(source: DataSource, settings: Any | None = None) -> HTTPFetcher:
+    settings = settings or get_settings()
+    source_id = str(getattr(source, "id", ""))
+    limiter = DistributedRateLimiter(from_url(settings.redis_url)) if source_id else None
+    return HTTPFetcher(
+        timeout=settings.default_request_timeout,
+        max_response_bytes=settings.default_max_response_bytes,
+        rate_limit_per_minute=source.rate_limit_per_minute,
+        max_concurrency=source.max_concurrency,
+        max_retries=settings.default_max_retries,
+        limiter=limiter,
+        source_id=source_id,
+    )
+
+
+def embedded_fetch_result(
+    task_metadata: dict[str, Any], target: str
+) -> tuple[FetchResult | None, str | None]:
+    record = task_metadata.get("embedded_record")
+    uri = task_metadata.get("listing_raw_payload_uri")
+    if not isinstance(record, dict) or not isinstance(uri, str) or not uri:
+        return None, None
+    return (
+        FetchResult(
+            target=target,
+            status_code=200,
+            content_type="application/json",
+            body=json.dumps(record, ensure_ascii=False).encode(),
+            final_url=target,
+            metadata={"embedded": True},
+        ),
+        uri,
+    )
 
 
 @celery_app.task(name="run_source_batch")
@@ -154,9 +223,58 @@ async def _discover_source_targets(batch_id: str) -> dict[str, str]:
         source = await session.get(DataSource, batch.source_id)
         if not source:
             raise KeyError(batch.source_id)
-        adapter = build_adapter(
-            source.source_name, source.adapter_name, source.base_url, source.config
+        adapter = (
+            build_trend_adapter(
+                source.source_name, source.adapter_name, source.base_url, source.config
+            )
+            if source.data_kind == "trend_signal"
+            else build_adapter(
+                source.source_name, source.adapter_name, source.base_url, source.config
+            )
         )
+        if source.data_kind == "jd" and source.adapter_name.lower() in {
+            "greenhouse",
+            "greenhouseadapter",
+            "lever",
+            "leveradapter",
+            "ashby",
+            "ashbyadapter",
+        }:
+            http_fetcher = build_http_fetcher(source, settings)
+            batch.status = "running"
+            try:
+                coordinator = DiscoveryCoordinator(build_object_storage(settings))
+                result = await coordinator.discover_and_persist(
+                    session,
+                    source,
+                    batch,
+                    cast(SourceAdapter, adapter),
+                    http_fetcher,
+                    max_retries=settings.default_max_retries,
+                )
+            except Exception as exc:
+                await session.rollback()
+                batch = await session.get(CrawlBatch, batch_id)
+                source = await session.get(DataSource, batch.source_id) if batch else None
+                if batch is not None:
+                    batch.status = "failed"
+                    batch.finished_at = datetime.now(UTC)
+                    batch.error_summary = str(exc)[:1000]
+                if source is not None:
+                    source.last_failure_at = datetime.now(UTC)
+                    source.consecutive_failure_count += 1
+                    source.health_status = "failing"
+                await session.commit()
+                return {"status": "failed", "batch_id": batch_id, "discovered_count": "0"}
+            for task_id in result.task_ids:
+                fetch_and_process_target.delay(task_id)
+            if not result.task_ids:
+                finalize_batch.delay(batch.id)
+            return {
+                "status": "queued",
+                "batch_id": batch.id,
+                "discovered_count": str(result.discovered_count),
+            }
         context: dict[str, Any] = dict(source.config)
         if (
             adapter.fetcher_type in {"http", "browser", "scrapling"}
@@ -172,19 +290,17 @@ async def _discover_source_targets(batch_id: str) -> dict[str, str]:
                     max_concurrency=source.max_concurrency,
                 )
             else:
-                fetcher = HTTPFetcher(
-                    rate_limit_per_minute=source.rate_limit_per_minute,
-                    max_concurrency=source.max_concurrency,
-                )
-            listing = await fetcher.fetch(
-                FetchRequest(
-                    url=source.base_url,
-                    fetcher_type=adapter.fetcher_type,
-                    metadata={"robots_policy": source.robots_policy},
-                )
-            )
+                fetcher = build_http_fetcher(source, settings)
+            discovery_request = adapter.build_discovery_request(source.base_url)
+            discovery_request.metadata = {
+                **discovery_request.metadata,
+                "robots_policy": source.robots_policy,
+            }
+            listing = await fetcher.fetch(discovery_request)
             if "json" in (listing.content_type or ""):
                 context["discovery_data"] = json.loads(listing.body)
+            elif any(value in (listing.content_type or "") for value in ("xml", "atom")):
+                context["xml"] = listing.body
             else:
                 context.update(
                     html=listing.body.decode(errors="replace"),
@@ -233,14 +349,17 @@ async def _fetch_and_process_target(task_id: str) -> dict[str, str]:
             raise KeyError(task.source_id)
         task.status, task.started_at = "running", datetime.now(UTC)
         await session.commit()
-        adapter = build_adapter(
-            source.source_name, source.adapter_name, source.base_url, source.config
+        adapter = (
+            build_trend_adapter(
+                source.source_name, source.adapter_name, source.base_url, source.config
+            )
+            if source.data_kind == "trend_signal"
+            else build_adapter(
+                source.source_name, source.adapter_name, source.base_url, source.config
+            )
         )
         fetchers = {
-            "http": HTTPFetcher(
-                rate_limit_per_minute=source.rate_limit_per_minute,
-                max_concurrency=source.max_concurrency,
-            ),
+            "http": build_http_fetcher(source, settings),
             "browser": BrowserFetcher(),
             "scrapling": ScraplingFetcher(
                 rate_limit_per_minute=source.rate_limit_per_minute,
@@ -248,17 +367,43 @@ async def _fetch_and_process_target(task_id: str) -> dict[str, str]:
             ),
             "file": FileFetcher(Path(source.config.get("allowed_root", "."))),
         }
-        service = CollectionService(build_object_storage(settings), fetchers)
         target = DiscoveredTarget(
             target=task.target,
             source_job_id=task.task_metadata.get("source_job_id"),
             metadata={"robots_policy": source.robots_policy, **task.task_metadata},
         )
+        embedded_result, embedded_uri = embedded_fetch_result(task.task_metadata, task.target)
         try:
             async with session.begin():
-                result = await service.process_target(
-                    session, source.id, adapter, target, task.batch_id
-                )
+                if source.data_kind == "trend_signal":
+                    trend_service = TrendCollectionService(build_object_storage(settings), fetchers)
+                    result = await trend_service.process_target(
+                        session,
+                        source.id,
+                        cast(TrendSourceAdapter, adapter),
+                        target,
+                        task.batch_id,
+                    )
+                else:
+                    jd_service = CollectionService(build_object_storage(settings), fetchers)
+                    if embedded_result is not None and embedded_uri is not None:
+                        result = await jd_service.process_embedded_target(
+                            session,
+                            source.id,
+                            cast(SourceAdapter, adapter),
+                            target,
+                            task.batch_id,
+                            embedded_result,
+                            embedded_uri,
+                        )
+                    else:
+                        result = await jd_service.process_target(
+                            session,
+                            source.id,
+                            cast(SourceAdapter, adapter),
+                            target,
+                            task.batch_id,
+                        )
                 task.status, task.finished_at = result.operation, datetime.now(UTC)
             finalize_batch.delay(task.batch_id)
             return {"status": task.status, "task_id": task.id}
@@ -332,6 +477,12 @@ async def _publish_outbox_events() -> dict[str, str]:
                 settings.redis_cleaning_consumer_group,
             )
             await publisher.ensure_cleaning_group()
+            await publisher.ensure_groups(
+                {
+                    settings.redis_jd_collected_stream: settings.redis_jd_consumer_group,
+                    settings.redis_trend_signal_stream: settings.redis_trend_consumer_group,
+                }
+            )
             count = await publisher.publish_pending(session)
             await session.commit()
             return {"status": "success", "published": str(count)}

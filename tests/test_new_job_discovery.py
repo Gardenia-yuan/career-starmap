@@ -176,6 +176,20 @@ class DiscoveryPipelineTest(unittest.TestCase):
             evidence["repeated_cross_company_titles"][0]["support_jd_count"], 3
         )
 
+    def test_existing_dictionary_alias_blocks_new_role_at_candidate_entry(self):
+        evidence = {
+            "repeated_cross_company_titles": [{
+                "title": "AI智能体开发工程师",
+                "support_jd_count": 5,
+                "support_company_count": 4,
+            }]
+        }
+        matched = MODULE.match_existing_position_title(
+            evidence, {"ai智能体开发工程师": "AI应用开发工程师"}
+        )
+        self.assertEqual(matched["existing_standard_job"], "AI应用开发工程师")
+        self.assertEqual(matched["support_company_count"], 4)
+
     def test_generic_pending_title_cannot_validate_multiple_skill_clusters(self):
         def candidate(candidate_id):
             return {

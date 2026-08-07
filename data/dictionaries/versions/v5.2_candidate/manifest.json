@@ -1,0 +1,49 @@
+{
+  "dictionary_version": "v5.2_candidate",
+  "seed_directory": "D:\\ChallengeCup_TalentGraph2026\\data\\dictionaries\\versions\\v5.1_candidate",
+  "review_source": "D:\\ChallengeCup_TalentGraph2026\\outputs\\v5_2_human_review_import\\human_decisions.json",
+  "generated_at_utc": "2026-07-26T06:45:17.816013+00:00",
+  "external_api_called": false,
+  "api_cost_cny": 0.0,
+  "blind_or_holdout_data_used": false,
+  "files_sha256": {
+    "position_dict.reviewed.json": "40e52403b6c64f08a49ae4f6bc69da2186c4af3bc16163c7976e7c18c26e9f93",
+    "skill_dict.reviewed.json": "a46c54297bf761997ac42facd924f29a013ca945a698e5a09a252290125a3b67",
+    "responsibility_dict.reviewed.json": "465d27278fcf427bc95997b1afb046ee84fa999d30553e1ea87f8a1aa36e4b4d",
+    "scenario_dict.reviewed.json": "8c20b23bd382af7f8e688c55e7764d1d55c29068528de6c2d45af31a16999984"
+  },
+  "summary": {
+    "validation": {
+      "row_count": 274,
+      "type_counts": {
+        "scenario": 15,
+        "position": 73,
+        "responsibility": 57,
+        "skill": 129
+      },
+      "decision_counts": {
+        "reject": 70,
+        "approve": 113,
+        "observe": 32,
+        "merge_alias": 59
+      }
+    },
+    "seed_version": "v5.1_candidate",
+    "target_version": "v5.2_candidate",
+    "applied_change_count": 172,
+    "applied_counts": {
+      "scenario_add": 6,
+      "position_add": 16,
+      "responsibility_add": 8,
+      "skill_add": 83,
+      "position_merge_alias": 36,
+      "responsibility_merge_alias": 19,
+      "skill_merge_alias": 4
+    },
+    "unchanged_review_counts": {
+      "reject": 70,
+      "observe": 32
+    },
+    "conflicts": []
+  }
+}

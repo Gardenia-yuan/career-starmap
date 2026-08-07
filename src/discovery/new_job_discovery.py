@@ -29,8 +29,21 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 WORKSPACE_ROOT = SCRIPT_DIR.parents[1]
 sys.path.insert(0, str(WORKSPACE_ROOT / "src"))
 from common.data_isolation import assert_allowed_path  # noqa: E402
+from discovery.apply_definition_collision_guardrail import (  # noqa: E402
+    normalize_name as normalize_position_name,
+    position_aliases,
+)
 DEFAULT_INPUT = WORKSPACE_ROOT / "data" / "processed" / "sample_2022_2026" / "normalized_jds_2022_2026.json"
 DEFAULT_OUTPUT = WORKSPACE_ROOT / "outputs" / "sample_2022_2026" / "new_job_discovery"
+DEFAULT_POSITION_DICTIONARY = (
+    WORKSPACE_ROOT
+    / "data"
+    / "dictionaries"
+    / "versions"
+    / "main_pipeline_candidate_v2"
+    / "position"
+    / "position_dictionary_v1_6_boundary_gold_aligned.json"
+)
 
 GENERIC_SKILLS = {
     "Python", "Java", "Git", "Linux", "Office", "沟通", "管理", "团队协作",
@@ -748,6 +761,37 @@ def pending_role_title_evidence(records: Sequence[Dict[str, Any]]) -> Dict[str, 
     }
 
 
+def match_existing_position_title(
+    role_title_evidence: Dict[str, Any],
+    position_alias_index: Dict[str, str],
+) -> Optional[Dict[str, Any]]:
+    """Return an exact existing-position collision for repeated pending titles.
+
+    Only repeated, cross-company *pending* titles participate.  Candidate
+    aliases from already-normalized records are deliberately ignored because a
+    broad capability cluster can legitimately span several existing jobs.
+    """
+
+    matches = []
+    for row in role_title_evidence.get("repeated_cross_company_titles") or []:
+        raw_title = str(row.get("title") or "").strip()
+        existing_job = position_alias_index.get(normalize_position_name(raw_title))
+        if not existing_job:
+            continue
+        matches.append({
+            "matched_title": raw_title,
+            "existing_standard_job": existing_job,
+            "support_jd_count": int(row.get("support_jd_count") or 0),
+            "support_company_count": int(row.get("support_company_count") or 0),
+        })
+    if not matches:
+        return None
+    matches.sort(key=lambda row: (
+        -row["support_company_count"], -row["support_jd_count"], row["matched_title"]
+    ))
+    return matches[0]
+
+
 def top_frequency_items(records: Sequence[Dict[str, Any]], getter: Any) -> Counter[str]:
     counter: Counter[str] = Counter()
     for record in records:
@@ -892,6 +936,7 @@ def evaluate_cluster(
     target_records: Sequence[Dict[str, Any]],
     config: DiscoveryConfig,
     candidate_index: int,
+    position_alias_index: Optional[Dict[str, str]] = None,
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
     support_records = [record_lookup[jd_id] for jd_id in cluster["support_jd_ids"] if jd_id in record_lookup]
     aliases = candidate_aliases(support_records)
@@ -908,6 +953,9 @@ def evaluate_cluster(
     )
     support_count = max(len(support_records), 1)
     role_title_evidence = pending_role_title_evidence(support_records)
+    existing_title_match = match_existing_position_title(
+        role_title_evidence, position_alias_index or {}
+    )
     required_skills = [item for item, count in skill_frequency.most_common() if count / support_count >= 0.50][:8]
     if len(required_skills) < 3:
         required_skills = [item for item, _ in skill_frequency.most_common(5)]
@@ -970,6 +1018,14 @@ def evaluate_cluster(
         classification = "证据不足/观察中"
         reason = "目标窗口样本量、能力簇支持量或企业覆盖未达到硬门槛。"
         decision_source = "rule"
+    elif existing_title_match:
+        classification = "既有岗位能力更新"
+        reason = (
+            f"跨企业重复岗位名“{existing_title_match['matched_title']}”已是现有岗位"
+            f"“{existing_title_match['existing_standard_job']}”的标准名或别名；"
+            "该技能簇只能作为既有岗位能力更新，禁止进入新岗位判定。"
+        )
+        decision_source = "existing_position_alias_guardrail"
     elif job_coverage_ratio >= config.industry_job_coverage_threshold and len(distinct_jobs) >= 4:
         classification = "行业普遍能力趋势"
         reason = "能力簇分布在较多既有岗位中，尚未形成独立岗位边界。"
@@ -1043,6 +1099,7 @@ def evaluate_cluster(
         "baseline_candidates": top_baselines,
         "anchored_existing_job": anchored_existing["job_name"] if anchored_existing else "",
         "anchored_skill_overlap": anchored_existing["skills"] if anchored_existing else [],
+        "existing_position_title_match": existing_title_match or {},
         "difference_from_existing_job": (
             f"相对“{nearest['job_name']}”，该能力簇未被基线覆盖的代表技能包括："
             + "、".join(skill_names.get(item, item) for item in sorted(cluster_skills - next(
@@ -1378,6 +1435,7 @@ def run_pipeline(
     target_year: Optional[int] = None,
     llm_decisions_path: Optional[Path] = None,
     candidate_experiment: bool = False,
+    position_dictionary_path: Optional[Path] = None,
 ) -> Dict[str, Any]:
     assert_allowed_path(input_path, "新岗位发现")
     if llm_decisions_path:
@@ -1395,6 +1453,10 @@ def run_pipeline(
     target_records = year_records[selected_year]
     skill_names, duty_names, scenario_names = build_vocab(records)
     global_idf = idf_weights(records)
+    position_alias_index = (
+        position_aliases(position_dictionary_path)
+        if position_dictionary_path is not None else {}
+    )
 
     graph = build_year_graph(target_records, global_idf, skill_names, config)
     clusters = discover_year_clusters(selected_year, target_records, graph, config)
@@ -1421,6 +1483,7 @@ def run_pipeline(
         candidate, evidence = evaluate_cluster(
             cluster, records, record_lookup, global_idf, skill_names, duty_names,
             scenario_names, selected_year, target_records, config, index,
+            position_alias_index,
         )
         candidates.append(candidate)
         evidence_rows.extend(evidence)
@@ -1460,6 +1523,10 @@ def run_pipeline(
         "sim_final": "0.45*Sim_skill + 0.25*Coverage_cluster + 0.20*Sim_duty + 0.10*Sim_title",
         "duty_similarity_fallback": "当前使用职责集合Jaccard；接入向量模型后可替换为Embedding余弦相似度",
         "llm_policy": "通过硬门槛且规则无法确认岗位边界的候选进入LLM三分类；岗位定义仅对确认后的潜在独立岗位候选生成；LLM不得修改程序统计值",
+        "position_dictionary": (
+            str(position_dictionary_path.resolve()) if position_dictionary_path else ""
+        ),
+        "position_alias_guardrail_entry_count": len(position_alias_index),
         "llm_decisions_file": str(llm_decisions_path.resolve()) if llm_decisions_path else "",
         "candidate_experiment": candidate_experiment,
         "config": asdict(config),
@@ -1540,6 +1607,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--target-year", type=int, help="目标窗口年份；默认使用输入中的最新年份")
     parser.add_argument("--llm-decisions", help="可选：LLM 三分类结果 JSON，用于回填模糊候选")
     parser.add_argument(
+        "--position-dictionary",
+        default=str(DEFAULT_POSITION_DICTIONARY),
+        help="用于候选入口标准岗位名/别名硬拦截的岗位字典",
+    )
+    parser.add_argument(
         "--candidate-experiment",
         action="store_true",
         help="标记为候选字典实验；即使流程完成也禁止输出正式结论",
@@ -1572,6 +1644,7 @@ def main() -> None:
         target_year=args.target_year,
         llm_decisions_path=Path(args.llm_decisions) if args.llm_decisions else None,
         candidate_experiment=args.candidate_experiment,
+        position_dictionary_path=Path(args.position_dictionary) if args.position_dictionary else None,
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 

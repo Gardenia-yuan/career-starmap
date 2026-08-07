@@ -25,11 +25,30 @@ def normalize_name(value: Any) -> str:
 def position_aliases(path: Path) -> Dict[str, str]:
     data = json.loads(path.read_text(encoding="utf-8"))
     result: Dict[str, str] = {}
+    # Legacy dictionaries expose ``position_standard`` as
+    # {standard_name: [aliases]}; the active V1.6 dictionary exposes a
+    # ``standards`` array.  Governance must understand both or the final name
+    # collision gate silently becomes empty after a dictionary upgrade.
     for standard, aliases in (data.get("position_standard") or {}).items():
         for value in [standard, *(aliases or [])]:
             key = normalize_name(value)
             if key:
                 result.setdefault(key, str(standard))
+    for row in data.get("standards") or []:
+        if not isinstance(row, dict):
+            continue
+        standard = str(
+            row.get("standard_position_name")
+            or row.get("standard_name")
+            or row.get("position_name")
+            or ""
+        ).strip()
+        if not standard:
+            continue
+        for value in [standard, *(row.get("aliases") or [])]:
+            key = normalize_name(value)
+            if key:
+                result.setdefault(key, standard)
     return result
 
 

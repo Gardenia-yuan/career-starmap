@@ -4,7 +4,7 @@ from pathlib import PurePosixPath
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.adapters.base import DiscoveredTarget, SourceAdapter
+from app.adapters.base import DiscoveredTarget, FetchResult, SourceAdapter
 from app.fetchers.base import Fetcher
 from app.services.validation import RawJDValidator
 from app.services.versioning import VersioningService
@@ -51,5 +51,20 @@ class CollectionService:
         key = f"raw-data/{adapter.source_name}/{now:%Y/%m/%d}/{batch_id}/{object_id}.{extension}"
         uri = await self.storage.put_bytes(key, result.body, media_type)
         candidate = await adapter.transform(target, result, batch_id, uri)
+        candidate = self.validator.validate(candidate, media_type)
+        return await self.versioning.persist(session, source_id, candidate)
+
+    async def process_embedded_target(
+        self,
+        session: AsyncSession,
+        source_id: str,
+        adapter: SourceAdapter,
+        target: DiscoveredTarget,
+        batch_id: str,
+        result: FetchResult,
+        raw_payload_uri: str,
+    ):
+        media_type = (result.content_type or "application/json").split(";", 1)[0]
+        candidate = await adapter.transform(target, result, batch_id, raw_payload_uri)
         candidate = self.validator.validate(candidate, media_type)
         return await self.versioning.persist(session, source_id, candidate)

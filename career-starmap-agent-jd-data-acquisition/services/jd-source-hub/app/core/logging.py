@@ -1,8 +1,31 @@
 import json
 import logging
+import re
 from typing import Any
 
-SENSITIVE_KEYS = {"authorization", "cookie", "token", "password", "secret", "storage_state"}
+SENSITIVE_KEYS = {
+    "api_key",
+    "authorization",
+    "cookie",
+    "token",
+    "password",
+    "secret",
+    "storage_state",
+}
+
+SENSITIVE_QUERY_VALUE = re.compile(
+    r"(?i)([?&](?:api[_-]?key|access[_-]?token|token|secret|password)=)([^&\s\"']+)"
+)
+
+
+def redact_message(message: str) -> str:
+    return SENSITIVE_QUERY_VALUE.sub(r"\1[REDACTED]", message)
+
+
+def suppress_sensitive_url_loggers() -> None:
+    # httpx/httpcore INFO messages include the final URL, including query credentials.
+    for logger_name in ("httpx", "httpcore"):
+        logging.getLogger(logger_name).setLevel(logging.WARNING)
 
 
 def sanitize(value: Any) -> Any:
@@ -18,7 +41,11 @@ def sanitize(value: Any) -> Any:
 
 class JsonFormatter(logging.Formatter):
     def format(self, record: logging.LogRecord) -> str:
-        payload = {"level": record.levelname, "logger": record.name, "message": record.getMessage()}
+        payload = {
+            "level": record.levelname,
+            "logger": record.name,
+            "message": redact_message(record.getMessage()),
+        }
         context = getattr(record, "context", None)
         if context:
             payload.update(sanitize(context))
@@ -26,6 +53,7 @@ class JsonFormatter(logging.Formatter):
 
 
 def configure_logging(level: str = "INFO") -> None:
+    suppress_sensitive_url_loggers()
     handler = logging.StreamHandler()
     handler.setFormatter(JsonFormatter())
     logging.basicConfig(level=level.upper(), handlers=[handler], force=True)

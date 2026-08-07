@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "review_method": "evidence_constrained_internal_model_review_without_external_api",
+  "formal_dictionary_write_allowed": false,
+  "human_approval_required": true,
+  "reviews": [
+    {
+      "candidate_id": "CAND_AUTO_020",
+      "expected_required_skills": ["Modbus", "SCADA", "数字孪生", "OPC UA", "工业自动化"],
+      "proposed_job_name": "数字孪生工程师",
+      "aliases": ["数字孪生开发工程师", "工业数字孪生工程师"],
+      "definition": "面向物理设备、产线或业务系统构建可实时同步、交互和仿真的虚拟映射，负责数字孪生场景开发、工业数据接入、业务逻辑编码与可视化交付。",
+      "core_responsibilities": [
+        {"responsibility": "基于数字孪生平台开发数据驱动、交互操作和仿真逻辑。", "evidence_ids": ["CAND_AUTO_020_EV02"]},
+        {"responsibility": "构建工业数据库到孪生场景的实时数据流与历史数据回放能力。", "evidence_ids": ["CAND_AUTO_020_EV02"]},
+        {"responsibility": "集成 MES、IoT、SCADA 等工业数据源并适配 MQTT、OPC UA、REST 等协议。", "evidence_ids": ["CAND_AUTO_020_EV03", "CAND_AUTO_020_EV07", "CAND_AUTO_020_EV08"]},
+        {"responsibility": "实现生产数据监控、告警规则和可视化仪表盘并完成系统部署。", "evidence_ids": ["CAND_AUTO_020_EV07"]}
+      ],
+      "required_skills": [
+        {"skill": "数字孪生", "evidence_ids": ["CAND_AUTO_020_EV02"]},
+        {"skill": "Python", "evidence_ids": ["CAND_AUTO_020_EV03"]},
+        {"skill": "OPC UA", "evidence_ids": ["CAND_AUTO_020_EV03", "CAND_AUTO_020_EV08"]},
+        {"skill": "MQTT/REST/WebSocket 数据集成", "evidence_ids": ["CAND_AUTO_020_EV03", "CAND_AUTO_020_EV08"]},
+        {"skill": "SCADA/MES/IoT 平台集成", "evidence_ids": ["CAND_AUTO_020_EV03", "CAND_AUTO_020_EV07"]}
+      ],
+      "bonus_skills": [
+        {"skill": "Omniverse Kit", "evidence_ids": ["CAND_AUTO_020_EV02"]},
+        {"skill": "InfluxDB/TDengine 时序数据库", "evidence_ids": ["CAND_AUTO_020_EV03"]},
+        {"skill": "WebGL/Three.js/Unity/Cesium", "evidence_ids": ["CAND_AUTO_020_EV05"]}
+      ],
+      "typical_scenarios": [
+        {"scenario": "智能制造产线的实时孪生与仿真", "evidence_ids": ["CAND_AUTO_020_EV02", "CAND_AUTO_020_EV07"]},
+        {"scenario": "能源与碳管理平台", "evidence_ids": ["CAND_AUTO_020_EV01"]},
+        {"scenario": "工业物联网设备接入与可视化监控", "evidence_ids": ["CAND_AUTO_020_EV07", "CAND_AUTO_020_EV08"]}
+      ],
+      "difference_from_existing_job": "区别于以电气设计、供配电或设备维护为中心的电气工程师，该候选岗位以虚实映射、工业数据管道、实时同步、仿真逻辑和三维可视化软件交付为核心。",
+      "review_reason": "目标窗口出现明确岗位名且跨企业能力簇支持较强，但岗位名称证据尚未达到自动确认门槛，保留为潜在独立岗位候选。"
+    },
+    {
+      "candidate_id": "CAND_AUTO_075",
+      "expected_required_skills": ["模仿学习", "机器人控制", "轨迹规划", "OpenVLA", "动力学"],
+      "proposed_job_name": "具身智能算法工程师",
+      "aliases": ["具身智能控制算法工程师", "机器人具身智能算法工程师"],
+      "definition": "面向机器人等物理智能体研发感知—决策—规划—控制闭环算法，覆盖模仿学习、强化学习、VLA、运动规划、动力学控制及仿真到真实环境迁移。",
+      "core_responsibilities": [
+        {"responsibility": "研发基于模仿学习、强化学习和 VLA 的机器人行为策略。", "evidence_ids": ["CAND_AUTO_075_EV01", "CAND_AUTO_075_EV05"]},
+        {"responsibility": "开发抓取规划、触觉感知与闭环控制算法。", "evidence_ids": ["CAND_AUTO_075_EV02"]},
+        {"responsibility": "完成机器人路径生成、轨迹规划、实时控制和 Sim2Real 工程化。", "evidence_ids": ["CAND_AUTO_075_EV03", "CAND_AUTO_075_EV04", "CAND_AUTO_075_EV05"]},
+        {"responsibility": "设计低延迟机器人控制架构并交付核心组件。", "evidence_ids": ["CAND_AUTO_075_EV06", "CAND_AUTO_075_EV07"]}
+      ],
+      "required_skills": [
+        {"skill": "模仿学习与强化学习", "evidence_ids": ["CAND_AUTO_075_EV01", "CAND_AUTO_075_EV02", "CAND_AUTO_075_EV05"]},
+        {"skill": "机器人运动学与动力学", "evidence_ids": ["CAND_AUTO_075_EV03", "CAND_AUTO_075_EV08"]},
+        {"skill": "路径生成与轨迹规划", "evidence_ids": ["CAND_AUTO_075_EV04", "CAND_AUTO_075_EV07"]},
+        {"skill": "机器人实时控制", "evidence_ids": ["CAND_AUTO_075_EV03", "CAND_AUTO_075_EV06"]},
+        {"skill": "ROS/ROS2", "evidence_ids": ["CAND_AUTO_075_EV01", "CAND_AUTO_075_EV03"]}
+      ],
+      "bonus_skills": [
+        {"skill": "VLM/VLA 与 OpenVLA 类模型", "evidence_ids": ["CAND_AUTO_075_EV01"]},
+        {"skill": "Gazebo/CoppeliaSim/V-REP 仿真", "evidence_ids": ["CAND_AUTO_075_EV03"]},
+        {"skill": "触觉传感与灵巧手控制", "evidence_ids": ["CAND_AUTO_075_EV02"]}
+      ],
+      "typical_scenarios": [
+        {"scenario": "具身机器人操作与行为学习", "evidence_ids": ["CAND_AUTO_075_EV01"]},
+        {"scenario": "灵巧手抓取与触觉闭环控制", "evidence_ids": ["CAND_AUTO_075_EV02"]},
+        {"scenario": "工业机器人的运动规划与实时控制", "evidence_ids": ["CAND_AUTO_075_EV03", "CAND_AUTO_075_EV06"]}
+      ],
+      "difference_from_existing_job": "区别于覆盖通用建模任务的算法工程师，该候选岗位要求算法直接作用于物理智能体，形成感知、规划、控制闭环，并承担实时性、动力学约束和 Sim2Real 迁移。",
+      "review_reason": "能力簇跨 43 家企业出现且职责边界清晰，但重复岗位名证据不足，保留为潜在独立岗位候选。"
+    },
+    {
+      "candidate_id": "CAND_AUTO_115",
+      "expected_required_skills": ["人工智能药物研发(AIDD)", "分子生成", "分子动力学模拟"],
+      "proposed_job_name": "AIDD算法工程师/科学家",
+      "aliases": ["AIDD算法工程师", "AIDD科学家", "AIDD/CADD研究员"],
+      "definition": "将人工智能、计算化学与药物研发流程结合，开展分子生成、性质预测、虚拟筛选、分子对接和动力学模拟，并推动算法进入药物设计平台及实验验证流程。",
+      "core_responsibilities": [
+        {"responsibility": "利用人工智能模型开展分子生成、性质预测和虚拟筛选。", "evidence_ids": ["CAND_AUTO_115_EV01"]},
+        {"responsibility": "开展分子对接、分子动力学模拟和 SAR 分析，支持药物设计。", "evidence_ids": ["CAND_AUTO_115_EV01", "CAND_AUTO_115_EV03"]},
+        {"responsibility": "与生物、药化及临床研发团队协作，推动预测分子进入合成与验证。", "evidence_ids": ["CAND_AUTO_115_EV02"]},
+        {"responsibility": "评估、集成和部署 AIDD 工具或将分子生成算法封装为研发平台。", "evidence_ids": ["CAND_AUTO_115_EV02", "CAND_AUTO_115_EV07", "CAND_AUTO_115_EV08"]}
+      ],
+      "required_skills": [
+        {"skill": "AIDD/CADD", "evidence_ids": ["CAND_AUTO_115_EV02", "CAND_AUTO_115_EV05", "CAND_AUTO_115_EV08"]},
+        {"skill": "分子生成与性质预测", "evidence_ids": ["CAND_AUTO_115_EV01", "CAND_AUTO_115_EV07"]},
+        {"skill": "虚拟筛选与分子对接", "evidence_ids": ["CAND_AUTO_115_EV01"]},
+        {"skill": "分子动力学模拟", "evidence_ids": ["CAND_AUTO_115_EV01", "CAND_AUTO_115_EV03", "CAND_AUTO_115_EV06"]},
+        {"skill": "Python 与算法平台工程化", "evidence_ids": ["CAND_AUTO_115_EV07", "CAND_AUTO_115_EV08"]}
+      ],
+      "bonus_skills": [
+        {"skill": "蛋白质/抗体/多肽结构优化", "evidence_ids": ["CAND_AUTO_115_EV05"]},
+        {"skill": "药物化学与 SAR 分析", "evidence_ids": ["CAND_AUTO_115_EV01"]},
+        {"skill": "Web 研发平台开发", "evidence_ids": ["CAND_AUTO_115_EV07", "CAND_AUTO_115_EV08"]}
+      ],
+      "typical_scenarios": [
+        {"scenario": "小分子药物发现与先导化合物优化", "evidence_ids": ["CAND_AUTO_115_EV01", "CAND_AUTO_115_EV07"]},
+        {"scenario": "抗体、融合蛋白和多肽药物优化", "evidence_ids": ["CAND_AUTO_115_EV05"]},
+        {"scenario": "AIDD 药物设计平台建设与科研支持", "evidence_ids": ["CAND_AUTO_115_EV02", "CAND_AUTO_115_EV08"]}
+      ],
+      "difference_from_existing_job": "区别于通用算法工程师，该候选岗位以药物发现为直接业务目标，要求同时理解分子结构、计算化学、药物研发协作流程和 AI 模型工程化。",
+      "review_reason": "目标窗口已有 AIDD 科学家、AIDD/CADD 研究员和 AIDD 算法工程师等明确岗位证据，但样本量仍较小，保留为潜在独立岗位候选。"
+    }
+  ]
+}

@@ -2,6 +2,10 @@ __pycache__/
 *.py[cod]
 .venv/
 .cache/
+.uv-cache/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
 .env
 .env.*
 !*.env.example
@@ -12,7 +16,26 @@ data/processed/
 data/samples/
 outputs/**
 !outputs/README.md
-!outputs/**/*.md
+data/raw-out/
+
+# Reproducible local delivery packages and retired experiment snapshots
+deliverables/**
+!deliverables/README.md
+archive/cleanup_*/
+挑战杯项目中期进度汇报表_已填写.md
+
+# Keep only the reviewed skill-dictionary source used by the current bundle.
+技能字典审核/**
+!技能字典审核/README.md
+!技能字典审核/02_第一轮结果/
+技能字典审核/02_第一轮结果/**
+!技能字典审核/02_第一轮结果/skill_dictionary_human_editable_final_no_redirects_review_applied.json
+
+# Temporary working files and local tool state
+tmp/
+**/node_modules/
+*.sqlite3
+*.db
 
 # Archived source deliveries can contain large raw files or local secrets.
 archive/source_deliveries/*

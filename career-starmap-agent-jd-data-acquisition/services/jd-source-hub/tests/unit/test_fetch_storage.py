@@ -1,3 +1,6 @@
+from datetime import UTC, datetime, timedelta
+from email.utils import format_datetime
+
 import httpx
 import pytest
 import respx
@@ -81,6 +84,23 @@ async def test_http_error_classification():
 
 @pytest.mark.asyncio
 @respx.mock
+async def test_http_date_retry_after_is_honored() -> None:
+    retry_at = format_datetime(datetime.now(UTC) + timedelta(seconds=60), usegmt=True)
+    respx.get("https://example.test/date-rate").mock(
+        return_value=httpx.Response(429, headers={"Retry-After": retry_at})
+    )
+
+    with pytest.raises(RateLimitedError) as caught:
+        await HTTPFetcher(max_retries=0, rate_limit_per_minute=100000).fetch(
+            FetchRequest(url="https://example.test/date-rate", fetcher_type="http")
+        )
+
+    assert caught.value.retry_after is not None
+    assert 0 < caught.value.retry_after <= 60
+
+
+@pytest.mark.asyncio
+@respx.mock
 async def test_http_5xx_has_finite_retry():
     route = respx.get("https://example.test/flaky").mock(
         side_effect=[httpx.Response(503), httpx.Response(200, text="ok")]
@@ -90,3 +110,26 @@ async def test_http_5xx_has_finite_retry():
         FetchRequest(url="https://example.test/flaky", fetcher_type="http")
     )
     assert result.body == b"ok" and route.call_count == 2
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_http_fetcher_uses_shared_limiter_identity() -> None:
+    class RecordingLimiter:
+        def __init__(self) -> None:
+            self.calls = []
+
+        async def acquire(self, source_id, host, per_minute):
+            self.calls.append((source_id, host, per_minute))
+
+    limiter = RecordingLimiter()
+    respx.get("https://api.example.test/jobs").mock(return_value=httpx.Response(200, text="ok"))
+    fetcher = HTTPFetcher(
+        rate_limit_per_minute=12,
+        source_id="source-7",
+        limiter=limiter,
+    )
+
+    await fetcher.fetch(FetchRequest(url="https://api.example.test/jobs", fetcher_type="http"))
+
+    assert limiter.calls == [("source-7", "api.example.test", 12)]

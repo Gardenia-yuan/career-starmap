@@ -1,0 +1,77 @@
+[
+  {
+    "alias": "PCB layout",
+    "existing_owner": "PCB Layout",
+    "requested_owner": "PCB设计"
+  },
+  {
+    "alias": "Kubernetes",
+    "existing_owner": "Kubernetes",
+    "requested_owner": "Docker"
+  },
+  {
+    "alias": "k8s",
+    "existing_owner": "Kubernetes",
+    "requested_owner": "Docker"
+  },
+  {
+    "alias": "Hugging Face Transformers",
+    "existing_owner": "Hugging Face",
+    "requested_owner": "Transformers"
+  },
+  {
+    "alias": "HuggingFace Transformers",
+    "existing_owner": "Hugging Face",
+    "requested_owner": "Transformers"
+  },
+  {
+    "alias": "C",
+    "existing_owner": "C",
+    "requested_owner": "C++"
+  },
+  {
+    "alias": "C#",
+    "existing_owner": "C#",
+    "requested_owner": "C++"
+  },
+  {
+    "alias": "R",
+    "existing_owner": "R",
+    "requested_owner": "R语言"
+  },
+  {
+    "alias": "I2C",
+    "existing_owner": "I2C",
+    "requested_owner": "IIC"
+  },
+  {
+    "alias": "PaddlePaddle",
+    "existing_owner": "PaddlePaddle",
+    "requested_owner": "Paddle"
+  },
+  {
+    "alias": "Pro/E",
+    "existing_owner": "Pro/E",
+    "requested_owner": "Creo"
+  },
+  {
+    "alias": "AE",
+    "existing_owner": "AE",
+    "requested_owner": "After Effects"
+  },
+  {
+    "alias": "NoSQL数据库",
+    "existing_owner": "NoSQL数据库",
+    "requested_owner": "非关系型数据库"
+  },
+  {
+    "alias": "IoT",
+    "existing_owner": "IoT",
+    "requested_owner": "物联网技术"
+  },
+  {
+    "alias": "Socket编程",
+    "existing_owner": "Socket编程",
+    "requested_owner": "Socket网络编程"
+  }
+]

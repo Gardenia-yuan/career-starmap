@@ -1,10 +1,13 @@
 import asyncio
 import time
 from collections import defaultdict
+from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
 
 import httpx
 
 from app.adapters.base import FetchRequest, FetchResult
+from app.core.logging import suppress_sensitive_url_loggers
 from app.domain.errors import (
     AccessDeniedError,
     AuthenticationRequiredError,
@@ -13,6 +16,9 @@ from app.domain.errors import (
     RateLimitedError,
 )
 from app.fetchers.base import Fetcher
+from app.services.distributed_limiter import RateLimiter
+
+suppress_sensitive_url_loggers()
 
 
 class HTTPFetcher(Fetcher):
@@ -26,16 +32,23 @@ class HTTPFetcher(Fetcher):
         max_retry_delay: float = 30,
         user_agent: str = "JobConstellation/0.1 (+public-jobs-collector)",
         client: httpx.AsyncClient | None = None,
+        limiter: RateLimiter | None = None,
+        source_id: str = "",
     ) -> None:
         self.timeout, self.max_response_bytes = timeout, max_response_bytes
         self.user_agent, self.client = user_agent, client
         self.max_retries, self.max_retry_delay = max_retries, max_retry_delay
+        self.limiter, self.source_id = limiter, source_id
+        self.rate_limit_per_minute = rate_limit_per_minute
         self._semaphore = asyncio.Semaphore(max_concurrency)
         self._interval = 60 / max(rate_limit_per_minute, 1)
         self._last_request: dict[str, float] = defaultdict(float)
         self._rate_lock = asyncio.Lock()
 
     async def _throttle(self, host: str) -> None:
+        if self.limiter is not None and self.source_id:
+            await self.limiter.acquire(self.source_id, host, self.rate_limit_per_minute)
+            return
         async with self._rate_lock:
             wait = self._interval - (time.monotonic() - self._last_request[host])
             if wait > 0:
@@ -77,7 +90,7 @@ class HTTPFetcher(Fetcher):
                     raise NetworkFetchError(str(exc)) from exc
                 if response.status_code == 429:
                     raw_retry = response.headers.get("retry-after")
-                    retry_after = float(raw_retry) if raw_retry and raw_retry.isdigit() else None
+                    retry_after = self._retry_after_seconds(raw_retry)
                     raise RateLimitedError("source returned HTTP 429", retry_after)
                 if response.status_code == 401:
                     raise AuthenticationRequiredError("source requires authentication")
@@ -104,3 +117,17 @@ class HTTPFetcher(Fetcher):
         finally:
             if owns_client:
                 await client.aclose()
+
+    @staticmethod
+    def _retry_after_seconds(value: str | None) -> float | None:
+        if not value:
+            return None
+        if value.isdigit():
+            return float(value)
+        try:
+            retry_at = parsedate_to_datetime(value)
+        except (TypeError, ValueError, OverflowError):
+            return None
+        if retry_at.tzinfo is None:
+            retry_at = retry_at.replace(tzinfo=UTC)
+        return max(0.0, (retry_at - datetime.now(UTC)).total_seconds())

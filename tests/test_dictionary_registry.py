@@ -32,7 +32,7 @@ class DictionaryRegistryTests(unittest.TestCase):
         self.assertEqual(resolve_version("production"), "v3_frozen")
         self.assertEqual(resolve_version("candidate"), "v5.3_candidate")
         self.assertEqual(resolve_version("legacy_candidate"), "v4_pro_candidate")
-        self.assertEqual(resolve_version("engineering_main"), "main_pipeline_candidate_v1")
+        self.assertEqual(resolve_version("engineering_main"), "main_pipeline_candidate_v2")
         self.assertNotIn("latest", registry["aliases"])
 
     def test_each_registered_version_is_complete_and_hash_verified(self) -> None:
@@ -51,6 +51,7 @@ class DictionaryRegistryTests(unittest.TestCase):
                 "v5.2_candidate",
                 "v5.3_candidate",
                 "main_pipeline_candidate_v1",
+                "main_pipeline_candidate_v2",
             },
         )
         for version in registry["versions"]:
