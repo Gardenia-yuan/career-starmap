@@ -66,7 +66,7 @@
 
 Git 仓库只保存源码、配置、字典、受控评测材料、测试和说明文档。以下内容不上传：
 
-- `data/raw/`、`data/processed/`、`data/raw-out/`
+- `data/raw/`、`data/processed/`，以及本地归档中的旧 `raw-out`
 - `outputs/` 中的运行产物
 - `.cache/`、`.venv/`、`tmp/`、`node_modules/`
 - 本地交付包和历史全量实验快照

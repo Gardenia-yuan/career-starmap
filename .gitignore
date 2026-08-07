@@ -22,6 +22,8 @@ data/raw-out/
 deliverables/**
 !deliverables/README.md
 archive/cleanup_*/
+archive/local_run_history_*/
+archive/local_data_history_*/
 挑战杯项目中期进度汇报表_已填写.md
 
 # Keep only the reviewed skill-dictionary source used by the current bundle.

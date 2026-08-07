@@ -92,7 +92,7 @@ python -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe -m src.pipeline.run_end_to_end `
   --profile batch-local `
-  --output-dir outputs\end_to_end_batch_smoke
+  --output-dir outputs\runs\end_to_end_batch_smoke
 ```
 
 ### 3. 高精度通道
@@ -103,7 +103,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m src.pipeline.run_end_to_end `
   --profile precision `
   --max-records 1 `
-  --output-dir outputs\end_to_end_precision_smoke
+  --output-dir outputs\runs\end_to_end_precision_smoke
 ```
 
 ### 4. 运行测试

@@ -2,44 +2,40 @@
 
 > 更新日期：2026-08-08
 
-## 当前主线
+`src/` 只有约 0.9 MB 源码。为避免破坏导入关系，本次不做物理归档，而是按运行层和支持层区分。
+
+## 主运行层
 
 | 目录 | 作用 |
 |---|---|
-| `pipeline/` | JD 结构化主流程、岗位 V1.4、技能 V3.3 恢复链 |
-| `preprocessing/` | 统一字典构筑、技能路由、开放候选与兼容预处理 |
-| `common/` | 字典版本解析、数据隔离、DeepSeek 客户端 |
-| `acquisition/` | career normalization-record 离线适配与多源交叉验证输入 |
-| `analytics/` | 技能趋势、岗位热度、既有岗位能力更新 |
-| `discovery/` | 新岗位发现、定义碰撞拦截、内部复核和正式候选收口 |
-| `evaluation/` | 统一评估入口及保留的核心评估模块 |
+| `pipeline/` | V2 JD 结构化、双通道编排、本地 BGE 与技能 V3.3 兼容链 |
+| `acquisition/` | normalization-record 离线接入和跨来源交叉验证 |
+| `analytics/` | 技能趋势、岗位热度、既有岗位能力演化 |
+| `discovery/` | 新岗位发现、碰撞拦截、证据定义和人工复核收口 |
 
-## 现行入口
+## 支持与维护层
+
+| 目录 | 作用 | 是否直接参与运行 |
+|---|---|---|
+| `common/` | 字典解析、数据隔离、DeepSeek 客户端 | 是 |
+| `preprocessing/` | 技能路由、开放召回、字典维护与跨年预处理 | 部分被主流程调用 |
+| `evaluation/` | 回归、金标审计和历史遮罩评估 | 否，仅评测 |
+| `visualization/` | 趋势图表 | 否，仅展示 |
+
+## 当前入口
 
 ```powershell
-# 字典计划，默认不执行
+# 双通道统一入口
+.\.venv\Scripts\python.exe -m src.pipeline.run_end_to_end --help
+
+# 单独 JD 结构化
+.\.venv\Scripts\python.exe -m src.pipeline.jd_structured_main --help
+
+# 字典维护计划，默认不发布
 .\.venv\Scripts\python.exe -m src.preprocessing.dictionary_build_main
 
-# JD 结构化，默认最多3条且不调用API
-.\.venv\Scripts\python.exe -m src.pipeline.jd_structured_main `
-  --input <JD.csv或jsonl> `
-  --output-dir <输出目录> `
-  --max-records 3
-
-# 两通道端到端跑通：精度通道启用岗位/技能/场景LLM
-.\.venv\Scripts\python.exe -m src.pipeline.run_end_to_end `
-  --profile precision --max-records 1 `
-  --output-dir outputs\end_to_end_precision_smoke
-
-# 批量目标通道的小规模验证：严格零LLM
-.\.venv\Scripts\python.exe -m src.pipeline.run_end_to_end `
-  --profile batch-local `
-  --output-dir outputs\end_to_end_batch_smoke
-
-# 查看评估任务，默认不执行
+# 评测任务列表，默认不执行
 .\.venv\Scripts\python.exe -m src.evaluation.evaluation_main --list
 ```
 
-工程主流程是 `main_pipeline_candidate_v2`，已接入岗位 V1.6、审核后技能字典和 JD 场景完结版；职责默认关闭。它仍是候选版本，`production` / `formal` 未切换。V1 保留为不可变历史冻结证据。
-
-开发 JD 解析前请阅读 `docs/project_docs/current/02_JD结构化解析与归一化开发说明.md`。
+当前工程配置是 `main_pipeline_candidate_v2`。岗位使用 V1.6，技能使用审核应用版，场景使用 JD 场景完结版，职责默认关闭。V1 源码兼容入口和字典包仅用于历史复现。

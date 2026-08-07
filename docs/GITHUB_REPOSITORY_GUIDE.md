@@ -35,7 +35,7 @@ data/raw/人工智能招聘大数据2026.csv
   --input <career-export.jsonl> `
   --career-source-export `
   --max-records 10 `
-  --output-dir outputs\career_smoke
+  --output-dir outputs\runs\career_smoke
 ```
 
 超过 10 条必须增加 `--allow-large-run`。超过 5,000 条自动启用流式分块；中断后使用相同输入和输出目录加 `--resume`。
@@ -57,7 +57,7 @@ $env:DEEPSEEK_API_KEY='<仅在本机设置>'
 .\.venv\Scripts\python.exe -m src.pipeline.run_end_to_end `
   --profile precision `
   --max-records 1 `
-  --output-dir outputs\precision_smoke
+  --output-dir outputs\runs\precision_smoke
 ```
 
 不要把 Key 写入代码、配置、命令日志、截图或提交记录。

@@ -1,32 +1,31 @@
-# 运行结果说明
+# 运行结果目录
 
-`outputs/` 用于保存本地运行产物，除本说明外不提交 Git。
+> 更新日期：2026-08-08
+
+`outputs/` 仅保存当前需要查看或继续复核的本地结果，除本说明外不提交 Git。
+
+## 当前结构
+
+```text
+outputs/current/
+├─ full_run_zero_llm_20220807/          # 277,373 条全量零 LLM 主结果
+├─ regression/
+│  ├─ precision_gold200_llm/            # 200 条高精度通道结果与缓存
+│  ├─ batch_local_gold200_bge_v4/       # 最新批量本地 BGE 回归
+│  └─ main_pipeline_candidate_v2_evaluation/
+├─ multisource/
+│  ├─ contract_smoke/
+│  └─ end_to_end_bge_smoke/
+└─ gold_update_audit/                    # 正式金标更新审计
+```
+
+旧 V1、重复 smoke、旧阈值实验和预检结果已迁入被 Git 忽略的 `archive/local_run_history_20260808/`。归档只改善目录结构，不代表这些结果仍是当前口径。
 
 ## 当前已验证结果
 
-| 项目 | 结果 |
-|---|---:|
-| 全量零 LLM 处理 | 277,373 条 JD |
-| 覆盖年份 | 2022—2026 |
-| 外部 API 调用 | 0 |
-| 岗位标准名/别名拦截索引 | 1,104 条 |
-| 新岗位能力簇 | 196 个候选簇，不等于正式新岗位 |
-| 内部复核后的潜在新岗位 | 3 个 |
-| 2025 完整年度能力动作 | 新增 25、删除 9、修改 111 |
+- 全量零 LLM：277,373 条 JD，外部 API 调用 0；
+- 新岗位能力簇：196 个，内部复核后保留 3 个待人工批准岗位候选；
+- 2025 完整年度能力动作：新增 25、删除 9、修改 111；
+- 正式岗位字典不会被候选流程自动修改。
 
-三个待人工批准的新岗位候选为：数字孪生工程师、具身智能算法工程师、AIDD 算法工程师/科学家。正式岗位字典未自动修改。
-
-## 2026-08-08 空间清理
-
-为了让仓库适合 GitHub 协作，已删除可由原始数据和脚本重算的巨型中间文件，包括结构化全量 JSONL、下游轻量 JSONL、准备输入、技能组合逐 JD 明细、重复 benchmark、旧版全量输出和历史 processed 快照。
-
-本地仍保留运行清单、指标摘要、新岗位定义、人工审核队列、能力更新结果和证据表。由于 `outputs/**` 被 Git 忽略，GitHub 中以本文和 `docs/project_docs/current/evidence/` 的验收报告作为结果摘要。
-
-## 重新生成
-
-```powershell
-.\.venv\Scripts\python.exe scripts\run_full_batch_zero_llm.py `
-  --output-dir outputs\full_run_<日期>
-```
-
-大规模运行前请确认输入路径、可用磁盘空间和数据授权。完整运行不调用 LLM，但会使用本地 BGE。
+新运行统一写入 `outputs/runs/<日期_流程_数据_用途>/`，不要直接覆盖 `outputs/current/`。确认结果有效后再人工晋升为 current。

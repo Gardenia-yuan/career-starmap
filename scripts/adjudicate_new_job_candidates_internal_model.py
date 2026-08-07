@@ -260,12 +260,17 @@ def main() -> None:
     parser.add_argument(
         "--input",
         type=Path,
-        default=Path("outputs/full_run_20220807/new_job_discovery/候选新岗位发现结果表.json"),
+        default=Path(
+            "outputs/current/full_run_zero_llm_20220807/"
+            "new_job_discovery_v2_guarded/候选新岗位发现结果表.json"
+        ),
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("outputs/full_run_20220807/new_job_discovery/internal_model_review"),
+        default=Path(
+            "outputs/current/full_run_zero_llm_20220807/new_job_internal_review_v2"
+        ),
     )
     args = parser.parse_args()
 
