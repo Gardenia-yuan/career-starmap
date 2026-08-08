@@ -12,7 +12,7 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 from src.common.dictionary_paths import dictionary_paths
-from src.preprocessing.prepare_2026_full_data import (
+from src.preprocessing.runtime_normalization import (
     PositionMatcher,
     load_json,
     short_patterns,

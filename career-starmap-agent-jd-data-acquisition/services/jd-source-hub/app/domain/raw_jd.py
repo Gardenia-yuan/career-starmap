@@ -3,6 +3,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field, HttpUrl, field_validator
 
+from app.domain.jd_record import JDBusinessFields
+
 
 class RawSection(BaseModel):
     section_id: str
@@ -12,7 +14,7 @@ class RawSection(BaseModel):
 
 
 class RawJDCandidate(BaseModel):
-    schema_version: str = "1.0"
+    schema_version: str = "2.0"
     source_name: str
     source_type: Literal["api", "html", "browser", "file"]
     source_job_id: str | None = None
@@ -31,6 +33,11 @@ class RawJDCandidate(BaseModel):
     sections: list[RawSection] = Field(default_factory=list)
     structured_data: dict[str, Any] = Field(default_factory=dict)
     source_metadata: dict[str, Any] = Field(default_factory=dict)
+    business_fields: JDBusinessFields = Field(default_factory=JDBusinessFields)
+    salary_currency: str | None = None
+    salary_interval: str | None = None
+    matched_categories: list[str] = Field(default_factory=list)
+    field_mapping_warnings: list[str] = Field(default_factory=list)
     identity_hash: str
     content_hash: str
     missing_fields: list[str] = Field(default_factory=list)

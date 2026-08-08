@@ -26,7 +26,7 @@ RUNTIME_FILES = [
     "src/acquisition/career_source_adapter.py",
     "src/pipeline/jd_structured_main.py",
     "src/pipeline/run_restored_skill_v33.py",
-    "src/preprocessing/dictionary_build_main.py",
+    "tools/dictionary_maintenance/dictionary_build_main.py",
     "src/discovery/new_job_discovery.py",
     "src/discovery/job_governance_main.py",
     "src/discovery/run_guarded_llm_tasks.py",

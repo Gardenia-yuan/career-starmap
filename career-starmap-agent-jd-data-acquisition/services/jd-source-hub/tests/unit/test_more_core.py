@@ -129,14 +129,31 @@ async def test_minio_storage_mock_and_uri_validation():
 
 
 def test_structured_logging_redacts_credentials():
-    assert sanitize({"Authorization": "secret", "nested": {"cookie": "x"}}) == {
+    assert sanitize({"Authorization": "secret", "nested": {"cookie": "x", "api_key": "key"}}) == {
         "Authorization": "[REDACTED]",
-        "nested": {"cookie": "[REDACTED]"},
+        "nested": {"cookie": "[REDACTED]", "api_key": "[REDACTED]"},
     }
     record = logging.LogRecord("test", logging.INFO, __file__, 1, "hello", (), None)
     record.context = {"token": "secret", "source_name": "demo"}
     parsed = json.loads(JsonFormatter().format(record))
     assert parsed["token"] == "[REDACTED]" and parsed["source_name"] == "demo"
+
+
+def test_structured_logging_redacts_credentials_embedded_in_urls():
+    record = logging.LogRecord(
+        "test",
+        logging.INFO,
+        __file__,
+        1,
+        'GET https://api.example.test/works?api_key=secret-key&limit=10 "200 OK"',
+        (),
+        None,
+    )
+
+    parsed = json.loads(JsonFormatter().format(record))
+
+    assert "secret-key" not in parsed["message"]
+    assert "api_key=[REDACTED]" in parsed["message"]
 
 
 def test_discovery_policy_filters_titles_and_enforces_target_limit():

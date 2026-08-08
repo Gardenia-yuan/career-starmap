@@ -1,230 +1,161 @@
 import asyncio
-import os
+from collections.abc import Sequence
+from typing import Any
+from urllib.parse import quote_plus
 
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config.board_registry import BoardRegistry
+from app.core.config import Settings, get_settings
 from app.core.database import SessionFactory, engine
 from app.models import Base, DataSource
 
-PUBLIC_SOURCES_ENABLED = os.getenv("ENABLE_PUBLIC_SOURCES", "false").strip().lower() in {
-    "1",
-    "true",
-    "yes",
-    "on",
-}
-INDUSTRY_DISCOVERY_TERMS = [
-    "ai",
-    "artificial intelligence",
-    "machine learning",
-    "deep learning",
-    "data engineer",
-    "data platform",
-    "big data",
-    "robot",
-    "autonomy",
-    "autonomous",
-    "embedded",
-    "iot",
-    "perception",
-    "computer vision",
-    "智能",
-    "算法",
-    "大数据",
-    "物联网",
-    "机器人",
-]
 
-SOURCES = [
-    dict(
-        source_name="greenhouse_demo",
-        display_name="Greenhouse Demo",
-        source_type="api",
-        adapter_name="greenhouse",
-        enabled=False,
-        config={},
-    ),
-    dict(
-        source_name="lever_demo",
-        display_name="Lever Demo",
-        source_type="api",
-        adapter_name="lever",
-        enabled=False,
-        config={},
-    ),
-    dict(
-        source_name="configurable_html_demo",
-        display_name="HTML Fixture Demo",
-        source_type="html",
-        adapter_name="configurable_html",
-        enabled=False,
-        config={},
-    ),
-    dict(
-        source_name="figure_ai_greenhouse_public",
-        display_name="Figure AI public Greenhouse postings",
-        source_type="api",
-        base_url="https://boards-api.greenhouse.io/v1/boards/figureai/jobs",
-        adapter_name="greenhouse",
-        enabled=PUBLIC_SOURCES_ENABLED,
-        robots_policy="respect",
-        rate_limit_per_minute=30,
-        max_concurrency=2,
-        crawl_interval_seconds=86400,
-        config={
-            "api_url": "https://boards-api.greenhouse.io/v1/boards/figureai/jobs",
-            "company": "Figure AI",
-            "discovery_include_terms": INDUSTRY_DISCOVERY_TERMS,
-            "max_targets_per_run": 200,
+def _trend_sources(settings: Settings) -> list[dict[str, Any]]:
+    github_query = quote_plus(
+        '"machine learning" OR "big data" OR "intelligent system" OR iot in:name,description,topics'
+    )
+    arxiv_query = quote_plus(
+        'all:"machine learning" OR all:"big data" OR all:"intelligent system" OR all:iot'
+    )
+    enabled = settings.enable_trend_sources
+    return [
+        {
+            "source_name": "github",
+            "display_name": "GitHub repository search signals",
+            "source_type": "api",
+            "data_kind": "trend_signal",
+            "base_url": (
+                f"https://api.github.com/search/repositories?q={github_query}"
+                "&sort=updated&order=desc&per_page=50"
+            ),
+            "adapter_name": "github_search",
+            "enabled": enabled,
+            "robots_policy": "respect",
+            "rate_limit_per_minute": 10,
+            "max_concurrency": 1,
+            "crawl_interval_seconds": 21600,
+            "config": {"max_targets_per_run": 50},
         },
-    ),
-    dict(
-        source_name="shield_ai_public",
-        display_name="Shield AI public careers",
-        source_type="html",
-        base_url="https://jobs.lever.co/shieldai",
-        adapter_name="configurable_html",
-        enabled=PUBLIC_SOURCES_ENABLED,
-        robots_policy="respect",
-        rate_limit_per_minute=30,
-        max_concurrency=1,
-        crawl_interval_seconds=86400,
-        config={
-            "fetcher_type": "scrapling",
-            "default_company": "Shield AI",
-            "list_page": {
-                "url": "https://jobs.lever.co/shieldai",
-                "job_link_selectors": ["a.posting-title"],
+        {
+            "source_name": "arxiv",
+            "display_name": "arXiv paper signals",
+            "source_type": "api",
+            "data_kind": "trend_signal",
+            "base_url": (
+                f"https://export.arxiv.org/api/query?search_query={arxiv_query}"
+                "&start=0&max_results=50&sortBy=lastUpdatedDate&sortOrder=descending"
+            ),
+            "adapter_name": "arxiv",
+            "enabled": enabled,
+            "robots_policy": "respect",
+            "rate_limit_per_minute": 20,
+            "max_concurrency": 1,
+            "crawl_interval_seconds": 21600,
+            "config": {"max_targets_per_run": 50},
+        },
+        {
+            "source_name": "openalex",
+            "display_name": "OpenAlex paper signals",
+            "source_type": "api",
+            "data_kind": "trend_signal",
+            "base_url": (
+                "https://api.openalex.org/works?search=machine%20learning%20big%20data%20"
+                "intelligent%20systems%20iot&sort=updated_date:desc&per_page=50"
+            ),
+            "adapter_name": "openalex",
+            "enabled": enabled,
+            "robots_policy": "respect",
+            "rate_limit_per_minute": 10,
+            "max_concurrency": 1,
+            "crawl_interval_seconds": 21600,
+            "config": {"max_targets_per_run": 50},
+        },
+    ]
+
+
+def _local_and_boss_sources(settings: Settings) -> list[dict[str, Any]]:
+    public_url = settings.boss_public_url.strip()
+    keywords = [value.strip() for value in settings.boss_keywords.split(",") if value.strip()]
+    return [
+        {
+            "source_name": "boss_public",
+            "display_name": "BOSS 直聘授权公开页面",
+            "source_type": "html",
+            "data_kind": "jd",
+            "base_url": public_url or None,
+            "adapter_name": "boss_public",
+            "adapter_version": "2.0",
+            "enabled": settings.enable_boss_live and bool(public_url),
+            "robots_policy": "respect",
+            "rate_limit_per_minute": 10,
+            "max_concurrency": 1,
+            "crawl_interval_seconds": 86400,
+            "config": {
+                "keywords": keywords,
+                "city": settings.boss_city.strip() or None,
+                "max_pages": 1,
+                "max_targets_per_run": 50,
             },
-            "pagination": {"max_pages": 1},
-            "detail_page": {
-                "title": [".posting-headline h2", "h2"],
-                "location": [".posting-categories .location"],
-                "salary": [".salary-range"],
-                "description": [".posting-page .content", ".posting"],
-            },
-            "remove": [".postings-btn-wrapper", ".application-form"],
-            "discovery_include_terms": INDUSTRY_DISCOVERY_TERMS,
-            "max_targets_per_run": 100,
         },
-    ),
-    dict(
-        source_name="rivr_lever_public",
-        display_name="Amazon RIVR public Lever postings",
-        source_type="api",
-        base_url="https://api.lever.co/v0/postings/rivr?mode=json",
-        adapter_name="lever",
-        enabled=PUBLIC_SOURCES_ENABLED,
-        robots_policy="respect",
-        rate_limit_per_minute=30,
-        max_concurrency=2,
-        crawl_interval_seconds=86400,
-        config={
-            "api_url": "https://api.lever.co/v0/postings/rivr",
-            "team": "Amazon RIVR",
-            "discovery_include_terms": INDUSTRY_DISCOVERY_TERMS,
-            "max_targets_per_run": 100,
+        {
+            "source_name": "local_upload",
+            "display_name": "本地文件上传",
+            "source_type": "file",
+            "data_kind": "jd",
+            "adapter_name": "file_import",
+            "adapter_version": "2.0",
+            "enabled": True,
+            "config": {},
         },
-    ),
-    dict(
-        source_name="field_ai_lever_public",
-        display_name="Field AI public Lever postings",
-        source_type="api",
-        base_url="https://api.lever.co/v0/postings/field-ai?mode=json",
-        adapter_name="lever",
-        enabled=PUBLIC_SOURCES_ENABLED,
-        robots_policy="respect",
-        rate_limit_per_minute=30,
-        max_concurrency=2,
-        crawl_interval_seconds=86400,
-        config={
-            "api_url": "https://api.lever.co/v0/postings/field-ai",
-            "team": "Field AI",
-            "discovery_include_terms": INDUSTRY_DISCOVERY_TERMS,
-            "max_targets_per_run": 100,
-        },
-    ),
-    dict(
-        source_name="burro_lever_public",
-        display_name="Burro public Lever postings",
-        source_type="api",
-        base_url="https://api.lever.co/v0/postings/Burro?mode=json",
-        adapter_name="lever",
-        enabled=PUBLIC_SOURCES_ENABLED,
-        robots_policy="respect",
-        rate_limit_per_minute=30,
-        max_concurrency=2,
-        crawl_interval_seconds=86400,
-        config={
-            "api_url": "https://api.lever.co/v0/postings/Burro",
-            "team": "Burro",
-            "discovery_include_terms": INDUSTRY_DISCOVERY_TERMS,
-            "max_targets_per_run": 100,
-        },
-    ),
-    dict(
-        source_name="generic_json_ld_demo",
-        display_name="JSON-LD Fixture Demo",
-        source_type="html",
-        adapter_name="generic_job_posting",
-        enabled=False,
-        config={"urls": ["tests/fixtures/job_posting.html"]},
-    ),
-    dict(
-        source_name="boss_public",
-        display_name="BOSS Public (disabled)",
-        source_type="browser",
-        adapter_name="boss_public",
-        enabled=False,
-        config={"keywords": [], "city": None, "max_pages": 1},
-    ),
-    dict(
-        source_name="file_import_demo",
-        display_name="File Fixture Demo",
-        source_type="file",
-        adapter_name="file_import",
-        enabled=False,
-        config={"paths": ["tests/sample_data/jobs.jsonl"], "allowed_root": "tests/sample_data"},
-    ),
-]
-PUBLIC_SOURCE_NAMES = {
-    "figure_ai_greenhouse_public",
-    "shield_ai_public",
-    "rivr_lever_public",
-    "field_ai_lever_public",
-    "burro_lever_public",
-}
+    ]
+
+
+def build_managed_sources(settings: Settings) -> list[dict[str, Any]]:
+    registry = BoardRegistry.load(settings.jd_board_registry_path)
+    board_sources = [board.to_source_dict() for board in registry.boards]
+    for source in board_sources:
+        source["enabled"] = bool(source["enabled"] and settings.enable_public_sources)
+        if source["source_name"] == "ashby_configured_public" and settings.ashby_board_name.strip():
+            board = settings.ashby_board_name.strip().strip("/")
+            url = f"https://api.ashbyhq.com/posting-api/job-board/{board}"
+            source["base_url"] = url
+            source["config"]["api_url"] = url
+            source["config"]["company"] = (
+                settings.ashby_company.strip() or source["config"]["company"]
+            )
+    return board_sources + _local_and_boss_sources(settings) + _trend_sources(settings)
+
+
+async def seed_sources(session: AsyncSession, sources: Sequence[dict[str, Any]]) -> None:
+    for data in sources:
+        existing = await session.scalar(
+            select(DataSource).where(DataSource.source_name == data["source_name"])
+        )
+        if existing is None:
+            session.add(DataSource(**data))
+            continue
+        for key, value in data.items():
+            setattr(existing, key, value)
+    await session.flush()
+
+
+settings = get_settings()
+SOURCES = build_managed_sources(settings)
+MANAGED_SOURCE_NAMES = {item["source_name"] for item in SOURCES}
 
 
 async def main() -> None:
     async with engine.begin() as connection:
         await connection.run_sync(Base.metadata.create_all)
     async with SessionFactory() as session:
-        for data in SOURCES:
-            existing = await session.scalar(
-                select(DataSource).where(DataSource.source_name == data["source_name"])
-            )
-            if existing is None:
-                seed_data = dict(data)
-                if data["source_name"] in PUBLIC_SOURCE_NAMES:
-                    seed_data["config"] = {
-                        **data.get("config", {}),
-                        "_public_seed_armed": PUBLIC_SOURCES_ENABLED,
-                    }
-                session.add(DataSource(**seed_data))
-            elif data["source_name"] in PUBLIC_SOURCE_NAMES:
-                config = dict(existing.config or {})
-                armed = bool(config.get("_public_seed_armed"))
-                if not PUBLIC_SOURCES_ENABLED:
-                    existing.enabled = False
-                    config["_public_seed_armed"] = False
-                elif not armed:
-                    existing.enabled = True
-                    config["_public_seed_armed"] = True
-                existing.config = config
+        await seed_sources(session, SOURCES)
         await session.commit()
     print(
-        f"Seed complete: {len(SOURCES)} source definitions "
-        f"(public continuous sources enabled={PUBLIC_SOURCES_ENABLED})."
+        f"Seed complete: {len(SOURCES)} approved source definitions; "
+        f"public={settings.enable_public_sources}, trends={settings.enable_trend_sources}, "
+        f"boss={settings.enable_boss_live and bool(settings.boss_public_url.strip())}."
     )
 
 

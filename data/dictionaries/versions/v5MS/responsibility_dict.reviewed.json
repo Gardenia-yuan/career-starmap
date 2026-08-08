@@ -1,0 +1,1079 @@
+{
+  "responsibility_taxonomy": [
+    {
+      "responsibility_id": "RESP_001",
+      "standard_name": "RAG系统构建",
+      "definition": "围绕检索增强生成系统开展知识库接入、检索、重排、问答链路和效果优化等工作",
+      "aliases": [
+        "RAG应用开发",
+        "RAG开发",
+        "RAG系统开发",
+        "RAG系统构建",
+        "向量检索问答",
+        "检索增强生成应用建设",
+        "检索增强生成系统",
+        "知识库问答构建"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "仅做数据标注",
+        "仅做通用后端接口开发"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_002",
+      "standard_name": "智能体应用开发",
+      "definition": "围绕Agent/智能体进行工具调用、流程编排、多轮任务执行、智能客服或业务自动化应用开发",
+      "aliases": [
+        "Agent工作流",
+        "Agent应用开发",
+        "Agent开发",
+        "Dify工作流",
+        "LangGraph工作流",
+        "多智能体编排",
+        "工具调用开发",
+        "智能体应用开发",
+        "智能体编排",
+        "智能客服智能体建设"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "普通Java业务系统开发",
+        "纯模型训练微调"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_003",
+      "standard_name": "大模型应用集成",
+      "definition": "将大模型能力接入业务系统，完成LLM应用方案、Prompt/接口集成、AI能力落地",
+      "aliases": [
+        "AI应用集成",
+        "LLM应用开发",
+        "大模型应用集成",
+        "大模型接入"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "底层模型训练",
+        "普通数据分析"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_004",
+      "standard_name": "大模型训练微调与评测",
+      "definition": "负责大模型/生成式模型的训练、微调、评估、效果验证和模型迭代",
+      "aliases": [
+        "LoRA微调",
+        "SFT训练",
+        "大模型微调",
+        "大模型训练微调与评测",
+        "大模型评测",
+        "指令微调",
+        "模型训练优化",
+        "模型评测"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "只做模型API接入",
+        "数据采集爬虫"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_005",
+      "standard_name": "机器学习算法研发",
+      "definition": "研发机器学习、深度学习或通用算法模型，并进行算法优化、封装和场景应用",
+      "aliases": [
+        "AI算法研发",
+        "机器学习算法研发",
+        "模型算法开发",
+        "深度学习算法实现"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "BI报表制作",
+        "运筹优化建模"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_006",
+      "standard_name": "计算机视觉算法研发",
+      "definition": "面向图像、视频、人脸、视觉结构化等任务进行视觉算法设计、训练、识别和落地",
+      "aliases": [
+        "CV算法研发",
+        "视觉识别算法",
+        "视频结构化算法",
+        "计算机视觉算法研发"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "智能客服运营",
+        "自然语言处理算法"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_007",
+      "standard_name": "自然语言与语音算法研发",
+      "definition": "面向文本、语音、语义理解、文本挖掘、语音识别等任务进行算法研发和优化",
+      "aliases": [
+        "NLP算法研发",
+        "文本挖掘算法",
+        "自然语言与语音算法研发",
+        "语音算法研发"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "图像识别算法",
+        "物流履约管理"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_008",
+      "standard_name": "推荐搜索广告算法优化",
+      "definition": "负责推荐、搜索、广告投放或召回排序相关算法的设计、实验和效果优化",
+      "aliases": [
+        "广告算法优化",
+        "推荐搜索广告算法优化",
+        "推荐算法优化",
+        "搜索算法优化"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "普通产品运营",
+        "通用数据分析"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_009",
+      "standard_name": "运筹优化与决策优化",
+      "definition": "将运筹优化、系统优化、整数规划、调度、路径规划等方法应用于业务决策",
+      "aliases": [
+        "决策优化算法",
+        "智能调度算法",
+        "线路规划优化",
+        "运筹优化与决策优化"
+      ],
+      "included_examples": [
+        "负责数据驱动的决策优化算法，将系统优化和机器学习等技术有效结合并应用于智能调度、线路规划、收益管理等"
+      ],
+      "excluded_examples": [
+        "深度学习模型训练",
+        "项目进度管理"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_010",
+      "standard_name": "模型部署与推理优化",
+      "definition": "负责模型服务化、部署上线、推理性能优化、模型接口封装和生产环境稳定运行",
+      "aliases": [
+        "推理优化",
+        "推理加速",
+        "推理服务部署",
+        "模型推理服务",
+        "模型服务化",
+        "模型部署",
+        "模型部署与推理优化"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "前期算法研究",
+        "销售客户拜访"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_011",
+      "standard_name": "算法平台与中台建设",
+      "definition": "建设算法中台、模型平台、AI平台或可复用算法模块，沉淀通用解决方案",
+      "aliases": [
+        "AI平台产品建设",
+        "模型平台建设",
+        "算法中台建设",
+        "算法平台与中台建设"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "单次项目交付",
+        "线下培训教学"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_012",
+      "standard_name": "数据标注与训练数据生产",
+      "definition": "负责图像、语音、文本、视频等数据标注、质检、样本整理和训练数据生产",
+      "aliases": [
+        "数据标注",
+        "数据标注与训练数据生产",
+        "样本标注",
+        "训练数据制作"
+      ],
+      "included_examples": [
+        "（此岗位不是坐班制岗位，工作室或分公司操作)1、完成数据标注项目日常语音、图像框选、文本、语义分割，3D人脸打点、 视频等项目的数据标注，且人效和质量满足项目"
+      ],
+      "excluded_examples": [
+        "数据治理体系建设",
+        "算法模型训练"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_013",
+      "standard_name": "后端业务系统开发",
+      "definition": "围绕业务平台、服务端系统、核心功能模块进行需求分析、编码实现、迭代和维护",
+      "aliases": [
+        "Java后端开发",
+        "业务系统开发",
+        "后端业务系统开发",
+        "服务端开发"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "前端页面设计",
+        "模型微调评测"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_014",
+      "standard_name": "前端与Web界面开发",
+      "definition": "负责Web前端页面、交互界面、可视化界面或管理端页面的开发实现",
+      "aliases": [
+        "Web界面开发",
+        "前端与Web界面开发",
+        "前端开发",
+        "管理端页面开发"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "后端接口设计",
+        "移动APP开发"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_015",
+      "standard_name": "移动端与客户端开发",
+      "definition": "负责Android、iOS、APP、桌面客户端或小游戏客户端的开发、维护和迭代",
+      "aliases": [
+        "APP开发",
+        "客户端开发",
+        "移动端与客户端开发",
+        "移动端开发"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "Web前端页面开发",
+        "服务器运维"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_016",
+      "standard_name": "系统架构设计",
+      "definition": "负责系统拆分、技术选型、架构规划、部署方案、架构评审和中长期技术规划",
+      "aliases": [
+        "技术选型",
+        "架构设计",
+        "系统架构设计",
+        "系统规划"
+      ],
+      "included_examples": [
+        "主导系统架构设计：能够理解业务系统项目架构设计，根据业务需求和整体架构规范",
+        "参与华为自研AI框架MindSpore项目中数据框架的架构设计、关键技术研究及核心代码开发",
+        "参与重点项目，深入把握项目顶层设计和项目建设目标，参与和指导项目架构设计、技术规格设计、技术实现等，审核把关项目各阶段技术工作成果",
+        "负责技术选型、系统架构设计、平台搭建及核心代码设计与开发工作",
+        "负责组织并带领团队进行应用系统架构设计和研发工作"
+      ],
+      "excluded_examples": [
+        "单一模块编码",
+        "客户资料维护"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_017",
+      "standard_name": "核心模块编码实现",
+      "definition": "针对核心业务模块或关键算法模块进行详细设计、代码实现、封装和持续优化",
+      "aliases": [
+        "代码实现",
+        "核心模块开发",
+        "核心模块编码实现"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "售前汇报",
+        "需求访谈"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_018",
+      "standard_name": "接口集成与系统对接",
+      "definition": "负责API、跨语言库调用、系统接口、第三方平台或内外部系统集成对接",
+      "aliases": [
+        "API对接",
+        "接口开发",
+        "接口集成与系统对接",
+        "系统集成"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "独立数据分析报告",
+        "线下客户拜访"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_019",
+      "standard_name": "数据库设计与性能优化",
+      "definition": "负责数据库建模、数据表设计、SQL优化、缓存/索引/数据存储性能调优",
+      "aliases": [
+        "SQL优化",
+        "数据存储优化",
+        "数据库设计",
+        "数据库设计与性能优化"
+      ],
+      "included_examples": [
+        "熟练掌握数据库容量规划和分表设计方法，有海量数据库设计和支持经验优先"
+      ],
+      "excluded_examples": [
+        "产品原型设计",
+        "数据标注"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_020",
+      "standard_name": "测试与质量保障",
+      "definition": "负责测试方案、测试用例、系统测试、质量管理、缺陷定位、上线验收等质量保障活动",
+      "aliases": [
+        "测试与质量保障",
+        "缺陷验证",
+        "质量保障",
+        "软件测试"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "算法研究",
+        "销售回款"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_021",
+      "standard_name": "技术文档与代码评审",
+      "definition": "编写技术文档、设计文档、接口文档，参与代码评审、技术评审和知识沉淀",
+      "aliases": [
+        "代码评审",
+        "技术文档与代码评审",
+        "技术文档编写",
+        "设计文档输出"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "合同回款",
+        "市场调研"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_022",
+      "standard_name": "技术攻关与新技术研究",
+      "definition": "跟踪技术趋势、引入新技术、解决关键技术问题、开展技术预研和创新",
+      "aliases": [
+        "技术创新",
+        "技术攻关",
+        "技术攻关与新技术研究",
+        "新技术研究"
+      ],
+      "included_examples": [
+        "关注技术的发展趋势，负责组织及带领团队进行新技术学习研究及技术攻关，主要包括云计算、大数据、高并发、高可靠、移动互联系统架构设计"
+      ],
+      "excluded_examples": [
+        "日常客户服务",
+        "行政资料整理"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_023",
+      "standard_name": "运维监控与故障处理",
+      "definition": "负责服务器、应用、数据库、云资源等日常运维、监控、故障定位、性能优化和稳定性保障",
+      "aliases": [
+        "性能监控",
+        "故障处理",
+        "系统运维",
+        "运维监控与故障处理"
+      ],
+      "included_examples": [
+        "协助完成数据网络设备维护、故障处理、工程随工和割接、网络安全、巡检、维护自智等工作",
+        "负责基础平台的运维管理工作（部署、监控、优化、故障处理）"
+      ],
+      "excluded_examples": [
+        "产品PRD编写",
+        "研发编码"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_024",
+      "standard_name": "云平台PaaS与DevOps交付",
+      "definition": "围绕云计算、PaaS、Kubernetes、DevOps等平台进行规划、上云评估、交付实施和维护",
+      "aliases": [
+        "DevOps实施",
+        "PaaS交付",
+        "云平台PaaS与DevOps交付"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "数据标注",
+        "普通办公IT维护"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_025",
+      "standard_name": "安全运维与网络设备维护",
+      "definition": "负责防火墙、VPN、网络、弱电、视频监控、门禁、权限和安全事件处理等基础设施维护",
+      "aliases": [
+        "安全设备管理",
+        "安全运维与网络设备维护",
+        "网络安全运维"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "模型训练",
+        "软件架构设计"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_026",
+      "standard_name": "硬件嵌入式与设备联调",
+      "definition": "负责嵌入式系统、硬件接口、通信协议、软硬件联调、设备调试与故障诊断",
+      "aliases": [
+        "嵌入式开发",
+        "硬件嵌入式与设备联调",
+        "硬件联调"
+      ],
+      "included_examples": [
+        "熟悉WIFI,蓝牙等协议，负责各类传感器硬件调试，软硬件联调"
+      ],
+      "excluded_examples": [
+        "Web后端开发",
+        "政策研究"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_027",
+      "standard_name": "工艺验证与生产设备操作",
+      "definition": "围绕半导体、制造工艺、设备操作、工艺验证、测量测试和线体运作开展工作",
+      "aliases": [
+        "工艺验证",
+        "工艺验证与生产设备操作",
+        "生产设备操作",
+        "线体运作"
+      ],
+      "included_examples": [
+        "负责bonding粘接工艺线体相关设备操作，工艺验证和线体运作",
+        "负责点胶机、混胶机等操作，胶水工艺验证，完成点胶方式，点胶形状等工艺验证"
+      ],
+      "excluded_examples": [
+        "云平台交付",
+        "算法优化"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_028",
+      "standard_name": "数据采集与爬虫开发",
+      "definition": "负责爬虫、数据抓取、采集系统、防屏蔽策略、样本数据获取和采集效率优化",
+      "aliases": [
+        "数据采集",
+        "数据采集与爬虫开发",
+        "爬虫开发",
+        "网页抓取优化"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "数据报表分析",
+        "模型部署上线"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_029",
+      "standard_name": "数据治理与数据处理",
+      "definition": "负责数据清洗、整合、标准、质量、主数据、元数据、数据资产和口径管理",
+      "aliases": [
+        "主数据管理",
+        "元数据管理",
+        "数据标准管理",
+        "数据治理",
+        "数据治理与数据处理",
+        "数据清洗",
+        "数据质量治理"
+      ],
+      "included_examples": [
+        "- 数据清洗：对数据进行清洗，包括去重、去噪、格式化等操作，以确保数据质量"
+      ],
+      "excluded_examples": [
+        "前端交互设计",
+        "算法模型训练"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_030",
+      "standard_name": "数据分析与指标建模",
+      "definition": "通过统计分析、指标体系、数据建模、业务分析和预测研判支撑决策或业务优化",
+      "aliases": [
+        "指标建模",
+        "数据分析",
+        "数据分析与指标建模",
+        "经营分析"
+      ],
+      "included_examples": [
+        "通过大数据分析,进行长中短期行情研判,支撑公司战略决策,帮助精准制定销售策略,实现公司利润最大化"
+      ],
+      "excluded_examples": [
+        "APP开发",
+        "数据库运维"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_031",
+      "standard_name": "BI报表与数据可视化",
+      "definition": "负责报表、BI看板、数据大屏、可视化展示和数据产品呈现",
+      "aliases": [
+        "BI报表",
+        "BI报表与数据可视化",
+        "数据可视化",
+        "数据看板"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "算法训练",
+        "销售拜访"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_032",
+      "standard_name": "行业研究与市场分析",
+      "definition": "负责行业、政策、竞品、客户需求或市场趋势调研，形成报告、建议或策略",
+      "aliases": [
+        "市场调研",
+        "竞品分析",
+        "行业研究",
+        "行业研究与市场分析"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "系统编码",
+        "设备巡检"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_033",
+      "standard_name": "产品需求分析与原型设计",
+      "definition": "负责需求调研、需求分析、产品原型、PRD、用户故事、产品规划和迭代管理",
+      "aliases": [
+        "PRD编写",
+        "产品原型设计",
+        "产品需求分析与原型设计",
+        "需求分析"
+      ],
+      "included_examples": [
+        "参与需求分析、系统分析及业务建模，负责完成系统的整体架构设计(包括：业务框架、技术框架、部署方案)",
+        "负责云计算项目的需求分析、方案设计、销售等工作",
+        "项目的需求调研和需求分析：对项目进行可行性分析，撰写相关技术文档"
+      ],
+      "excluded_examples": [
+        "模型推理优化",
+        "项目进度管控"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_034",
+      "standard_name": "项目管理与交付管控",
+      "definition": "负责项目计划、进度、成本、风险、资源协调、过程管理和交付验收",
+      "aliases": [
+        "交付管理",
+        "进度管控",
+        "项目管理",
+        "项目管理与交付管控"
+      ],
+      "included_examples": [
+        "项目进度管控：制定、监控、跟进项目进度计划，控制项目进度变更，支持项目实施按进度计划执行"
+      ],
+      "excluded_examples": [
+        "数据标注",
+        "模型训练"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_035",
+      "standard_name": "售前方案与POC支持",
+      "definition": "负责售前交流、方案设计、技术汇报、POC测试、投标支撑和客户技术交流",
+      "aliases": [
+        "POC测试",
+        "售前方案",
+        "售前方案与POC支持"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "售后系统运维",
+        "核心模块编码"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_036",
+      "standard_name": "实施交付与客户技术支持",
+      "definition": "面向客户现场或项目实施提供部署、培训、问题处理、技术支持和持续服务",
+      "aliases": [
+        "实施交付与客户技术支持",
+        "客户技术支持",
+        "项目落地支持"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "内部研发管理",
+        "纯算法研发"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_037",
+      "standard_name": "销售拓展与客户关系维护",
+      "definition": "负责客户拜访、商机开发、产品销售、回款、客户档案、合作伙伴维护和复购提升",
+      "aliases": [
+        "回款管理",
+        "客户维护",
+        "销售拓展",
+        "销售拓展与客户关系维护"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "产品原型设计",
+        "数据库优化"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_038",
+      "standard_name": "渠道建设与市场推广",
+      "definition": "负责渠道客户开发、市场推广、品牌影响力、营销信息收集和推广策略建议",
+      "aliases": [
+        "品牌推广",
+        "市场推广",
+        "渠道建设与市场推广",
+        "渠道开发"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "核心代码开发",
+        "模型评测"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_039",
+      "standard_name": "物流供应链履约运营",
+      "definition": "负责物流履行、供应商绩效、库存、节点运作、异常风险和成本效率优化",
+      "aliases": [
+        "供应链运营",
+        "库存效率优化",
+        "物流供应链履约运营",
+        "物流履约"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "课程教学",
+        "软件测试"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_040",
+      "standard_name": "教学培训与课程建设",
+      "definition": "负责课程教学、实训指导、课程资料更新、技术培训、宣讲和知识传递",
+      "aliases": [
+        "实训指导",
+        "技术培训",
+        "教学培训与课程建设",
+        "课程教学"
+      ],
+      "included_examples": [
+        "负责组织和管理公司内部的技术培训工作"
+      ],
+      "excluded_examples": [
+        "客户销售",
+        "运维巡检"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_041",
+      "standard_name": "团队建设与研发管理",
+      "definition": "负责团队招聘、培养、考核、任务分配、研发过程管理和跨部门协同",
+      "aliases": [
+        "人才培养",
+        "团队建设与研发管理",
+        "团队管理",
+        "研发管理"
+      ],
+      "included_examples": [
+        "负责团队业务发展规划、团队管理、各项业务工作的推进、实施"
+      ],
+      "excluded_examples": [
+        "个人模块开发",
+        "客户资料维护"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_042",
+      "standard_name": "政策研究与资质申报",
+      "definition": "负责政策收集解读、政务事务、项目申报、资质奖项专利软著管理",
+      "aliases": [
+        "政策研究",
+        "政策研究与资质申报",
+        "资质管理",
+        "项目申报"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "算法中台建设",
+        "销售回款"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_043",
+      "standard_name": "客服咨询与信息受理",
+      "definition": "负责客户咨询、热线接听、信息查询、投诉反馈和客户服务",
+      "aliases": [
+        "客户服务",
+        "客服咨询",
+        "客服咨询与信息受理",
+        "热线受理"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "售前POC方案",
+        "模型部署"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_044",
+      "standard_name": "内容编辑与新媒体运营",
+      "definition": "负责文案、撰稿、编辑、自媒体内容、新媒体矩阵和内容质量",
+      "aliases": [
+        "内容编辑与新媒体运营",
+        "文案编辑",
+        "新媒体内容",
+        "自媒体撰稿"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "算法研发",
+        "项目交付"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_045",
+      "standard_name": "业务流程与管理制度优化",
+      "definition": "负责业务流程梳理、标准流程、制度建设、管理规范化和流程优化",
+      "aliases": [
+        "业务流程与管理制度优化",
+        "制度建设",
+        "标准化管理",
+        "流程优化"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "代码评审",
+        "数据标注"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_046",
+      "standard_name": "行业数字化解决方案构建",
+      "definition": "面向工业、能源、政企、智慧城市等场景构建数字化/智能化业务解决方案",
+      "aliases": [
+        "数字化转型方案",
+        "智慧场景方案",
+        "行业数字化解决方案构建",
+        "行业解决方案"
+      ],
+      "included_examples": [
+        "AI节能1、负责工业互联网行业解决方案构建"
+      ],
+      "excluded_examples": [
+        "普通文案撰写",
+        "通用后端模块编码"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_047",
+      "standard_name": "经营战略与业务规划",
+      "definition": "参与公司战略、业务模式、区域经营、目标分解、利润成本和资源规划",
+      "aliases": [
+        "业务规划",
+        "战略规划",
+        "经营战略与业务规划"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "单次测试执行",
+        "设备联调"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_048",
+      "standard_name": "产品运营与生命周期管理",
+      "definition": "负责产品定义、生命周期、运营数据、商品上下架、产品策略、用户增长和体验提升等产品运营活动",
+      "aliases": [
+        "产品生命周期管理",
+        "产品运营",
+        "产品运营与生命周期管理",
+        "用户增长运营"
+      ],
+      "included_examples": [
+        "负责产品生命周期管理，包括产品调研、产品发展规划、成本管理及产品规格书维护等工作",
+        "负责产品生命周期管理，涵盖产品概念化，产品化，技术化，商品化，市场化等多个阶段",
+        "负责解决产品开发和产品运营过程中遇到的各类技术难题，并提供前瞻性的技术储备"
+      ],
+      "excluded_examples": [
+        "服务器故障处理",
+        "核心算法研发"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_049",
+      "standard_name": "设计创意与用户体验设计",
+      "definition": "负责视觉、交互、工业设计、效果图、CMF、用户体验方案和设计落地",
+      "aliases": [
+        "体验设计",
+        "工业设计",
+        "视觉设计",
+        "设计创意与用户体验设计"
+      ],
+      "included_examples": [
+        "负责美团直播B端产品和核心交易链路的体验设计工作，能设计出好用易用的设计方案"
+      ],
+      "excluded_examples": [
+        "后端接口开发",
+        "销售回款管理"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_050",
+      "standard_name": "硬件电路与PCB设计",
+      "definition": "负责硬件开发、电路原理图、PCB Layout、BOM、EMC整改和硬件产品问题分析",
+      "aliases": [
+        "PCB设计",
+        "电路设计",
+        "硬件电路与PCB设计"
+      ],
+      "included_examples": [
+        "支持芯片工程师完成硬件电路设计开发"
+      ],
+      "excluded_examples": [
+        "产品PRD编写",
+        "嵌入式软件开发"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_051",
+      "standard_name": "自动控制与电气系统开发",
+      "definition": "负责PLC、HMI、电气控制回路、控制软件、设备自动化和现场电气调试",
+      "aliases": [
+        "PLC开发",
+        "电气控制设计",
+        "自动化控制",
+        "自动控制与电气系统开发"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "Web前端开发",
+        "政策申报"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_052",
+      "standard_name": "物联网通信与边缘计算开发",
+      "definition": "负责物联网网关、边缘计算、通信协议接入、传感器通信和物联网平台构建",
+      "aliases": [
+        "物联网开发",
+        "物联网通信与边缘计算开发",
+        "边缘计算开发",
+        "通信协议接入"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "普通客服咨询",
+        "行业市场调研"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_053",
+      "standard_name": "自动驾驶与控制算法研发",
+      "definition": "负责自动驾驶控制系统、车辆控制算法、参数标定和车辆动力学模型研发",
+      "aliases": [
+        "控制参数标定",
+        "自动驾驶与控制算法研发",
+        "自动驾驶控制",
+        "车辆控制算法"
+      ],
+      "included_examples": [
+        "负责自动驾驶车辆控制算法的设计和研发"
+      ],
+      "excluded_examples": [
+        "推荐算法优化",
+        "项目进度管理"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_054",
+      "standard_name": "业务风控与反作弊算法",
+      "definition": "面向风控、反作弊、异常检测、用户行为分析、风险感知等场景开发算法和产品能力",
+      "aliases": [
+        "业务风控与反作弊算法",
+        "反作弊算法",
+        "风控算法",
+        "风险感知分析"
+      ],
+      "included_examples": [
+        "与产技、运营合作，参与建设业务风控的作弊行为感知和分析能力，沉淀并落地风险感知分析类产品",
+        "基于业务风控场景，分析和解决实际业务中的反作弊问题，开发和优化反作弊算法，包括但不限于用户行为分析、异常检测、图团伙识别、数据挖掘等领域",
+        "跟踪和分析所提供反作弊算法效果，进行持续的优化和改进"
+      ],
+      "excluded_examples": [
+        "普通数据报表",
+        "财务风险制度管理"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_055",
+      "standard_name": "量化研究与金融投资分析",
+      "definition": "负责量化技术研究、资本市场动态分析、投资机会评估、量化模型搭建和金融风险判断",
+      "aliases": [
+        "投资分析",
+        "资本市场分析",
+        "量化研究",
+        "量化研究与金融投资分析"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "商品销售拜访",
+        "数据标注"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_056",
+      "standard_name": "活动会员与公关运营",
+      "definition": "负责会员服务、会议组织、活动策划执行、公关接待、宣传发布和舆论管理",
+      "aliases": [
+        "会员运营",
+        "公关传播",
+        "活动会员与公关运营",
+        "活动运营"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "硬件联调",
+        "软件测试"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_057",
+      "standard_name": "生产制造与装配维护",
+      "definition": "负责生产计划、产品装配、布线接线、自检记录、设备工具维护和生产成本改善",
+      "aliases": [
+        "产线改善",
+        "生产制造与装配维护",
+        "生产装配"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "售前方案汇报",
+        "算法模型训练"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_058",
+      "standard_name": "行政人事财务支持",
+      "definition": "负责出纳、行政、人事、官网/后台数据录入、部门事务和领导交办的办公室支持工作",
+      "aliases": [
+        "出纳事务",
+        "行政人事财务支持",
+        "行政支持"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "数据治理体系建设",
+        "系统架构设计"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_059",
+      "standard_name": "通信网络维护与核心设备支撑",
+      "definition": "负责移动网、城域网、通信设备、网络割接、版本升级、数据业务平台维护和网络资源管理",
+      "aliases": [
+        "网络割接支撑",
+        "通信网络维护",
+        "通信网络维护与核心设备支撑",
+        "通信设备维护"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "AI模型部署",
+        "普通办公网络维护"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_060",
+      "standard_name": "WMS与仓储系统实施",
+      "definition": "负责WMS等仓储系统设计、开发、实施、升级优化和业务适配",
+      "aliases": [
+        "WMS与仓储系统实施",
+        "WMS实施",
+        "仓储系统优化",
+        "仓储系统开发"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "物流运输履约",
+        "通用后端开发"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_061",
+      "standard_name": "安全产品与威胁情报体系建设",
+      "definition": "负责XDR、端云协同、威胁情报、文件信誉库、实时阻断等安全产品架构和能力建设",
+      "aliases": [
+        "XDR架构",
+        "威胁情报系统",
+        "安全产品与威胁情报体系建设",
+        "端云协同安全"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "市场品牌推广",
+        "普通防火墙运维"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_062",
+      "standard_name": "科研博士后与前沿课题研究",
+      "definition": "面向博士后或科研岗位开展特定材料、检测、装备等前沿研究课题",
+      "aliases": [
+        "博士后研究",
+        "科研博士后与前沿课题研究",
+        "科研课题研究"
+      ],
+      "included_examples": [
+        "注：常年欢迎从事智能包装材料研究的博士到我单位做博士后研究"
+      ],
+      "excluded_examples": [
+        "工程项目交付",
+        "销售客户维护"
+      ]
+    },
+    {
+      "responsibility_id": "RESP_063",
+      "standard_name": "其他通用支持与协作",
+      "definition": "边界不清或不属于上述类别的通用协作、辅助、事务性工作",
+      "aliases": [
+        "其他通用支持与协作"
+      ],
+      "included_examples": [],
+      "excluded_examples": [
+        "明确的模型训练职责",
+        "明确的销售回款职责"
+      ]
+    }
+  ],
+  "dictionary_version": "v5MS",
+  "extraction_alias_policy": "reviewed responsibility phrases only; generic cross-domain aliases removed; runtime matching must require action context",
+  "review_audit": {
+    "parent_version": "v4_pro_candidate",
+    "historical_mappings_removed_from_runtime": 1019,
+    "evidence_policy": "included examples must contain a reviewed alias"
+  }
+}

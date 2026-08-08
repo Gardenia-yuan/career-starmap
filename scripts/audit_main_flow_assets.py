@@ -25,7 +25,7 @@ DYNAMIC_MAIN_ROOTS = {
 }
 PRODUCTION_COMPATIBILITY = {
     "src/common/dictionary_paths.py",
-    "src/preprocessing/iterative_dictionary_bootstrap.py",
+    "archive/source_workflows/dictionary_bootstrap/iterative_dictionary_bootstrap.py",
     "src/preprocessing/prepare_cross_year_data.py",
     "scripts/run_cross_year_rule_first.cmd",
     "scripts/run_cross_year_rule_first.ps1",
@@ -164,9 +164,9 @@ def classify_asset(path: str, active: set[str]) -> tuple[str, str, str]:
         return "downstream_extension_not_wired", "属于岗位发现后续环节，但当前主入口未自动调用", "评估是否接入后再处理"
     if path in CLEANUP_TOOLS:
         return "project_maintenance_tool", "项目整理、审计与可逆归档工具", "本轮整理完成后集中归档工具"
-    if path.startswith("src/evaluation/"):
+    if path.startswith("tools/evaluation/"):
         return "evaluation_maintenance", "评估与审计代码，不属于线上运行", "保留精简后的基准入口，其余归档"
-    if path.startswith("src/visualization/"):
+    if path.startswith("tools/visualization/"):
         return "analysis_maintenance", "分析展示工具，不属于主运行链", "保留或移入 tools"
     if path.startswith("src/preprocessing/"):
         if any(marker in lower for marker in HISTORICAL_MARKERS):

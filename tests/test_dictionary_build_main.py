@@ -4,12 +4,12 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from src.preprocessing.dictionary_build_main import (
+from tools.dictionary_maintenance.dictionary_build_main import (
     assert_review_types_allowed,
     build_plan,
     load_config,
 )
-from src.preprocessing.dictionary_update_workflow import apply_approved, position_standard_names
+from tools.dictionary_maintenance.dictionary_update_workflow import apply_approved, position_standard_names
 
 
 ROOT = Path(__file__).resolve().parents[1]

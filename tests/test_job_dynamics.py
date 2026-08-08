@@ -130,6 +130,10 @@ class JobEvolutionTest(unittest.TestCase):
         )
         changes = {(row["item_id"], row["change_type"]) for row in result["changes"]}
         self.assertIn(("S_NEW", "新增候选"), changes)
+        self.assertEqual(EVOLUTION.competition_change_action("新增候选"), "新增")
+        self.assertEqual(EVOLUTION.competition_change_action("删除候选"), "删除")
+        self.assertEqual(EVOLUTION.competition_change_action("增强"), "修改")
+        self.assertEqual(EVOLUTION.competition_change_action("弱化"), "修改")
         self.assertIn(("S_SHARED", "增强"), changes)
         self.assertIn(("S_OLD", "弱化"), changes)
         self.assertTrue(result["replacements"])

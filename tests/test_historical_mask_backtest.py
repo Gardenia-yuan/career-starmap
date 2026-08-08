@@ -4,9 +4,9 @@ import unittest
 from pathlib import Path
 
 from src.discovery.new_job_discovery import DiscoveryConfig
-from src.evaluation.build_historical_snapshot import title_key, token_is_technical
-from src.evaluation.historical_mask_backtest import dictionary_audit, is_llm_agent_record, run_backtest
-from src.evaluation.multi_target_mask_backtest import (
+from tools.evaluation.build_historical_snapshot import title_key, token_is_technical
+from tools.evaluation.historical_mask_backtest import dictionary_audit, is_llm_agent_record, run_backtest
+from tools.evaluation.multi_target_mask_backtest import (
     annotate_capability_emergence,
     cluster_target_families,
     eligible_title,

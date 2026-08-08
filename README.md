@@ -6,18 +6,18 @@
 Neo4j 知识图谱、简历解析、人岗匹配和学习路径等模块整合到同一主线。集成保留各模块
 既有的核心方法，新增内容主要是版本化契约、ID 血缘、状态门禁、服务适配器和统一演示页。
 
-## JD 解析候选主流程（2026-08-03）
+## JD 解析候选主流程（2026-08-08）
 
-`candidate-main-pipeline-v1` 的最新工程资产已汇入主线，但仍保持候选状态，不替代
-`production` / `formal` 当前指向的 `v3_frozen`。候选流程入口是
-`python -m src.pipeline.jd_structured_main`。冻结校验脚本是
-`python scripts/freeze_engineering_main_v1.py --verify`，但该分支没有提交脚本引用的历史
-`outputs/.../metrics_no_api.json`，因此只有补回对应评测产物后才能完整复验冻结清单。
+`candidate-main-pipeline-v1` 的最新工程资产已汇入主线，当前工程候选入口升级为
+`main_pipeline_candidate_v2`，但仍不替代 `production` / `formal` 当前指向的
+`v3_frozen`。V2 提供两条通道：`precision` 用于 200 条回归集和小样本高精度解析，
+`batch-local` 用于数十万 JD 的确定性规则、词典、本地 BGE 与证据门控处理，不调用外部 LLM。
 
-候选字典位于 `data/dictionaries/versions/main_pipeline_candidate_v1/`，包含 123 个标准岗位、
-6,676 个标准技能、213 类职责和 49 类场景。其 200 条回归集参与过规则修正，因此只能作为
-冻结回归证据，不能当作未知盲测成绩。详细说明见
-[`docs/main_pipeline_candidate_v1.md`](docs/main_pipeline_candidate_v1.md)。
+V2 字典位于 `data/dictionaries/versions/main_pipeline_candidate_v2/`，包含 126 个标准岗位、
+5,897 个标准技能、49 类场景及默认关闭的 213 类职责兼容资产。已揭示的 200 条回归集参与过
+规则和金标修正，因此相关指标只能作为回归证据，不能当作未知盲测成绩。配置与运行入口见
+[`config/main_pipeline_candidate_v2.json`](config/main_pipeline_candidate_v2.json) 和
+[`docs/project_docs/current/12_双通道端到端跑通指南.md`](docs/project_docs/current/12_双通道端到端跑通指南.md)。
 
 ## 简历匹配与学习路径模块
 

@@ -26,8 +26,26 @@ class MainPipelineCandidateTest(unittest.TestCase):
         self.assertTrue(row["pipeline_version"])
         self.assertIn("normalized_responsibilities", row)
         self.assertIn("normalized_scenarios", row)
+        self.assertEqual(row["normalized_responsibilities"], [])
+        self.assertIn("SCENE_003", row["unique_scenario_ids"])
         self.assertIn("skill_extraction_route", row)
         self.assertEqual(row["year"], 2026)
+
+    def test_v2_assets_are_selected(self) -> None:
+        self.assertEqual(self.pipeline.config["pipeline_version"], "main_pipeline_candidate_v2")
+        self.assertIn("position_dictionary_v1_6_boundary_gold_aligned", self.pipeline.position_path.name)
+        self.assertEqual(len(self.pipeline.position.standards), 126)
+        self.assertEqual(len(self.pipeline.skill.standards), 5897)
+        self.assertFalse(self.pipeline.responsibility_enabled)
+
+    def test_pending_review_skill_is_not_directly_published(self) -> None:
+        self.assertTrue(self.pipeline.skill._candidate_only({
+            "standard_name": "待审核技能",
+            "label_type": "hard_skill",
+            "category_name": "编程语言",
+            "status": "candidate",
+            "structure_review_status": "PENDING",
+        }, "待审核技能", None))
 
     def test_gold_like_paths_are_blocked_by_default(self) -> None:
         with self.assertRaises(ValueError):

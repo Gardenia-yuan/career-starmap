@@ -1,0 +1,46 @@
+{
+  "version": "end_to_end_profiles_v1",
+  "pipeline_config": "config/main_pipeline_candidate_v2.json",
+  "profiles": {
+    "precision": {
+      "description": "FP仲裁后测试集小样本；岗位、技能、场景启用DeepSeek，职责关闭。",
+      "default_input": "data/evaluation/challenge_cup_latest_gold_200_after_fp_arbitration/ChallengeCup_latest_gold_200_inference_only.jsonl",
+      "max_records": 3,
+      "input_contract": "direct_raw_jd",
+      "allow_restricted_input": true,
+      "llm": {
+        "enabled": true,
+        "components": ["position", "skill", "scenario"],
+        "position_budget_cny": 0.5,
+        "skill_budget_cny": 1.5,
+        "scenario_budget_cny": 1.0,
+        "scenario_max_calls": 9
+      },
+      "downstream": ["skill_trends", "job_heat", "new_job_discovery", "job_ability_evolution"],
+      "partial_years": []
+    },
+    "batch-local": {
+      "description": "数十万条目标通道：零LLM、零外部API，本地规则+BGE+证据门控；默认构造2022至2026离线采集样本。",
+      "max_records": 10,
+      "input_contract": "career_offline_export",
+      "allow_restricted_input": false,
+      "llm": {
+        "enabled": false,
+        "components": []
+      },
+      "smoke_source": {
+        "per_year": 2,
+        "raw_files": [
+          "data/raw/人工智能招聘大数据2022.csv",
+          "data/raw/人工智能招聘大数据2023.csv",
+          "data/raw/人工智能招聘大数据2024.csv",
+          "data/raw/人工智能招聘大数据2025.csv",
+          "data/raw/人工智能招聘大数据2026.csv"
+        ]
+      },
+      "downstream": ["skill_trends", "job_heat", "new_job_discovery", "job_ability_evolution"],
+      "target_year": 2026,
+      "partial_years": [2026]
+    }
+  }
+}

@@ -12,6 +12,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 sys.path.append(str(ROOT / "src"))
 
 from common.dictionary_paths import (  # noqa: E402
@@ -21,8 +22,10 @@ from common.dictionary_paths import (  # noqa: E402
     load_registry,
     resolve_version,
 )
-from preprocessing.auto_dictionary_update import DEFAULT_SOURCES  # noqa: E402
-from preprocessing.prepare_2026_full_data import DEFAULT_SKILL_DICT as DEFAULT_2026_SKILL  # noqa: E402
+from tools.dictionary_maintenance.auto_dictionary_update import DEFAULT_SOURCES  # noqa: E402
+from tools.dictionary_maintenance.prepare_2026_full_data import (  # noqa: E402
+    DEFAULT_SKILL_DICT as DEFAULT_2026_SKILL,
+)
 from preprocessing.prepare_cross_year_data import DEFAULT_SKILL_DICT as DEFAULT_CROSS_YEAR_SKILL  # noqa: E402
 
 
@@ -30,8 +33,9 @@ class DictionaryRegistryTests(unittest.TestCase):
     def test_aliases_keep_production_and_candidate_separate(self) -> None:
         registry = load_registry()
         self.assertEqual(resolve_version("production"), "v3_frozen")
-        self.assertEqual(resolve_version("candidate"), "v4_pro_candidate")
-        self.assertEqual(resolve_version("engineering_main"), "main_pipeline_candidate_v1")
+        self.assertEqual(resolve_version("candidate"), "v5.3_candidate")
+        self.assertEqual(resolve_version("legacy_candidate"), "v4_pro_candidate")
+        self.assertEqual(resolve_version("engineering_main"), "main_pipeline_candidate_v2")
         self.assertNotEqual(resolve_version("production"), resolve_version("engineering_main"))
         self.assertNotIn("latest", registry["aliases"])
 
@@ -46,7 +50,12 @@ class DictionaryRegistryTests(unittest.TestCase):
                 "v3_frozen",
                 "v4_candidate",
                 "v4_pro_candidate",
+                "v5MS",
+                "v5.1_candidate",
+                "v5.2_candidate",
+                "v5.3_candidate",
                 "main_pipeline_candidate_v1",
+                "main_pipeline_candidate_v2",
             },
         )
         for version in registry["versions"]:
@@ -61,13 +70,13 @@ class DictionaryRegistryTests(unittest.TestCase):
             else:
                 self.assertEqual({path.parent for path in paths.values()}, {dictionary_dir(version)})
 
-    def test_engineering_main_lineage_uses_the_latest_available_parent(self) -> None:
+    def test_v5_candidate_lineage_is_complete(self) -> None:
         registry = load_registry()
         versions = registry["versions"]
-        self.assertEqual(
-            versions["main_pipeline_candidate_v1"]["parent"],
-            "v4_pro_candidate",
-        )
+        self.assertEqual(versions["v5MS"]["parent"], "v4_pro_candidate")
+        self.assertEqual(versions["v5.1_candidate"]["parent"], "v5MS")
+        self.assertEqual(versions["v5.2_candidate"]["parent"], "v5.1_candidate")
+        self.assertEqual(versions["v5.3_candidate"]["parent"], "v5.2_candidate")
 
     def test_hash_mismatch_is_rejected(self) -> None:
         registry = copy.deepcopy(load_registry())

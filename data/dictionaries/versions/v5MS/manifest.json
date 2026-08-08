@@ -1,0 +1,36 @@
+{
+  "status": "candidate_manual_revision_waiting_validation",
+  "parent": "v4_pro_candidate",
+  "method": "human_dictionary_consolidation_and_taxonomy_correction_with_programmatic_validation",
+  "canonicalized_at": "2026-07-25",
+  "source_run": "manual_four_dictionary_revision_with_external_position_review",
+  "approval_method": "human_revision_with_collision_match_and_development_regression_checks",
+  "blind_test_status": "pending_future_300",
+  "extractor_compatibility": "reviewed_dictionary_schema_v1",
+  "files": {
+    "position": {
+      "path": "data/dictionaries/versions/v5MS/position_dict.reviewed.json",
+      "sha256": "d9820734f56fab649b72420eca6140ae0d31c296fabdd299a7b35ee31731fb8d",
+      "standard_count": 102,
+      "source_snapshot": "data/dictionaries/versions/v4_pro_candidate/position_dict.reviewed.json"
+    },
+    "skill": {
+      "path": "data/dictionaries/versions/v5MS/skill_dict.reviewed.json",
+      "sha256": "11770ed52126b85d3e95b81ec38976d0d7265f500b1c0d94e8082509588488d0",
+      "standard_count": 226,
+      "source_snapshot": "data/dictionaries/versions/v4_pro_candidate/skill_dict.reviewed.json"
+    },
+    "responsibility": {
+      "path": "data/dictionaries/versions/v5MS/responsibility_dict.reviewed.json",
+      "sha256": "6f76b0f497a2be89ab877f4e3f04e2ccf5e81fd298134a3f3047cf854cb787fe",
+      "standard_count": 63,
+      "source_snapshot": "data/dictionaries/versions/v4_pro_candidate/responsibility_dict.reviewed.json"
+    },
+    "scenario": {
+      "path": "data/dictionaries/versions/v5MS/scenario_dict.reviewed.json",
+      "sha256": "e4a18254a0c6ff7aaade2908a27868119fefc5c62ad4232400bf2ec1f152de6a",
+      "standard_count": 17,
+      "source_snapshot": "data/dictionaries/versions/v4_pro_candidate/scenario_dict.reviewed.json"
+    }
+  }
+}

@@ -10,6 +10,9 @@ from app.models.tables import (
     RawJob,
     RawJobVersion,
     SourceCheckpoint,
+    TrendSignal,
+    TrendSignalVersion,
+    UploadBatch,
 )
 
 __all__ = [
@@ -24,4 +27,7 @@ __all__ = [
     "RawJob",
     "RawJobVersion",
     "SourceCheckpoint",
+    "TrendSignal",
+    "TrendSignalVersion",
+    "UploadBatch",
 ]

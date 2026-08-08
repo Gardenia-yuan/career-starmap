@@ -1,0 +1,62 @@
+{
+  "pipeline_version": "main_pipeline_candidate_v2",
+  "status": "integrated_candidate_20260807_not_production",
+  "integrated_at": "2026-08-07",
+  "config": {
+    "path": "config/main_pipeline_candidate_v2.json",
+    "sha256": "ca02ebec3863d7add9d06bbca38167d8622ca7163d3c31ca19b0d198d7eb679b"
+  },
+  "runtime": {
+    "path": "src/pipeline/jd_structured_main.py",
+    "sha256": "7b6f8aa7c64a04cd78feefb2d706dea0521a2a8da9099facbf9b47d79b877c91",
+    "local_batch_semantic_path": "src/pipeline/local_batch_semantic.py",
+    "local_batch_semantic_sha256": "5b11152777f70b747ec5cab5e1734bf4d5adfcc392fc73cc8454954c4bfa0133",
+    "full_batch_runner_path": "scripts/run_full_batch_zero_llm.py",
+    "full_batch_runner_sha256": "b03ee44db0797078b583677e705c0fcb69115bbd401cbf70b52b4640858cb312",
+    "scenario_code_source": "src/pipeline/jd_structured_main.py",
+    "scenario_code_source_sha256": "7b6f8aa7c64a04cd78feefb2d706dea0521a2a8da9099facbf9b47d79b877c91",
+    "scenario_origin": "JD场景完结版（历史交付包不重复提交）"
+  },
+  "components": {
+    "position": {
+      "path": "data/dictionaries/versions/main_pipeline_candidate_v2/position/position_dictionary_v1_6_boundary_gold_aligned.json",
+      "sha256": "c1b2125d3586385f04ea62c77aef637de1bc675835b2cf4ae000ca14f2225ad8",
+      "standard_count": 126
+    },
+    "skill": {
+      "path": "data/dictionaries/versions/main_pipeline_candidate_v2/skill/skill_dict.reviewed.json",
+      "sha256": "abb947f512f0252a9c2185eedf1b871b62bdf6c60db4b4890f52366254ba46a6",
+      "source_path": "技能字典审核/02_第一轮结果/skill_dictionary_human_editable_final_no_redirects_review_applied.json",
+      "source_sha256": "a620a2471ec680812c3de6cc09f5132b36480c475d14a224d85cdd867a972f94",
+      "standard_count": 5897,
+      "legacy_redirect_count": 887,
+      "duplicate_standard_name_groups_folded": 30
+    },
+    "scenario": {
+      "path": "data/dictionaries/versions/main_pipeline_candidate_v2/scenario/scenario_dict.v5_4.reviewed.json",
+      "sha256": "33da68d078246f62a35c635b2b6c2f1daa41160af24bb473eff471e5788d0619",
+      "standard_count": 49
+    },
+    "responsibility": {
+      "path": "data/dictionaries/versions/main_pipeline_candidate_v2/responsibility/responsibility_dict.v5_3.reviewed.json",
+      "sha256": "1810d4d92efe19e8b44ae9c6ef7570b1334081b60548295d633a1ff1fed77ce6",
+      "standard_count": 213,
+      "runtime_default": "disabled"
+    }
+  },
+  "evaluation": {
+    "dataset": "challenge_cup_latest_gold_200_after_fp_arbitration",
+    "dataset_version": "challenge_cup_gold_200_official_v20260807_r1",
+    "xlsx_sha256": "c9a167a6fbb8ecfb901ec149d88ebcc7ac6976721f19f849b24a637d7dbe2dc4",
+    "gold_jsonl_sha256": "9e8cc32acede9b1fe82fdf1bc2f976de5620e9924933c60285ba28735115a0b7",
+    "inference_only_jsonl_sha256": "f65ee96596bb60f1eb4fda4235dc9f1a51ac20bf5e20aa7f68fb97fa2a74da1b",
+    "row_count": 200,
+    "revealed_regression_only": true
+  },
+  "decisions": {
+    "engineering_alias_switched": true,
+    "production_alias_switched": false,
+    "responsibility_in_main_flow": false,
+    "external_api_run_performed_during_integration": true
+  }
+}

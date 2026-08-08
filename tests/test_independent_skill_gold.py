@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from src.evaluation.build_independent_skill_gold_v4 import (
+from tools.evaluation.build_independent_skill_gold_v4 import (
     codex_singleton_decision,
 )
 

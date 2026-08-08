@@ -1,6 +1,8 @@
 import asyncio
 import mimetypes
+import os
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 from app.adapters.base import FetchRequest, FetchResult
 from app.domain.errors import PayloadTooLargeError, UnsupportedContentTypeError
@@ -14,7 +16,15 @@ class FileFetcher(Fetcher):
         self.allowed_root, self.max_bytes = Path(allowed_root).resolve(), max_bytes
 
     async def fetch(self, request: FetchRequest) -> FetchResult:
-        raw = request.url.removeprefix("file://")
+        parsed = urlparse(request.url)
+        if parsed.scheme == "file":
+            raw = unquote(parsed.path)
+            if parsed.netloc:
+                raw = f"//{parsed.netloc}{raw}"
+            if os.name == "nt" and len(raw) >= 3 and raw[0] == "/" and raw[2] == ":":
+                raw = raw[1:]
+        else:
+            raw = request.url
         path = await asyncio.to_thread(Path(raw).resolve)
         if not path.is_relative_to(self.allowed_root):
             raise AccessError("file escapes configured import root")

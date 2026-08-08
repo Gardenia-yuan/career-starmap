@@ -5,14 +5,14 @@ import unittest
 import csv
 from pathlib import Path
 
-from src.preprocessing.compare_dictionary_reviews import classify
+from tools.dictionary_maintenance.compare_dictionary_reviews import classify
 from src.common.data_isolation import assert_allowed_path
-from src.preprocessing.auto_dictionary_update import (
+from tools.dictionary_maintenance.auto_dictionary_update import (
     create_pro_publication_review,
     load_update_sets,
 )
-from src.preprocessing.deepseek_low_confidence_workflow import select_records, validate_result
-from src.preprocessing.dictionary_update_workflow import (
+from tools.dictionary_maintenance.deepseek_low_confidence_workflow import select_records, validate_result
+from tools.dictionary_maintenance.dictionary_update_workflow import (
     apply_approved,
     ensure_non_blind_source,
     extract_open_vocabulary_phrases,
@@ -25,7 +25,7 @@ from src.preprocessing.prepare_cross_year_data import (
     position_family,
     record_hash,
 )
-from src.preprocessing.prepare_consensus_publication import create_publication_review
+from tools.dictionary_maintenance.prepare_consensus_publication import create_publication_review
 from src.analytics.skill_trend_metrics import load_records as load_skill_trend_records
 from src.common.dictionary_paths import dictionary_paths
 

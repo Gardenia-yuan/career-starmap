@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -30,6 +32,21 @@ class CandidateGuardrailTests(unittest.TestCase):
         )
         self.assertEqual(guarded[0]["classification"], "既有岗位能力更新")
         self.assertEqual(collisions[0]["existing_standard_job"], "算法工程师")
+
+    def test_v16_standards_schema_loads_aliases(self) -> None:
+        from discovery.apply_definition_collision_guardrail import position_aliases
+
+        dictionary = {
+            "standards": [{
+                "standard_position_name": "AI应用开发工程师",
+                "aliases": ["AI智能体开发工程师", "Agent开发工程师"],
+            }]
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "positions.json"
+            path.write_text(json.dumps(dictionary, ensure_ascii=False), encoding="utf-8")
+            aliases = position_aliases(path)
+        self.assertEqual(aliases["ai智能体开发工程师"], "AI应用开发工程师")
 
     def test_unrelated_new_name_is_not_downgraded(self) -> None:
         decisions = [{"candidate_id": "C1", "classification": "潜在独立岗位候选"}]

@@ -1,35 +1,32 @@
-# 源码目录说明
+# 主流程源代码
 
-> 更新日期：2026-08-03
+> 更新日期：2026-08-08
 
-## 当前主线
+`src/` 只保存 JD 抽取主链路及其运行时直接依赖。评测、字典维护和可视化已迁到 `tools/`，停用的旧编排放在 `archive/source_workflows/`。
 
 | 目录 | 作用 |
 |---|---|
-| `pipeline/` | JD 结构化主流程、岗位 V1.4、技能 V3.3 恢复链 |
-| `preprocessing/` | 统一字典构筑、技能路由、开放候选与兼容预处理 |
-| `common/` | 字典版本解析、数据隔离、DeepSeek 客户端 |
-| `acquisition/` | career normalization-record 离线适配 |
-| `analytics/` | 技能趋势、岗位热度、既有岗位能力更新 |
-| `discovery/` | 新岗位发现与审核治理 |
-| `evaluation/` | 统一评估入口及保留的核心评估模块 |
+| `pipeline/` | V2 JD 结构化、双通道编排、本地 BGE 与技能 V3.3 兼容链 |
+| `acquisition/` | normalization-record 离线接入和多来源交叉验证 |
+| `preprocessing/` | 主流程直接使用的技能路由、开放召回、实体标准化与跨年数据准备 |
+| `analytics/` | 技能趋势、岗位热度和既有岗位能力演化 |
+| `discovery/` | 新岗位发现、碰撞拦截、证据定义和人工复核收口 |
+| `common/` | 字典定位、数据隔离与 DeepSeek 客户端 |
 
-## 现行入口
+当前主要入口：
 
 ```powershell
-# 字典计划，默认不执行
-.\.venv\Scripts\python.exe -m src.preprocessing.dictionary_build_main
+# 双通道端到端
+.\.venv\Scripts\python.exe -m src.pipeline.run_end_to_end --help
 
-# JD 结构化，默认最多3条且不调用API
-.\.venv\Scripts\python.exe -m src.pipeline.jd_structured_main `
-  --input <JD.csv或jsonl> `
-  --output-dir <输出目录> `
-  --max-records 3
+# 单独 JD 结构化
+.\.venv\Scripts\python.exe -m src.pipeline.jd_structured_main --help
 
-# 查看评估任务，默认不执行
-.\.venv\Scripts\python.exe -m src.evaluation.evaluation_main --list
+# 字典维护计划（默认不调用 API、不发布）
+.\.venv\Scripts\python.exe -m tools.dictionary_maintenance.dictionary_build_main
+
+# 评测任务列表（默认不执行）
+.\.venv\Scripts\python.exe -m tools.evaluation.evaluation_main --list
 ```
 
-工程主流程是 `main_pipeline_candidate_v1`，已冻结但尚未切换 production。旧 V4/V5.1/V5.2 构筑与运行入口、阶段性评估和一次性诊断已移入 `archive/cleanup_20260803/`。
-
-开发 JD 解析前请阅读 `docs/project_docs/current/02_JD结构化解析与归一化开发说明.md`。
+当前工程配置是 `main_pipeline_candidate_v2`：岗位使用 V1.6，技能使用审核应用版，场景使用 JD 场景完结版，职责默认关闭。

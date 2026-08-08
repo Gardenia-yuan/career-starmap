@@ -4,6 +4,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import CrawlBatch, CrawlTask, DataSource
+from app.services.presence import PresenceService
 
 TERMINAL = {
     "success",
@@ -19,9 +20,17 @@ TERMINAL = {
 
 class BatchFinalizer:
     async def finalize(self, session: AsyncSession, batch_id: str) -> CrawlBatch:
-        batch = await session.get(CrawlBatch, batch_id)
+        batch = await session.scalar(
+            select(CrawlBatch).where(CrawlBatch.id == batch_id).with_for_update()
+        )
         if batch is None:
             raise KeyError(f"batch not found: {batch_id}")
+        if batch.finished_at is not None and batch.status in {
+            "success",
+            "partial_success",
+            "failed",
+        }:
+            return batch
         rows = (
             await session.execute(
                 select(CrawlTask.status, func.count())
@@ -53,6 +62,15 @@ class BatchFinalizer:
         batch.finished_at = now
         source = await session.get(DataSource, batch.source_id)
         if source:
+            if batch.discovery_complete:
+                threshold = int(source.config.get("missing_offline_threshold", 3))
+                await PresenceService().reconcile(
+                    session,
+                    source.id,
+                    batch.id,
+                    threshold,
+                    complete=True,
+                )
             if batch.status == "success":
                 source.last_success_at, source.consecutive_failure_count, source.health_status = (
                     now,

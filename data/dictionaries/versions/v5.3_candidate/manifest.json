@@ -1,0 +1,35 @@
+{
+  "dictionary_version": "v5.3_candidate",
+  "seed_directory": "D:\\ChallengeCup_TalentGraph2026\\data\\dictionaries\\versions\\v5.2_candidate",
+  "generated_at_utc": "2026-07-26T08:02:02.714317+00:00",
+  "all_existing_evaluation_data_used_as_training_material": true,
+  "future_test_data_used": false,
+  "review_models": [
+    "deepseek-v4-flash",
+    "deepseek-v4-pro"
+  ],
+  "publication_policy": "dual_model_high_confidence_consensus_plus_programmatic_guards",
+  "reviewed_candidate_count": 1723,
+  "consensus_count": 855,
+  "applied_change_count": 620,
+  "counts": {
+    "skill_alias": 90,
+    "responsibility_add": 142,
+    "skill_add": 356,
+    "skill_level_B": 109,
+    "soft_skill_add": 5,
+    "skill_level_A": 246,
+    "skip_support": 24,
+    "responsibility_alias": 12,
+    "observe": 2,
+    "skip_composite": 48,
+    "reject": 58,
+    "skip_position": 103,
+    "position_alias": 4,
+    "scenario_add": 14,
+    "skill_level_C": 1
+  },
+  "unresolved_count": 868,
+  "skipped_count": 235,
+  "alias_conflict_count": 15
+}

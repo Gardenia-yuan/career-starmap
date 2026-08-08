@@ -1,14 +1,15 @@
 {
   "schema_version": "2.0",
-  "updated_at": "2026-08-03",
+  "updated_at": "2026-08-07",
   "canonical_root": "data/dictionaries/versions",
   "aliases": {
     "seed": "v0_seed",
     "production": "v3_frozen",
     "formal": "v3_frozen",
     "v4_base": "v4_candidate",
-    "candidate": "v4_pro_candidate",
-    "engineering_main": "main_pipeline_candidate_v1"
+    "candidate": "v5.3_candidate",
+    "legacy_candidate": "v4_pro_candidate",
+    "engineering_main": "main_pipeline_candidate_v2"
   },
   "versions": {
     "v0_seed": {
@@ -227,9 +228,73 @@
         }
       }
     },
+    "v5MS": {
+      "status": "candidate_manual_revision_waiting_validation",
+      "parent": "v4_pro_candidate",
+      "method": "human_dictionary_consolidation_and_taxonomy_correction_with_programmatic_validation",
+      "canonicalized_at": "2026-07-25",
+      "source_run": "data/dictionaries/versions/v5MS",
+      "approval_method": "human_revision_with_collision_match_and_development_regression_checks",
+      "blind_test_status": "pending_future_300",
+      "extractor_compatibility": "reviewed_dictionary_schema_v1",
+      "files": {
+        "position": {"path": "data/dictionaries/versions/v5MS/position_dict.reviewed.json", "sha256": "2d5a1821c914ce0bcba7385b3f2c4d80272b5fd85214a3edd81073612f42c1ee", "standard_count": 102, "source_snapshot": "data/dictionaries/versions/v5MS/manifest.json"},
+        "skill": {"path": "data/dictionaries/versions/v5MS/skill_dict.reviewed.json", "sha256": "706d9cef4579c064d22812af6e32d40e83e9714e1a9a668788976083b97d4ead", "standard_count": 226, "source_snapshot": "data/dictionaries/versions/v5MS/manifest.json"},
+        "responsibility": {"path": "data/dictionaries/versions/v5MS/responsibility_dict.reviewed.json", "sha256": "b283e91f873ab10bb475c2864459d3c12c05d3e759aaafcb2a80e7ecd8c65100", "standard_count": 63, "source_snapshot": "data/dictionaries/versions/v5MS/manifest.json"},
+        "scenario": {"path": "data/dictionaries/versions/v5MS/scenario_dict.reviewed.json", "sha256": "44994795d936a49b6bc3ebcd13e8088a7ebf5d46d83a2d04d2f842c763639260", "standard_count": 17, "source_snapshot": "data/dictionaries/versions/v5MS/manifest.json"}
+      }
+    },
+    "v5.1_candidate": {
+      "status": "development_only_not_production",
+      "parent": "v5MS",
+      "method": "curated_candidate_application_from_v5MS",
+      "canonicalized_at": "2026-07-26",
+      "source_run": "data/dictionaries/versions/v5.1_candidate",
+      "approval_method": "curated_evidence_application_without_external_api",
+      "blind_test_status": "development_only_not_production",
+      "extractor_compatibility": "reviewed_dictionary_schema_v1",
+      "files": {
+        "position": {"path": "data/dictionaries/versions/v5.1_candidate/position_dict.reviewed.json", "sha256": "c0517f76ff50e32a1af81768ac8837e346ecb6aeb7d507ffed585324b6315123", "standard_count": 102, "source_snapshot": "data/dictionaries/versions/v5.1_candidate/build_report.json"},
+        "skill": {"path": "data/dictionaries/versions/v5.1_candidate/skill_dict.reviewed.json", "sha256": "126257e95bed15df257c60631794576952d4ff038ec35e91cd42f96658634298", "standard_count": 227, "source_snapshot": "data/dictionaries/versions/v5.1_candidate/build_report.json"},
+        "responsibility": {"path": "data/dictionaries/versions/v5.1_candidate/responsibility_dict.reviewed.json", "sha256": "9020adc86184b10b4862d53707dddc3f11b2f0bb7e5f35fee7558c1baff80b0b", "standard_count": 63, "source_snapshot": "data/dictionaries/versions/v5.1_candidate/build_report.json"},
+        "scenario": {"path": "data/dictionaries/versions/v5.1_candidate/scenario_dict.reviewed.json", "sha256": "f1844ec392432ed4ae6398a0604d408ca553eb3d9268bedbbfcf9f441b3abed8", "standard_count": 17, "source_snapshot": "data/dictionaries/versions/v5.1_candidate/build_report.json"}
+      }
+    },
+    "v5.2_candidate": {
+      "status": "development_only_human_review_applied",
+      "parent": "v5.1_candidate",
+      "method": "human_review_decision_application",
+      "canonicalized_at": "2026-07-26",
+      "source_run": "data/dictionaries/versions/v5.2_candidate",
+      "approval_method": "existing_human_reviews_with_programmatic_validation",
+      "blind_test_status": "development_only_not_production",
+      "extractor_compatibility": "reviewed_dictionary_schema_v1",
+      "files": {
+        "position": {"path": "data/dictionaries/versions/v5.2_candidate/position_dict.reviewed.json", "sha256": "09daf55928d214207585036543e5464ecef18343c84d3a96bb858dd3ef3c28bd", "standard_count": 118, "source_snapshot": "data/dictionaries/versions/v5.2_candidate/manifest.json"},
+        "skill": {"path": "data/dictionaries/versions/v5.2_candidate/skill_dict.reviewed.json", "sha256": "136d964a1fe9dcee0b9a69aec799d4335216ab895e717c2bc28a9036e360cc41", "standard_count": 310, "source_snapshot": "data/dictionaries/versions/v5.2_candidate/manifest.json"},
+        "responsibility": {"path": "data/dictionaries/versions/v5.2_candidate/responsibility_dict.reviewed.json", "sha256": "637a1d35dd72f7c2146739bc0ef397306e5f8a34ba8970ac8d1d522d45d1b0b1", "standard_count": 71, "source_snapshot": "data/dictionaries/versions/v5.2_candidate/manifest.json"},
+        "scenario": {"path": "data/dictionaries/versions/v5.2_candidate/scenario_dict.reviewed.json", "sha256": "91ffe50ca39f6e8088a168aa430f91ba0c70e6b0db74f10af593d6cbbd90c974", "standard_count": 23, "source_snapshot": "data/dictionaries/versions/v5.2_candidate/manifest.json"}
+      }
+    },
+    "v5.3_candidate": {
+      "status": "candidate_development_only",
+      "parent": "v5.2_candidate",
+      "method": "dual_model_consensus_plus_human_review_and_programmatic_guards",
+      "canonicalized_at": "2026-07-26",
+      "source_run": "data/dictionaries/versions/v5.3_candidate",
+      "approval_method": "flash_pro_consensus_plus_existing_human_reviews",
+      "blind_test_status": "development_acceptance_only_not_production_frozen",
+      "extractor_compatibility": "reviewed_dictionary_schema_v1_with_direct_match_policy",
+      "files": {
+        "position": {"path": "data/dictionaries/versions/v5.3_candidate/position_dict.reviewed.json", "sha256": "173cff11ae1bb83579256e27f6f3f122d7973775dece572fdf84c0ddc8c1c46f", "standard_count": 118, "source_snapshot": "data/dictionaries/versions/v5.3_candidate/manifest.json"},
+        "skill": {"path": "data/dictionaries/versions/v5.3_candidate/skill_dict.reviewed.json", "sha256": "d251d69afe23e4be2c83f92895bd639047d885b778f55f543c1d4d54af8c08cf", "standard_count": 666, "source_snapshot": "data/dictionaries/versions/v5.3_candidate/manifest.json"},
+        "responsibility": {"path": "data/dictionaries/versions/v5.3_candidate/responsibility_dict.reviewed.json", "sha256": "e1ea445a4ac626aa834e7c7dfc72248c3e5d23c23435411fdec1a9ecde25b826", "standard_count": 213, "source_snapshot": "data/dictionaries/versions/v5.3_candidate/manifest.json"},
+        "scenario": {"path": "data/dictionaries/versions/v5.3_candidate/scenario_dict.reviewed.json", "sha256": "33b3c8e864d90fa67de6bc9c9d395241eb0deaa3e9c7171487ce317dd41e11d8", "standard_count": 37, "source_snapshot": "data/dictionaries/versions/v5.3_candidate/manifest.json"}
+      }
+    },
     "main_pipeline_candidate_v1": {
       "status": "engineering_main_frozen_v1_not_production",
-      "parent": "v4_pro_candidate",
+      "parent": "v5.3_candidate",
       "component_parents": {
         "position": "v1.3_alias_boundary_reviewed",
         "skill": "v3_2_contextual_match_policy_candidate",
@@ -267,6 +332,50 @@
           "sha256": "bd432dc416386467a1288bccb74294b8dd9d2f46c57face2ae491f711f551bf8",
           "standard_count": 49,
           "source_snapshot": "data/dictionaries/versions/main_pipeline_candidate_v1/manifest.json"
+        }
+      }
+    },
+    "main_pipeline_candidate_v2": {
+      "status": "integrated_candidate_20260807_not_production",
+      "parent": "main_pipeline_candidate_v1",
+      "component_parents": {
+        "position": "v1.6_boundary_gold_aligned",
+        "skill": "skill_dictionary_human_editable_final_no_redirects_review_applied",
+        "responsibility": "v5.3_legacy_disabled_by_default",
+        "scenario": "v5.4_jd_scenario_final"
+      },
+      "method": "latest_reviewed_assets_plus_integrated_scenario_semantic_extractor",
+      "canonicalized_at": "2026-08-07",
+      "source_run": "data/dictionaries/versions/main_pipeline_candidate_v2",
+      "approval_method": "user_selected_assets_integrated_for_regression",
+      "blind_test_status": "revealed_fp_arbitration_regression_only_not_unseen_blind",
+      "extractor_compatibility": "config/main_pipeline_candidate_v2.json; split component directories",
+      "layout": "split_components",
+      "files": {
+        "position": {
+          "path": "data/dictionaries/versions/main_pipeline_candidate_v2/position/position_dictionary_v1_6_boundary_gold_aligned.json",
+          "sha256": "c1b2125d3586385f04ea62c77aef637de1bc675835b2cf4ae000ca14f2225ad8",
+          "standard_count": 126,
+          "source_snapshot": "data/dictionaries/versions/main_pipeline_candidate_v2/manifest.json"
+        },
+        "skill": {
+          "path": "data/dictionaries/versions/main_pipeline_candidate_v2/skill/skill_dict.reviewed.json",
+          "sha256": "02f98a8ec53cf1f8a3e90fd1372c49a6d2502573af44aed441d02cba2b0d5726",
+          "standard_count": 5897,
+          "source_snapshot": "data/dictionaries/versions/main_pipeline_candidate_v2/skill/manifest.json"
+        },
+        "responsibility": {
+          "path": "data/dictionaries/versions/main_pipeline_candidate_v2/responsibility/responsibility_dict.v5_3.reviewed.json",
+          "sha256": "e1ea445a4ac626aa834e7c7dfc72248c3e5d23c23435411fdec1a9ecde25b826",
+          "standard_count": 213,
+          "source_snapshot": "data/dictionaries/versions/main_pipeline_candidate_v2/manifest.json",
+          "runtime_default": "disabled"
+        },
+        "scenario": {
+          "path": "data/dictionaries/versions/main_pipeline_candidate_v2/scenario/scenario_dict.v5_4.reviewed.json",
+          "sha256": "de54d289f0ab3d40a04dba6245da6dd66d83c049f20db974ce2dd4adc23d9b54",
+          "standard_count": 49,
+          "source_snapshot": "data/dictionaries/versions/main_pipeline_candidate_v2/manifest.json"
         }
       }
     }

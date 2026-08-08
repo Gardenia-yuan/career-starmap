@@ -246,6 +246,18 @@ def change_strength(baseline_frequency: float, current_frequency: float) -> floa
     return min(abs(current_frequency - baseline_frequency) / 0.50, 1.0)
 
 
+def competition_change_action(change_type: str) -> str:
+    """Map statistical subtypes to the competition's add/delete/modify wording."""
+
+    if change_type == "新增候选":
+        return "新增"
+    if change_type == "删除候选":
+        return "删除"
+    if change_type in {"增强", "弱化"}:
+        return "修改"
+    return "无变更"
+
+
 def calculate_evolution(
     records: Sequence[Dict[str, Any]],
     config: EvolutionConfig,
@@ -395,6 +407,7 @@ def calculate_evolution(
                         "category": info.get("category", ""),
                         "parent_skill": info.get("parent_skill", ""),
                         "change_type": classification,
+                        "competition_change_action": competition_change_action(classification),
                         "baseline_job_jd_count": len(baseline_records),
                         "current_job_jd_count": len(current_records),
                         "baseline_item_jd_count": baseline_counts[current_item_id],
@@ -439,6 +452,7 @@ def calculate_evolution(
             "enhanced_count": counts_by_type["增强"],
             "weakened_count": counts_by_type["弱化"],
             "deleted_count": counts_by_type["删除候选"],
+            "modified_count": counts_by_type["增强"] + counts_by_type["弱化"],
             "stable_core_count": counts_by_type["持续核心"],
             "change_count": len(current_changes),
             "top_changed_items": [
@@ -547,6 +561,17 @@ def run_pipeline(
     write_json(output_dir / "技能替代候选.json", result["replacements"])
     write_json(output_dir / "JD证据表.json", result["evidence"])
     write_json(output_dir / "运行元数据.json", result["metadata"])
+    review_queue = [
+        {
+            **row,
+            "human_decision": "",
+            "reviewer": "",
+            "review_comment": "",
+        }
+        for row in result["changes"]
+        if row["competition_change_action"] != "无变更"
+    ]
+    write_json(output_dir / "人工审核队列.json", review_queue)
     write_csv(output_dir / "岗位能力年度画像.csv", result["annual_profiles"], [
         "year", "standard_job_id", "standard_job_name", "item_type", "item_id", "item_name",
         "category", "parent_skill", "job_jd_count", "item_jd_count", "frequency",
@@ -555,7 +580,7 @@ def run_pipeline(
     write_csv(output_dir / "岗位能力变化明细.csv", result["changes"], [
         "change_id", "standard_job_id", "standard_job_name", "job_family", "target_year",
         "baseline_years", "item_type", "item_id", "item_name", "category", "parent_skill",
-        "change_type", "baseline_job_jd_count", "current_job_jd_count", "baseline_item_jd_count",
+        "change_type", "competition_change_action", "baseline_job_jd_count", "current_job_jd_count", "baseline_item_jd_count",
         "current_item_jd_count", "baseline_frequency", "current_frequency", "frequency_difference",
         "frequency_ratio", "change_strength", "confidence", "partial_year", "review_status",
         "representative_jd_ids",
@@ -563,8 +588,16 @@ def run_pipeline(
     write_csv(output_dir / "岗位能力演化汇总.csv", result["summaries"], [
         "standard_job_id", "standard_job_name", "job_family", "target_year", "available_years",
         "baseline_years", "baseline_job_jd_count", "current_job_jd_count", "analysis_status",
-        "added_count", "enhanced_count", "weakened_count", "deleted_count", "stable_core_count",
+        "added_count", "enhanced_count", "weakened_count", "deleted_count", "modified_count", "stable_core_count",
         "change_count", "top_changed_items",
+    ])
+    write_csv(output_dir / "人工审核队列.csv", review_queue, [
+        "change_id", "standard_job_id", "standard_job_name", "job_family", "target_year",
+        "baseline_years", "item_type", "item_id", "item_name", "change_type",
+        "competition_change_action", "baseline_job_jd_count", "current_job_jd_count",
+        "baseline_frequency", "current_frequency", "frequency_difference", "change_strength",
+        "confidence", "representative_jd_ids", "review_status", "human_decision", "reviewer",
+        "review_comment",
     ])
     write_csv(output_dir / "技能替代候选.csv", result["replacements"], [
         "replacement_id", "standard_job_id", "standard_job_name", "target_year", "old_skill_id",

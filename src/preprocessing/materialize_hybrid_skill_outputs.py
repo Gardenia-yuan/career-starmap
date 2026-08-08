@@ -13,10 +13,11 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 sys.path.append(str(ROOT / "src"))
 
-from evaluation.build_independent_skill_gold_v4 import load_annotations  # noqa: E402
-from evaluation.evaluate_full_semantic_pipeline_surface import (  # noqa: E402
+from tools.evaluation.build_independent_skill_gold_v4 import load_annotations  # noqa: E402
+from tools.evaluation.evaluate_full_semantic_pipeline_surface import (  # noqa: E402
     load_normalized_chain,
 )
 from preprocessing.hybrid_skill_output import (  # noqa: E402
