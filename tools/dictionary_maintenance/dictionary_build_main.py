@@ -141,13 +141,13 @@ def main() -> None:
     elif args.action == "compare-reviews":
         if not args.flash_review or not args.pro_review:
             raise ValueError("compare-reviews 必须提供 --flash-review 和 --pro-review")
-        run([sys.executable, str(ROOT / "src/preprocessing/compare_dictionary_reviews.py"),
+        run([sys.executable, str(ROOT / "tools/dictionary_maintenance/compare_dictionary_reviews.py"),
              "--flash", args.flash_review, "--pro", args.pro_review,
              "--output-dir", str(output_dir / "dual_model")])
     elif args.action == "prepare-consensus":
         if not args.consensus:
             raise ValueError("prepare-consensus 必须提供 --consensus")
-        run([sys.executable, str(ROOT / "src/preprocessing/prepare_consensus_publication.py"),
+        run([sys.executable, str(ROOT / "tools/dictionary_maintenance/prepare_consensus_publication.py"),
              "--consensus", args.consensus,
              "--output", str(output_dir / "consensus_human_review.csv")])
     elif args.action == "apply-reviewed":

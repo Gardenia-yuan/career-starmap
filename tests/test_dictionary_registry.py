@@ -12,6 +12,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
 from common.dictionary_paths import (  # noqa: E402
@@ -21,8 +22,10 @@ from common.dictionary_paths import (  # noqa: E402
     load_registry,
     resolve_version,
 )
-from preprocessing.auto_dictionary_update import DEFAULT_SOURCES  # noqa: E402
-from preprocessing.prepare_2026_full_data import DEFAULT_SKILL_DICT as DEFAULT_2026_SKILL  # noqa: E402
+from tools.dictionary_maintenance.auto_dictionary_update import DEFAULT_SOURCES  # noqa: E402
+from tools.dictionary_maintenance.prepare_2026_full_data import (  # noqa: E402
+    DEFAULT_SKILL_DICT as DEFAULT_2026_SKILL,
+)
 from preprocessing.prepare_cross_year_data import DEFAULT_SKILL_DICT as DEFAULT_CROSS_YEAR_SKILL  # noqa: E402
 
 

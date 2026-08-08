@@ -19,70 +19,70 @@
     },
     "development-extraction": {
       "entry_type": "module",
-      "entry": "src.evaluation.evaluate_current_extraction",
+      "entry": "tools.evaluation.evaluate_current_extraction",
       "role": "development_dictionary_extraction_regression",
       "requires_restricted_input_flag": false,
       "requires_large_run_flag": false
     },
     "skill-gold-build": {
       "entry_type": "module",
-      "entry": "src.evaluation.build_independent_skill_gold_v4",
+      "entry": "tools.evaluation.build_independent_skill_gold_v4",
       "role": "dictionary_blind_surface_gold_build",
       "requires_restricted_input_flag": true,
       "requires_large_run_flag": false
     },
     "skill-gold-audit": {
       "entry_type": "module",
-      "entry": "src.evaluation.audit_independent_skill_gold",
+      "entry": "tools.evaluation.audit_independent_skill_gold",
       "role": "independent_surface_gold_invariant_audit",
       "requires_restricted_input_flag": true,
       "requires_large_run_flag": false
     },
     "skill-surface": {
       "entry_type": "module",
-      "entry": "src.evaluation.evaluate_surface_skill_extraction",
+      "entry": "tools.evaluation.evaluate_surface_skill_extraction",
       "role": "skill_entity_surface_evaluation",
       "requires_restricted_input_flag": true,
       "requires_large_run_flag": false
     },
     "skill-full-semantic": {
       "entry_type": "module",
-      "entry": "src.evaluation.evaluate_full_semantic_pipeline_surface",
+      "entry": "tools.evaluation.evaluate_full_semantic_pipeline_surface",
       "role": "skill_extraction_and_normalization_layer_evaluation",
       "requires_restricted_input_flag": true,
       "requires_large_run_flag": false
     },
     "skill-routed": {
       "entry_type": "module",
-      "entry": "src.evaluation.evaluate_routed_full_skill_strategy",
+      "entry": "tools.evaluation.evaluate_routed_full_skill_strategy",
       "role": "frozen_routed_skill_strategy_evaluation",
       "requires_restricted_input_flag": true,
       "requires_large_run_flag": true
     },
     "historical-snapshot": {
       "entry_type": "module",
-      "entry": "src.evaluation.build_historical_snapshot",
+      "entry": "tools.evaluation.build_historical_snapshot",
       "role": "strict_temporal_snapshot_build",
       "requires_restricted_input_flag": false,
       "requires_large_run_flag": true
     },
     "historical-mask": {
       "entry_type": "module",
-      "entry": "src.evaluation.historical_mask_backtest",
+      "entry": "tools.evaluation.historical_mask_backtest",
       "role": "historical_candidate_discovery_backtest",
       "requires_restricted_input_flag": false,
       "requires_large_run_flag": true
     },
     "historical-multi-target": {
       "entry_type": "module",
-      "entry": "src.evaluation.multi_target_mask_backtest",
+      "entry": "tools.evaluation.multi_target_mask_backtest",
       "role": "strict_multi_target_temporal_backtest",
       "requires_restricted_input_flag": false,
       "requires_large_run_flag": true
     },
     "historical-aggregate": {
       "entry_type": "module",
-      "entry": "src.evaluation.aggregate_mask_backtests",
+      "entry": "tools.evaluation.aggregate_mask_backtests",
       "role": "historical_backtest_summary",
       "requires_restricted_input_flag": false,
       "requires_large_run_flag": false

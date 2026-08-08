@@ -77,7 +77,7 @@
       {
         "stage": "dictionary_build",
         "status": "unified_candidate_entry_ready",
-        "entry": "src/preprocessing/dictionary_build_main.py",
+        "entry": "tools/dictionary_maintenance/dictionary_build_main.py",
         "config": "config/dictionary_build_candidate_v1.json",
         "execution": "maintenance_only"
       },

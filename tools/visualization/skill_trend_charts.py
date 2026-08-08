@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
+r"""
 JD 岗位技能趋势结果可视化脚本
 
 输入：calculate_jd_metrics.py 生成的 5 个 CSV：
@@ -12,7 +12,7 @@ JD 岗位技能趋势结果可视化脚本
 输出：若干 PNG 图表，默认保存到 visual_output/ 文件夹。
 
 运行示例：
-.\.venv\Scripts\python.exe src\visualization\skill_trend_charts.py
+.\.venv\Scripts\python.exe tools\visualization\skill_trend_charts.py
 
 如果你的 CSV 文件名带有括号，例如 skill_annual_metrics(1).csv，也可以直接运行，程序会自动识别。
 """

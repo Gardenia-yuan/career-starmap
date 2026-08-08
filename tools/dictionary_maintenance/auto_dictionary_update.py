@@ -26,70 +26,45 @@ import csv
 import hashlib
 import json
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Sequence, Tuple
 
-try:
-    from ..common.data_isolation import assert_allowed_path
-    from ..common.deepseek_client import DeepSeekConfig, DeepSeekJsonClient, run_cached_tasks
-    from ..common.dictionary_paths import dictionary_dir
-    from .deepseek_low_confidence_workflow import (
-        SYSTEM_PROMPT as JD_REVIEW_PROMPT,
-        build_tasks as build_jd_tasks,
-        validate_result as validate_jd_result,
-    )
-    from .dictionary_update_workflow import (
-        SYSTEM_PROMPT as DICTIONARY_REVIEW_PROMPT,
-        apply_approved,
-        build_llm_tasks as build_dictionary_tasks,
-        mine_candidates,
-        select_candidate_mix,
-        validate_decision,
-    )
-    from .prepare_cross_year_data import (
-        PositionMatcher,
-        SkillMatcher,
-        clean_description,
-        load_json,
-        normalize_record,
-        record_hash,
-        short_patterns,
-        text,
-    )
-except ImportError:
-    import sys
-
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from common.data_isolation import assert_allowed_path
-    from common.deepseek_client import DeepSeekConfig, DeepSeekJsonClient, run_cached_tasks
-    from common.dictionary_paths import dictionary_dir
-    from preprocessing.deepseek_low_confidence_workflow import (
-        SYSTEM_PROMPT as JD_REVIEW_PROMPT,
-        build_tasks as build_jd_tasks,
-        validate_result as validate_jd_result,
-    )
-    from preprocessing.dictionary_update_workflow import (
-        SYSTEM_PROMPT as DICTIONARY_REVIEW_PROMPT,
-        apply_approved,
-        build_llm_tasks as build_dictionary_tasks,
-        mine_candidates,
-        select_candidate_mix,
-        validate_decision,
-    )
-    from preprocessing.prepare_cross_year_data import (
-        PositionMatcher,
-        SkillMatcher,
-        clean_description,
-        load_json,
-        normalize_record,
-        record_hash,
-        short_patterns,
-        text,
-    )
-
-
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.common.data_isolation import assert_allowed_path  # noqa: E402
+from src.common.deepseek_client import (  # noqa: E402
+    DeepSeekConfig,
+    DeepSeekJsonClient,
+    run_cached_tasks,
+)
+from src.common.dictionary_paths import dictionary_dir  # noqa: E402
+from src.preprocessing.prepare_cross_year_data import (  # noqa: E402
+    PositionMatcher,
+    SkillMatcher,
+    clean_description,
+    load_json,
+    normalize_record,
+    record_hash,
+    short_patterns,
+    text,
+)
+from tools.dictionary_maintenance.deepseek_low_confidence_workflow import (  # noqa: E402
+    SYSTEM_PROMPT as JD_REVIEW_PROMPT,
+    build_tasks as build_jd_tasks,
+    validate_result as validate_jd_result,
+)
+from tools.dictionary_maintenance.dictionary_update_workflow import (  # noqa: E402
+    SYSTEM_PROMPT as DICTIONARY_REVIEW_PROMPT,
+    apply_approved,
+    build_llm_tasks as build_dictionary_tasks,
+    mine_candidates,
+    select_candidate_mix,
+    validate_decision,
+)
 DEFAULT_OUTPUT = ROOT / "outputs" / "dictionary_improvement_v4" / "pro_auto_update"
 DEFAULT_BASE = dictionary_dir("v4_base")
 DEFAULT_CONFIG = ROOT / "config" / "llm.deepseek.pro.json"
@@ -634,10 +609,7 @@ def evaluate_development_sources(
     output_dir: Path,
     evaluation_dir: Path,
 ) -> List[Dict[str, Any]]:
-    try:
-        from ..evaluation.evaluate_current_extraction import run_evaluation
-    except ImportError:
-        from evaluation.evaluate_current_extraction import run_evaluation
+    from tools.evaluation.evaluate_current_extraction import run_evaluation
 
     reports: List[Dict[str, Any]] = []
     for index, source in enumerate(source_manifest.get("sources") or [], start=1):

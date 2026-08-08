@@ -8,23 +8,22 @@ import argparse
 import hashlib
 import heapq
 import json
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional
 
-try:
-    from ..common.data_isolation import assert_allowed_path
-    from ..common.deepseek_client import DeepSeekConfig, DeepSeekJsonClient, run_cached_tasks
-    from ..common.dictionary_paths import dictionary_paths
-except ImportError:
-    import sys
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from common.data_isolation import assert_allowed_path
-    from common.deepseek_client import DeepSeekConfig, DeepSeekJsonClient, run_cached_tasks
-    from common.dictionary_paths import dictionary_paths
-
-
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.common.data_isolation import assert_allowed_path  # noqa: E402
+from src.common.deepseek_client import (  # noqa: E402
+    DeepSeekConfig,
+    DeepSeekJsonClient,
+    run_cached_tasks,
+)
+from src.common.dictionary_paths import dictionary_paths  # noqa: E402
 DEFAULT_INPUT = ROOT / "data" / "processed" / "cross_year_2020_2026" / "low_confidence_records.jsonl"
 DEFAULT_ALL_RECORDS = ROOT / "data" / "processed" / "cross_year_2020_2026" / "normalized_jds_2020_2026.jsonl"
 DEFAULT_OUTPUT_DIR = ROOT / "outputs" / "cross_year_2020_2026" / "llm_extraction"

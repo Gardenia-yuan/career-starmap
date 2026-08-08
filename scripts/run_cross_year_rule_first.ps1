@@ -35,7 +35,7 @@ if ($LimitPerYear -gt 0) {
 if ($LASTEXITCODE -ne 0) { throw "Cross-year normalization failed" }
 
 $llmArgs = @(
-    (Join-Path $Root "src\preprocessing\deepseek_low_confidence_workflow.py"),
+    (Join-Path $Root "tools\dictionary_maintenance\deepseek_low_confidence_workflow.py"),
     "--input", $LowConfidence,
     "--all-records", $Normalized,
     "--output-dir", $LlmOutput,
@@ -48,7 +48,7 @@ if ($ExecuteDeepSeek) { $llmArgs += "--execute" }
 if ($LASTEXITCODE -ne 0) { throw "Low-confidence workflow failed" }
 
 $dictionaryArgs = @(
-    (Join-Path $Root "src\preprocessing\dictionary_update_workflow.py"),
+    (Join-Path $Root "tools\dictionary_maintenance\dictionary_update_workflow.py"),
     "--input", $Normalized,
     "--llm-overlays", (Join-Path $LlmOutput "validated_overlays.jsonl"),
     "--output-dir", $DictionaryOutput,

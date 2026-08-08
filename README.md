@@ -122,6 +122,9 @@ python -m venv .venv
 | `src/acquisition/` | 多来源离线导出适配与交叉验证 |
 | `src/analytics/` | 趋势、热度和岗位能力演化 |
 | `src/discovery/` | 新岗位发现、定义与治理 |
+| `src/preprocessing/` | 主流程直接依赖的技能路由与标准化 |
+| `tools/` | 评测、字典维护和可视化（不进入运行时） |
+| `archive/source_workflows/` | 已停用、仅用于追溯的历史编排 |
 | `data/dictionaries/` | 版本化岗位、技能、场景和职责字典 |
 | `data/evaluation/` | 受控回归集与评估说明 |
 | `career-starmap-agent-jd-data-acquisition/` | 独立多来源采集子项目 |

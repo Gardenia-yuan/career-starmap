@@ -10,6 +10,7 @@ import hashlib
 import json
 import math
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
@@ -17,12 +18,10 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 WORKSPACE_ROOT = SCRIPT_DIR.parents[1]
-try:
-    from ..common.dictionary_paths import dictionary_paths
-except ImportError:
-    import sys
-    sys.path.insert(0, str(WORKSPACE_ROOT / "src"))
-    from common.dictionary_paths import dictionary_paths
+if str(WORKSPACE_ROOT) not in sys.path:
+    sys.path.insert(0, str(WORKSPACE_ROOT))
+
+from src.common.dictionary_paths import dictionary_paths  # noqa: E402
 
 PRODUCTION_DICTIONARIES = dictionary_paths("production")
 DEFAULT_SOURCE = (

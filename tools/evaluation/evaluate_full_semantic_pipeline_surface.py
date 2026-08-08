@@ -14,13 +14,14 @@ from typing import Any, Dict, Mapping
 
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
-from evaluation.build_independent_skill_gold_v4 import (  # noqa: E402
+from tools.evaluation.build_independent_skill_gold_v4 import (  # noqa: E402
     best_by_surface,
     load_annotations,
 )
-from evaluation.evaluate_surface_skill_extraction import evaluate  # noqa: E402
+from tools.evaluation.evaluate_surface_skill_extraction import evaluate  # noqa: E402
 from preprocessing.open_skill_recall import validate_normalization  # noqa: E402
 from preprocessing.prepare_cross_year_data import SkillMatcher  # noqa: E402
 

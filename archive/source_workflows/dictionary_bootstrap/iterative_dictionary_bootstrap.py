@@ -12,19 +12,16 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List
 
-try:
-    from ..common.data_isolation import assert_allowed_path
-    from ..common.dictionary_paths import dictionary_paths
-except ImportError:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from common.data_isolation import assert_allowed_path
-    from common.dictionary_paths import dictionary_paths
+ROOT = Path(__file__).resolve().parents[3]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
+from src.common.data_isolation import assert_allowed_path  # noqa: E402
+from src.common.dictionary_paths import dictionary_paths  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
 PREPARE_SCRIPT = ROOT / "src" / "preprocessing" / "prepare_cross_year_data.py"
-LLM_SCRIPT = ROOT / "src" / "preprocessing" / "deepseek_low_confidence_workflow.py"
-DICTIONARY_SCRIPT = ROOT / "src" / "preprocessing" / "dictionary_update_workflow.py"
+LLM_SCRIPT = ROOT / "tools" / "dictionary_maintenance" / "deepseek_low_confidence_workflow.py"
+DICTIONARY_SCRIPT = ROOT / "tools" / "dictionary_maintenance" / "dictionary_update_workflow.py"
 
 SEED_DICTIONARIES = dictionary_paths("seed")
 REVIEWED_FILENAMES = {

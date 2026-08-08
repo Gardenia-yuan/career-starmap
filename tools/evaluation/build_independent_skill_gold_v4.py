@@ -21,6 +21,7 @@ from typing import Any, Dict, Iterable, Mapping
 
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
 from preprocessing.open_skill_recall import (  # noqa: E402
