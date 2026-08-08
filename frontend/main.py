@@ -20,6 +20,12 @@ page = st.sidebar.radio(
     index=0,
 )
 
+st.sidebar.checkbox(
+    "启用 JSON 结果导入",
+    value=False,
+    key="json_import_mode",
+)
+
 st.sidebar.markdown("---")
 st.sidebar.markdown("**PJF Baseline** v0.1.0")
 st.sidebar.markdown("多源异构数据驱动岗位和能力图谱匹配系统")

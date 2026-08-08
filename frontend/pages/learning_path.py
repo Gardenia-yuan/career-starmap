@@ -7,28 +7,69 @@ import json
 import streamlit as st
 
 from frontend.utils.api_client import generate_learning_path
+from frontend.utils.json_import import load_uploaded_json, require_path
 
 
 def _skill_text(skills: list[str]) -> str:
     return "、".join(skills) if skills else "无"
 
 
+def _render_json_import() -> None:
+    if not st.session_state.get("json_import_mode", False):
+        return
+    with st.expander("导入已导出的学习路径 JSON", expanded=False):
+        imported_file = st.file_uploader(
+            "选择学习路径 JSON 文件",
+            type=["json"],
+            key="learning_json_result_upload",
+        )
+        if st.button("导入学习路径", key="import_learning_json", disabled=imported_file is None):
+            try:
+                result = load_uploaded_json(imported_file)
+                # The frontend normally exports LearningPathResponse. Accept
+                # a bare LearningPath too, so an exported path is renderable
+                # even when no gap-analysis context is available.
+                if "learning_path" not in result and "sessions" in result:
+                    result = {
+                        "learner_profile": {},
+                        "learning_path": result,
+                    }
+                learning_path = require_path(result, "learning_path")
+                if not isinstance(learning_path, dict):
+                    raise ValueError("JSON 字段 learning_path 必须是对象")
+                profile = result.get("learner_profile", {})
+                if not isinstance(profile, dict):
+                    raise ValueError("JSON 字段 learner_profile 必须是对象")
+                gap_analysis = result.get("gap_analysis")
+                if gap_analysis is not None and not isinstance(gap_analysis, dict):
+                    raise ValueError("JSON 字段 gap_analysis 必须是对象")
+                st.session_state["learning_path_result"] = result
+                if gap_analysis is not None:
+                    st.session_state["gap_analysis_result"] = gap_analysis
+                st.success("学习路径结果已导入。")
+            except (TypeError, ValueError) as exc:
+                st.error(f"导入失败：{exc}")
+
+
 def render_learning_path_page() -> None:
     """Render the plan generated from the latest in-session gap-analysis result."""
     st.title("学习路径推荐")
+    _render_json_import()
     gap_analysis = st.session_state.get("gap_analysis_result")
-    if not gap_analysis:
+    result = st.session_state.get("learning_path_result")
+    if not gap_analysis and not result:
         st.info("请先完成人岗差距分析。")
         return
 
-    role = gap_analysis.get("target_role", "目标岗位")
-    st.caption(f"目标岗位：{role}")
-    if st.button("生成学习路径", type="primary", key="generate_learning_path"):
-        with st.spinner("正在生成学习路径..."):
-            try:
-                st.session_state["learning_path_result"] = generate_learning_path(gap_analysis)
-            except Exception as exc:
-                st.error(f"学习路径生成失败：{exc}")
+    if gap_analysis:
+        role = gap_analysis.get("target_role", "目标岗位")
+        st.caption(f"目标岗位：{role}")
+        if st.button("生成学习路径", type="primary", key="generate_learning_path"):
+            with st.spinner("正在生成学习路径..."):
+                try:
+                    st.session_state["learning_path_result"] = generate_learning_path(gap_analysis)
+                except Exception as exc:
+                    st.error(f"学习路径生成失败：{exc}")
 
     result = st.session_state.get("learning_path_result")
     if not result:

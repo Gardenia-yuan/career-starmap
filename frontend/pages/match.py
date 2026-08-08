@@ -8,6 +8,7 @@ import streamlit as st
 
 from frontend.components.job_card import render_job_card
 from frontend.utils.api_client import match_jobs
+from frontend.utils.json_import import load_uploaded_json, require_path
 
 MATCH_RESULT_KEY = "match_result"
 MATCH_FILE_KEY = "job_match_resume_upload"
@@ -47,12 +48,34 @@ def _render_cached_result() -> None:
     )
 
 
+def _render_json_import() -> None:
+    if not st.session_state.get("json_import_mode", False):
+        return
+    with st.expander("导入已导出的岗位匹配 JSON", expanded=False):
+        imported_file = st.file_uploader(
+            "选择岗位匹配 JSON 文件",
+            type=["json"],
+            key="match_json_result_upload",
+        )
+        if st.button("导入匹配结果", key="import_match_json", disabled=imported_file is None):
+            try:
+                result = load_uploaded_json(imported_file)
+                matches = require_path(result, "matches")
+                if not isinstance(matches, list):
+                    raise ValueError("JSON 字段 matches 必须是数组")
+                st.session_state[MATCH_RESULT_KEY] = result
+                st.success("岗位匹配结果已导入。")
+            except (TypeError, ValueError) as exc:
+                st.error(f"导入失败：{exc}")
+
+
 def render_match_page() -> None:
     """Render the job matching page and preserve its session cache."""
     _init_match_state()
 
     st.title("🎯 岗位智能匹配")
     st.markdown("上传简历，系统将从 JD 库中检索最匹配的岗位。")
+    _render_json_import()
 
     form_col, preference_col = st.columns([3, 2])
     with form_col:

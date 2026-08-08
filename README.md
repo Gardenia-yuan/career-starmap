@@ -253,6 +253,18 @@ curl.exe -X POST http://127.0.0.1:8000/api/v1/plan/learning-path `
 2. 在“人岗差距分析”页上传简历并填写目标岗位。可粘贴明确 JD 以替代检索到的岗位证据。
 3. 切换到“学习路径”页，基于当前会话中的差距分析结果生成学习计划并查看资源链接。
 
+### 导入已导出的 JSON
+
+侧边栏的“启用 JSON 结果导入”默认关闭。打开后，在对应页面的导入面板选择之前下载的 JSON 文件并点击导入即可，导入结果会复用现有页面渲染，不会调用后端接口：
+
+| 页面 | 支持的导出文件 | 写入的会话结果 |
+| --- | --- | --- |
+| 岗位匹配 | `job_match_results.json` | `match_result` |
+| 人岗差距分析 | `skill_gap_analysis.json` | `gap_analysis_result` |
+| 学习路径 | `learning_path.json` | `learning_path_result`，同时恢复差距分析上下文 |
+
+关闭开关后不会显示导入控件，原有的简历上传、在线分析和结果缓存流程不受影响。导入 JSON 仅在当前 Streamlit 会话内生效，不会修改后端数据库或 Chroma 索引。
+
 ## 数据与运行边界
 
 - `data/chroma_db` 是 JD 向量库的持久化位置；删除或移动它会导致无法召回既有 JD。
