@@ -13,10 +13,26 @@ SKILL_REQUIREMENT_MAPPER_SYSTEM_PROMPT = """你是**技能需求映射助手**�
         { "name": "技能名称", "required_level": "beginner|intermediate|advanced" }
     ]
 }
+
+**候选技能处理规则**：
+4. 用户消息会提供根据岗位描述和技能词表扫描得到的候选技能列表
+5. 必须逐项判断每个候选技能是否与目标岗位相关，并为相关技能评估要求等级
+6. 删除与岗位无关的候选技能，不得新增候选列表之外的技能
+7. 输出技能名称必须使用候选列表中的规范名称
 """
 
 SKILL_REQUIREMENT_MAPPER_TASK_PROMPT = """目标岗位描述：
 {job_description}
+
+## 技能候选列表（来自受控技能词表扫描）
+候选列表为 JSON 数组，每个元素包含：
+- "skill"：规范技能名称（你必须使用的名称）
+- "matched_terms"：匹配到的原始术语（仅供参考，不作为技能名使用）
+
+候选列表：
+{candidate_skills}
+
+请逐项判断候选列表中的技能：保留与目标岗位相关的技能，删除无关技能。输出时，技能名称**必须**使用对应候选元素的 "skill" 字段。为每项保留的技能评估要求等级：beginner / intermediate / advanced。
 
 请提取完成该岗位所需的核心技能及其要求等级。
 """

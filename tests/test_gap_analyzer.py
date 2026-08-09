@@ -57,11 +57,28 @@ def test_requirement_mapper_deduplicates_and_limits_to_ten() -> None:
     )
     mapper = SkillRequirementMapper(agent=fake)
 
-    result = mapper.map_job_requirements("后端工程师", "需要 Python、Docker 和微服务经验")
+    result = mapper.map_job_requirements(
+        "后端工程师",
+        "需要 Python、Docker、Kubernetes、Kafka、Redis、MySQL、FastAPI、Linux 和 Git；"
+        "微服务与 Cloud 属于无词表候选。",
+    )
 
     assert len(result.skill_requirements) == 10
     assert [item.name for item in result.skill_requirements].count("Python") == 1
     assert "目标岗位：后端工程师" in fake.calls[0]["input"]["job_description"]
+    assert '"Python"' in fake.calls[0]["input"]["candidate_skills"]
+    assert "Microservices" not in {item.name for item in result.skill_requirements}
+
+
+def test_requirement_mapper_scans_aliases_to_canonical_candidates() -> None:
+    fake = FakeAgent({"skill_requirements": [{"name": "Python", "required_level": "beginner"}]})
+    mapper = SkillRequirementMapper(agent=fake)
+
+    candidates = mapper.scan_candidate_skills("使用 python3、K8s 和 Google 服务")
+
+    assert "Python" in candidates
+    assert "Kubernetes" in candidates
+    assert "Go" not in candidates
 
 
 def test_gap_identifier_reconciles_missing_and_inconsistent_items() -> None:
