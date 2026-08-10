@@ -15,6 +15,7 @@ from typing import Any
 from urllib.parse import quote_plus
 
 from app.config import settings
+from app.agents.skill_clusterer import ConstrainedSkillClusterer
 from app.models import (
     LearnerProfile,
     LearningPath,
@@ -45,14 +46,20 @@ class LearningPathScheduler:
         *,
         dependency_path: Path | None = None,
         resources_path: Path | None = None,
+        embedding_path: Path | None = None,
         agent: Any | None = None,
     ) -> None:
         self._dependency_path = dependency_path or settings.skill_dependency_path
         self._resources_path = resources_path or settings.learning_resources_path
+        self._embedding_path = embedding_path or settings.skill_embedding_path
         self._agent = agent
         self._prerequisites, self._clusters = self._load_dependencies(self._dependency_path)
         self._resources = self._load_resources(self._resources_path)
         self._canonical_names = self._build_canonical_names()
+        self._skill_clusterer = ConstrainedSkillClusterer(
+            self._embedding_path,
+            self._prerequisites,
+        )
 
     @staticmethod
     def _load_toml(path: Path) -> dict[str, Any]:
@@ -130,17 +137,13 @@ class LearningPathScheduler:
         )
 
     def build_path(self, profile: LearnerProfile) -> LearningPath:
-        """Build a deterministic path: expand prerequisites, sort, group, bind resources."""
+        """Build a deterministic path: expand prerequisites, cluster, bind resources."""
         ordered_skills = self._topological_route(profile.missing_skills, set(profile.current_skills))
-        grouped: dict[str, list[str]] = {}
-        for skill in ordered_skills:
-            grouped.setdefault(self._stage_for(skill), []).append(skill)
+        skill_groups = self._skill_clusterer.cluster(ordered_skills)
 
         sessions: list[LearningSession] = []
-        for stage in ("foundation", "development", "advanced", "supplementary"):
-            skills = grouped.get(stage, [])
-            if not skills:
-                continue
+        for skills in skill_groups:
+            stage = self._stage_for(skills[0])
             title, objective = _STAGE_META[stage]
             topics = [self._topic_for(skill) for skill in skills]
             sessions.append(

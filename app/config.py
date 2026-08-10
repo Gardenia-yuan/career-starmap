@@ -43,6 +43,7 @@ class Settings(BaseSettings):
     resume_upload_dir: Path = data_dir / "resume_uploads"
     learning_resources_path: Path = data_dir / "learning_resources.toml"
     skill_dependency_path: Path = data_dir / "skills_dependency.toml"
+    skill_embedding_path: Path = data_dir / "skill_embedding" / "skill_embedding_value.json"
 
 
 settings = Settings()
