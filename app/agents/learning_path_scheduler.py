@@ -22,6 +22,7 @@ from app.models import (
     LearningResource,
     LearningSession,
     ResumeData,
+    SkillFeatures,
     SkillGap,
     TopicItem,
 )
@@ -38,7 +39,7 @@ _LEVEL_VALUE = {"unlearned": 0, "beginner": 1, "intermediate": 2, "advanced": 3}
 
 
 class LearningPathScheduler:
-    """Load TOML catalogs and construct a reproducible learning-path skeleton."""
+    """Load JSON catalogs and construct a reproducible learning-path skeleton."""
 
     def __init__(
         self,
@@ -46,17 +47,20 @@ class LearningPathScheduler:
         dependency_path: Path | None = None,
         resources_path: Path | None = None,
         skill_groups_path: Path | None = None,
+        skill_descriptions_path: Path | None = None,
         embedding_path: Path | None = None,
         agent: Any | None = None,
     ) -> None:
         self._dependency_path = dependency_path or settings.skill_dependency_path
         self._resources_path = resources_path or settings.learning_resources_path
         self._skill_groups_path = skill_groups_path or settings.skill_groups_path
+        self._skill_descriptions_path = skill_descriptions_path or settings.skill_descriptions_path
         self._embedding_path = embedding_path or settings.skill_embedding_path
         self._agent = agent
         self._prerequisites = self._load_dependencies(self._dependency_path)
         self._clusters = self._load_skill_groups(self._skill_groups_path)
         self._resources = self._load_resources(self._resources_path)
+        self._skill_features = self._load_skill_features(self._skill_descriptions_path)
         self._canonical_names = self._build_canonical_names()
         self._skill_clusterer = ConstrainedSkillClusterer(
             self._embedding_path,
@@ -121,6 +125,40 @@ class LearningPathScheduler:
         if isinstance(skills, dict):
             return {str(name): dict(value) for name, value in skills.items() if isinstance(value, dict)}
         raise ValueError(f"Invalid skill resources in: {path}")
+
+    @classmethod
+    def _load_skill_features(cls, path: Path) -> dict[str, SkillFeatures]:
+        data = cls._load_json(path)
+        descriptions = data.get("descriptions")
+        if not isinstance(descriptions, list):
+            raise ValueError(f"Invalid skill descriptions in: {path}")
+
+        result: dict[str, SkillFeatures] = {}
+        for item in descriptions:
+            if not isinstance(item, dict) or not isinstance(item.get("skill"), str):
+                continue
+            raw = item.get("description")
+            if not isinstance(raw, dict):
+                continue
+
+            result[item["skill"]] = SkillFeatures(
+                brief=str(raw.get("brief", "")),
+                value_proposition=str(raw.get("value_proposition", "")),
+                use_cases=[str(value) for value in raw.get("use_cases", []) if str(value).strip()],
+                core_topics=[str(value) for value in raw.get("core_topics", []) if str(value).strip()],
+            )
+        return result
+
+    def _features_for(self, skill: str) -> SkillFeatures | None:
+        features = self._skill_features.get(skill)
+        if features is not None:
+            return features
+        matches = [
+            value
+            for name, value in self._skill_features.items()
+            if name.casefold() == skill.casefold()
+        ]
+        return matches[0] if len(matches) == 1 else None
 
     def _build_canonical_names(self) -> dict[str, str]:
         names = set(self._prerequisites) | set(self._resources)
@@ -308,6 +346,7 @@ class LearningPathScheduler:
             description=str(entry.get("summary", "根据岗位要求完成基础学习与实践。")),
             estimated_minutes=recommended_hours * 60,
             resources=resources,
+            features=self._features_for(skill),
         )
 
     @staticmethod

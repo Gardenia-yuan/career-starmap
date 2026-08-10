@@ -44,6 +44,7 @@ class Settings(BaseSettings):
     learning_resources_path: Path = data_dir / "learn_path_analysis" / "learning_resources_evidence.json"
     skill_dependency_path: Path = data_dir / "learn_path_analysis" / "skill_dependencies_evidence.json"
     skill_groups_path: Path = data_dir / "learn_path_analysis" / "skill_groups_evidence.json"
+    skill_descriptions_path: Path = data_dir / "learn_path_analysis" / "skill_description_evidence.json"
     skill_embedding_path: Path = data_dir / "skill_embedding" / "skill_embedding_value.json"
 
 

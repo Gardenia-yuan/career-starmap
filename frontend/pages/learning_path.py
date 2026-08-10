@@ -14,6 +14,33 @@ def _skill_text(skills: list[str]) -> str:
     return "、".join(skills) if skills else "无"
 
 
+def _render_skill_features(features: dict) -> None:
+    """Render the compact skill profile before the resource list."""
+    st.caption("技能特征")
+    if features.get("brief"):
+        st.write(features["brief"])
+
+    value_proposition = features.get("value_proposition", "")
+    use_cases = features.get("use_cases", [])
+    core_topics = features.get("core_topics", [])
+    value_column, use_case_column = st.columns(2)
+    with value_column:
+        if value_proposition:
+            st.markdown("**价值定位**")
+            st.write(value_proposition)
+    with use_case_column:
+        if use_cases:
+            st.markdown("**典型应用**")
+            st.write("、".join(use_cases))
+
+    if core_topics:
+        st.markdown("**核心知识点**")
+        st.write("、".join(core_topics))
+
+    st.divider()
+    st.caption("学习资源")
+
+
 def _render_json_import() -> None:
     if not st.session_state.get("json_import_mode", False):
         return
@@ -115,6 +142,35 @@ def render_learning_path_page() -> None:
                 st.subheader(topic.get("name", "未命名技能"))
                 if topic.get("description"):
                     st.write(topic["description"])
+                features = topic.get("features") or {}
+                if isinstance(features, dict) and any(features.values()):
+                    _render_skill_features(features)
+                    features = {}
+                if False:  # The feature layout is handled by _render_skill_features above.
+                    st.caption("技能特征")
+                    if features.get("brief"):
+                        st.write(features["brief"])
+                    feature_left, feature_right = st.columns(2)
+                    target_roles = []
+                    value_proposition = features.get("value_proposition", "")
+                    use_cases = features.get("use_cases", [])
+                    core_topics = features.get("core_topics", [])
+                    with feature_left:
+                        if target_roles:
+                            st.markdown("**适用岗位**")
+                            st.write("、".join(target_roles))
+                        if use_cases:
+                            st.markdown("**典型应用**")
+                            st.write("、".join(use_cases))
+                    with feature_right:
+                        if value_proposition:
+                            st.markdown("**价值定位**")
+                            st.write(value_proposition)
+                        if core_topics:
+                            st.markdown("**核心知识点**")
+                            st.write("、".join(core_topics))
+                    st.divider()
+                    st.caption("学习资源")
                 resources = topic.get("resources", [])
                 if resources:
                     rows = [

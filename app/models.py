@@ -96,11 +96,21 @@ class LearningResource(BaseModel):
     description: str = ""
 
 
+class SkillFeatures(BaseModel):
+    """Structured characteristics of one skill from the evidence catalog."""
+
+    brief: str = ""
+    value_proposition: str = ""
+    use_cases: list[str] = Field(default_factory=list)
+    core_topics: list[str] = Field(default_factory=list)
+
+
 class TopicItem(BaseModel):
     name: str
     description: str = ""
     estimated_minutes: int = 0
     resources: list[LearningResource] = Field(default_factory=list)
+    features: SkillFeatures | None = None
 
 
 class LearnerProfile(BaseModel):
