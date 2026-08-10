@@ -57,6 +57,14 @@ def test_current_skills_stop_prerequisite_expansion() -> None:
     assert route == ["Docker", "Kubernetes"]
 
 
+def test_mastered_skill_implies_its_prerequisites() -> None:
+    scheduler = LearningPathScheduler()
+
+    route = scheduler._topological_route(["TensorFlow"], {"PyTorch"})
+
+    assert route == ["TensorFlow"]
+
+
 def test_rule_path_groups_topics_and_binds_resources() -> None:
     planner = LearningPlanner(use_llm=False)
     result = planner.plan(

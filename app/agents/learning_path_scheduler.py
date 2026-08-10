@@ -263,6 +263,7 @@ class LearningPathScheduler:
 
     def _topological_route(self, targets: Iterable[str], current_skills: set[str]) -> list[str]:
         targets = self._unique(self.canonicalize(skill) for skill in targets if skill.strip())
+        current_skills = self._expand_known_skills(current_skills)
         target_set = set(targets)
         visited: set[str] = set()
         visiting: set[str] = set()
@@ -286,6 +287,30 @@ class LearningPathScheduler:
         for target in targets:
             visit(target)
         return ordered
+
+    def _expand_known_skills(self, current_skills: Iterable[str]) -> set[str]:
+        """Treat prerequisites of mastered skills as mastered transitively."""
+        known = {self.canonicalize(skill) for skill in current_skills if skill.strip()}
+        visited: set[str] = set()
+        visiting: set[str] = set()
+
+        def visit(skill: str) -> None:
+            skill = self.canonicalize(skill)
+            if skill in visited:
+                return
+            if skill in visiting:
+                raise ValueError(f"Cyclic dependency detected at skill: {skill}")
+            visiting.add(skill)
+            for prerequisite in self._prerequisites.get(skill, []):
+                prerequisite = self.canonicalize(prerequisite)
+                visit(prerequisite)
+                known.add(prerequisite)
+            visiting.remove(skill)
+            visited.add(skill)
+
+        for skill in list(known):
+            visit(skill)
+        return known
 
     def _stage_for(self, skill: str) -> str:
         if skill not in self._prerequisites and skill not in self._resources:
