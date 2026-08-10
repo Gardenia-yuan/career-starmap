@@ -177,7 +177,23 @@ class LearningPathScheduler:
     ) -> LearnerProfile:
         """Build fact-only user profile from structured resume and gap analysis."""
         gaps = list(skill_gaps)
-        current_skills = self._unique(self.canonicalize(name) for name in resume.technical_skills if name.strip())
+        if resume.raw_text.strip():
+            # Reuse the vocabulary scanner so current skills are grounded in
+            # the original resume text rather than LLM-produced field values.
+            from app.agents.skill_requirement_mapper import SkillRequirementMapper
+
+            matches = SkillRequirementMapper.scan_candidate_skills(resume.raw_text)
+            current_skills = self._unique(
+                str(item["skill"])
+                for item in matches
+                if isinstance(item, dict) and str(item.get("skill", "")).strip()
+            )
+        else:
+            # Keep programmatic ResumeData callers compatible when no source
+            # text is available; parsed uploads always populate raw_text.
+            current_skills = self._unique(
+                self.canonicalize(name) for name in resume.technical_skills if name.strip()
+            )
         current_set = set(current_skills)
 
         missing_skills: list[str] = []

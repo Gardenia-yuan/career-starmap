@@ -38,4 +38,5 @@ dependencies = [
     # -- Phase 2+: HTTP Client --
     "httpx>=0.28.0",
     "plotly>=6.9.0",
+    "pyvis>=0.3.2",
 ]

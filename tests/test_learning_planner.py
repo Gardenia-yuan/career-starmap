@@ -65,6 +65,17 @@ def test_mastered_skill_implies_its_prerequisites() -> None:
     assert route == ["TensorFlow"]
 
 
+def test_profile_current_skills_are_scanned_from_resume_source_text() -> None:
+    planner = LearningPlanner(use_llm=False)
+    profile = planner.build_learner_profile(
+        ResumeData(raw_text="项目使用 python3 和 PyTorch 完成模型训练。", technical_skills=[]),
+        "机器学习工程师",
+        [],
+    )
+
+    assert profile.current_skills == ["Python", "PyTorch"]
+
+
 def test_rule_path_groups_topics_and_binds_resources() -> None:
     planner = LearningPlanner(use_llm=False)
     result = planner.plan(
