@@ -1,0 +1,47 @@
+from fastapi.testclient import TestClient
+
+from src.platform.api import app
+
+
+def test_dashboard_exposes_only_product_workspaces() -> None:
+    response = TestClient(app).get("/")
+
+    assert response.status_code == 200
+    html = response.text
+    for label in ("新岗位发现", "岗位演化", "能力图谱", "职业诊断"):
+        assert label in html
+    for legacy_label in ("项目概况", "七层闭环", "证据与图谱", "人工审核", "数据管道"):
+        assert legacy_label not in html
+
+
+def test_dashboard_keeps_real_workflow_targets() -> None:
+    html = TestClient(app).get("/").text
+
+    required_targets = (
+        'id="run-analysis"',
+        'id="discovery-result"',
+        'id="evolution-result"',
+        'id="panorama-graph"',
+        'id="diagnosis-form"',
+        'id="profile-result"',
+        'id="match-result"',
+        'id="gap-result"',
+        'id="learning-result"',
+    )
+    for target in required_targets:
+        assert target in html
+
+
+def test_dashboard_has_responsive_product_shell_landmarks() -> None:
+    html = TestClient(app).get("/").text
+
+    assert 'class="product-shell"' in html
+    assert 'class="product-sidebar"' in html
+    assert 'class="workspace-main"' in html
+    assert '<meta name="viewport" content="width=device-width, initial-scale=1">' in html
+
+
+def test_dashboard_favicon_does_not_create_a_console_404() -> None:
+    response = TestClient(app).get("/favicon.ico")
+
+    assert response.status_code == 204

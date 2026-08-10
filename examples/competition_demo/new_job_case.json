@@ -5,6 +5,13 @@
     "aliases": [
       "AI智能体编排工程师"
     ],
+    "anchored_existing_job": "AI应用开发工程师",
+    "anchored_skill_overlap": [
+      "FastAPI",
+      "LangChain",
+      "LangGraph",
+      "RAG"
+    ],
     "baseline_candidates": [
       {
         "coverage_cluster": 0.0,
@@ -20,17 +27,17 @@
     "bonus_skills": [],
     "candidate_gate_passed": true,
     "candidate_id": "CAND_AUTO_001",
-    "classification": "待LLM语义判定",
-    "classification_reason": "已有岗位基线覆盖不足，但低相似度不能单独证明形成新岗位，需要LLM判断职责是否构成独立闭环。",
+    "classification": "既有岗位能力更新",
+    "classification_reason": "能力簇命中既有岗位“AI应用开发工程师”的稳定技能锚点：FastAPI、LangChain、LangGraph、RAG",
     "cluster_method": "louvain",
     "cohesion_score": 0.9478,
     "community_split": false,
     "core_responsibilities": [],
     "coverage_cluster": 0.0,
     "credibility_score": 0.62,
-    "decision_source": "llm_pending",
+    "decision_source": "skill_anchor_guardrail",
     "demand_strength_score": 0.75,
-    "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：FastAPI、LangGraph、LangChain、RAG、Python",
+    "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：RAG、FastAPI、LangChain、Python、LangGraph",
     "evidence_ids": [
       "CAND_AUTO_001_EV01",
       "CAND_AUTO_001_EV02",
@@ -41,11 +48,12 @@
       "CAND_AUTO_001_EV07",
       "CAND_AUTO_001_EV08"
     ],
+    "existing_position_title_match": {},
     "independence_score": 0.9672,
     "llm_confidence": null,
     "llm_decision_applied": false,
     "llm_evidence_ids": [],
-    "llm_judgement_required": true,
+    "llm_judgement_required": false,
     "llm_model": "",
     "low_confidence_due_to_window_size": true,
     "nearest_existing_job": "Java开发工程师",
@@ -58,13 +66,28 @@
       "JD2026_54DD5AE5B6E079"
     ],
     "required_skills": [
-      "FastAPI",
-      "LangGraph",
-      "LangChain",
       "RAG",
-      "Python"
+      "FastAPI",
+      "LangChain",
+      "Python",
+      "LangGraph"
     ],
-    "review_status": "等待LLM语义判定",
+    "review_status": "待人工审核",
+    "role_title_evidence": {
+      "pending_support_company_count": 10,
+      "pending_support_jd_count": 10,
+      "rejected_generic_titles": [],
+      "repeated_cross_company_titles": [
+        {
+          "support_company_count": 10,
+          "support_jd_count": 10,
+          "title": "AI智能体编排工程师",
+          "title_key": "ai智能体编排工程师"
+        }
+      ],
+      "role_title_evidence_passed": true,
+      "rule": "同一非泛化未归一化岗位名至少3个JD且覆盖至少2家企业"
+    },
     "sim_duty": 0.0,
     "sim_final": 0.013333,
     "sim_skill": 0.0,
@@ -72,7 +95,7 @@
     "source_cluster_id": "CLUSTER_2026_001",
     "split_resolution": 1.0,
     "target_window": 2026,
-    "tentative_name": "FastAPI + LangGraph + LangChain能力簇（待审核命名）",
+    "tentative_name": "RAG + FastAPI + LangChain能力簇（待审核命名）",
     "typical_scenarios": [
       "知识库问答"
     ],
@@ -105,35 +128,14 @@
               "JD2026_5AA522B0D26B34"
             ],
             "evidence_scope": "仅使用本次 retrieve 返回的 JobRecord；未执行二次技能检索。",
-            "pending_review_skill_count": 0,
+            "pending_review_skill_count": 1,
             "retrieved_jd_count": 10,
             "total_evidence_count": 10,
-            "verified_skill_count": 11
+            "verified_skill_count": 8
           },
           "generation_mode": "offline_evidence_constrained_rag",
           "name": "AI智能体编排工程师",
           "validation_policy": "复用岗位定义 RAG 的证据聚合；只保留受控词表或冻结字典已抽取技能，且待审核能力不能进入正式图谱或匹配分数。"
-        }
-      },
-      {
-        "key": "skill_b4a06b2bf20349932b34",
-        "label": "Skill",
-        "properties": {
-          "name": "模型评估"
-        }
-      },
-      {
-        "key": "skill_94b8d2ab625dd979231e",
-        "label": "Skill",
-        "properties": {
-          "name": "大语言模型"
-        }
-      },
-      {
-        "key": "skill_47ea400dcb2c48746503",
-        "label": "Skill",
-        "properties": {
-          "name": "向量数据库"
         }
       },
       {
@@ -171,18 +173,20 @@
         }
       },
       {
-        "key": "skill_c69c9e96c37a8c10b056",
-        "label": "Skill",
-        "properties": {
-          "name": "智能体开发"
-        }
-      },
-      {
         "key": "skill_63c34d5ded165a695acd",
         "label": "Skill",
         "properties": {
           "category": "AI算法",
           "name": "LangChain",
+          "technology_stack": "ai"
+        }
+      },
+      {
+        "key": "skill_674900a77b798af1723b",
+        "label": "Skill",
+        "properties": {
+          "category": "AI算法",
+          "name": "LLM",
           "technology_stack": "ai"
         }
       },
@@ -193,6 +197,15 @@
           "category": "开发框架",
           "name": "FastAPI",
           "technology_stack": "framework"
+        }
+      },
+      {
+        "key": "skill_11b39c93777e8f1f3983",
+        "label": "Skill",
+        "properties": {
+          "category": "AI算法",
+          "name": "Agent",
+          "technology_stack": "ai"
         }
       },
       {
@@ -231,24 +244,6 @@
           "extraction_method": "jd_sentence_extract",
           "name": "负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景",
           "status": "已验证"
-        }
-      },
-      {
-        "key": "skill_674900a77b798af1723b",
-        "label": "Skill",
-        "properties": {
-          "category": "AI算法",
-          "name": "LLM",
-          "technology_stack": "ai"
-        }
-      },
-      {
-        "key": "skill_11b39c93777e8f1f3983",
-        "label": "Skill",
-        "properties": {
-          "category": "AI算法",
-          "name": "Agent",
-          "technology_stack": "ai"
         }
       },
       {
@@ -362,105 +357,6 @@
       }
     ],
     "relationships": [
-      {
-        "from": {
-          "key": "position_310f662ece248aeea013",
-          "label": "Position"
-        },
-        "properties": {
-          "confidence": 0.77,
-          "evidence_ids": [
-            "JD2026_A1DDE5908CA74F",
-            "JD2026_54DD5AE5B6E079",
-            "JD2026_E8BA7CB69924F3",
-            "JD2026_8B241972BE82AE",
-            "JD2026_B268D9250F6619",
-            "JD2026_097B8A37359590",
-            "JD2026_CA6666C83631D2",
-            "JD2026_77208918D60CF2",
-            "JD2026_C639F54685F602",
-            "JD2026_5AA522B0D26B34"
-          ],
-          "skill_level": "proficient",
-          "snippets": [
-            "...：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-          ],
-          "status": "已验证"
-        },
-        "to": {
-          "key": "skill_b4a06b2bf20349932b34",
-          "label": "Skill"
-        },
-        "type": "REQUIRES"
-      },
-      {
-        "from": {
-          "key": "position_310f662ece248aeea013",
-          "label": "Position"
-        },
-        "properties": {
-          "confidence": 0.77,
-          "evidence_ids": [
-            "JD2026_A1DDE5908CA74F",
-            "JD2026_54DD5AE5B6E079",
-            "JD2026_E8BA7CB69924F3",
-            "JD2026_8B241972BE82AE",
-            "JD2026_B268D9250F6619",
-            "JD2026_097B8A37359590",
-            "JD2026_CA6666C83631D2",
-            "JD2026_77208918D60CF2",
-            "JD2026_C639F54685F602",
-            "JD2026_5AA522B0D26B34"
-          ],
-          "skill_level": "proficient",
-          "snippets": [
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-          ],
-          "status": "已验证"
-        },
-        "to": {
-          "key": "skill_94b8d2ab625dd979231e",
-          "label": "Skill"
-        },
-        "type": "REQUIRES"
-      },
-      {
-        "from": {
-          "key": "position_310f662ece248aeea013",
-          "label": "Position"
-        },
-        "properties": {
-          "confidence": 0.77,
-          "evidence_ids": [
-            "JD2026_A1DDE5908CA74F",
-            "JD2026_54DD5AE5B6E079",
-            "JD2026_E8BA7CB69924F3",
-            "JD2026_8B241972BE82AE",
-            "JD2026_B268D9250F6619",
-            "JD2026_097B8A37359590",
-            "JD2026_CA6666C83631D2",
-            "JD2026_77208918D60CF2",
-            "JD2026_C639F54685F602",
-            "JD2026_5AA522B0D26B34"
-          ],
-          "skill_level": "proficient",
-          "snippets": [
-            "...设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-          ],
-          "status": "已验证"
-        },
-        "to": {
-          "key": "skill_47ea400dcb2c48746503",
-          "label": "Skill"
-        },
-        "type": "REQUIRES"
-      },
       {
         "from": {
           "key": "position_310f662ece248aeea013",
@@ -614,17 +510,17 @@
           ],
           "skill_level": "proficient",
           "snippets": [
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，...",
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，...",
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，..."
+            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
           ],
           "status": "已验证"
         },
         "to": {
-          "key": "skill_c69c9e96c37a8c10b056",
+          "key": "skill_63c34d5ded165a695acd",
           "label": "Skill"
         },
-        "type": "BONUS_SKILL"
+        "type": "REQUIRES"
       },
       {
         "from": {
@@ -647,17 +543,17 @@
           ],
           "skill_level": "proficient",
           "snippets": [
-            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
+            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
           ],
           "status": "已验证"
         },
         "to": {
-          "key": "skill_63c34d5ded165a695acd",
+          "key": "skill_674900a77b798af1723b",
           "label": "Skill"
         },
-        "type": "BONUS_SKILL"
+        "type": "REQUIRES"
       },
       {
         "from": {
@@ -690,7 +586,50 @@
           "key": "skill_2dd9eb7d9f0c11864fe0",
           "label": "Skill"
         },
-        "type": "BONUS_SKILL"
+        "type": "REQUIRES"
+      },
+      {
+        "from": {
+          "key": "position_310f662ece248aeea013",
+          "label": "Position"
+        },
+        "properties": {
+          "confidence": 0.6,
+          "evidence_ids": [
+            "JD2026_A1DDE5908CA74F",
+            "JD2026_A1DDE5908CA74F",
+            "JD2026_54DD5AE5B6E079",
+            "JD2026_54DD5AE5B6E079",
+            "JD2026_E8BA7CB69924F3",
+            "JD2026_E8BA7CB69924F3",
+            "JD2026_8B241972BE82AE",
+            "JD2026_8B241972BE82AE",
+            "JD2026_B268D9250F6619",
+            "JD2026_B268D9250F6619",
+            "JD2026_097B8A37359590",
+            "JD2026_097B8A37359590",
+            "JD2026_CA6666C83631D2",
+            "JD2026_CA6666C83631D2",
+            "JD2026_77208918D60CF2",
+            "JD2026_77208918D60CF2",
+            "JD2026_C639F54685F602",
+            "JD2026_C639F54685F602",
+            "JD2026_5AA522B0D26B34",
+            "JD2026_5AA522B0D26B34"
+          ],
+          "skill_level": "proficient",
+          "snippets": [
+            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，...",
+            "...答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，..."
+          ],
+          "status": "待审核"
+        },
+        "to": {
+          "key": "skill_11b39c93777e8f1f3983",
+          "label": "Skill"
+        },
+        "type": "CANDIDATE_BONUS_SKILL"
       },
       {
         "from": {
@@ -996,94 +935,42 @@
     "bonus_skills": [
       {
         "company_count": 10,
-        "confidence": 0.77,
-        "consistency_score": 1.0,
-        "evidence_count": 10,
+        "confidence": 0.6,
+        "consistency_score": 0.722,
+        "evidence_count": 20,
         "evidence_ids": [
           "JD2026_A1DDE5908CA74F",
+          "JD2026_A1DDE5908CA74F",
+          "JD2026_54DD5AE5B6E079",
           "JD2026_54DD5AE5B6E079",
           "JD2026_E8BA7CB69924F3",
+          "JD2026_E8BA7CB69924F3",
+          "JD2026_8B241972BE82AE",
           "JD2026_8B241972BE82AE",
           "JD2026_B268D9250F6619",
+          "JD2026_B268D9250F6619",
+          "JD2026_097B8A37359590",
           "JD2026_097B8A37359590",
           "JD2026_CA6666C83631D2",
+          "JD2026_CA6666C83631D2",
+          "JD2026_77208918D60CF2",
           "JD2026_77208918D60CF2",
           "JD2026_C639F54685F602",
+          "JD2026_C639F54685F602",
+          "JD2026_5AA522B0D26B34",
           "JD2026_5AA522B0D26B34"
         ],
         "minimum_level": "proficient",
         "provider_count": 2,
-        "required_signal_count": 0,
-        "skill": "智能体开发",
+        "required_signal_count": 10,
+        "skill": "Agent",
         "snippets": [
           "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，...",
-          "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，...",
+          "...答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
           "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，..."
         ],
         "source_type_count": 1,
-        "status": "已验证",
-        "verifier_reason": "",
-        "verifier_verdict": ""
-      },
-      {
-        "company_count": 10,
-        "confidence": 0.77,
-        "consistency_score": 1.0,
-        "evidence_count": 10,
-        "evidence_ids": [
-          "JD2026_A1DDE5908CA74F",
-          "JD2026_54DD5AE5B6E079",
-          "JD2026_E8BA7CB69924F3",
-          "JD2026_8B241972BE82AE",
-          "JD2026_B268D9250F6619",
-          "JD2026_097B8A37359590",
-          "JD2026_CA6666C83631D2",
-          "JD2026_77208918D60CF2",
-          "JD2026_C639F54685F602",
-          "JD2026_5AA522B0D26B34"
-        ],
-        "minimum_level": "proficient",
-        "provider_count": 2,
-        "required_signal_count": 10,
-        "skill": "LangChain",
-        "snippets": [
-          "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-          "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-          "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-        ],
-        "source_type_count": 1,
-        "status": "已验证",
-        "verifier_reason": "",
-        "verifier_verdict": ""
-      },
-      {
-        "company_count": 10,
-        "confidence": 0.77,
-        "consistency_score": 1.0,
-        "evidence_count": 10,
-        "evidence_ids": [
-          "JD2026_A1DDE5908CA74F",
-          "JD2026_54DD5AE5B6E079",
-          "JD2026_E8BA7CB69924F3",
-          "JD2026_8B241972BE82AE",
-          "JD2026_B268D9250F6619",
-          "JD2026_097B8A37359590",
-          "JD2026_CA6666C83631D2",
-          "JD2026_77208918D60CF2",
-          "JD2026_C639F54685F602",
-          "JD2026_5AA522B0D26B34"
-        ],
-        "minimum_level": "proficient",
-        "provider_count": 2,
-        "required_signal_count": 10,
-        "skill": "FastAPI",
-        "snippets": [
-          "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-          "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-          "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-        ],
-        "source_type_count": 1,
-        "status": "已验证",
+        "status": "待审核",
         "verifier_reason": "",
         "verifier_verdict": ""
       }
@@ -1108,10 +995,10 @@
     ],
     "discovery": {
       "candidate_id": "CAND_AUTO_001",
-      "classification": "待LLM语义判定",
-      "classification_reason": "已有岗位基线覆盖不足，但低相似度不能单独证明形成新岗位，需要LLM判断职责是否构成独立闭环。",
+      "classification": "既有岗位能力更新",
+      "classification_reason": "能力簇命中既有岗位“AI应用开发工程师”的稳定技能锚点：FastAPI、LangChain、LangGraph、RAG",
       "overall_score": 0.7786,
-      "review_status": "等待LLM语义判定"
+      "review_status": "待人工审核"
     },
     "evidence_summary": {
       "evidence_ids": [
@@ -1127,109 +1014,16 @@
         "JD2026_5AA522B0D26B34"
       ],
       "evidence_scope": "仅使用本次 retrieve 返回的 JobRecord；未执行二次技能检索。",
-      "pending_review_skill_count": 0,
+      "pending_review_skill_count": 1,
       "retrieved_jd_count": 10,
       "total_evidence_count": 10,
-      "verified_skill_count": 11
+      "verified_skill_count": 8
     },
     "generated_at": "2026-08-01T00:00:00+00:00",
     "generation_mode": "offline_evidence_constrained_rag",
     "minimum_education": "本科",
     "minimum_experience_years": 3,
     "required_skills": [
-      {
-        "company_count": 10,
-        "confidence": 0.77,
-        "consistency_score": 1.0,
-        "evidence_count": 10,
-        "evidence_ids": [
-          "JD2026_A1DDE5908CA74F",
-          "JD2026_54DD5AE5B6E079",
-          "JD2026_E8BA7CB69924F3",
-          "JD2026_8B241972BE82AE",
-          "JD2026_B268D9250F6619",
-          "JD2026_097B8A37359590",
-          "JD2026_CA6666C83631D2",
-          "JD2026_77208918D60CF2",
-          "JD2026_C639F54685F602",
-          "JD2026_5AA522B0D26B34"
-        ],
-        "minimum_level": "proficient",
-        "provider_count": 2,
-        "required_signal_count": 10,
-        "skill": "模型评估",
-        "snippets": [
-          "...：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-          "...：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-          "...：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-        ],
-        "source_type_count": 1,
-        "status": "已验证",
-        "verifier_reason": "",
-        "verifier_verdict": ""
-      },
-      {
-        "company_count": 10,
-        "confidence": 0.77,
-        "consistency_score": 1.0,
-        "evidence_count": 10,
-        "evidence_ids": [
-          "JD2026_A1DDE5908CA74F",
-          "JD2026_54DD5AE5B6E079",
-          "JD2026_E8BA7CB69924F3",
-          "JD2026_8B241972BE82AE",
-          "JD2026_B268D9250F6619",
-          "JD2026_097B8A37359590",
-          "JD2026_CA6666C83631D2",
-          "JD2026_77208918D60CF2",
-          "JD2026_C639F54685F602",
-          "JD2026_5AA522B0D26B34"
-        ],
-        "minimum_level": "proficient",
-        "provider_count": 2,
-        "required_signal_count": 10,
-        "skill": "大语言模型",
-        "snippets": [
-          "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-          "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-          "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-        ],
-        "source_type_count": 1,
-        "status": "已验证",
-        "verifier_reason": "",
-        "verifier_verdict": ""
-      },
-      {
-        "company_count": 10,
-        "confidence": 0.77,
-        "consistency_score": 1.0,
-        "evidence_count": 10,
-        "evidence_ids": [
-          "JD2026_A1DDE5908CA74F",
-          "JD2026_54DD5AE5B6E079",
-          "JD2026_E8BA7CB69924F3",
-          "JD2026_8B241972BE82AE",
-          "JD2026_B268D9250F6619",
-          "JD2026_097B8A37359590",
-          "JD2026_CA6666C83631D2",
-          "JD2026_77208918D60CF2",
-          "JD2026_C639F54685F602",
-          "JD2026_5AA522B0D26B34"
-        ],
-        "minimum_level": "proficient",
-        "provider_count": 2,
-        "required_signal_count": 10,
-        "skill": "向量数据库",
-        "snippets": [
-          "...设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-          "...设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-          "...设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-        ],
-        "source_type_count": 1,
-        "status": "已验证",
-        "verifier_reason": "",
-        "verifier_verdict": ""
-      },
       {
         "company_count": 10,
         "confidence": 0.77,
@@ -1348,6 +1142,99 @@
           "...负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
           "...负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
           "...负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
+        ],
+        "source_type_count": 1,
+        "status": "已验证",
+        "verifier_reason": "",
+        "verifier_verdict": ""
+      },
+      {
+        "company_count": 10,
+        "confidence": 0.77,
+        "consistency_score": 1.0,
+        "evidence_count": 10,
+        "evidence_ids": [
+          "JD2026_A1DDE5908CA74F",
+          "JD2026_54DD5AE5B6E079",
+          "JD2026_E8BA7CB69924F3",
+          "JD2026_8B241972BE82AE",
+          "JD2026_B268D9250F6619",
+          "JD2026_097B8A37359590",
+          "JD2026_CA6666C83631D2",
+          "JD2026_77208918D60CF2",
+          "JD2026_C639F54685F602",
+          "JD2026_5AA522B0D26B34"
+        ],
+        "minimum_level": "proficient",
+        "provider_count": 2,
+        "required_signal_count": 10,
+        "skill": "LangChain",
+        "snippets": [
+          "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+          "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+          "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
+        ],
+        "source_type_count": 1,
+        "status": "已验证",
+        "verifier_reason": "",
+        "verifier_verdict": ""
+      },
+      {
+        "company_count": 10,
+        "confidence": 0.77,
+        "consistency_score": 1.0,
+        "evidence_count": 10,
+        "evidence_ids": [
+          "JD2026_A1DDE5908CA74F",
+          "JD2026_54DD5AE5B6E079",
+          "JD2026_E8BA7CB69924F3",
+          "JD2026_8B241972BE82AE",
+          "JD2026_B268D9250F6619",
+          "JD2026_097B8A37359590",
+          "JD2026_CA6666C83631D2",
+          "JD2026_77208918D60CF2",
+          "JD2026_C639F54685F602",
+          "JD2026_5AA522B0D26B34"
+        ],
+        "minimum_level": "proficient",
+        "provider_count": 2,
+        "required_signal_count": 10,
+        "skill": "LLM",
+        "snippets": [
+          "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+          "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+          "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
+        ],
+        "source_type_count": 1,
+        "status": "已验证",
+        "verifier_reason": "",
+        "verifier_verdict": ""
+      },
+      {
+        "company_count": 10,
+        "confidence": 0.77,
+        "consistency_score": 1.0,
+        "evidence_count": 10,
+        "evidence_ids": [
+          "JD2026_A1DDE5908CA74F",
+          "JD2026_54DD5AE5B6E079",
+          "JD2026_E8BA7CB69924F3",
+          "JD2026_8B241972BE82AE",
+          "JD2026_B268D9250F6619",
+          "JD2026_097B8A37359590",
+          "JD2026_CA6666C83631D2",
+          "JD2026_77208918D60CF2",
+          "JD2026_C639F54685F602",
+          "JD2026_5AA522B0D26B34"
+        ],
+        "minimum_level": "proficient",
+        "provider_count": 2,
+        "required_signal_count": 10,
+        "skill": "FastAPI",
+        "snippets": [
+          "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+          "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+          "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
         ],
         "source_type_count": 1,
         "status": "已验证",

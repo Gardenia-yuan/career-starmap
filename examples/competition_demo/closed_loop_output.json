@@ -151,6 +151,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-000",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "58E4FB49EAE9164CDBBF358AD41205F80CC041A5",
@@ -161,6 +179,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -324,6 +343,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-001",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "A9DD029F91B2CF1B1724029B20F53F3689B8C9DD",
@@ -334,6 +371,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -497,6 +535,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-002",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "007D85610164613DDCB82BE056D6039F8A4B07EA",
@@ -507,6 +563,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -670,6 +727,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-003",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "FAF3BC7443D170EE01F4B02CF527011C6EECB207",
@@ -680,6 +755,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -843,6 +919,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-004",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "C26E8FBA180397F89244EC12FD5C765F22C379C9",
@@ -853,6 +947,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -1016,6 +1111,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-005",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "0C09263768E3A561B2ABF44ABC319B6E989077B0",
@@ -1026,6 +1139,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -1189,6 +1303,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-006",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "7E92EEFFDC63DBB28F3DB7D5A49A6383CE31085E",
@@ -1199,6 +1331,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -1362,6 +1495,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-007",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "1091970ABA9FA600E5D2EE1C69B42648F3DBD70B",
@@ -1372,6 +1523,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -1535,6 +1687,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-008",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "DAA511B55A939E24BA7C9448F7C0E77B27D590E5",
@@ -1545,6 +1715,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -1708,6 +1879,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-009",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "7D2540420936B90F751851CA005151E1AFBB4448",
@@ -1718,6 +1907,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -1918,6 +2108,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-020",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "1292DB6594B411555C8FA8025555A4378CEB7AFD",
@@ -1928,6 +2136,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -2132,6 +2341,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-021",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "95A3AD4CBA8D004D4EB394C153C9EE1CDA13926F",
@@ -2142,6 +2369,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -2346,6 +2574,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-022",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "50916D8069E01F9674DF0D995AE6D0398B22DA47",
@@ -2356,6 +2602,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -2560,6 +2807,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-023",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "A410B3F79BC1931EF5919FC54569D897B95DACED",
@@ -2570,6 +2835,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -2774,6 +3040,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-024",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "17DE5DA3D71F3ADA7182EDA7D68AF4BD773CD056",
@@ -2784,6 +3068,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -2988,6 +3273,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-025",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "0CF5C02CAAE67BCACC8B4C09BE55CA5A0C21C331",
@@ -2998,6 +3301,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -3202,6 +3506,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-026",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "10C231FDF4A81260AD5550135342FA2F32C03A58",
@@ -3212,6 +3534,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -3416,6 +3739,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-027",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "00B5F705C07291B57319925B7F04DD2F22F47F1C",
@@ -3426,6 +3767,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -3630,6 +3972,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-028",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "E245AE7A23CD77D27191ADF9B86D2FA26AAA86B6",
@@ -3640,6 +4000,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -3844,6 +4205,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-029",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "14C3BDB5FA081A6CA6178E03DF9B55853BAF0033",
@@ -3854,6 +4233,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -4068,6 +4448,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-040",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "A1DDE5908CA74FADDDA9DD179C2EC03AD46DE397",
@@ -4082,6 +4480,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -4296,6 +4695,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-041",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "54DD5AE5B6E0797D67A23F84626DF8FF16A8693B",
@@ -4310,6 +4727,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -4524,6 +4942,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-042",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "E8BA7CB69924F3E24209731C6F1BAF7017BBCA47",
@@ -4538,6 +4974,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -4752,6 +5189,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-043",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "8B241972BE82AEA77DA937F2C9DC4343771A8413",
@@ -4766,6 +5221,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -4980,6 +5436,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-044",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "B268D9250F66195A12580436D65D9B59C0D57CB9",
@@ -4994,6 +5468,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -5208,6 +5683,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-045",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "097B8A37359590C7879F08221D00EF04F08CAC8C",
@@ -5222,6 +5715,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -5436,6 +5930,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-046",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "CA6666C83631D26F721FD2EC3D484DB53724FCE6",
@@ -5450,6 +5962,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -5664,6 +6177,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-047",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "77208918D60CF297486E42D9AB37AE26E344EEA0",
@@ -5678,6 +6209,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -5892,6 +6424,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-048",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "C639F54685F60206D5E740561D981791A4E2D29D",
@@ -5906,6 +6456,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -6120,6 +6671,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-049",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "5AA522B0D26B34A38AACB73A31FC563B53A94168",
@@ -6134,6 +6703,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -6169,6 +6739,13 @@
         "aliases": [
           "AI智能体编排工程师"
         ],
+        "anchored_existing_job": "AI应用开发工程师",
+        "anchored_skill_overlap": [
+          "FastAPI",
+          "LangChain",
+          "LangGraph",
+          "RAG"
+        ],
         "baseline_candidates": [
           {
             "coverage_cluster": 0.0,
@@ -6184,17 +6761,17 @@
         "bonus_skills": [],
         "candidate_gate_passed": true,
         "candidate_id": "CAND_AUTO_001",
-        "classification": "待LLM语义判定",
-        "classification_reason": "已有岗位基线覆盖不足，但低相似度不能单独证明形成新岗位，需要LLM判断职责是否构成独立闭环。",
+        "classification": "既有岗位能力更新",
+        "classification_reason": "能力簇命中既有岗位“AI应用开发工程师”的稳定技能锚点：FastAPI、LangChain、LangGraph、RAG",
         "cluster_method": "louvain",
         "cohesion_score": 0.9478,
         "community_split": false,
         "core_responsibilities": [],
         "coverage_cluster": 0.0,
         "credibility_score": 0.62,
-        "decision_source": "llm_pending",
+        "decision_source": "skill_anchor_guardrail",
         "demand_strength_score": 0.75,
-        "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：FastAPI、LangGraph、LangChain、RAG、Python",
+        "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：RAG、FastAPI、LangChain、Python、LangGraph",
         "evidence_ids": [
           "CAND_AUTO_001_EV01",
           "CAND_AUTO_001_EV02",
@@ -6205,11 +6782,12 @@
           "CAND_AUTO_001_EV07",
           "CAND_AUTO_001_EV08"
         ],
+        "existing_position_title_match": {},
         "independence_score": 0.9672,
         "llm_confidence": null,
         "llm_decision_applied": false,
         "llm_evidence_ids": [],
-        "llm_judgement_required": true,
+        "llm_judgement_required": false,
         "llm_model": "",
         "low_confidence_due_to_window_size": true,
         "nearest_existing_job": "Java开发工程师",
@@ -6222,13 +6800,28 @@
           "JD2026_54DD5AE5B6E079"
         ],
         "required_skills": [
-          "FastAPI",
-          "LangGraph",
-          "LangChain",
           "RAG",
-          "Python"
+          "FastAPI",
+          "LangChain",
+          "Python",
+          "LangGraph"
         ],
-        "review_status": "等待LLM语义判定",
+        "review_status": "待人工审核",
+        "role_title_evidence": {
+          "pending_support_company_count": 10,
+          "pending_support_jd_count": 10,
+          "rejected_generic_titles": [],
+          "repeated_cross_company_titles": [
+            {
+              "support_company_count": 10,
+              "support_jd_count": 10,
+              "title": "AI智能体编排工程师",
+              "title_key": "ai智能体编排工程师"
+            }
+          ],
+          "role_title_evidence_passed": true,
+          "rule": "同一非泛化未归一化岗位名至少3个JD且覆盖至少2家企业"
+        },
         "sim_duty": 0.0,
         "sim_final": 0.013333,
         "sim_skill": 0.0,
@@ -6236,7 +6829,7 @@
         "source_cluster_id": "CLUSTER_2026_001",
         "split_resolution": 1.0,
         "target_window": 2026,
-        "tentative_name": "FastAPI + LangGraph + LangChain能力簇（待审核命名）",
+        "tentative_name": "RAG + FastAPI + LangChain能力簇（待审核命名）",
         "typical_scenarios": [
           "知识库问答"
         ],
@@ -6254,6 +6847,13 @@
           "Java开发工程师",
           "AI智能体编排工程师"
         ],
+        "anchored_existing_job": "AI应用开发工程师",
+        "anchored_skill_overlap": [
+          "Agent",
+          "FastAPI",
+          "LangChain",
+          "RAG"
+        ],
         "baseline_candidates": [
           {
             "coverage_cluster": 0.0,
@@ -6269,17 +6869,17 @@
         "bonus_skills": [],
         "candidate_gate_passed": true,
         "candidate_id": "CAND_AUTO_003",
-        "classification": "待LLM语义判定",
-        "classification_reason": "已有岗位基线覆盖不足，但低相似度不能单独证明形成新岗位，需要LLM判断职责是否构成独立闭环。",
+        "classification": "既有岗位能力更新",
+        "classification_reason": "能力簇命中既有岗位“AI应用开发工程师”的稳定技能锚点：Agent、FastAPI、LangChain、RAG",
         "cluster_method": "emerging_seed_ego",
         "cohesion_score": 0.786,
         "community_split": false,
         "core_responsibilities": [],
         "coverage_cluster": 0.0,
         "credibility_score": 0.82,
-        "decision_source": "llm_pending",
+        "decision_source": "skill_anchor_guardrail",
         "demand_strength_score": 1.0,
-        "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：FastAPI、RAG、Spring Cloud、LangChain、Agent、LLM",
+        "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：Spring Cloud、RAG、FastAPI、LangChain、Agent、LLM",
         "evidence_ids": [
           "CAND_AUTO_003_EV01",
           "CAND_AUTO_003_EV02",
@@ -6290,11 +6890,12 @@
           "CAND_AUTO_003_EV07",
           "CAND_AUTO_003_EV08"
         ],
+        "existing_position_title_match": {},
         "independence_score": 0.843,
         "llm_confidence": null,
         "llm_decision_applied": false,
         "llm_evidence_ids": [],
-        "llm_judgement_required": true,
+        "llm_judgement_required": false,
         "llm_model": "",
         "low_confidence_due_to_window_size": true,
         "nearest_existing_job": "Java开发工程师",
@@ -6310,11 +6911,26 @@
           "Agent",
           "LLM",
           "Spring Cloud",
-          "FastAPI",
           "RAG",
+          "FastAPI",
           "LangChain"
         ],
-        "review_status": "等待LLM语义判定",
+        "review_status": "待人工审核",
+        "role_title_evidence": {
+          "pending_support_company_count": 10,
+          "pending_support_jd_count": 10,
+          "rejected_generic_titles": [],
+          "repeated_cross_company_titles": [
+            {
+              "support_company_count": 10,
+              "support_jd_count": 10,
+              "title": "AI智能体编排工程师",
+              "title_key": "ai智能体编排工程师"
+            }
+          ],
+          "role_title_evidence_passed": true,
+          "rule": "同一非泛化未归一化岗位名至少3个JD且覆盖至少2家企业"
+        },
         "sim_duty": 0.0,
         "sim_final": 0.1,
         "sim_skill": 0.0,
@@ -6339,6 +6955,8 @@
         "aliases": [
           "Java开发工程师"
         ],
+        "anchored_existing_job": "",
+        "anchored_skill_overlap": [],
         "baseline_candidates": [
           {
             "coverage_cluster": 0.312689,
@@ -6364,7 +6982,7 @@
         "credibility_score": 0.62,
         "decision_source": "llm_pending",
         "demand_strength_score": 0.75,
-        "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：Spring Cloud、Kafka、Kubernetes",
+        "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：Spring Cloud、Kubernetes、Kafka",
         "evidence_ids": [
           "CAND_AUTO_002_EV01",
           "CAND_AUTO_002_EV02",
@@ -6375,6 +6993,7 @@
           "CAND_AUTO_002_EV07",
           "CAND_AUTO_002_EV08"
         ],
+        "existing_position_title_match": {},
         "independence_score": 0.835,
         "llm_confidence": null,
         "llm_decision_applied": false,
@@ -6394,11 +7013,19 @@
         "required_skills": [
           "Java",
           "Spring Cloud",
-          "Kubernetes",
           "Kafka",
-          "Redis"
+          "Redis",
+          "Kubernetes"
         ],
         "review_status": "等待LLM语义判定",
+        "role_title_evidence": {
+          "pending_support_company_count": 0,
+          "pending_support_jd_count": 0,
+          "rejected_generic_titles": [],
+          "repeated_cross_company_titles": [],
+          "role_title_evidence_passed": false,
+          "rule": "同一非泛化未归一化岗位名至少3个JD且覆盖至少2家企业"
+        },
         "sim_duty": 0.0,
         "sim_final": 0.261565,
         "sim_skill": 0.185318,
@@ -6406,7 +7033,7 @@
         "source_cluster_id": "CLUSTER_2026_002",
         "split_resolution": 1.0,
         "target_window": 2026,
-        "tentative_name": "Java + Spring Cloud + Kubernetes能力簇（待审核命名）",
+        "tentative_name": "Java + Spring Cloud + Kafka能力簇（待审核命名）",
         "typical_scenarios": [],
         "universality_score": 0.52,
         "window_support": {
@@ -6422,94 +7049,42 @@
       "bonus_skills": [
         {
           "company_count": 10,
-          "confidence": 0.77,
-          "consistency_score": 1.0,
-          "evidence_count": 10,
+          "confidence": 0.6,
+          "consistency_score": 0.722,
+          "evidence_count": 20,
           "evidence_ids": [
             "JD2026_A1DDE5908CA74F",
+            "JD2026_A1DDE5908CA74F",
+            "JD2026_54DD5AE5B6E079",
             "JD2026_54DD5AE5B6E079",
             "JD2026_E8BA7CB69924F3",
+            "JD2026_E8BA7CB69924F3",
+            "JD2026_8B241972BE82AE",
             "JD2026_8B241972BE82AE",
             "JD2026_B268D9250F6619",
+            "JD2026_B268D9250F6619",
+            "JD2026_097B8A37359590",
             "JD2026_097B8A37359590",
             "JD2026_CA6666C83631D2",
+            "JD2026_CA6666C83631D2",
+            "JD2026_77208918D60CF2",
             "JD2026_77208918D60CF2",
             "JD2026_C639F54685F602",
+            "JD2026_C639F54685F602",
+            "JD2026_5AA522B0D26B34",
             "JD2026_5AA522B0D26B34"
           ],
           "minimum_level": "proficient",
           "provider_count": 2,
-          "required_signal_count": 0,
-          "skill": "智能体开发",
+          "required_signal_count": 10,
+          "skill": "Agent",
           "snippets": [
             "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，...",
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，...",
+            "...答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
             "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，..."
           ],
           "source_type_count": 1,
-          "status": "已验证",
-          "verifier_reason": "",
-          "verifier_verdict": ""
-        },
-        {
-          "company_count": 10,
-          "confidence": 0.77,
-          "consistency_score": 1.0,
-          "evidence_count": 10,
-          "evidence_ids": [
-            "JD2026_A1DDE5908CA74F",
-            "JD2026_54DD5AE5B6E079",
-            "JD2026_E8BA7CB69924F3",
-            "JD2026_8B241972BE82AE",
-            "JD2026_B268D9250F6619",
-            "JD2026_097B8A37359590",
-            "JD2026_CA6666C83631D2",
-            "JD2026_77208918D60CF2",
-            "JD2026_C639F54685F602",
-            "JD2026_5AA522B0D26B34"
-          ],
-          "minimum_level": "proficient",
-          "provider_count": 2,
-          "required_signal_count": 10,
-          "skill": "LangChain",
-          "snippets": [
-            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-          ],
-          "source_type_count": 1,
-          "status": "已验证",
-          "verifier_reason": "",
-          "verifier_verdict": ""
-        },
-        {
-          "company_count": 10,
-          "confidence": 0.77,
-          "consistency_score": 1.0,
-          "evidence_count": 10,
-          "evidence_ids": [
-            "JD2026_A1DDE5908CA74F",
-            "JD2026_54DD5AE5B6E079",
-            "JD2026_E8BA7CB69924F3",
-            "JD2026_8B241972BE82AE",
-            "JD2026_B268D9250F6619",
-            "JD2026_097B8A37359590",
-            "JD2026_CA6666C83631D2",
-            "JD2026_77208918D60CF2",
-            "JD2026_C639F54685F602",
-            "JD2026_5AA522B0D26B34"
-          ],
-          "minimum_level": "proficient",
-          "provider_count": 2,
-          "required_signal_count": 10,
-          "skill": "FastAPI",
-          "snippets": [
-            "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-          ],
-          "source_type_count": 1,
-          "status": "已验证",
+          "status": "待审核",
           "verifier_reason": "",
           "verifier_verdict": ""
         }
@@ -6534,10 +7109,10 @@
       ],
       "discovery": {
         "candidate_id": "CAND_AUTO_001",
-        "classification": "待LLM语义判定",
-        "classification_reason": "已有岗位基线覆盖不足，但低相似度不能单独证明形成新岗位，需要LLM判断职责是否构成独立闭环。",
+        "classification": "既有岗位能力更新",
+        "classification_reason": "能力簇命中既有岗位“AI应用开发工程师”的稳定技能锚点：FastAPI、LangChain、LangGraph、RAG",
         "overall_score": 0.7786,
-        "review_status": "等待LLM语义判定"
+        "review_status": "待人工审核"
       },
       "evidence_summary": {
         "evidence_ids": [
@@ -6553,109 +7128,16 @@
           "JD2026_5AA522B0D26B34"
         ],
         "evidence_scope": "仅使用本次 retrieve 返回的 JobRecord；未执行二次技能检索。",
-        "pending_review_skill_count": 0,
+        "pending_review_skill_count": 1,
         "retrieved_jd_count": 10,
         "total_evidence_count": 10,
-        "verified_skill_count": 11
+        "verified_skill_count": 8
       },
       "generated_at": "2026-08-01T00:00:00+00:00",
       "generation_mode": "offline_evidence_constrained_rag",
       "minimum_education": "本科",
       "minimum_experience_years": 3,
       "required_skills": [
-        {
-          "company_count": 10,
-          "confidence": 0.77,
-          "consistency_score": 1.0,
-          "evidence_count": 10,
-          "evidence_ids": [
-            "JD2026_A1DDE5908CA74F",
-            "JD2026_54DD5AE5B6E079",
-            "JD2026_E8BA7CB69924F3",
-            "JD2026_8B241972BE82AE",
-            "JD2026_B268D9250F6619",
-            "JD2026_097B8A37359590",
-            "JD2026_CA6666C83631D2",
-            "JD2026_77208918D60CF2",
-            "JD2026_C639F54685F602",
-            "JD2026_5AA522B0D26B34"
-          ],
-          "minimum_level": "proficient",
-          "provider_count": 2,
-          "required_signal_count": 10,
-          "skill": "模型评估",
-          "snippets": [
-            "...：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-          ],
-          "source_type_count": 1,
-          "status": "已验证",
-          "verifier_reason": "",
-          "verifier_verdict": ""
-        },
-        {
-          "company_count": 10,
-          "confidence": 0.77,
-          "consistency_score": 1.0,
-          "evidence_count": 10,
-          "evidence_ids": [
-            "JD2026_A1DDE5908CA74F",
-            "JD2026_54DD5AE5B6E079",
-            "JD2026_E8BA7CB69924F3",
-            "JD2026_8B241972BE82AE",
-            "JD2026_B268D9250F6619",
-            "JD2026_097B8A37359590",
-            "JD2026_CA6666C83631D2",
-            "JD2026_77208918D60CF2",
-            "JD2026_C639F54685F602",
-            "JD2026_5AA522B0D26B34"
-          ],
-          "minimum_level": "proficient",
-          "provider_count": 2,
-          "required_signal_count": 10,
-          "skill": "大语言模型",
-          "snippets": [
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-          ],
-          "source_type_count": 1,
-          "status": "已验证",
-          "verifier_reason": "",
-          "verifier_verdict": ""
-        },
-        {
-          "company_count": 10,
-          "confidence": 0.77,
-          "consistency_score": 1.0,
-          "evidence_count": 10,
-          "evidence_ids": [
-            "JD2026_A1DDE5908CA74F",
-            "JD2026_54DD5AE5B6E079",
-            "JD2026_E8BA7CB69924F3",
-            "JD2026_8B241972BE82AE",
-            "JD2026_B268D9250F6619",
-            "JD2026_097B8A37359590",
-            "JD2026_CA6666C83631D2",
-            "JD2026_77208918D60CF2",
-            "JD2026_C639F54685F602",
-            "JD2026_5AA522B0D26B34"
-          ],
-          "minimum_level": "proficient",
-          "provider_count": 2,
-          "required_signal_count": 10,
-          "skill": "向量数据库",
-          "snippets": [
-            "...设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-          ],
-          "source_type_count": 1,
-          "status": "已验证",
-          "verifier_reason": "",
-          "verifier_verdict": ""
-        },
         {
           "company_count": 10,
           "confidence": 0.77,
@@ -6779,6 +7261,99 @@
           "status": "已验证",
           "verifier_reason": "",
           "verifier_verdict": ""
+        },
+        {
+          "company_count": 10,
+          "confidence": 0.77,
+          "consistency_score": 1.0,
+          "evidence_count": 10,
+          "evidence_ids": [
+            "JD2026_A1DDE5908CA74F",
+            "JD2026_54DD5AE5B6E079",
+            "JD2026_E8BA7CB69924F3",
+            "JD2026_8B241972BE82AE",
+            "JD2026_B268D9250F6619",
+            "JD2026_097B8A37359590",
+            "JD2026_CA6666C83631D2",
+            "JD2026_77208918D60CF2",
+            "JD2026_C639F54685F602",
+            "JD2026_5AA522B0D26B34"
+          ],
+          "minimum_level": "proficient",
+          "provider_count": 2,
+          "required_signal_count": 10,
+          "skill": "LangChain",
+          "snippets": [
+            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
+          ],
+          "source_type_count": 1,
+          "status": "已验证",
+          "verifier_reason": "",
+          "verifier_verdict": ""
+        },
+        {
+          "company_count": 10,
+          "confidence": 0.77,
+          "consistency_score": 1.0,
+          "evidence_count": 10,
+          "evidence_ids": [
+            "JD2026_A1DDE5908CA74F",
+            "JD2026_54DD5AE5B6E079",
+            "JD2026_E8BA7CB69924F3",
+            "JD2026_8B241972BE82AE",
+            "JD2026_B268D9250F6619",
+            "JD2026_097B8A37359590",
+            "JD2026_CA6666C83631D2",
+            "JD2026_77208918D60CF2",
+            "JD2026_C639F54685F602",
+            "JD2026_5AA522B0D26B34"
+          ],
+          "minimum_level": "proficient",
+          "provider_count": 2,
+          "required_signal_count": 10,
+          "skill": "LLM",
+          "snippets": [
+            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
+          ],
+          "source_type_count": 1,
+          "status": "已验证",
+          "verifier_reason": "",
+          "verifier_verdict": ""
+        },
+        {
+          "company_count": 10,
+          "confidence": 0.77,
+          "consistency_score": 1.0,
+          "evidence_count": 10,
+          "evidence_ids": [
+            "JD2026_A1DDE5908CA74F",
+            "JD2026_54DD5AE5B6E079",
+            "JD2026_E8BA7CB69924F3",
+            "JD2026_8B241972BE82AE",
+            "JD2026_B268D9250F6619",
+            "JD2026_097B8A37359590",
+            "JD2026_CA6666C83631D2",
+            "JD2026_77208918D60CF2",
+            "JD2026_C639F54685F602",
+            "JD2026_5AA522B0D26B34"
+          ],
+          "minimum_level": "proficient",
+          "provider_count": 2,
+          "required_signal_count": 10,
+          "skill": "FastAPI",
+          "snippets": [
+            "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
+          ],
+          "source_type_count": 1,
+          "status": "已验证",
+          "verifier_reason": "",
+          "verifier_verdict": ""
         }
       ],
       "role_name": "AI智能体编排工程师",
@@ -6803,6 +7378,13 @@
       "aliases": [
         "AI智能体编排工程师"
       ],
+      "anchored_existing_job": "AI应用开发工程师",
+      "anchored_skill_overlap": [
+        "FastAPI",
+        "LangChain",
+        "LangGraph",
+        "RAG"
+      ],
       "baseline_candidates": [
         {
           "coverage_cluster": 0.0,
@@ -6818,17 +7400,17 @@
       "bonus_skills": [],
       "candidate_gate_passed": true,
       "candidate_id": "CAND_AUTO_001",
-      "classification": "待LLM语义判定",
-      "classification_reason": "已有岗位基线覆盖不足，但低相似度不能单独证明形成新岗位，需要LLM判断职责是否构成独立闭环。",
+      "classification": "既有岗位能力更新",
+      "classification_reason": "能力簇命中既有岗位“AI应用开发工程师”的稳定技能锚点：FastAPI、LangChain、LangGraph、RAG",
       "cluster_method": "louvain",
       "cohesion_score": 0.9478,
       "community_split": false,
       "core_responsibilities": [],
       "coverage_cluster": 0.0,
       "credibility_score": 0.62,
-      "decision_source": "llm_pending",
+      "decision_source": "skill_anchor_guardrail",
       "demand_strength_score": 0.75,
-      "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：FastAPI、LangGraph、LangChain、RAG、Python",
+      "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：RAG、FastAPI、LangChain、Python、LangGraph",
       "evidence_ids": [
         "CAND_AUTO_001_EV01",
         "CAND_AUTO_001_EV02",
@@ -6839,11 +7421,12 @@
         "CAND_AUTO_001_EV07",
         "CAND_AUTO_001_EV08"
       ],
+      "existing_position_title_match": {},
       "independence_score": 0.9672,
       "llm_confidence": null,
       "llm_decision_applied": false,
       "llm_evidence_ids": [],
-      "llm_judgement_required": true,
+      "llm_judgement_required": false,
       "llm_model": "",
       "low_confidence_due_to_window_size": true,
       "nearest_existing_job": "Java开发工程师",
@@ -6856,13 +7439,28 @@
         "JD2026_54DD5AE5B6E079"
       ],
       "required_skills": [
-        "FastAPI",
-        "LangGraph",
-        "LangChain",
         "RAG",
-        "Python"
+        "FastAPI",
+        "LangChain",
+        "Python",
+        "LangGraph"
       ],
-      "review_status": "等待LLM语义判定",
+      "review_status": "待人工审核",
+      "role_title_evidence": {
+        "pending_support_company_count": 10,
+        "pending_support_jd_count": 10,
+        "rejected_generic_titles": [],
+        "repeated_cross_company_titles": [
+          {
+            "support_company_count": 10,
+            "support_jd_count": 10,
+            "title": "AI智能体编排工程师",
+            "title_key": "ai智能体编排工程师"
+          }
+        ],
+        "role_title_evidence_passed": true,
+        "rule": "同一非泛化未归一化岗位名至少3个JD且覆盖至少2家企业"
+      },
       "sim_duty": 0.0,
       "sim_final": 0.013333,
       "sim_skill": 0.0,
@@ -6870,7 +7468,7 @@
       "source_cluster_id": "CLUSTER_2026_001",
       "split_resolution": 1.0,
       "target_window": 2026,
-      "tentative_name": "FastAPI + LangGraph + LangChain能力簇（待审核命名）",
+      "tentative_name": "RAG + FastAPI + LangChain能力簇（待审核命名）",
       "typical_scenarios": [
         "知识库问答"
       ],
@@ -7104,6 +7702,7 @@
         "change_id": "CHANGE_0004",
         "change_strength": 1.0,
         "change_type": "删除候选",
+        "competition_change_action": "删除",
         "confidence": 0.85,
         "current_frequency": 0.0,
         "current_item_jd_count": 0,
@@ -7137,6 +7736,7 @@
         "change_id": "CHANGE_0009",
         "change_strength": 1.0,
         "change_type": "删除候选",
+        "competition_change_action": "删除",
         "confidence": 0.85,
         "current_frequency": 0.0,
         "current_item_jd_count": 0,
@@ -7170,6 +7770,7 @@
         "change_id": "CHANGE_0003",
         "change_strength": 1.0,
         "change_type": "删除候选",
+        "competition_change_action": "删除",
         "confidence": 0.85,
         "current_frequency": 0.0,
         "current_item_jd_count": 0,
@@ -7203,6 +7804,7 @@
         "change_id": "CHANGE_0010",
         "change_strength": 0.0,
         "change_type": "持续核心",
+        "competition_change_action": "无变更",
         "confidence": 0.85,
         "current_frequency": 1.0,
         "current_item_jd_count": 10,
@@ -7236,6 +7838,7 @@
         "change_id": "CHANGE_0001",
         "change_strength": 0.0,
         "change_type": "持续核心",
+        "competition_change_action": "无变更",
         "confidence": 0.85,
         "current_frequency": 1.0,
         "current_item_jd_count": 10,
@@ -7269,6 +7872,7 @@
         "change_id": "CHANGE_0005",
         "change_strength": 1.0,
         "change_type": "新增候选",
+        "competition_change_action": "新增",
         "confidence": 0.85,
         "current_frequency": 1.0,
         "current_item_jd_count": 10,
@@ -7302,6 +7906,7 @@
         "change_id": "CHANGE_0007",
         "change_strength": 1.0,
         "change_type": "新增候选",
+        "competition_change_action": "新增",
         "confidence": 0.85,
         "current_frequency": 1.0,
         "current_item_jd_count": 10,
@@ -7335,6 +7940,7 @@
         "change_id": "CHANGE_0008",
         "change_strength": 1.0,
         "change_type": "新增候选",
+        "competition_change_action": "新增",
         "confidence": 0.85,
         "current_frequency": 1.0,
         "current_item_jd_count": 10,
@@ -7368,6 +7974,7 @@
         "change_id": "CHANGE_0002",
         "change_strength": 1.0,
         "change_type": "新增候选",
+        "competition_change_action": "新增",
         "confidence": 0.85,
         "current_frequency": 1.0,
         "current_item_jd_count": 10,
@@ -7401,6 +8008,7 @@
         "change_id": "CHANGE_0006",
         "change_strength": 1.0,
         "change_type": "新增候选",
+        "competition_change_action": "新增",
         "confidence": 0.85,
         "current_frequency": 1.0,
         "current_item_jd_count": 10,
@@ -7427,420 +8035,600 @@
     "evidence": [
       {
         "change_id": "CHANGE_0001",
+        "content_hash": null,
         "evidence_id": "CHANGE_0001_EV01",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_24071B57A1",
         "item_name": "Redis",
         "item_type": "技能",
         "jd_id": "JD2026_00B5F705C07291",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0001",
+        "content_hash": null,
         "evidence_id": "CHANGE_0001_EV02",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_24071B57A1",
         "item_name": "Redis",
         "item_type": "技能",
         "jd_id": "JD2026_0CF5C02CAAE67B",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0001",
+        "content_hash": null,
         "evidence_id": "CHANGE_0001_EV03",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_24071B57A1",
         "item_name": "Redis",
         "item_type": "技能",
         "jd_id": "JD2026_10C231FDF4A812",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0002",
+        "content_hash": null,
         "evidence_id": "CHANGE_0002_EV01",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_370515D5B1",
         "item_name": "LLM",
         "item_type": "技能",
         "jd_id": "JD2026_00B5F705C07291",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0002",
+        "content_hash": null,
         "evidence_id": "CHANGE_0002_EV02",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_370515D5B1",
         "item_name": "LLM",
         "item_type": "技能",
         "jd_id": "JD2026_0CF5C02CAAE67B",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0002",
+        "content_hash": null,
         "evidence_id": "CHANGE_0002_EV03",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_370515D5B1",
         "item_name": "LLM",
         "item_type": "技能",
         "jd_id": "JD2026_10C231FDF4A812",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0003",
+        "content_hash": null,
         "evidence_id": "CHANGE_0003_EV01",
         "evidence_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_44345876DE",
         "item_name": "Spring MVC",
         "item_type": "技能",
         "jd_id": "JD2025_007D8561016461",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2025
       },
       {
         "change_id": "CHANGE_0003",
+        "content_hash": null,
         "evidence_id": "CHANGE_0003_EV02",
         "evidence_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_44345876DE",
         "item_name": "Spring MVC",
         "item_type": "技能",
         "jd_id": "JD2025_0C09263768E3A5",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2025
       },
       {
         "change_id": "CHANGE_0003",
+        "content_hash": null,
         "evidence_id": "CHANGE_0003_EV03",
         "evidence_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_44345876DE",
         "item_name": "Spring MVC",
         "item_type": "技能",
         "jd_id": "JD2025_1091970ABA9FA6",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2025
       },
       {
         "change_id": "CHANGE_0004",
+        "content_hash": null,
         "evidence_id": "CHANGE_0004_EV01",
         "evidence_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_5819778898",
         "item_name": "Git",
         "item_type": "技能",
         "jd_id": "JD2025_007D8561016461",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2025
       },
       {
         "change_id": "CHANGE_0004",
+        "content_hash": null,
         "evidence_id": "CHANGE_0004_EV02",
         "evidence_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_5819778898",
         "item_name": "Git",
         "item_type": "技能",
         "jd_id": "JD2025_0C09263768E3A5",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2025
       },
       {
         "change_id": "CHANGE_0004",
+        "content_hash": null,
         "evidence_id": "CHANGE_0004_EV03",
         "evidence_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_5819778898",
         "item_name": "Git",
         "item_type": "技能",
         "jd_id": "JD2025_1091970ABA9FA6",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2025
       },
       {
         "change_id": "CHANGE_0005",
+        "content_hash": null,
         "evidence_id": "CHANGE_0005_EV01",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_5CE2E6F402",
         "item_name": "Agent",
         "item_type": "技能",
         "jd_id": "JD2026_00B5F705C07291",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0005",
+        "content_hash": null,
         "evidence_id": "CHANGE_0005_EV02",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_5CE2E6F402",
         "item_name": "Agent",
         "item_type": "技能",
         "jd_id": "JD2026_0CF5C02CAAE67B",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0005",
+        "content_hash": null,
         "evidence_id": "CHANGE_0005_EV03",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_5CE2E6F402",
         "item_name": "Agent",
         "item_type": "技能",
         "jd_id": "JD2026_10C231FDF4A812",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0006",
+        "content_hash": null,
         "evidence_id": "CHANGE_0006_EV01",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_783C8AA971",
         "item_name": "Spring Cloud",
         "item_type": "技能",
         "jd_id": "JD2026_00B5F705C07291",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0006",
+        "content_hash": null,
         "evidence_id": "CHANGE_0006_EV02",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_783C8AA971",
         "item_name": "Spring Cloud",
         "item_type": "技能",
         "jd_id": "JD2026_0CF5C02CAAE67B",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0006",
+        "content_hash": null,
         "evidence_id": "CHANGE_0006_EV03",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_783C8AA971",
         "item_name": "Spring Cloud",
         "item_type": "技能",
         "jd_id": "JD2026_10C231FDF4A812",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0007",
+        "content_hash": null,
         "evidence_id": "CHANGE_0007_EV01",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_B6AB39B73B",
         "item_name": "Kafka",
         "item_type": "技能",
         "jd_id": "JD2026_00B5F705C07291",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0007",
+        "content_hash": null,
         "evidence_id": "CHANGE_0007_EV02",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_B6AB39B73B",
         "item_name": "Kafka",
         "item_type": "技能",
         "jd_id": "JD2026_0CF5C02CAAE67B",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0007",
+        "content_hash": null,
         "evidence_id": "CHANGE_0007_EV03",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_B6AB39B73B",
         "item_name": "Kafka",
         "item_type": "技能",
         "jd_id": "JD2026_10C231FDF4A812",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0008",
+        "content_hash": null,
         "evidence_id": "CHANGE_0008_EV01",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_BEE0CB05F8",
         "item_name": "Kubernetes",
         "item_type": "技能",
         "jd_id": "JD2026_00B5F705C07291",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0008",
+        "content_hash": null,
         "evidence_id": "CHANGE_0008_EV02",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_BEE0CB05F8",
         "item_name": "Kubernetes",
         "item_type": "技能",
         "jd_id": "JD2026_0CF5C02CAAE67B",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0008",
+        "content_hash": null,
         "evidence_id": "CHANGE_0008_EV03",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_BEE0CB05F8",
         "item_name": "Kubernetes",
         "item_type": "技能",
         "jd_id": "JD2026_10C231FDF4A812",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0009",
+        "content_hash": null,
         "evidence_id": "CHANGE_0009_EV01",
         "evidence_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_DEAA0C393A",
         "item_name": "MySQL",
         "item_type": "技能",
         "jd_id": "JD2025_007D8561016461",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2025
       },
       {
         "change_id": "CHANGE_0009",
+        "content_hash": null,
         "evidence_id": "CHANGE_0009_EV02",
         "evidence_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_DEAA0C393A",
         "item_name": "MySQL",
         "item_type": "技能",
         "jd_id": "JD2025_0C09263768E3A5",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2025
       },
       {
         "change_id": "CHANGE_0009",
+        "content_hash": null,
         "evidence_id": "CHANGE_0009_EV03",
         "evidence_text": "负责人工智能平台后端开发与服务维护。岗位要求：熟练掌握 Java、Spring MVC、MySQL、Redis 与 Git，具备微服务开发经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_DEAA0C393A",
         "item_name": "MySQL",
         "item_type": "技能",
         "jd_id": "JD2025_1091970ABA9FA6",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2025
       },
       {
         "change_id": "CHANGE_0010",
+        "content_hash": null,
         "evidence_id": "CHANGE_0010_EV01",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_E027E57610",
         "item_name": "Java",
         "item_type": "技能",
         "jd_id": "JD2026_00B5F705C07291",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0010",
+        "content_hash": null,
         "evidence_id": "CHANGE_0010_EV02",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_E027E57610",
         "item_name": "Java",
         "item_type": "技能",
         "jd_id": "JD2026_0CF5C02CAAE67B",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
       },
       {
         "change_id": "CHANGE_0010",
+        "content_hash": null,
         "evidence_id": "CHANGE_0010_EV03",
         "evidence_text": "负责大模型智能体平台后端开发与可靠交付。岗位要求：熟练掌握 Java、Spring Cloud、Kafka、Kubernetes 与 Redis，具备云原生微服务经验。",
         "extraction_confidence": 0.9,
+        "fetched_at": null,
         "item_id": "SKILL_E027E57610",
         "item_name": "Java",
         "item_type": "技能",
         "jd_id": "JD2026_10C231FDF4A812",
+        "publish_time": null,
         "raw_job_title": "Java开发工程师",
+        "source_names": [],
+        "source_urls": [],
+        "source_version_id": null,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
         "year": 2026
@@ -7909,6 +8697,7 @@
         "deleted_count": 3,
         "enhanced_count": 0,
         "job_family": "研发",
+        "modified_count": 0,
         "stable_core_count": 2,
         "standard_job_id": "JOB_96D3148D3D",
         "standard_job_name": "Java开发工程师",
@@ -8076,6 +8865,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-000",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "58E4FB49EAE9164CDBBF358AD41205F80CC041A5",
@@ -8086,6 +8893,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -8249,6 +9057,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-001",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "A9DD029F91B2CF1B1724029B20F53F3689B8C9DD",
@@ -8259,6 +9085,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -8422,6 +9249,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-002",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "007D85610164613DDCB82BE056D6039F8A4B07EA",
@@ -8432,6 +9277,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -8595,6 +9441,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-003",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "FAF3BC7443D170EE01F4B02CF527011C6EECB207",
@@ -8605,6 +9469,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -8768,6 +9633,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-004",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "C26E8FBA180397F89244EC12FD5C765F22C379C9",
@@ -8778,6 +9661,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -8941,6 +9825,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-005",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "0C09263768E3A561B2ABF44ABC319B6E989077B0",
@@ -8951,6 +9853,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -9114,6 +10017,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-006",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "7E92EEFFDC63DBB28F3DB7D5A49A6383CE31085E",
@@ -9124,6 +10045,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -9287,6 +10209,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-007",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "1091970ABA9FA600E5D2EE1C69B42648F3DBD70B",
@@ -9297,6 +10237,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -9460,6 +10401,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-008",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "DAA511B55A939E24BA7C9448F7C0E77B27D590E5",
@@ -9470,6 +10429,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -9633,6 +10593,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 5,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2025-009",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "7D2540420936B90F751851CA005151E1AFBB4448",
@@ -9643,6 +10621,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_44345876DE",
@@ -9843,6 +10822,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-020",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "1292DB6594B411555C8FA8025555A4378CEB7AFD",
@@ -9853,6 +10850,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -10057,6 +11055,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-021",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "95A3AD4CBA8D004D4EB394C153C9EE1CDA13926F",
@@ -10067,6 +11083,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -10271,6 +11288,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-022",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "50916D8069E01F9674DF0D995AE6D0398B22DA47",
@@ -10281,6 +11316,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -10485,6 +11521,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-023",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "A410B3F79BC1931EF5919FC54569D897B95DACED",
@@ -10495,6 +11549,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -10699,6 +11754,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-024",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "17DE5DA3D71F3ADA7182EDA7D68AF4BD773CD056",
@@ -10709,6 +11782,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -10913,6 +11987,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-025",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "0CF5C02CAAE67BCACC8B4C09BE55CA5A0C21C331",
@@ -10923,6 +12015,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -11127,6 +12220,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-026",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "10C231FDF4A81260AD5550135342FA2F32C03A58",
@@ -11137,6 +12248,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -11341,6 +12453,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-027",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "00B5F705C07291B57319925B7F04DD2F22F47F1C",
@@ -11351,6 +12481,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -11555,6 +12686,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-028",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "E245AE7A23CD77D27191ADF9B86D2FA26AAA86B6",
@@ -11565,6 +12714,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -11769,6 +12919,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-029",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "14C3BDB5FA081A6CA6178E03DF9B55853BAF0033",
@@ -11779,6 +12947,7 @@
         "unique_responsibility_names": [],
         "unique_scenario_ids": [],
         "unique_scenario_names": [],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_24071B57A1",
           "SKILL_370515D5B1",
@@ -11993,6 +13162,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-040",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "A1DDE5908CA74FADDDA9DD179C2EC03AD46DE397",
@@ -12007,6 +13194,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -12221,6 +13409,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-041",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "54DD5AE5B6E0797D67A23F84626DF8FF16A8693B",
@@ -12235,6 +13441,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -12449,6 +13656,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-042",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "E8BA7CB69924F3E24209731C6F1BAF7017BBCA47",
@@ -12463,6 +13688,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -12677,6 +13903,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-043",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "8B241972BE82AEA77DA937F2C9DC4343771A8413",
@@ -12691,6 +13935,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -12905,6 +14150,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-044",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "B268D9250F66195A12580436D65D9B59C0D57CB9",
@@ -12919,6 +14182,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -13133,6 +14397,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-045",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "097B8A37359590C7879F08221D00EF04F08CAC8C",
@@ -13147,6 +14429,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -13361,6 +14644,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-046",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "CA6666C83631D26F721FD2EC3D484DB53724FCE6",
@@ -13375,6 +14676,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -13589,6 +14891,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-047",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "77208918D60CF297486E42D9AB37AE26E344EEA0",
@@ -13603,6 +14923,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -13817,6 +15138,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-048",
         "source_platform": "competition_demo_open_b",
         "source_record_hash": "C639F54685F60206D5E740561D981791A4E2D29D",
@@ -13831,6 +15170,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -14045,6 +15385,24 @@
         "salary_average": null,
         "salary_max": null,
         "salary_min": null,
+        "skill_candidate_only_matches": [],
+        "skill_extraction_route": {
+          "budget_policy": {
+            "embedding": "local_zero_api_cost",
+            "flash": "priority_queue_with_global_rate_cap",
+            "pro": "disagreement_only_with_global_rate_cap"
+          },
+          "candidate_only_count": 0,
+          "keyword_count": 7,
+          "reasons": [],
+          "review_priority": 10,
+          "run_embedding": false,
+          "run_flash": false,
+          "run_keyword": true,
+          "run_pro": false,
+          "stage": "keyword_complete",
+          "technical_jd": true
+        },
         "source_job_id": "demo-2026-049",
         "source_platform": "competition_demo_open_a",
         "source_record_hash": "5AA522B0D26B34A38AACB73A31FC563B53A94168",
@@ -14059,6 +15417,7 @@
         "unique_scenario_names": [
           "知识库问答"
         ],
+        "unique_skill_candidate_names": [],
         "unique_skill_ids": [
           "SKILL_0610B86ADB",
           "SKILL_1879DA5549",
@@ -14101,35 +15460,14 @@
               "JD2026_5AA522B0D26B34"
             ],
             "evidence_scope": "仅使用本次 retrieve 返回的 JobRecord；未执行二次技能检索。",
-            "pending_review_skill_count": 0,
+            "pending_review_skill_count": 1,
             "retrieved_jd_count": 10,
             "total_evidence_count": 10,
-            "verified_skill_count": 11
+            "verified_skill_count": 8
           },
           "generation_mode": "offline_evidence_constrained_rag",
           "name": "AI智能体编排工程师",
           "validation_policy": "复用岗位定义 RAG 的证据聚合；只保留受控词表或冻结字典已抽取技能，且待审核能力不能进入正式图谱或匹配分数。"
-        }
-      },
-      {
-        "key": "skill_b4a06b2bf20349932b34",
-        "label": "Skill",
-        "properties": {
-          "name": "模型评估"
-        }
-      },
-      {
-        "key": "skill_94b8d2ab625dd979231e",
-        "label": "Skill",
-        "properties": {
-          "name": "大语言模型"
-        }
-      },
-      {
-        "key": "skill_47ea400dcb2c48746503",
-        "label": "Skill",
-        "properties": {
-          "name": "向量数据库"
         }
       },
       {
@@ -14167,18 +15505,20 @@
         }
       },
       {
-        "key": "skill_c69c9e96c37a8c10b056",
-        "label": "Skill",
-        "properties": {
-          "name": "智能体开发"
-        }
-      },
-      {
         "key": "skill_63c34d5ded165a695acd",
         "label": "Skill",
         "properties": {
           "category": "AI算法",
           "name": "LangChain",
+          "technology_stack": "ai"
+        }
+      },
+      {
+        "key": "skill_674900a77b798af1723b",
+        "label": "Skill",
+        "properties": {
+          "category": "AI算法",
+          "name": "LLM",
           "technology_stack": "ai"
         }
       },
@@ -14189,6 +15529,15 @@
           "category": "开发框架",
           "name": "FastAPI",
           "technology_stack": "framework"
+        }
+      },
+      {
+        "key": "skill_11b39c93777e8f1f3983",
+        "label": "Skill",
+        "properties": {
+          "category": "AI算法",
+          "name": "Agent",
+          "technology_stack": "ai"
         }
       },
       {
@@ -14580,24 +15929,6 @@
           "normalized_jd_id": "JD2026_1292DB6594B411",
           "raw_job_version_id": "rawv_115ae861c4aed02aee45",
           "source_content_hash": "936e2b07935952ba959976f07581c1e283fbaa17c121f8908a333c04fdf22b28"
-        }
-      },
-      {
-        "key": "skill_674900a77b798af1723b",
-        "label": "Skill",
-        "properties": {
-          "category": "AI算法",
-          "name": "LLM",
-          "technology_stack": "ai"
-        }
-      },
-      {
-        "key": "skill_11b39c93777e8f1f3983",
-        "label": "Skill",
-        "properties": {
-          "category": "AI算法",
-          "name": "Agent",
-          "technology_stack": "ai"
         }
       },
       {
@@ -15020,105 +16351,6 @@
           ],
           "skill_level": "proficient",
           "snippets": [
-            "...：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-          ],
-          "status": "已验证"
-        },
-        "to": {
-          "key": "skill_b4a06b2bf20349932b34",
-          "label": "Skill"
-        },
-        "type": "REQUIRES"
-      },
-      {
-        "from": {
-          "key": "position_310f662ece248aeea013",
-          "label": "Position"
-        },
-        "properties": {
-          "confidence": 0.77,
-          "evidence_ids": [
-            "JD2026_A1DDE5908CA74F",
-            "JD2026_54DD5AE5B6E079",
-            "JD2026_E8BA7CB69924F3",
-            "JD2026_8B241972BE82AE",
-            "JD2026_B268D9250F6619",
-            "JD2026_097B8A37359590",
-            "JD2026_CA6666C83631D2",
-            "JD2026_77208918D60CF2",
-            "JD2026_C639F54685F602",
-            "JD2026_5AA522B0D26B34"
-          ],
-          "skill_level": "proficient",
-          "snippets": [
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-          ],
-          "status": "已验证"
-        },
-        "to": {
-          "key": "skill_94b8d2ab625dd979231e",
-          "label": "Skill"
-        },
-        "type": "REQUIRES"
-      },
-      {
-        "from": {
-          "key": "position_310f662ece248aeea013",
-          "label": "Position"
-        },
-        "properties": {
-          "confidence": 0.77,
-          "evidence_ids": [
-            "JD2026_A1DDE5908CA74F",
-            "JD2026_54DD5AE5B6E079",
-            "JD2026_E8BA7CB69924F3",
-            "JD2026_8B241972BE82AE",
-            "JD2026_B268D9250F6619",
-            "JD2026_097B8A37359590",
-            "JD2026_CA6666C83631D2",
-            "JD2026_77208918D60CF2",
-            "JD2026_C639F54685F602",
-            "JD2026_5AA522B0D26B34"
-          ],
-          "skill_level": "proficient",
-          "snippets": [
-            "...设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-          ],
-          "status": "已验证"
-        },
-        "to": {
-          "key": "skill_47ea400dcb2c48746503",
-          "label": "Skill"
-        },
-        "type": "REQUIRES"
-      },
-      {
-        "from": {
-          "key": "position_310f662ece248aeea013",
-          "label": "Position"
-        },
-        "properties": {
-          "confidence": 0.77,
-          "evidence_ids": [
-            "JD2026_A1DDE5908CA74F",
-            "JD2026_54DD5AE5B6E079",
-            "JD2026_E8BA7CB69924F3",
-            "JD2026_8B241972BE82AE",
-            "JD2026_B268D9250F6619",
-            "JD2026_097B8A37359590",
-            "JD2026_CA6666C83631D2",
-            "JD2026_77208918D60CF2",
-            "JD2026_C639F54685F602",
-            "JD2026_5AA522B0D26B34"
-          ],
-          "skill_level": "proficient",
-          "snippets": [
             "...智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
             "...智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
             "...智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
@@ -15251,17 +16483,17 @@
           ],
           "skill_level": "proficient",
           "snippets": [
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，...",
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，...",
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，..."
+            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
           ],
           "status": "已验证"
         },
         "to": {
-          "key": "skill_c69c9e96c37a8c10b056",
+          "key": "skill_63c34d5ded165a695acd",
           "label": "Skill"
         },
-        "type": "BONUS_SKILL"
+        "type": "REQUIRES"
       },
       {
         "from": {
@@ -15284,17 +16516,17 @@
           ],
           "skill_level": "proficient",
           "snippets": [
-            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
+            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
           ],
           "status": "已验证"
         },
         "to": {
-          "key": "skill_63c34d5ded165a695acd",
+          "key": "skill_674900a77b798af1723b",
           "label": "Skill"
         },
-        "type": "BONUS_SKILL"
+        "type": "REQUIRES"
       },
       {
         "from": {
@@ -15327,7 +16559,50 @@
           "key": "skill_2dd9eb7d9f0c11864fe0",
           "label": "Skill"
         },
-        "type": "BONUS_SKILL"
+        "type": "REQUIRES"
+      },
+      {
+        "from": {
+          "key": "position_310f662ece248aeea013",
+          "label": "Position"
+        },
+        "properties": {
+          "confidence": 0.6,
+          "evidence_ids": [
+            "JD2026_A1DDE5908CA74F",
+            "JD2026_A1DDE5908CA74F",
+            "JD2026_54DD5AE5B6E079",
+            "JD2026_54DD5AE5B6E079",
+            "JD2026_E8BA7CB69924F3",
+            "JD2026_E8BA7CB69924F3",
+            "JD2026_8B241972BE82AE",
+            "JD2026_8B241972BE82AE",
+            "JD2026_B268D9250F6619",
+            "JD2026_B268D9250F6619",
+            "JD2026_097B8A37359590",
+            "JD2026_097B8A37359590",
+            "JD2026_CA6666C83631D2",
+            "JD2026_CA6666C83631D2",
+            "JD2026_77208918D60CF2",
+            "JD2026_77208918D60CF2",
+            "JD2026_C639F54685F602",
+            "JD2026_C639F54685F602",
+            "JD2026_5AA522B0D26B34",
+            "JD2026_5AA522B0D26B34"
+          ],
+          "skill_level": "proficient",
+          "snippets": [
+            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，...",
+            "...答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，..."
+          ],
+          "status": "待审核"
+        },
+        "to": {
+          "key": "skill_11b39c93777e8f1f3983",
+          "label": "Skill"
+        },
+        "type": "CANDIDATE_BONUS_SKILL"
       },
       {
         "from": {
@@ -16745,8 +18020,8 @@
     {
       "index": 5,
       "metrics": {
-        "node_count": 96,
-        "relationship_count": 100
+        "node_count": 92,
+        "relationship_count": 98
       },
       "name": "岗位能力知识图谱层",
       "status": "preview_ready"
@@ -16754,7 +18029,7 @@
     {
       "index": 6,
       "metrics": {
-        "match_score": 42.14,
+        "match_score": 55.74,
         "resume_skill_count": 6
       },
       "name": "简历解析与人岗匹配层",
@@ -16763,7 +18038,7 @@
     {
       "index": 7,
       "metrics": {
-        "learning_step_count": 6
+        "learning_step_count": 4
       },
       "name": "可视化展示与学习路径推荐层",
       "status": "completed"
@@ -16783,42 +18058,15 @@
         "JD2026_CA6666C83631D2",
         "JD2026_E8BA7CB69924F3"
       ],
-      "generated_from_match_score": 42.14,
+      "generated_from_match_score": 55.74,
       "note": "路径由已验证岗位能力缺口和显式先修关系生成；待审核能力不进入必修路径，学习资源需由用户或导师结合实际情况选择。",
       "role_name": "AI智能体编排工程师",
       "schema_version": "1.0",
       "steps": [
         {
-          "acceptance_criteria": "完成一个包含模型评估的可运行项目，保留代码、测试和结果说明，并由人工或自动测试验收。",
-          "objective": "掌握模型评估的核心概念，并能在目标岗位场景中独立应用。",
-          "order": 1,
-          "phase": "核心技能",
-          "prerequisites": [],
-          "reason": "岗位必备能力缺口",
-          "skill": "模型评估"
-        },
-        {
-          "acceptance_criteria": "完成一个包含大语言模型的可运行项目，保留代码、测试和结果说明，并由人工或自动测试验收。",
-          "objective": "掌握大语言模型的核心概念，并能在目标岗位场景中独立应用。",
-          "order": 2,
-          "phase": "核心技能",
-          "prerequisites": [],
-          "reason": "岗位必备能力缺口",
-          "skill": "大语言模型"
-        },
-        {
-          "acceptance_criteria": "完成一个包含向量数据库的可运行项目，保留代码、测试和结果说明，并由人工或自动测试验收。",
-          "objective": "掌握向量数据库的核心概念，并能在目标岗位场景中独立应用。",
-          "order": 3,
-          "phase": "核心技能",
-          "prerequisites": [],
-          "reason": "岗位必备能力缺口",
-          "skill": "向量数据库"
-        },
-        {
           "acceptance_criteria": "完成一个包含MCP的可运行项目，保留代码、测试和结果说明，并由人工或自动测试验收。",
           "objective": "掌握MCP的核心概念，并能在目标岗位场景中独立应用。",
-          "order": 4,
+          "order": 1,
           "phase": "核心技能",
           "prerequisites": [],
           "reason": "岗位必备能力缺口",
@@ -16827,19 +18075,19 @@
         {
           "acceptance_criteria": "完成一个包含LangChain的可运行项目，保留代码、测试和结果说明，并由人工或自动测试验收。",
           "objective": "掌握LangChain的核心概念，并能在目标岗位场景中独立应用。",
-          "order": 5,
+          "order": 2,
           "phase": "岗位场景",
           "prerequisites": [
             "Python",
             "RAG"
           ],
-          "reason": "必备能力的前置基础",
+          "reason": "岗位必备能力缺口",
           "skill": "LangChain"
         },
         {
           "acceptance_criteria": "完成一个包含LangGraph的可运行项目，保留代码、测试和结果说明，并由人工或自动测试验收。",
           "objective": "掌握LangGraph的核心概念，并能在目标岗位场景中独立应用。",
-          "order": 6,
+          "order": 3,
           "phase": "岗位场景",
           "prerequisites": [
             "Python",
@@ -16847,6 +18095,15 @@
           ],
           "reason": "岗位必备能力缺口",
           "skill": "LangGraph"
+        },
+        {
+          "acceptance_criteria": "完成一个包含LLM的可运行项目，保留代码、测试和结果说明，并由人工或自动测试验收。",
+          "objective": "掌握LLM的核心概念，并能在目标岗位场景中独立应用。",
+          "order": 4,
+          "phase": "岗位场景",
+          "prerequisites": [],
+          "reason": "岗位必备能力缺口",
+          "skill": "LLM"
         }
       ]
     },
@@ -16854,23 +18111,23 @@
       "confidence": 0.77,
       "decision": "存在明显能力差距",
       "dimension_scores": {
-        "bonus_skills": 33.33,
         "education": 100.0,
         "experience": 100.0,
-        "required_skills": 28.57,
-        "skill_level": 50.0
+        "required_skills": 42.86,
+        "skill_level": 66.67
       },
       "dimension_weights": {
-        "bonus_skills": 0.15,
-        "education": 0.075,
-        "experience": 0.075,
-        "required_skills": 0.6,
-        "skill_level": 0.1
+        "education": 0.0882,
+        "experience": 0.0882,
+        "required_skills": 0.7059,
+        "skill_level": 0.1176
       },
       "education_gap": null,
-      "excluded_pending_skills": [],
+      "excluded_pending_skills": [
+        "Agent"
+      ],
       "experience_gap": null,
-      "explanation": "必备技能命中2/7，缺失5项；评分仅使用已验证岗位能力，另有0项待审核能力未计分。",
+      "explanation": "必备技能命中3/7，缺失4项；评分仅使用已验证岗位能力，另有1项待审核能力未计分。",
       "level_gaps": [
         {
           "current": "unknown",
@@ -16878,23 +18135,21 @@
           "skill": "RAG"
         }
       ],
-      "matched_bonus_skills": [
-        "FastAPI"
-      ],
+      "matched_bonus_skills": [],
       "matched_required_skills": [
         "RAG",
-        "Python"
+        "Python",
+        "FastAPI"
       ],
       "missing_required_skills": [
-        "模型评估",
-        "大语言模型",
-        "向量数据库",
         "MCP",
-        "LangGraph"
+        "LangGraph",
+        "LangChain",
+        "LLM"
       ],
       "role_name": "AI智能体编排工程师",
       "schema_version": "1.0",
-      "score": 42.14,
+      "score": 55.74,
       "target_evidence_ids": [
         "JD2026_097B8A37359590",
         "JD2026_54DD5AE5B6E079",
@@ -16992,6 +18247,7 @@
           "change_id": "CHANGE_0004",
           "change_strength": 1.0,
           "change_type": "删除候选",
+          "competition_change_action": "删除",
           "confidence": 0.85,
           "current_frequency": 0.0,
           "current_item_jd_count": 0,
@@ -17025,6 +18281,7 @@
           "change_id": "CHANGE_0009",
           "change_strength": 1.0,
           "change_type": "删除候选",
+          "competition_change_action": "删除",
           "confidence": 0.85,
           "current_frequency": 0.0,
           "current_item_jd_count": 0,
@@ -17058,6 +18315,7 @@
           "change_id": "CHANGE_0003",
           "change_strength": 1.0,
           "change_type": "删除候选",
+          "competition_change_action": "删除",
           "confidence": 0.85,
           "current_frequency": 0.0,
           "current_item_jd_count": 0,
@@ -17091,6 +18349,7 @@
           "change_id": "CHANGE_0010",
           "change_strength": 0.0,
           "change_type": "持续核心",
+          "competition_change_action": "无变更",
           "confidence": 0.85,
           "current_frequency": 1.0,
           "current_item_jd_count": 10,
@@ -17124,6 +18383,7 @@
           "change_id": "CHANGE_0001",
           "change_strength": 0.0,
           "change_type": "持续核心",
+          "competition_change_action": "无变更",
           "confidence": 0.85,
           "current_frequency": 1.0,
           "current_item_jd_count": 10,
@@ -17157,6 +18417,7 @@
           "change_id": "CHANGE_0005",
           "change_strength": 1.0,
           "change_type": "新增候选",
+          "competition_change_action": "新增",
           "confidence": 0.85,
           "current_frequency": 1.0,
           "current_item_jd_count": 10,
@@ -17190,6 +18451,7 @@
           "change_id": "CHANGE_0007",
           "change_strength": 1.0,
           "change_type": "新增候选",
+          "competition_change_action": "新增",
           "confidence": 0.85,
           "current_frequency": 1.0,
           "current_item_jd_count": 10,
@@ -17223,6 +18485,7 @@
           "change_id": "CHANGE_0008",
           "change_strength": 1.0,
           "change_type": "新增候选",
+          "competition_change_action": "新增",
           "confidence": 0.85,
           "current_frequency": 1.0,
           "current_item_jd_count": 10,
@@ -17256,6 +18519,7 @@
           "change_id": "CHANGE_0002",
           "change_strength": 1.0,
           "change_type": "新增候选",
+          "competition_change_action": "新增",
           "confidence": 0.85,
           "current_frequency": 1.0,
           "current_item_jd_count": 10,
@@ -17289,6 +18553,7 @@
           "change_id": "CHANGE_0006",
           "change_strength": 1.0,
           "change_type": "新增候选",
+          "competition_change_action": "新增",
           "confidence": 0.85,
           "current_frequency": 1.0,
           "current_item_jd_count": 10,
@@ -17317,94 +18582,42 @@
       "bonus_skills": [
         {
           "company_count": 10,
-          "confidence": 0.77,
-          "consistency_score": 1.0,
-          "evidence_count": 10,
+          "confidence": 0.6,
+          "consistency_score": 0.722,
+          "evidence_count": 20,
           "evidence_ids": [
             "JD2026_A1DDE5908CA74F",
+            "JD2026_A1DDE5908CA74F",
+            "JD2026_54DD5AE5B6E079",
             "JD2026_54DD5AE5B6E079",
             "JD2026_E8BA7CB69924F3",
+            "JD2026_E8BA7CB69924F3",
+            "JD2026_8B241972BE82AE",
             "JD2026_8B241972BE82AE",
             "JD2026_B268D9250F6619",
+            "JD2026_B268D9250F6619",
+            "JD2026_097B8A37359590",
             "JD2026_097B8A37359590",
             "JD2026_CA6666C83631D2",
+            "JD2026_CA6666C83631D2",
+            "JD2026_77208918D60CF2",
             "JD2026_77208918D60CF2",
             "JD2026_C639F54685F602",
+            "JD2026_C639F54685F602",
+            "JD2026_5AA522B0D26B34",
             "JD2026_5AA522B0D26B34"
           ],
           "minimum_level": "proficient",
           "provider_count": 2,
-          "required_signal_count": 0,
-          "skill": "智能体开发",
+          "required_signal_count": 10,
+          "skill": "Agent",
           "snippets": [
             "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，...",
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，...",
+            "...答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
             "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，..."
           ],
           "source_type_count": 1,
-          "status": "已验证",
-          "verifier_reason": "",
-          "verifier_verdict": ""
-        },
-        {
-          "company_count": 10,
-          "confidence": 0.77,
-          "consistency_score": 1.0,
-          "evidence_count": 10,
-          "evidence_ids": [
-            "JD2026_A1DDE5908CA74F",
-            "JD2026_54DD5AE5B6E079",
-            "JD2026_E8BA7CB69924F3",
-            "JD2026_8B241972BE82AE",
-            "JD2026_B268D9250F6619",
-            "JD2026_097B8A37359590",
-            "JD2026_CA6666C83631D2",
-            "JD2026_77208918D60CF2",
-            "JD2026_C639F54685F602",
-            "JD2026_5AA522B0D26B34"
-          ],
-          "minimum_level": "proficient",
-          "provider_count": 2,
-          "required_signal_count": 10,
-          "skill": "LangChain",
-          "snippets": [
-            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-          ],
-          "source_type_count": 1,
-          "status": "已验证",
-          "verifier_reason": "",
-          "verifier_verdict": ""
-        },
-        {
-          "company_count": 10,
-          "confidence": 0.77,
-          "consistency_score": 1.0,
-          "evidence_count": 10,
-          "evidence_ids": [
-            "JD2026_A1DDE5908CA74F",
-            "JD2026_54DD5AE5B6E079",
-            "JD2026_E8BA7CB69924F3",
-            "JD2026_8B241972BE82AE",
-            "JD2026_B268D9250F6619",
-            "JD2026_097B8A37359590",
-            "JD2026_CA6666C83631D2",
-            "JD2026_77208918D60CF2",
-            "JD2026_C639F54685F602",
-            "JD2026_5AA522B0D26B34"
-          ],
-          "minimum_level": "proficient",
-          "provider_count": 2,
-          "required_signal_count": 10,
-          "skill": "FastAPI",
-          "snippets": [
-            "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-          ],
-          "source_type_count": 1,
-          "status": "已验证",
+          "status": "待审核",
           "verifier_reason": "",
           "verifier_verdict": ""
         }
@@ -17429,10 +18642,10 @@
       ],
       "discovery": {
         "candidate_id": "CAND_AUTO_001",
-        "classification": "待LLM语义判定",
-        "classification_reason": "已有岗位基线覆盖不足，但低相似度不能单独证明形成新岗位，需要LLM判断职责是否构成独立闭环。",
+        "classification": "既有岗位能力更新",
+        "classification_reason": "能力簇命中既有岗位“AI应用开发工程师”的稳定技能锚点：FastAPI、LangChain、LangGraph、RAG",
         "overall_score": 0.7786,
-        "review_status": "等待LLM语义判定"
+        "review_status": "待人工审核"
       },
       "evidence_summary": {
         "evidence_ids": [
@@ -17448,109 +18661,16 @@
           "JD2026_5AA522B0D26B34"
         ],
         "evidence_scope": "仅使用本次 retrieve 返回的 JobRecord；未执行二次技能检索。",
-        "pending_review_skill_count": 0,
+        "pending_review_skill_count": 1,
         "retrieved_jd_count": 10,
         "total_evidence_count": 10,
-        "verified_skill_count": 11
+        "verified_skill_count": 8
       },
       "generated_at": "2026-08-01T00:00:00+00:00",
       "generation_mode": "offline_evidence_constrained_rag",
       "minimum_education": "本科",
       "minimum_experience_years": 3,
       "required_skills": [
-        {
-          "company_count": 10,
-          "confidence": 0.77,
-          "consistency_score": 1.0,
-          "evidence_count": 10,
-          "evidence_ids": [
-            "JD2026_A1DDE5908CA74F",
-            "JD2026_54DD5AE5B6E079",
-            "JD2026_E8BA7CB69924F3",
-            "JD2026_8B241972BE82AE",
-            "JD2026_B268D9250F6619",
-            "JD2026_097B8A37359590",
-            "JD2026_CA6666C83631D2",
-            "JD2026_77208918D60CF2",
-            "JD2026_C639F54685F602",
-            "JD2026_5AA522B0D26B34"
-          ],
-          "minimum_level": "proficient",
-          "provider_count": 2,
-          "required_signal_count": 10,
-          "skill": "模型评估",
-          "snippets": [
-            "...：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-          ],
-          "source_type_count": 1,
-          "status": "已验证",
-          "verifier_reason": "",
-          "verifier_verdict": ""
-        },
-        {
-          "company_count": 10,
-          "confidence": 0.77,
-          "consistency_score": 1.0,
-          "evidence_count": 10,
-          "evidence_ids": [
-            "JD2026_A1DDE5908CA74F",
-            "JD2026_54DD5AE5B6E079",
-            "JD2026_E8BA7CB69924F3",
-            "JD2026_8B241972BE82AE",
-            "JD2026_B268D9250F6619",
-            "JD2026_097B8A37359590",
-            "JD2026_CA6666C83631D2",
-            "JD2026_77208918D60CF2",
-            "JD2026_C639F54685F602",
-            "JD2026_5AA522B0D26B34"
-          ],
-          "minimum_level": "proficient",
-          "provider_count": 2,
-          "required_signal_count": 10,
-          "skill": "大语言模型",
-          "snippets": [
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-          ],
-          "source_type_count": 1,
-          "status": "已验证",
-          "verifier_reason": "",
-          "verifier_verdict": ""
-        },
-        {
-          "company_count": 10,
-          "confidence": 0.77,
-          "consistency_score": 1.0,
-          "evidence_count": 10,
-          "evidence_ids": [
-            "JD2026_A1DDE5908CA74F",
-            "JD2026_54DD5AE5B6E079",
-            "JD2026_E8BA7CB69924F3",
-            "JD2026_8B241972BE82AE",
-            "JD2026_B268D9250F6619",
-            "JD2026_097B8A37359590",
-            "JD2026_CA6666C83631D2",
-            "JD2026_77208918D60CF2",
-            "JD2026_C639F54685F602",
-            "JD2026_5AA522B0D26B34"
-          ],
-          "minimum_level": "proficient",
-          "provider_count": 2,
-          "required_signal_count": 10,
-          "skill": "向量数据库",
-          "snippets": [
-            "...设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
-            "...设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
-          ],
-          "source_type_count": 1,
-          "status": "已验证",
-          "verifier_reason": "",
-          "verifier_verdict": ""
-        },
         {
           "company_count": 10,
           "confidence": 0.77,
@@ -17669,6 +18789,99 @@
             "...负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
             "...负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
             "...负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
+          ],
+          "source_type_count": 1,
+          "status": "已验证",
+          "verifier_reason": "",
+          "verifier_verdict": ""
+        },
+        {
+          "company_count": 10,
+          "confidence": 0.77,
+          "consistency_score": 1.0,
+          "evidence_count": 10,
+          "evidence_ids": [
+            "JD2026_A1DDE5908CA74F",
+            "JD2026_54DD5AE5B6E079",
+            "JD2026_E8BA7CB69924F3",
+            "JD2026_8B241972BE82AE",
+            "JD2026_B268D9250F6619",
+            "JD2026_097B8A37359590",
+            "JD2026_CA6666C83631D2",
+            "JD2026_77208918D60CF2",
+            "JD2026_C639F54685F602",
+            "JD2026_5AA522B0D26B34"
+          ],
+          "minimum_level": "proficient",
+          "provider_count": 2,
+          "required_signal_count": 10,
+          "skill": "LangChain",
+          "snippets": [
+            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
+          ],
+          "source_type_count": 1,
+          "status": "已验证",
+          "verifier_reason": "",
+          "verifier_verdict": ""
+        },
+        {
+          "company_count": 10,
+          "confidence": 0.77,
+          "consistency_score": 1.0,
+          "evidence_count": 10,
+          "evidence_ids": [
+            "JD2026_A1DDE5908CA74F",
+            "JD2026_54DD5AE5B6E079",
+            "JD2026_E8BA7CB69924F3",
+            "JD2026_8B241972BE82AE",
+            "JD2026_B268D9250F6619",
+            "JD2026_097B8A37359590",
+            "JD2026_CA6666C83631D2",
+            "JD2026_77208918D60CF2",
+            "JD2026_C639F54685F602",
+            "JD2026_5AA522B0D26B34"
+          ],
+          "minimum_level": "proficient",
+          "provider_count": 2,
+          "required_signal_count": 10,
+          "skill": "LLM",
+          "snippets": [
+            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...岗位：AI智能体编排工程师 职位描述：负责企业 AI 智能体工作流设计与交付，应用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
+          ],
+          "source_type_count": 1,
+          "status": "已验证",
+          "verifier_reason": "",
+          "verifier_verdict": ""
+        },
+        {
+          "company_count": 10,
+          "confidence": 0.77,
+          "consistency_score": 1.0,
+          "evidence_count": 10,
+          "evidence_ids": [
+            "JD2026_A1DDE5908CA74F",
+            "JD2026_54DD5AE5B6E079",
+            "JD2026_E8BA7CB69924F3",
+            "JD2026_8B241972BE82AE",
+            "JD2026_B268D9250F6619",
+            "JD2026_097B8A37359590",
+            "JD2026_CA6666C83631D2",
+            "JD2026_77208918D60CF2",
+            "JD2026_C639F54685F602",
+            "JD2026_5AA522B0D26B34"
+          ],
+          "minimum_level": "proficient",
+          "provider_count": 2,
+          "required_signal_count": 10,
+          "skill": "FastAPI",
+          "snippets": [
+            "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。...",
+            "...用于企业知识库问答场景。任职要求：熟练掌握 Python、大语言模型、RAG、LangChain、LangGraph、MCP、向量数据库和 FastAPI，具备智能体开发与模型评估经验。..."
           ],
           "source_type_count": 1,
           "status": "已验证",

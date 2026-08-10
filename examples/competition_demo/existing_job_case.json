@@ -11,6 +11,7 @@
       "change_id": "CHANGE_0004",
       "change_strength": 1.0,
       "change_type": "删除候选",
+      "competition_change_action": "删除",
       "confidence": 0.85,
       "current_frequency": 0.0,
       "current_item_jd_count": 0,
@@ -44,6 +45,7 @@
       "change_id": "CHANGE_0009",
       "change_strength": 1.0,
       "change_type": "删除候选",
+      "competition_change_action": "删除",
       "confidence": 0.85,
       "current_frequency": 0.0,
       "current_item_jd_count": 0,
@@ -77,6 +79,7 @@
       "change_id": "CHANGE_0003",
       "change_strength": 1.0,
       "change_type": "删除候选",
+      "competition_change_action": "删除",
       "confidence": 0.85,
       "current_frequency": 0.0,
       "current_item_jd_count": 0,
@@ -110,6 +113,7 @@
       "change_id": "CHANGE_0010",
       "change_strength": 0.0,
       "change_type": "持续核心",
+      "competition_change_action": "无变更",
       "confidence": 0.85,
       "current_frequency": 1.0,
       "current_item_jd_count": 10,
@@ -143,6 +147,7 @@
       "change_id": "CHANGE_0001",
       "change_strength": 0.0,
       "change_type": "持续核心",
+      "competition_change_action": "无变更",
       "confidence": 0.85,
       "current_frequency": 1.0,
       "current_item_jd_count": 10,
@@ -176,6 +181,7 @@
       "change_id": "CHANGE_0005",
       "change_strength": 1.0,
       "change_type": "新增候选",
+      "competition_change_action": "新增",
       "confidence": 0.85,
       "current_frequency": 1.0,
       "current_item_jd_count": 10,
@@ -209,6 +215,7 @@
       "change_id": "CHANGE_0007",
       "change_strength": 1.0,
       "change_type": "新增候选",
+      "competition_change_action": "新增",
       "confidence": 0.85,
       "current_frequency": 1.0,
       "current_item_jd_count": 10,
@@ -242,6 +249,7 @@
       "change_id": "CHANGE_0008",
       "change_strength": 1.0,
       "change_type": "新增候选",
+      "competition_change_action": "新增",
       "confidence": 0.85,
       "current_frequency": 1.0,
       "current_item_jd_count": 10,
@@ -275,6 +283,7 @@
       "change_id": "CHANGE_0002",
       "change_strength": 1.0,
       "change_type": "新增候选",
+      "competition_change_action": "新增",
       "confidence": 0.85,
       "current_frequency": 1.0,
       "current_item_jd_count": 10,
@@ -308,6 +317,7 @@
       "change_id": "CHANGE_0006",
       "change_strength": 1.0,
       "change_type": "新增候选",
+      "competition_change_action": "新增",
       "confidence": 0.85,
       "current_frequency": 1.0,
       "current_item_jd_count": 10,
@@ -541,6 +551,24 @@
   "claim_boundary": "变化均为待人工审核的观察性候选。",
   "graph_payload": {
     "nodes": [
+      {
+        "key": "skill_674900a77b798af1723b",
+        "label": "Skill",
+        "properties": {
+          "category": "AI算法",
+          "name": "LLM",
+          "technology_stack": "ai"
+        }
+      },
+      {
+        "key": "skill_11b39c93777e8f1f3983",
+        "label": "Skill",
+        "properties": {
+          "category": "AI算法",
+          "name": "Agent",
+          "technology_stack": "ai"
+        }
+      },
       {
         "key": "JOB_96D3148D3D",
         "label": "Position",
@@ -793,24 +821,6 @@
           "source": "competition_demo_open_b",
           "title": "Java开发工程师",
           "year": 2026
-        }
-      },
-      {
-        "key": "skill_674900a77b798af1723b",
-        "label": "Skill",
-        "properties": {
-          "category": "AI算法",
-          "name": "LLM",
-          "technology_stack": "ai"
-        }
-      },
-      {
-        "key": "skill_11b39c93777e8f1f3983",
-        "label": "Skill",
-        "properties": {
-          "category": "AI算法",
-          "name": "Agent",
-          "technology_stack": "ai"
         }
       },
       {

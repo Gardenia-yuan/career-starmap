@@ -13,7 +13,7 @@ from typing import Annotated, Any, Literal
 import httpx
 from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, Field, model_validator
 from starlette.concurrency import run_in_threadpool
 from starlette.staticfiles import StaticFiles
@@ -211,6 +211,11 @@ app.mount(
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 def dashboard() -> str:
     return STATIC_INDEX.read_text(encoding="utf-8")
+
+
+@app.get("/favicon.ico", include_in_schema=False, status_code=204)
+def favicon() -> Response:
+    return Response(status_code=204)
 
 
 @app.get("/health")

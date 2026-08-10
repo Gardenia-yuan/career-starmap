@@ -3,408 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="职海星图：多源岗位证据、能力图谱、人岗诊断与人工审核的一体化演示平台。">
-  <title>职海星图 · 岗位能力图谱与人岗诊断</title>
+  <meta name="description" content="职海星图：面向新一代信息技术岗位的发现、演化、能力图谱与职业诊断系统。">
+  <title>职海星图 · 岗位能力智能分析系统</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23246bfd' d='m16 1 3.6 11.4L31 16l-11.4 3.6L16 31l-3.6-11.4L1 16l11.4-3.6L16 1Z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <a class="skip-link" href="#workspace">跳到主要内容</a>
+  <div class="product-shell">
+    <aside class="product-sidebar">
+      <a class="brand" href="#discovery" aria-label="职海星图首页">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.4 12.6L37 20l-12.6 4.4L20 37l-4.4-12.6L3 20l12.6-4.4L20 3Z"/><circle cx="20" cy="20" r="4"/></svg>
+        <span><strong>职海星图</strong><small>Career StarMap</small></span>
+      </a>
+      <nav class="workspace-nav" role="tablist" aria-label="核心功能">
+        <button class="nav-item" id="tab-discovery" role="tab" aria-selected="true" aria-controls="panel-discovery" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span>新岗位发现</span>
+        </button>
+        <button class="nav-item" id="tab-evolution" role="tab" aria-selected="false" aria-controls="panel-evolution" tabindex="-1" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-4 3 2 5-6"/></svg><span>岗位演化</span>
+        </button>
+        <button class="nav-item" id="tab-graph" role="tab" aria-selected="false" aria-controls="panel-graph" tabindex="-1" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.3 10.8 7.4-3.6M8.3 13.2l7.4 3.6"/></svg><span>能力图谱</span>
+        </button>
+        <button class="nav-item" id="tab-career" role="tab" aria-selected="false" aria-controls="panel-career" tabindex="-1" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5M8 16h7"/></svg><span>职业诊断</span>
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="service-dot" aria-hidden="true"></span>
+        <span><strong>分析服务在线</strong><small>数据结论保留证据来源</small></span>
+      </div>
+    </aside>
 
-  <header class="site-header">
-    <div class="brand-block">
-      <p class="eyebrow">Career StarMap · Evidence First</p>
-      <h1>职海星图</h1>
-      <p class="subtitle">把多源岗位证据、能力演化、人岗差距和人工复核连成一条可解释、可追溯的链路。</p>
-    </div>
-    <nav class="external-links" aria-label="外部资源">
-      <a class="pill-link" href="/docs">API 文档</a>
-      <a class="pill-link" id="kg-link" href="#" hidden>岗位全景图谱</a>
-    </nav>
-  </header>
-
-  <div class="app-shell">
-    <nav class="tab-list" role="tablist" aria-label="平台功能">
-      <button class="tab-button" id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="panel-overview" tabindex="0">
-        <span aria-hidden="true">01</span> 总览
-      </button>
-      <button class="tab-button" id="tab-closed-loop" type="button" role="tab" aria-selected="false" aria-controls="panel-closed-loop" tabindex="-1">
-        <span aria-hidden="true">02</span> 七层闭环
-      </button>
-      <button class="tab-button" id="tab-diagnosis" type="button" role="tab" aria-selected="false" aria-controls="panel-diagnosis" tabindex="-1">
-        <span aria-hidden="true">03</span> 人岗诊断
-      </button>
-      <button class="tab-button" id="tab-evidence" type="button" role="tab" aria-selected="false" aria-controls="panel-evidence" tabindex="-1">
-        <span aria-hidden="true">04</span> 证据与图谱
-      </button>
-      <button class="tab-button" id="tab-review" type="button" role="tab" aria-selected="false" aria-controls="panel-review" tabindex="-1">
-        <span aria-hidden="true">05</span> 人工审核
-      </button>
-      <button class="tab-button" id="tab-pipeline" type="button" role="tab" aria-selected="false" aria-controls="panel-pipeline" tabindex="-1">
-        <span aria-hidden="true">06</span> 数据管道
-      </button>
-    </nav>
-
-    <main id="main-content" tabindex="-1">
-      <div class="global-status" id="app-status" role="status" aria-live="polite" aria-atomic="true">正在加载平台信息…</div>
-
-      <section class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
-        <div class="hero-panel panel">
-          <div>
-            <p class="kicker">统一演示入口</p>
-            <h2>从数据证据到个人成长建议</h2>
-            <p>平台只让已验证能力进入正式评分，待核验结论保留证据并进入人工审核，避免把模型推断直接当成事实。</p>
-            <div class="hero-actions">
-              <button class="primary-action action-auto" id="start-demo" type="button">使用演示数据开始诊断</button>
-              <button class="secondary-action action-auto" id="refresh-overview" type="button">刷新运行状态</button>
-            </div>
-          </div>
-          <div class="hero-orbit" aria-hidden="true">
-            <span class="orbit-core">岗位</span>
-            <span class="orbit-dot dot-one">证据</span>
-            <span class="orbit-dot dot-two">能力</span>
-            <span class="orbit-dot dot-three">人才</span>
-          </div>
+    <div class="product-content">
+      <header class="product-header">
+        <div>
+          <button class="mobile-menu" type="button" aria-label="展开功能导航" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <p class="header-title" id="header-title">新岗位发现</p>
         </div>
-
-        <section aria-labelledby="overview-metrics-title">
-          <div class="section-heading">
-            <div><p class="kicker">Live Overview</p><h2 id="overview-metrics-title">平台运行概况</h2></div>
-            <span class="status-badge" id="overview-health">读取中</span>
-          </div>
-          <div class="metric-grid" id="overview-metrics" aria-live="polite">
-            <div class="metric-card skeleton-card"><span>加载中</span><strong>—</strong></div>
-            <div class="metric-card skeleton-card"><span>加载中</span><strong>—</strong></div>
-            <div class="metric-card skeleton-card"><span>加载中</span><strong>—</strong></div>
-            <div class="metric-card skeleton-card"><span>加载中</span><strong>—</strong></div>
-          </div>
-        </section>
-
-        <section class="panel pipeline-panel" aria-labelledby="pipeline-title">
-          <div class="section-heading compact-heading">
-            <div><p class="kicker">Seven Layers</p><h2 id="pipeline-title">七层闭环</h2></div>
-          </div>
-          <ol class="pipeline-list" id="pipeline-list">
-            <li><span>1</span><strong>多源数据</strong><small>岗位与行业证据</small></li>
-            <li><span>2</span><strong>清洗与可信度</strong><small>去重、溯源与评估</small></li>
-            <li><span>3</span><strong>岗位能力抽取</strong><small>实体、关系与证据</small></li>
-            <li><span>4</span><strong>动态演化</strong><small>新岗位与能力变化</small></li>
-            <li><span>5</span><strong>知识图谱</strong><small>已验证与候选分层</small></li>
-            <li><span>6</span><strong>简历与匹配</strong><small>差距诊断与解释</small></li>
-            <li><span>7</span><strong>可视化推荐</strong><small>学习路径与复核</small></li>
-          </ol>
-        </section>
-
-        <section class="panel demo-ready" aria-labelledby="demo-ready-title">
-          <div>
-            <p class="kicker">Demo Dataset</p>
-            <h2 id="demo-ready-title">演示数据准备状态</h2>
-            <p id="demo-ready-copy">正在从后端读取演示简历、目标岗位和可信度样例。</p>
-          </div>
-          <span class="status-badge" id="demo-ready-badge">读取中</span>
-        </section>
-
-        <section class="panel" aria-labelledby="overview-boundaries-title">
-          <div class="section-heading compact-heading">
-            <div><p class="kicker">Evidence Boundaries</p><h2 id="overview-boundaries-title">演示与证据边界</h2></div>
-          </div>
-          <p class="muted-copy" id="overview-positioning">正在读取平台当前可演示范围。</p>
-          <ul class="boundary-list" id="overview-boundaries"></ul>
-        </section>
-      </section>
-
-      <section class="tab-panel" id="panel-closed-loop" role="tabpanel" aria-labelledby="tab-closed-loop" hidden>
-        <div class="section-heading page-heading">
-          <div>
-            <p class="kicker">End-to-End Workflow</p>
-            <h2>一键运行七层闭环</h2>
-            <p>使用随作品提供的双年度、多来源案例，依次完成采集输入、清洗可信度、能力抽取、新岗位发现、既有岗位演化、图谱、简历匹配与学习路径。</p>
-          </div>
-          <button class="primary-action action-auto" id="run-closed-loop" type="button">运行完整闭环</button>
+        <div class="header-meta">
+          <span id="dataset-time">正在同步数据</span>
+          <button class="primary-button" id="run-analysis" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>运行岗位分析
+          </button>
         </div>
+      </header>
 
-        <section class="panel loop-intro" aria-labelledby="loop-boundary-title">
-          <div>
-            <p class="kicker">Reproducible Demo</p>
-            <h2 id="loop-boundary-title">离线可重复，不访问招聘网站</h2>
-            <p>内置案例包含 2025/2026 两个窗口、2 个来源、30 条 JD。算法结论先进入人工审核；只有批准且通过证据门禁的内容才能发布。</p>
+      <main class="workspace-main" id="workspace" tabindex="-1">
+        <p class="global-status" id="app-status" role="status" aria-live="polite">正在读取岗位数据…</p>
+
+        <section class="workspace-panel" id="panel-discovery" role="tabpanel" aria-labelledby="tab-discovery">
+          <div class="workspace-heading">
+            <div><h1>发现正在形成的新岗位</h1><p>聚合多源市场信号，识别并验证正在形成的岗位，给出有证据支撑的岗位定义与能力要求。</p></div>
           </div>
-          <span class="status-badge" id="closed-loop-status">尚未运行</span>
-        </section>
-
-        <ol class="closed-loop-progress" id="closed-loop-progress" aria-label="七层运行状态">
-          <li><span>1</span><strong>多源数据</strong><small>等待运行</small></li>
-          <li><span>2</span><strong>清洗可信度</strong><small>等待运行</small></li>
-          <li><span>3</span><strong>能力抽取</strong><small>等待运行</small></li>
-          <li><span>4</span><strong>发现与演化</strong><small>等待运行</small></li>
-          <li><span>5</span><strong>知识图谱</strong><small>等待运行</small></li>
-          <li><span>6</span><strong>简历匹配</strong><small>等待运行</small></li>
-          <li><span>7</span><strong>路径推荐</strong><small>等待运行</small></li>
-        </ol>
-
-        <section class="closed-loop-results" id="closed-loop-results" hidden>
-          <div class="metric-grid" id="closed-loop-metrics"></div>
-
-          <div class="split-grid loop-result-grid">
-            <article class="panel" id="new-job-result"></article>
-            <article class="panel" id="evolution-result"></article>
-          </div>
-
-          <section class="panel panorama-panel" aria-labelledby="panorama-title">
-            <div class="section-heading compact-heading">
-              <div>
-                <p class="kicker">Skill-level Panorama</p>
-                <h2 id="panorama-title">新一代信息技术岗位全景图谱</h2>
-                <p>按技术栈和能力级别筛选；虚线为待审核关系，实线为证据支持关系。</p>
+          <div class="discovery-layout">
+            <section class="candidate-pane" aria-labelledby="candidate-list-title">
+              <div class="filter-bar">
+                <label>年度<select id="discovery-year"><option>2026</option><option>2025</option></select></label>
+                <label>技术栈<select id="discovery-stack"><option value="">全部</option><option>人工智能</option><option>大数据</option><option>云计算</option></select></label>
               </div>
-              <button class="secondary-action action-auto" id="load-published-graph" type="button">读取已发布图谱</button>
-            </div>
-            <div class="graph-toolbar" aria-label="图谱筛选">
-              <label>技术栈
-                <select id="panorama-stack-filter"><option value="">全部技术栈</option></select>
-              </label>
-              <label>能力级别
-                <select id="panorama-level-filter">
-                  <option value="">全部级别</option>
-                  <option value="unknown">未标注</option>
-                  <option value="basic">基础</option>
-                  <option value="familiar">熟悉</option>
-                  <option value="proficient">熟练</option>
-                  <option value="expert">专家</option>
-                </select>
-              </label>
-              <label>搜索节点
-                <input id="panorama-search" type="search" maxlength="80" placeholder="岗位或技能">
-              </label>
-            </div>
-            <div class="network-shell">
-              <svg id="panorama-graph" class="panorama-graph" viewBox="0 0 1000 620" role="img" aria-label="岗位技能关系网络"></svg>
-              <aside class="graph-inspector" id="panorama-inspector" aria-live="polite">
-                <p class="kicker">Node Detail</p>
-                <h3>选择节点查看证据</h3>
-                <p>图谱展示岗位、技能、职责和应用场景；点击节点可查看类型、技术栈与稳定 ID。</p>
-              </aside>
-            </div>
-            <p class="field-help" id="panorama-summary">运行完整闭环后加载图谱。</p>
-          </section>
-        </section>
-      </section>
-
-      <section class="tab-panel" id="panel-pipeline" role="tabpanel" aria-labelledby="tab-pipeline" hidden>
-        <div class="section-heading page-heading">
-          <div><p class="kicker">Continuous Ingestion</p><h2>持续采集与自动清洗</h2><p>管理公开或已授权来源，观察 Redis 消费、规范化结果、重试和死信状态。</p></div>
-          <button class="secondary-action action-auto" id="refresh-pipeline" type="button">刷新管道</button>
-        </div>
-
-        <details class="panel review-settings">
-          <summary>来源控制访问设置</summary>
-          <label for="pipeline-token">X-Review-Token（启用、停用和立即运行时使用）</label>
-          <input id="pipeline-token" type="password" autocomplete="off" aria-describedby="pipeline-token-help">
-          <p class="field-help" id="pipeline-token-help">仅保存在页面内存。若服务端未配置管理 Token，可留空。</p>
-        </details>
-
-        <section aria-labelledby="pipeline-metrics-title">
-          <div class="section-heading compact-heading">
-            <div><p class="kicker">Pipeline Health</p><h2 id="pipeline-metrics-title">自动消费者状态</h2></div>
-            <span class="status-badge" id="pipeline-health">读取中</span>
-          </div>
-          <div class="metric-grid" id="pipeline-metrics" aria-live="polite">
-            <div class="metric-card skeleton-card"><span>加载中</span><strong>—</strong></div>
-          </div>
-        </section>
-
-        <div class="split-grid pipeline-data-grid">
-          <section class="panel" aria-labelledby="source-registry-title">
-            <div class="section-heading compact-heading">
-              <div><p class="kicker">Sources</p><h2 id="source-registry-title">持续采集来源</h2></div>
-            </div>
-            <p class="field-help">调度器只运行“已启用”来源；立即运行会创建一个新批次，仍受限速、并发和目标上限保护。</p>
-            <div class="source-list" id="source-registry"><p class="muted-copy">正在读取来源列表。</p></div>
-          </section>
-
-          <section class="panel" aria-labelledby="normalized-jds-title">
-            <div class="section-heading compact-heading">
-              <div><p class="kicker">Normalized JD</p><h2 id="normalized-jds-title">最近自动清洗结果</h2></div>
-            </div>
-            <p class="field-help">这里展示持久化后的规范化结果；低置信度记录仍需人工复核，不能直接当作正式图谱事实。</p>
-            <div class="normalized-list" id="normalized-jds-list"><p class="muted-copy">正在读取规范化 JD。</p></div>
-          </section>
-
-          <section class="panel pipeline-events-panel" aria-labelledby="ingestion-events-title">
-            <div class="section-heading compact-heading">
-              <div><p class="kicker">Retry & Dead Letter</p><h2 id="ingestion-events-title">需要处理的消费事件</h2></div>
-            </div>
-            <p class="field-help">重试中的事件会自动再次认领；死信或范围拒绝记录可在修复规则后按原始版本重新清洗。</p>
-            <div class="ingestion-list" id="ingestion-events-list"><p class="muted-copy">正在读取重试和死信记录。</p></div>
-          </section>
-        </div>
-      </section>
-
-      <section class="tab-panel" id="panel-diagnosis" role="tabpanel" aria-labelledby="tab-diagnosis" hidden>
-        <div class="section-heading page-heading">
-          <div><p class="kicker">Person–Job Fit</p><h2>人岗诊断</h2><p>先核对简历画像，再查看分维度匹配结果和可验收学习路径。</p></div>
-        </div>
-
-        <form class="panel form-panel" id="diagnosis-form" data-upload-endpoint="/api/v1/resumes/upload" novalidate>
-          <fieldset>
-            <legend><span>1</span> 输入简历</legend>
-            <p class="field-help" id="resume-privacy-help">文本只在当前页面内存中使用，不写入 localStorage 或 sessionStorage；上传文件由后端按配置解析。</p>
-            <label for="resume-text">简历文本</label>
-            <textarea id="resume-text" rows="8" minlength="3" maxlength="200000" aria-describedby="resume-privacy-help" placeholder="粘贴简历文本；如选择文件，将优先解析文件。"></textarea>
-            <label for="resume-file">或上传简历文件</label>
-            <input id="resume-file" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" aria-describedby="resume-file-help">
-            <p class="field-help" id="resume-file-help">支持 PDF、DOCX、TXT、Markdown；最大 10 MB，PDF 最多 50 页。</p>
-          </fieldset>
-
-          <fieldset>
-            <legend><span>2</span> 设置目标岗位</legend>
-            <div class="form-grid three-columns">
-              <div>
-                <label for="target-role-name">岗位名称</label>
-                <input id="target-role-name" type="text" required maxlength="120" autocomplete="off">
-              </div>
-              <div>
-                <label for="target-education">最低学历</label>
-                <select id="target-education">
-                  <option value="">不限</option><option value="大专">大专</option><option value="本科">本科</option><option value="硕士">硕士</option><option value="博士">博士</option>
-                </select>
-              </div>
-              <div>
-                <label for="target-experience">最低经验（年）</label>
-                <input id="target-experience" type="number" min="0" max="60" step="0.5" inputmode="decimal">
-              </div>
-            </div>
-
-            <div class="skill-editor-heading">
-              <div><h3>必备技能</h3><p class="field-help">只有“已验证”技能进入正式评分。</p></div>
-              <button class="tertiary-action action-auto" id="add-required-skill" type="button">新增必备技能</button>
-            </div>
-            <div class="skill-editor" id="required-skill-editor"></div>
-
-            <div class="skill-editor-heading">
-              <div><h3>加分技能</h3></div>
-              <button class="tertiary-action action-auto" id="add-bonus-skill" type="button">新增加分技能</button>
-            </div>
-            <div class="skill-editor" id="bonus-skill-editor"></div>
-          </fieldset>
-
-          <button class="primary-action" id="run-diagnosis" type="submit">解析简历并生成诊断</button>
-        </form>
-
-        <section class="result-stack" id="diagnosis-results" aria-labelledby="diagnosis-results-title" hidden>
-          <div class="section-heading"><div><p class="kicker">Explainable Result</p><h2 id="diagnosis-results-title">可解释诊断结果</h2></div></div>
-          <article class="panel" id="profile-result"></article>
-          <article class="panel" id="match-result"></article>
-          <article class="panel" id="learning-result"></article>
-        </section>
-      </section>
-
-      <section class="tab-panel" id="panel-evidence" role="tabpanel" aria-labelledby="tab-evidence" hidden>
-        <div class="section-heading page-heading">
-          <div><p class="kicker">Evidence & Graph</p><h2>证据与图谱</h2><p>检查多源证据可信度，并预览正式关系与待审核候选关系。</p></div>
-        </div>
-
-        <div class="split-grid">
-          <form class="panel form-panel" id="trust-form" novalidate>
-            <fieldset>
-              <legend>多源证据可信度</legend>
-              <label for="trust-records">证据记录 JSON 数组</label>
-              <textarea class="code-editor" id="trust-records" rows="14" required spellcheck="false" aria-describedby="trust-records-help"></textarea>
-              <p class="field-help" id="trust-records-help">每条记录建议包含来源、企业、发布时间和岗位正文。演示数据由总览接口预载。</p>
-            </fieldset>
-            <button class="primary-action" id="assess-trust" type="submit">评估证据可信度</button>
-          </form>
-          <section class="panel result-placeholder" id="trust-result" aria-labelledby="trust-result-title">
-            <div><p class="kicker">Trust Assessment</p><h2 id="trust-result-title">可信度结果</h2><p>提交多源记录后展示完整性、时效性、来源多样性和交叉印证。</p></div>
-          </section>
-        </div>
-
-        <form class="panel form-panel graph-form" id="graph-form" novalidate>
-          <fieldset>
-            <legend>图谱预览来源</legend>
-            <div class="segmented-control" role="radiogroup" aria-label="图谱数据来源">
-              <label><input type="radio" name="graph-source" value="target" checked><span>当前目标岗位</span></label>
-              <label><input type="radio" name="graph-source" value="normalized-jds"><span>标准化 JD</span></label>
-              <label><input type="radio" name="graph-source" value="ability-changes"><span>能力变化</span></label>
-            </div>
-            <div class="graph-source-editor" id="normalized-jds-fields" hidden>
-              <label for="normalized-jds-input">标准化 JD JSON 数组</label>
-              <textarea class="code-editor" id="normalized-jds-input" rows="10" spellcheck="false">[]</textarea>
-            </div>
-            <div class="graph-source-editor" id="ability-changes-fields" hidden>
-              <label for="ability-changes-input">能力变化 JSON 数组</label>
-              <textarea class="code-editor" id="ability-changes-input" rows="10" spellcheck="false">[]</textarea>
-            </div>
-          </fieldset>
-          <button class="primary-action" id="preview-graph" type="submit">生成图谱预览</button>
-        </form>
-
-        <section class="panel graph-result result-placeholder" id="graph-result" aria-labelledby="graph-result-title">
-          <div><p class="kicker">Graph Preview</p><h2 id="graph-result-title">岗位能力关系预览</h2><p>选择数据来源后，节点和关系将在这里展示。候选关系不会混入正式关系。</p></div>
-        </section>
-      </section>
-
-      <section class="tab-panel" id="panel-review" role="tabpanel" aria-labelledby="tab-review" hidden>
-        <div class="section-heading page-heading">
-          <div><p class="kicker">Human in the Loop</p><h2>人工审核</h2><p>对岗位定义和能力变化进行版本化复核，保留批准、驳回和冲突记录。</p></div>
-        </div>
-
-        <details class="panel review-settings">
-          <summary>审核访问设置</summary>
-          <label for="review-token">X-Review-Token（可选）</label>
-          <input id="review-token" type="password" autocomplete="off" aria-describedby="review-token-help">
-          <p class="field-help" id="review-token-help">仅保存在当前页面内存中，请勿在共享设备上保留页面。留空时不发送该请求头。</p>
-        </details>
-
-        <div class="review-layout">
-          <div class="review-sidebar">
-            <form class="panel form-panel" id="review-create-form" novalidate>
-              <fieldset>
-                <legend>新建待审核项</legend>
-                <label for="review-item-type">类型</label>
-                <select id="review-item-type"><option value="job_definition">岗位定义</option><option value="ability_change">能力变化</option></select>
-                <label for="review-payload-source">内容来源</label>
-                <select id="review-payload-source"><option value="target">当前目标岗位</option><option value="custom">自定义 JSON</option></select>
-                <div id="review-custom-payload-fields" hidden>
-                  <label for="review-custom-payload">自定义内容 JSON</label>
-                  <textarea class="code-editor" id="review-custom-payload" rows="8" spellcheck="false">{}</textarea>
-                </div>
-                <label for="review-create-note">提交说明</label>
-                <textarea id="review-create-note" rows="3" maxlength="2000" placeholder="说明需要复核的原因和证据。"></textarea>
-              </fieldset>
-              <button class="primary-action" id="create-review" type="submit">提交为 pending</button>
-            </form>
-
-            <section class="panel" aria-labelledby="review-list-title">
-              <div class="section-heading compact-heading"><div><h2 id="review-list-title">审核队列</h2></div><button class="tertiary-action action-auto" id="refresh-reviews" type="button">刷新</button></div>
-              <form class="filter-row" id="review-filter-form">
-                <label><span>类型</span><select id="review-filter-type"><option value="">全部</option><option value="job_definition">岗位定义</option><option value="ability_change">能力变化</option></select></label>
-                <label><span>状态</span><select id="review-filter-status"><option value="pending">待审核</option><option value="">全部</option><option value="draft">草稿</option><option value="approved">已批准</option><option value="rejected">已驳回</option></select></label>
-                <button class="secondary-action action-auto" type="submit">筛选</button>
-              </form>
-              <div class="review-list" id="review-list"><p class="muted-copy">进入本页后自动加载审核队列。</p></div>
+              <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="candidate-search" type="search" placeholder="搜索岗位名称或关键技能"></label>
+              <div class="table-head" id="candidate-list-title"><span>岗位名称</span><span>置信度</span><span>趋势</span></div>
+              <div class="candidate-list" id="candidate-list"><div class="list-placeholder">运行分析后显示新岗位候选</div></div>
+            </section>
+            <section class="detail-pane" id="discovery-result" aria-live="polite">
+              <div class="empty-state"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="29" cy="29" r="18"/><path d="m43 43 12 12M29 20v18M20 29h18"/></svg><h2>等待岗位分析</h2><p>系统将使用多年度、多来源岗位数据发现候选，并生成完整岗位定义。</p><button class="secondary-button start-analysis" type="button">开始分析</button></div>
             </section>
           </div>
+        </section>
 
-          <section class="panel review-detail result-placeholder" id="review-detail" aria-labelledby="review-detail-title">
-            <div><p class="kicker">Review Detail</p><h2 id="review-detail-title">选择一条审核记录</h2><p>这里将展示当前版本、负载、审计时间线和发布预览。</p></div>
+        <section class="workspace-panel" id="panel-evolution" role="tabpanel" aria-labelledby="tab-evolution" hidden>
+          <div class="workspace-heading heading-with-controls">
+            <div><h1>追踪既有岗位能力演化</h1><p>对比时间窗口中的岗位要求，清晰呈现新增、持续与弱化能力及其代表性数据源。</p></div>
+            <div class="inline-filters"><label>目标岗位<select id="evolution-role"><option>Java开发工程师</option></select></label><label>对比窗口<select><option>2025 → 2026</option></select></label></div>
+          </div>
+          <section class="evolution-overview">
+            <div class="timeline-axis"><span>2025 基线能力</span><i></i><strong>2026 当前能力</strong></div>
+            <div id="evolution-summary" class="summary-strip"><span>运行岗位分析后生成跨年度能力变化</span></div>
           </section>
-        </div>
-      </section>
-    </main>
-  </div>
+          <section id="evolution-result" class="evolution-result" aria-live="polite">
+            <div class="empty-state compact"><h2>尚无演化结果</h2><p>先运行岗位分析，系统会按变化类型和强度排列能力项。</p><button class="secondary-button start-analysis" type="button">运行岗位分析</button></div>
+          </section>
+        </section>
 
-  <template id="skill-row-template">
-    <div class="skill-row">
-      <div><label>技能名称<input class="skill-name" type="text" required maxlength="80"></label></div>
-      <div><label>状态<select class="skill-status"><option value="已验证">已验证</option><option value="待审核">待审核</option><option value="rejected">已驳回</option></select></label></div>
-      <div><label>最低等级<select class="skill-level"><option value="unknown">未指定</option><option value="basic">基础</option><option value="familiar">熟悉</option><option value="proficient">熟练</option><option value="expert">专家</option></select></label></div>
-      <div><label>置信度<input class="skill-confidence" type="number" min="0" max="1" step="0.01" value="1" inputmode="decimal"></label></div>
-      <div class="skill-evidence-field"><label>证据 ID（逗号分隔）<input class="skill-evidence" type="text" maxlength="500"></label></div>
-      <button class="icon-action remove-skill" type="button" aria-label="移除此技能">移除</button>
+        <section class="workspace-panel graph-workspace" id="panel-graph" role="tabpanel" aria-labelledby="tab-graph" hidden>
+          <div class="workspace-heading heading-with-controls">
+            <div><h1>新一代信息技术能力图谱</h1><p>从岗位出发查看技能点、职责与典型场景之间的关系，候选关系与已验证关系分层展示。</p></div>
+            <button class="secondary-button" id="load-graph" type="button">读取最新图谱</button>
+          </div>
+          <div class="graph-toolbar">
+            <label>技术栈<select id="panorama-stack-filter"><option value="">全部技术栈</option></select></label>
+            <label>能力级别<select id="panorama-level-filter"><option value="">全部级别</option><option value="basic">基础</option><option value="familiar">熟悉</option><option value="proficient">熟练</option><option value="expert">专家</option></select></label>
+            <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="panorama-search" type="search" placeholder="搜索岗位或技能"></label>
+            <div class="graph-legend"><span><i class="node-dot position"></i>岗位</span><span><i class="node-dot skill"></i>技能</span><span><i class="line-key candidate"></i>待核验</span></div>
+          </div>
+          <div class="graph-stage">
+            <svg id="panorama-graph" viewBox="0 0 1000 620" role="img" aria-label="岗位技能关系图"><text x="500" y="300" text-anchor="middle">运行分析后显示能力图谱</text></svg>
+            <aside class="graph-inspector" id="panorama-inspector"><span class="section-label">节点详情</span><h2>选择一个节点</h2><p>点击图谱中的岗位或技能，查看类别、级别、证据状态和稳定标识。</p></aside>
+          </div>
+          <p class="graph-summary" id="panorama-summary">暂无可展示的图谱数据。</p>
+        </section>
+
+        <section class="workspace-panel" id="panel-career" role="tabpanel" aria-labelledby="tab-career" hidden>
+          <div class="workspace-heading"><div><h1>从简历到成长路径，一次完成</h1><p>解析你的经历，对照目标岗位能力要求完成匹配、差距分析，并生成可验收的学习路径。</p></div></div>
+          <ol class="diagnosis-steps" aria-label="职业诊断步骤"><li class="active"><span>1</span><strong>简历与目标</strong></li><li><span>2</span><strong>匹配结果</strong></li><li><span>3</span><strong>能力差距</strong></li><li><span>4</span><strong>学习路径</strong></li></ol>
+          <form class="diagnosis-form" id="diagnosis-form" novalidate>
+            <fieldset class="resume-input-pane"><legend>上传或粘贴简历</legend><label class="upload-field" for="resume-file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 15v4h14v-4"/></svg><strong>选择 PDF、DOCX、TXT 或 Markdown</strong><span>文件不超过 10 MB；也可以直接在下方粘贴文本</span></label><input id="resume-file" type="file" accept=".pdf,.docx,.txt,.md" hidden><div class="or-divider"><span>或</span></div><label for="resume-text">简历文本</label><textarea id="resume-text" rows="10" minlength="3" maxlength="200000" placeholder="粘贴教育背景、工作经历、项目经验与技能…"></textarea></fieldset>
+            <fieldset class="target-input-pane"><legend>选择目标岗位</legend><label for="target-role">目标岗位<input id="target-role" required></label><div class="field-row"><label for="target-education">学历要求<select id="target-education"><option value="">不限</option><option>专科</option><option>本科</option><option>硕士</option><option>博士</option></select></label><label for="target-experience">工作经验（年）<input id="target-experience" type="number" min="0" max="60" step="0.5"></label></div><label for="required-skills">必备技能 <small>以中文逗号分隔</small><textarea id="required-skills" rows="4" required></textarea></label><label for="bonus-skills">加分技能 <small>以中文逗号分隔</small><textarea id="bonus-skills" rows="3"></textarea></label><button class="primary-button diagnose-button" id="run-diagnosis" type="submit">开始职业诊断</button></fieldset>
+          </form>
+          <section class="diagnosis-results" id="diagnosis-results" hidden aria-live="polite">
+            <div class="result-spine" aria-hidden="true"></div>
+            <article class="result-block" id="match-result"></article>
+            <article class="result-block" id="profile-result"></article>
+            <article class="result-block" id="gap-result"></article>
+            <article class="result-block" id="learning-result"></article>
+          </section>
+        </section>
+      </main>
     </div>
-  </template>
-
-  <noscript><p class="noscript-message">此交互式演示需要启用 JavaScript。API 文档仍可通过 <a href="/docs">/docs</a> 访问。</p></noscript>
+  </div>
+  <noscript><p class="noscript">此系统需要启用 JavaScript 才能运行岗位分析与职业诊断。</p></noscript>
   <script src="/static/app.js" defer></script>
 </body>
 </html>

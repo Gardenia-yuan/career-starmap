@@ -51,15 +51,21 @@ class PlatformStaticContractTests(unittest.TestCase):
             "/api/v1/resumes/upload",
             "/api/v1/matches/diagnose",
             "/api/v1/learning-paths",
-            "/api/v1/trust/assess",
-            "/api/v1/graph/preview/normalized-jds",
-            "/api/v1/graph/preview/ability-changes",
             "/api/v1/system/closed-loop",
             "/api/v1/graph/explore",
-            "/api/v1/reviews",
         }
         self.assertEqual(
             sorted(route for route in required_routes if route not in self.script),
+            [],
+        )
+        admin_only_routes = {
+            "/api/v1/trust/assess",
+            "/api/v1/graph/preview/normalized-jds",
+            "/api/v1/graph/preview/ability-changes",
+            "/api/v1/reviews",
+        }
+        self.assertEqual(
+            sorted(route for route in admin_only_routes if route in self.script),
             [],
         )
         self.assertNotIn("innerHTML", self.script)
