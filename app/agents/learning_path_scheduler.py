@@ -375,7 +375,7 @@ class LearningPathScheduler:
             resources = [
                 LearningResource(
                     title=f"检索 {skill} 学习资源",
-                    url=f"https://www.google.com/search?q={quote_plus(skill + ' 教程')}",
+                    url=f"https://www.baidu.com/s?wd={quote_plus(skill + ' 教程')}",
                     resource_type="检索建议",
                     description="该技能暂未收录到资源目录。",
                 )

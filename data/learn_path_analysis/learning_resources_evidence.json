@@ -805,15 +805,15 @@
       "summary": "Hugging Face 官方课程覆盖 Transformer、数据、微调、推理和部署。",
       "resources": [
         {
-          "title": "Hugging Face LLM Course",
+          "title": "Hugging Face LLM Course（大陆镜像）",
           "type": "在线课程",
-          "url": "https://huggingface.co/learn/llm-course/",
-          "provider": "Hugging Face",
+          "url": "https://hf-mirror.com/learn/llm-course/",
+          "provider": "Hugging Face 官方内容大陆镜像",
           "difficulty": "进阶",
           "estimated_hours": 24,
-          "source_type": "official_or_authoritative",
+          "source_type": "official_mirror",
           "accessed_at": "2026-08-04",
-          "evidence": "Hugging Face 官方课程覆盖 Transformer、数据、微调、推理和部署。"
+          "evidence": "Hugging Face 官方课程通过 hf-mirror.com 大陆镜像提供，覆盖 Transformer、数据、微调、推理和部署。"
         }
       ]
     },
@@ -822,15 +822,15 @@
       "summary": "Hugging Face 官方课程覆盖文本处理、Transformer、微调和评估。",
       "resources": [
         {
-          "title": "Hugging Face NLP Course",
+          "title": "Hugging Face NLP Course（大陆镜像）",
           "type": "在线课程",
-          "url": "https://huggingface.co/learn/nlp-course/chapter1/1",
-          "provider": "Hugging Face",
+          "url": "https://hf-mirror.com/learn/nlp-course/chapter1/1",
+          "provider": "Hugging Face 官方内容大陆镜像",
           "difficulty": "进阶",
           "estimated_hours": 24,
-          "source_type": "official_or_authoritative",
+          "source_type": "official_mirror",
           "accessed_at": "2026-08-04",
-          "evidence": "Hugging Face 官方课程覆盖文本处理、Transformer、微调和评估。"
+          "evidence": "Hugging Face 官方 NLP 课程通过 hf-mirror.com 大陆镜像提供，覆盖文本处理、Transformer、微调和评估。"
         }
       ]
     },
@@ -856,15 +856,15 @@
       "summary": "Transformers 官方文档覆盖预训练模型、Tokenizer、推理和微调。",
       "resources": [
         {
-          "title": "Hugging Face Transformers 文档",
+          "title": "Hugging Face Transformers 文档（大陆镜像）",
           "type": "文档",
-          "url": "https://huggingface.co/docs/transformers/",
-          "provider": "Hugging Face",
+          "url": "https://hf-mirror.com/docs/transformers/",
+          "provider": "Hugging Face 官方文档大陆镜像",
           "difficulty": "进阶",
           "estimated_hours": 20,
-          "source_type": "official_or_authoritative",
+          "source_type": "official_mirror",
           "accessed_at": "2026-08-04",
-          "evidence": "Transformers 官方文档覆盖预训练模型、Tokenizer、推理和微调。"
+          "evidence": "Transformers 官方文档通过 hf-mirror.com 大陆镜像提供，覆盖预训练模型、Tokenizer、推理和微调。"
         }
       ]
     },
@@ -1213,15 +1213,15 @@
       "summary": "Diffusers 官方文档覆盖文本生成图像、扩散模型和生成式 AI 部署。",
       "resources": [
         {
-          "title": "Hugging Face Diffusers",
+          "title": "Hugging Face Diffusers 文档（大陆镜像）",
           "type": "文档",
-          "url": "https://huggingface.co/docs/diffusers/",
-          "provider": "Hugging Face",
+          "url": "https://hf-mirror.com/docs/diffusers/",
+          "provider": "Hugging Face 官方文档大陆镜像",
           "difficulty": "进阶",
           "estimated_hours": 18,
-          "source_type": "official_or_authoritative",
+          "source_type": "official_mirror",
           "accessed_at": "2026-08-04",
-          "evidence": "Diffusers 官方文档覆盖文本生成图像、扩散模型和生成式 AI 部署。"
+          "evidence": "Diffusers 官方文档通过 hf-mirror.com 大陆镜像提供，覆盖文本生成图像、扩散模型和生成式 AI 部署。"
         }
       ]
     },
@@ -1944,15 +1944,15 @@
       "summary": "Diffusers 官方文档覆盖扩散模型、文本生成图像和推理。",
       "resources": [
         {
-          "title": "Hugging Face Diffusers",
+          "title": "Hugging Face Diffusers 文档（大陆镜像）",
           "type": "文档",
-          "url": "https://huggingface.co/docs/diffusers/",
-          "provider": "Hugging Face",
+          "url": "https://hf-mirror.com/docs/diffusers/",
+          "provider": "Hugging Face 官方文档大陆镜像",
           "difficulty": "高级",
           "estimated_hours": 18,
-          "source_type": "official_or_authoritative",
+          "source_type": "official_mirror",
           "accessed_at": "2026-08-04",
-          "evidence": "Diffusers 官方文档覆盖扩散模型、文本生成图像和推理。"
+          "evidence": "Diffusers 官方文档通过 hf-mirror.com 大陆镜像提供，覆盖文本生成图像、扩散模型和生成式 AI 部署。"
         }
       ]
     },
@@ -2131,15 +2131,15 @@
       "summary": "Google 官方 SEO 指南覆盖抓取、索引、结构化数据和搜索呈现。",
       "resources": [
         {
-          "title": "Google Search Central SEO",
+          "title": "Google Search Central SEO（中国站）",
           "type": "指南",
-          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
-          "provider": "Google",
+          "url": "https://developers.google.cn/search/docs/fundamentals/seo-starter-guide",
+          "provider": "Google Developers 中国站",
           "difficulty": "入门",
           "estimated_hours": 10,
-          "source_type": "official_or_authoritative",
+          "source_type": "official_china_site",
           "accessed_at": "2026-08-04",
-          "evidence": "Google 官方 SEO 指南覆盖抓取、索引、结构化数据和搜索呈现。"
+          "evidence": "Google Developers 中国站的 SEO 指南覆盖抓取、索引、结构化数据和搜索呈现。"
         }
       ]
     },
@@ -2539,15 +2539,15 @@
       "summary": "Hugging Face 官方 BERT 文档覆盖 Transformer 编码器、预训练和微调。",
       "resources": [
         {
-          "title": "Hugging Face BERT",
+          "title": "Hugging Face BERT 文档（大陆镜像）",
           "type": "文档",
-          "url": "https://huggingface.co/docs/transformers/en/model_doc/bert",
-          "provider": "Hugging Face",
+          "url": "https://hf-mirror.com/docs/transformers/en/model_doc/bert",
+          "provider": "Hugging Face 官方文档大陆镜像",
           "difficulty": "高级",
           "estimated_hours": 12,
-          "source_type": "official_or_authoritative",
+          "source_type": "official_mirror",
           "accessed_at": "2026-08-04",
-          "evidence": "Hugging Face 官方 BERT 文档覆盖 Transformer 编码器、预训练和微调。"
+          "evidence": "BERT 官方文档通过 hf-mirror.com 大陆镜像提供，覆盖 Transformer 编码器、预训练和微调。"
         }
       ]
     },
@@ -2556,15 +2556,15 @@
       "summary": "TRL 官方文档覆盖监督微调数据、训练器和语言模型后训练。",
       "resources": [
         {
-          "title": "TRL SFT Trainer",
+          "title": "TRL SFT Trainer 文档（大陆镜像）",
           "type": "文档",
-          "url": "https://huggingface.co/docs/trl/en/sft_trainer",
-          "provider": "Hugging Face",
+          "url": "https://hf-mirror.com/docs/trl/en/sft_trainer",
+          "provider": "Hugging Face 官方文档大陆镜像",
           "difficulty": "高级",
           "estimated_hours": 12,
-          "source_type": "official_or_authoritative",
+          "source_type": "official_mirror",
           "accessed_at": "2026-08-04",
-          "evidence": "TRL 官方文档覆盖监督微调数据、训练器和语言模型后训练。"
+          "evidence": "TRL 官方文档通过 hf-mirror.com 大陆镜像提供，覆盖监督微调数据、训练器和语言模型后训练。"
         }
       ]
     },
@@ -2573,15 +2573,15 @@
       "summary": "Hugging Face 官方课程覆盖奖励模型、PPO 和人类反馈对齐。",
       "resources": [
         {
-          "title": "Hugging Face RLHF Course",
+          "title": "Hugging Face RLHF Course（大陆镜像）",
           "type": "在线课程",
-          "url": "https://huggingface.co/learn/llm-course/chapter11/1",
-          "provider": "Hugging Face",
+          "url": "https://hf-mirror.com/learn/llm-course/chapter11/1",
+          "provider": "Hugging Face 官方内容大陆镜像",
           "difficulty": "高级",
           "estimated_hours": 18,
-          "source_type": "official_or_authoritative",
+          "source_type": "official_mirror",
           "accessed_at": "2026-08-04",
-          "evidence": "Hugging Face 官方课程覆盖奖励模型、PPO 和人类反馈对齐。"
+          "evidence": "Hugging Face 官方课程通过 hf-mirror.com 大陆镜像提供，覆盖奖励模型、PPO 和人类反馈对齐。"
         }
       ]
     },
@@ -2726,15 +2726,15 @@
       "summary": "PEFT 官方 LoRA 文档覆盖低秩适配器、目标模块和参数高效微调。",
       "resources": [
         {
-          "title": "Hugging Face PEFT LoRA",
+          "title": "Hugging Face PEFT LoRA 文档（大陆镜像）",
           "type": "文档",
-          "url": "https://huggingface.co/docs/peft/en/developer_guides/lora",
-          "provider": "Hugging Face",
+          "url": "https://hf-mirror.com/docs/peft/en/developer_guides/lora",
+          "provider": "Hugging Face 官方文档大陆镜像",
           "difficulty": "高级",
           "estimated_hours": 10,
-          "source_type": "official_or_authoritative",
+          "source_type": "official_mirror",
           "accessed_at": "2026-08-04",
-          "evidence": "PEFT 官方 LoRA 文档覆盖低秩适配器、目标模块和参数高效微调。"
+          "evidence": "PEFT 官方 LoRA 文档通过 hf-mirror.com 大陆镜像提供，覆盖低秩适配器、目标模块和参数高效微调。"
         }
       ]
     },
@@ -3032,15 +3032,15 @@
       "summary": "Google 官方课程覆盖监督学习、特征、损失、泛化和神经网络。",
       "resources": [
         {
-          "title": "Google ML Crash Course",
+          "title": "Google ML Crash Course（中国站）",
           "type": "在线课程",
-          "url": "https://developers.google.com/machine-learning/crash-course",
-          "provider": "Google",
+          "url": "https://developers.google.cn/machine-learning/crash-course",
+          "provider": "Google Developers 中国站",
           "difficulty": "进阶",
           "estimated_hours": 28,
-          "source_type": "official_or_authoritative",
+          "source_type": "official_china_site",
           "accessed_at": "2026-08-04",
-          "evidence": "Google 官方课程覆盖监督学习、特征、损失、泛化和神经网络。"
+          "evidence": "Google Developers 中国站课程覆盖监督学习、特征、损失、泛化和神经网络。"
         }
       ]
     },
@@ -3151,15 +3151,15 @@
       "summary": "Hugging Face 官方训练文档覆盖预训练模型、数据集、Trainer 和微调。",
       "resources": [
         {
-          "title": "Hugging Face Training",
+          "title": "Hugging Face Training 文档（大陆镜像）",
           "type": "文档",
-          "url": "https://huggingface.co/docs/transformers/en/training",
-          "provider": "Hugging Face",
+          "url": "https://hf-mirror.com/docs/transformers/en/training",
+          "provider": "Hugging Face 官方文档大陆镜像",
           "difficulty": "高级",
           "estimated_hours": 16,
-          "source_type": "official_or_authoritative",
+          "source_type": "official_mirror",
           "accessed_at": "2026-08-04",
-          "evidence": "Hugging Face 官方训练文档覆盖预训练模型、数据集、Trainer 和微调。"
+          "evidence": "Hugging Face 官方训练文档通过 hf-mirror.com 大陆镜像提供，覆盖预训练模型、数据集、Trainer 和微调。"
         }
       ]
     },
@@ -3270,15 +3270,15 @@
       "summary": "Google 官方课程覆盖候选生成、评分、排序和评估。",
       "resources": [
         {
-          "title": "Google Recommendation Systems",
+          "title": "Google Recommendation Systems（中国站）",
           "type": "在线课程",
-          "url": "https://developers.google.com/machine-learning/recommendation",
-          "provider": "Google",
+          "url": "https://developers.google.cn/machine-learning/recommendation",
+          "provider": "Google Developers 中国站",
           "difficulty": "高级",
           "estimated_hours": 18,
-          "source_type": "official_or_authoritative",
+          "source_type": "official_china_site",
           "accessed_at": "2026-08-04",
-          "evidence": "Google 官方课程覆盖候选生成、评分、排序和评估。"
+          "evidence": "Google Developers 中国站课程覆盖候选生成、评分、排序和评估。"
         }
       ]
     },

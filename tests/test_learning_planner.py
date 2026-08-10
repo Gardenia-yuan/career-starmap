@@ -102,7 +102,7 @@ def test_unknown_skill_has_search_resource_fallback() -> None:
     topic = result.learning_path.sessions[0].topics[0]
     assert topic.name == "图神经网络"
     assert topic.resources[0].resource_type == "检索建议"
-    assert "google.com/search" in topic.resources[0].url
+    assert "www.baidu.com/s?wd=" in topic.resources[0].url
 
 
 class NarrativeAgent:
