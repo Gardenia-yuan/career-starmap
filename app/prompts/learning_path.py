@@ -27,4 +27,10 @@ LEARNING_PATH_SCHEDULER_TASK_PROMPT = """请根据以下事实性用户画像和
 
 路径骨架：
 {learning_path_json}
+
+必须遵守的叙述字段要求：
+- path_overview 必须填写，内容应针对目标岗位，概括完整学习路径。
+- 输入路径中的每个 session_id 都必须返回非空的 title，并至少返回一条具体的 objective。
+- objectives 必须针对该阶段已有的技能编写，不得新增技能、学习资源、学习时长或依赖关系。
+- 必须保持输入路径中的所有结构化字段不变，只能补充和修改叙述性文本字段。
 """

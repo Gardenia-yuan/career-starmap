@@ -69,6 +69,8 @@ def test_rule_path_groups_topics_and_binds_resources() -> None:
     assert path.goal_role == "后端工程师"
     assert path.total_sessions >= 1
     assert any(topic.name == "Django" for session in path.sessions for topic in session.topics)
+    assert all(session.title == "" for session in path.sessions)
+    assert all(session.objectives == [] for session in path.sessions)
     django_topic = next(topic for session in path.sessions for topic in session.topics if topic.name == "Django")
     assert django_topic.resources[0].url.startswith("https://docs.djangoproject.com/")
     assert path.total_estimated_hours == sum(item.estimated_hours for item in path.sessions)

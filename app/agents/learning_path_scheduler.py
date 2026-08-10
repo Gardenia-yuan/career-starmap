@@ -211,14 +211,12 @@ class LearningPathScheduler:
 
         sessions: list[LearningSession] = []
         for skills in skill_groups:
-            stage = self._stage_for(skills[0])
-            title, objective = _STAGE_META[stage]
             topics = [self._topic_for(skill) for skill in skills]
             sessions.append(
                 LearningSession(
                     session_id=len(sessions) + 1,
-                    title=self._cluster_title(skills, title),
-                    objectives=[objective],
+                    title="",
+                    objectives=[],
                     topics=topics,
                     estimated_hours=sum(max(1, topic.estimated_minutes // 60) for topic in topics),
                     skills=skills,
