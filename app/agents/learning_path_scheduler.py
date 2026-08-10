@@ -8,7 +8,6 @@ estimated hours produced by this module.
 from __future__ import annotations
 
 import json
-import tomllib
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
@@ -46,14 +45,17 @@ class LearningPathScheduler:
         *,
         dependency_path: Path | None = None,
         resources_path: Path | None = None,
+        skill_groups_path: Path | None = None,
         embedding_path: Path | None = None,
         agent: Any | None = None,
     ) -> None:
         self._dependency_path = dependency_path or settings.skill_dependency_path
         self._resources_path = resources_path or settings.learning_resources_path
+        self._skill_groups_path = skill_groups_path or settings.skill_groups_path
         self._embedding_path = embedding_path or settings.skill_embedding_path
         self._agent = agent
-        self._prerequisites, self._clusters = self._load_dependencies(self._dependency_path)
+        self._prerequisites = self._load_dependencies(self._dependency_path)
+        self._clusters = self._load_skill_groups(self._skill_groups_path)
         self._resources = self._load_resources(self._resources_path)
         self._canonical_names = self._build_canonical_names()
         self._skill_clusterer = ConstrainedSkillClusterer(
@@ -62,35 +64,63 @@ class LearningPathScheduler:
         )
 
     @staticmethod
-    def _load_toml(path: Path) -> dict[str, Any]:
-        with path.open("rb") as handle:
-            return tomllib.load(handle)
+    def _load_json(path: Path) -> dict[str, Any]:
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except FileNotFoundError as exc:
+            raise FileNotFoundError(f"JSON data file not found: {path}") from exc
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"Invalid JSON data file: {path}") from exc
+        if not isinstance(payload, dict):
+            raise ValueError(f"JSON root must be an object: {path}")
+        return payload
 
     @classmethod
-    def _load_dependencies(cls, path: Path) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
-        data = cls._load_toml(path)
-        prereqs = data.get("prerequisites", {})
-        clusters = data.get("clusters", {})
-        if not isinstance(prereqs, dict) or not isinstance(clusters, dict):
-            raise ValueError(f"Invalid skill dependency catalog: {path}")
-        return (
-            {str(skill): [str(item) for item in values] for skill, values in prereqs.items()},
-            {str(name): [str(item) for item in values] for name, values in clusters.items()},
-        )
+    def _load_dependencies(cls, path: Path) -> dict[str, list[str]]:
+        data = cls._load_json(path)
+        relations = data.get("relations")
+        if not isinstance(relations, list):
+            raise ValueError(f"Invalid dependency relations in: {path}")
+        prerequisites: dict[str, list[str]] = {}
+        for relation in relations:
+            if not isinstance(relation, dict):
+                continue
+            prerequisite = relation.get("prerequisite")
+            dependent = relation.get("dependent")
+            if not isinstance(prerequisite, str) or not isinstance(dependent, str):
+                continue
+            prerequisite = prerequisite.strip()
+            dependent = dependent.strip()
+            if not prerequisite or not dependent:
+                continue
+            prerequisites.setdefault(dependent, [])
+            if prerequisite not in prerequisites[dependent]:
+                prerequisites[dependent].append(prerequisite)
+        return prerequisites
+
+    @classmethod
+    def _load_skill_groups(cls, path: Path) -> dict[str, list[str]]:
+        data = cls._load_json(path)
+        groups = data.get("groups")
+        if not isinstance(groups, list):
+            raise ValueError(f"Invalid skill groups in: {path}")
+        result: dict[str, list[str]] = {}
+        for group in groups:
+            if not isinstance(group, dict):
+                continue
+            name = group.get("name")
+            skills = group.get("skills")
+            if isinstance(name, str) and isinstance(skills, list):
+                result[name] = [str(skill) for skill in skills if str(skill).strip()]
+        return result
 
     @classmethod
     def _load_resources(cls, path: Path) -> dict[str, dict[str, Any]]:
-        data = cls._load_toml(path)
+        data = cls._load_json(path)
         skills = data.get("skills")
         if isinstance(skills, dict):
             return {str(name): dict(value) for name, value in skills.items() if isinstance(value, dict)}
-
-        # Compatibility with the earlier flat TOML structure.
-        return {
-            str(name): dict(value)
-            for name, value in data.items()
-            if name != "catalog" and isinstance(value, dict)
-        }
+        raise ValueError(f"Invalid skill resources in: {path}")
 
     def _build_canonical_names(self) -> dict[str, str]:
         names = set(self._prerequisites) | set(self._resources)
