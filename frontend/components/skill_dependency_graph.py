@@ -94,7 +94,7 @@ def _build_network(profile: dict[str, Any], path: dict[str, Any], edges: list[tu
         cdn_resources="in_line",
     )
     colors = {"existing": "#22c55e", "missing": "#ef4444", "unlearned": "#f59e0b"}
-    status_labels = {"existing": "已有技能", "missing": "缺失技能", "unlearned": "未学习前置技能"}
+    status_labels = {"existing": "已有技能", "missing": "缺失/待提升技能", "unlearned": "未学习前置技能"}
     for skill in sorted(graph_skills, key=str.casefold):
         key = skill.casefold()
         status = "missing" if key in missing_keys else "existing" if key in current_keys else "unlearned"
@@ -153,7 +153,7 @@ def render_skill_dependency_graph(profile: dict[str, Any], path: dict[str, Any],
     st.caption("箭头表示前置技能到目标技能的学习依赖；节点大小表示预计学习时长。")
     st.markdown(
         "<span style='color:#22c55e'>● 已有技能</span>&nbsp;&nbsp;"
-        "<span style='color:#ef4444'>● 缺失技能</span>&nbsp;&nbsp;"
+        "<span style='color:#ef4444'>● 缺失/待提升技能</span>&nbsp;&nbsp;"
         "<span style='color:#f59e0b'>● 未学习前置技能</span>",
         unsafe_allow_html=True,
     )

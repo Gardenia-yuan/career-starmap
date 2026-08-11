@@ -144,7 +144,7 @@ def render_learning_path_page() -> None:
     metrics = st.columns(3)
     metrics[0].metric("学习阶段", path.get("total_sessions", 0))
     metrics[1].metric("预计时长", f"{path.get('total_estimated_hours', 0)} 小时")
-    metrics[2].metric("待提升技能", len(profile.get("missing_skills", [])))
+    metrics[2].metric("缺失/待提升技能", len(profile.get("missing_skills", [])))
     if profile.get("profile_summary"):
         st.write(profile["profile_summary"])
     if profile.get("learning_strategy"):
@@ -156,8 +156,7 @@ def render_learning_path_page() -> None:
     with st.expander("学习起点", expanded=False):
         left, right = st.columns(2)
         left.write(f"已有技能：{_skill_text(profile.get('current_skills', []))}")
-        left.write(f"已有优势：{_skill_text(profile.get('existing_strengths', []))}")
-        right.write(f"缺失技能：{_skill_text(profile.get('missing_skills', []))}")
+        right.write(f"缺失/待提升技能：{_skill_text(profile.get('missing_skills', []))}")
         right.write(f"待补前置：{_skill_text(profile.get('prerequisite_skills_to_learn', []))}")
 
     render_skill_dependency_graph(profile, path, settings.skill_dependency_path)

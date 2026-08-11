@@ -181,8 +181,6 @@ class LearningPathScheduler:
             current_skills = self._unique(
                 self.canonicalize(name) for name in resume.technical_skills if name.strip()
             )
-        current_set = set(current_skills)
-
         missing_skills: list[str] = []
         levels: dict[str, str] = {}
         strengths: list[str] = []
@@ -195,6 +193,12 @@ class LearningPathScheduler:
                 strengths.append(name)
 
         missing = self._unique(missing_skills)
+        existing_strengths = self._unique(strengths)
+        # The API's current_skills represents all known capabilities: skills
+        # grounded directly in the resume plus strengths confirmed by gap
+        # analysis. Keep the original resume order and append new strengths.
+        current_skills = self._unique([*current_skills, *existing_strengths])
+        current_set = set(current_skills)
         route = self._topological_route(missing, current_set)
         prerequisites = [skill for skill in route if skill not in set(missing)]
         return LearnerProfile(
@@ -202,7 +206,7 @@ class LearningPathScheduler:
             current_skills=current_skills,
             missing_skills=missing,
             skill_levels=levels,
-            existing_strengths=self._unique(strengths),
+            existing_strengths=existing_strengths,
             prerequisite_skills_to_learn=prerequisites,
             resume_summary=resume.summary.strip(),
         )
