@@ -8,7 +8,7 @@
 
 | 功能 | 说明 |
 | --- | --- |
-| 简历解析 | 接收 PDF、DOCX、DOC，使用 MinerU 云解析，失败时回退到 MarkItDown；再由 LLM 生成结构化 `ResumeData`。 |
+| 简历解析 | 接收 PDF、DOCX、DOC、Markdown，Markdown 直接读取，其他格式使用 MinerU 云解析并在失败时回退到 MarkItDown；再由 LLM 生成结构化 `ResumeData`。 |
 | 岗位匹配 | 用 Chroma 向量检索、BM25 和 RRF 召回 JD；以紧凑的技能、技术栈和经历摘要作为简历检索文本；再结合 ATS 规则评分排序。 |
 | 人岗差距分析 | 根据目标岗位检索 JD 证据，提取岗位技能要求，并比较简历中的当前技能等级，输出差距和总体匹配率。 |
 | 学习路径规划 | 根据差距分析结果、`skills_dependency.toml` 和 `learning_resources.toml` 展开前置技能、排序并绑定学习资源。 |

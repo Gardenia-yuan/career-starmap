@@ -17,7 +17,7 @@ from app.services.parser import convert_document, parse_markdown_to_resume
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1/match", tags=["matching"])
-_ALLOWED_EXTENSIONS = {".pdf", ".docx", ".doc"}
+_ALLOWED_EXTENSIONS = {".pdf", ".docx", ".doc", ".md", ".markdown"}
 
 
 class MatchFromResumeRequest(BaseModel):
@@ -39,7 +39,7 @@ def get_matcher(request: Request) -> JobMatcher:
 
 @router.post("/jobs", response_model=MatchResponse)
 async def match_jobs(
-    file: Annotated[UploadFile, File(description="Resume in PDF/DOCX/DOC format")],
+    file: Annotated[UploadFile, File(description="Resume in PDF/DOCX/DOC/Markdown format")],
     top_k: Annotated[int, Form(ge=1, le=20)] = 10,
     target_role: Annotated[str | None, Form(max_length=120)] = None,
     matcher: JobMatcher = Depends(get_matcher),
@@ -50,7 +50,7 @@ async def match_jobs(
     if suffix not in _ALLOWED_EXTENSIONS:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Unsupported file type. Allowed: .pdf, .docx, .doc.",
+        detail="Unsupported file type. Allowed: .pdf, .docx, .doc, .md, .markdown.",
         )
 
     content = await file.read()

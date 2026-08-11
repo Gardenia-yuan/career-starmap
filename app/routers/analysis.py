@@ -14,7 +14,7 @@ from app.services.gap_analyzer import GapAnalyzer
 from app.services.parser import convert_document, parse_markdown_to_resume
 
 router = APIRouter(prefix="/api/v1/analyze", tags=["analysis"])
-_ALLOWED_EXTENSIONS = {".pdf", ".docx", ".doc"}
+_ALLOWED_EXTENSIONS = {".pdf", ".docx", ".doc", ".md", ".markdown"}
 
 
 class GapFromResumeRequest(BaseModel):
@@ -35,7 +35,7 @@ def get_gap_analyzer(request: Request) -> GapAnalyzer:
 
 @router.post("/gap", response_model=GapAnalysisResponse)
 async def analyze_gap(
-    file: Annotated[UploadFile, File(description="Resume in PDF/DOCX/DOC format")],
+    file: Annotated[UploadFile, File(description="Resume in PDF/DOCX/DOC/Markdown format")],
     target_role: Annotated[str, Form(min_length=1, max_length=120)] = "",
     target_job_description: Annotated[str | None, Form(max_length=16000)] = None,
     analyzer: GapAnalyzer = Depends(get_gap_analyzer),
@@ -45,7 +45,7 @@ async def analyze_gap(
     if Path(filename).suffix.lower() not in _ALLOWED_EXTENSIONS:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Unsupported file type. Allowed: .pdf, .docx, .doc.",
+        detail="Unsupported file type. Allowed: .pdf, .docx, .doc, .md, .markdown.",
         )
 
     content = await file.read()

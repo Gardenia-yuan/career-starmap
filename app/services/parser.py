@@ -1,7 +1,8 @@
 """Resume parser service.
 
 Pipeline:
-    1. Convert PDF/DOCX -> Markdown (MinerU cloud API, fallback markitdown)
+    1. Convert PDF/DOCX -> Markdown (MinerU cloud API, fallback markitdown);
+       Markdown input is used directly
     2. Extract structured JSON via LLM
     3. Restore month-inclusive dates from raw markdown
     4. Validate against ResumeData schema
@@ -26,6 +27,8 @@ from app.prompts.resume_parse import (
 )
 
 logger = logging.getLogger(__name__)
+
+_MARKDOWN_EXTENSIONS = {".md", ".markdown"}
 
 
 # ---------------------------------------------------------------------------
@@ -136,11 +139,19 @@ def _convert_via_markitdown(file_path: Path) -> str:
 
 
 async def convert_document(content: bytes, filename: str) -> str:
-    """Convert PDF/DOCX bytes to Markdown.
+    """Convert resume bytes to Markdown.
 
-    MinerU (cloud, more accurate) -> markitdown (local fallback).
+    Markdown resumes are already in the parser's native format and bypass
+    document conversion. PDF/Word files continue through MinerU and the local
+    MarkItDown fallback.
     """
     suffix = Path(filename).suffix.lower()
+    if suffix in _MARKDOWN_EXTENSIONS:
+        try:
+            return content.decode("utf-8-sig")
+        except UnicodeDecodeError as exc:
+            raise ValueError("Markdown resume must be UTF-8 encoded.") from exc
+
     with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
         tmp.write(content)
         tmp_path = Path(tmp.name)

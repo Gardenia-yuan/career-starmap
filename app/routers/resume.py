@@ -15,12 +15,12 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1/resume", tags=["resume"])
 
-_ALLOWED_EXTS = {".pdf", ".docx", ".doc"}
+_ALLOWED_EXTS = {".pdf", ".docx", ".doc", ".md", ".markdown"}
 
 
 @router.post("/parse", response_model=ResumeData)
 async def parse_resume(file: UploadFile = File(...)) -> ResumeData:
-    """Upload and parse a resume file (PDF/DOCX).
+    """Upload and parse a resume file (PDF/DOCX/Markdown).
 
     Returns structured ResumeData with extracted skills, experience, education, etc.
     """

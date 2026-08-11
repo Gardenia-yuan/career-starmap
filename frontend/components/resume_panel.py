@@ -27,8 +27,8 @@ def render_global_resume_panel() -> None:
     parsed_resume = get_parsed_resume()
     with st.sidebar.expander("简历解析", expanded=parsed_resume is None):
         uploaded_file = st.file_uploader(
-            "上传简历（PDF / Word）",
-            type=["pdf", "docx", "doc"],
+            "上传简历（PDF / Word / Markdown）",
+            type=["pdf", "docx", "doc", "md", "markdown"],
             key="global_resume_upload",
         )
         if st.button(
