@@ -5,7 +5,8 @@ from __future__ import annotations
 import json
 from collections import defaultdict
 from pathlib import Path
-from typing import Iterable
+from collections.abc import Callable, Iterable
+from typing import Optional
 
 
 def _normalise_skill(name: str) -> str:
@@ -19,11 +20,16 @@ class SkillDependencyResolver:
         self,
         dependency_path: Path | str | None = None,
         relations: Iterable[dict] | None = None,
+        *,
+        strict: bool = False,
     ) -> None:
         self.path = Path(dependency_path) if dependency_path else self._default_path()
+        self.strict = strict
+        raw_relations = list(relations) if relations is not None else self._load_relations(self.path, strict=strict)
         self._prerequisites: dict[str, tuple[str, ...]] = self._build_graph(
-            relations if relations is not None else self._load_relations(self.path)
+            raw_relations
         )
+        self._display_names = self._build_display_names(raw_relations)
 
     @staticmethod
     def _default_path() -> Path:
@@ -35,13 +41,39 @@ class SkillDependencyResolver:
         )
 
     @staticmethod
-    def _load_relations(path: Path) -> list[dict]:
+    def _load_relations(path: Path, *, strict: bool = False) -> list[dict]:
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
-        except (FileNotFoundError, json.JSONDecodeError, OSError):
+        except FileNotFoundError as exc:
+            if strict:
+                raise FileNotFoundError(f"JSON data file not found: {path}") from exc
             return []
-        relations = payload.get("relations", []) if isinstance(payload, dict) else []
+        except json.JSONDecodeError as exc:
+            if strict:
+                raise ValueError(f"Invalid JSON data file: {path}") from exc
+            return []
+        except OSError:
+            return []
+        if not isinstance(payload, dict):
+            if strict:
+                raise ValueError(f"JSON root must be an object: {path}")
+            return []
+        relations = payload.get("relations")
+        if not isinstance(relations, list):
+            if strict:
+                raise ValueError(f"Invalid dependency relations in: {path}")
+            return []
         return [item for item in relations if isinstance(item, dict)]
+
+    @staticmethod
+    def _build_display_names(relations: Iterable[dict]) -> dict[str, str]:
+        names: dict[str, str] = {}
+        for relation in relations:
+            for field in ("prerequisite", "dependent"):
+                value = relation.get(field)
+                if isinstance(value, str) and value.strip():
+                    names.setdefault(_normalise_skill(value), value.strip())
+        return names
 
     @staticmethod
     def _build_graph(relations: Iterable[dict]) -> dict[str, tuple[str, ...]]:
@@ -68,6 +100,22 @@ class SkillDependencyResolver:
         """Return direct prerequisites using the catalog's display names."""
         return list(self._prerequisites.get(_normalise_skill(skill), ()))
 
+    @property
+    def prerequisites(self) -> dict[str, list[str]]:
+        """Return the dependency map with the catalog's original skill names."""
+        return {
+            self._display_names.get(dependent, dependent): list(prerequisites)
+            for dependent, prerequisites in self._prerequisites.items()
+            if prerequisites
+        }
+
+    def canonicalize(self, skill_name: str, aliases: Optional[dict[str, str]] = None) -> str:
+        """Normalize a skill through optional caller-provided catalog aliases."""
+        normalized = str(skill_name or "").strip()
+        if aliases:
+            return aliases.get(normalized.casefold(), normalized)
+        return self._display_names.get(_normalise_skill(normalized), normalized)
+
     def all_prerequisites(self, skill: str) -> list[str]:
         """Return the transitive prerequisite closure in dependency-first order."""
         result: list[str] = []
@@ -93,6 +141,98 @@ class SkillDependencyResolver:
     def prerequisites_for_skills(self, skills: Iterable[str]) -> dict[str, list[str]]:
         """Return transitive prerequisites for each supplied skill."""
         return {skill: self.all_prerequisites(skill) for skill in skills if str(skill).strip()}
+
+    def topological_route(
+        self,
+        targets: Iterable[str],
+        current_skills: Iterable[str],
+        canonicalize: Optional[Callable[[str], str]] = None,
+    ) -> list[str]:
+        """Expand targets into a dependency-safe route without mastered skills."""
+        normalize = canonicalize or (lambda value: self.canonicalize(value))
+        target_list = []
+        seen_targets: set[str] = set()
+        for skill in targets:
+            value = normalize(skill) if str(skill).strip() else ""
+            key = value.casefold()
+            if value and key not in seen_targets:
+                seen_targets.add(key)
+                target_list.append(value)
+
+        current = self.expand_known_skills(current_skills, normalize)
+        target_set = set(target_list)
+        visited: set[str] = set()
+        visiting: set[str] = set()
+        ordered: list[str] = []
+
+        def visit(skill: str) -> None:
+            skill = normalize(skill)
+            if skill in visited:
+                return
+            if skill in visiting:
+                raise ValueError(f"Cyclic dependency detected at skill: {skill}")
+            visiting.add(skill)
+            for prerequisite in self.direct_prerequisites(skill):
+                prerequisite = normalize(prerequisite)
+                if prerequisite not in current or prerequisite in target_set:
+                    visit(prerequisite)
+            visiting.remove(skill)
+            visited.add(skill)
+            if skill not in current or skill in target_set:
+                ordered.append(skill)
+
+        for target in target_list:
+            visit(target)
+        return ordered
+
+    def expand_known_skills(
+        self,
+        current_skills: Iterable[str],
+        canonicalize: Optional[Callable[[str], str]] = None,
+    ) -> set[str]:
+        """Treat all recursive prerequisites of mastered skills as mastered."""
+        normalize = canonicalize or (lambda value: self.canonicalize(value))
+        known = {normalize(skill) for skill in current_skills if str(skill).strip()}
+        visited: set[str] = set()
+        visiting: set[str] = set()
+
+        def visit(skill: str) -> None:
+            skill = normalize(skill)
+            if skill in visited:
+                return
+            if skill in visiting:
+                raise ValueError(f"Cyclic dependency detected at skill: {skill}")
+            visiting.add(skill)
+            for prerequisite in self.direct_prerequisites(skill):
+                prerequisite = normalize(prerequisite)
+                visit(prerequisite)
+                known.add(prerequisite)
+            visiting.remove(skill)
+            visited.add(skill)
+
+        for skill in list(known):
+            visit(skill)
+        return known
+
+    def dependency_depth(
+        self,
+        skill: str,
+        canonicalize: Optional[Callable[[str], str]] = None,
+        stack: Optional[set[str]] = None,
+    ) -> int:
+        """Return the longest prerequisite depth, rejecting cycles."""
+        normalize = canonicalize or (lambda value: self.canonicalize(value))
+        skill = normalize(skill)
+        active = set(stack or ())
+        if skill in active:
+            raise ValueError(f"Cyclic dependency detected at skill: {skill}")
+        prerequisites = self.direct_prerequisites(skill)
+        if not prerequisites:
+            return 0
+        return 1 + max(
+            self.dependency_depth(item, normalize, active | {skill})
+            for item in prerequisites
+        )
 
 
 __all__ = ["SkillDependencyResolver"]

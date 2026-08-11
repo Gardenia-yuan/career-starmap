@@ -27,6 +27,7 @@ from app.models import (
     TopicItem,
 )
 from app.prompts.learning_path import LEARNING_PATH_SCHEDULER_TASK_PROMPT
+from app.services.skill_dependency import SkillDependencyResolver
 
 
 _STAGE_META = {
@@ -57,7 +58,11 @@ class LearningPathScheduler:
         self._skill_descriptions_path = skill_descriptions_path or settings.skill_descriptions_path
         self._embedding_path = embedding_path or settings.skill_embedding_path
         self._agent = agent
-        self._prerequisites = self._load_dependencies(self._dependency_path)
+        self._dependency_resolver = SkillDependencyResolver(
+            self._dependency_path,
+            strict=True,
+        )
+        self._prerequisites = self._dependency_resolver.prerequisites
         self._clusters = self._load_skill_groups(self._skill_groups_path)
         self._resources = self._load_resources(self._resources_path)
         self._skill_features = self._load_skill_features(self._skill_descriptions_path)
@@ -81,26 +86,8 @@ class LearningPathScheduler:
 
     @classmethod
     def _load_dependencies(cls, path: Path) -> dict[str, list[str]]:
-        data = cls._load_json(path)
-        relations = data.get("relations")
-        if not isinstance(relations, list):
-            raise ValueError(f"Invalid dependency relations in: {path}")
-        prerequisites: dict[str, list[str]] = {}
-        for relation in relations:
-            if not isinstance(relation, dict):
-                continue
-            prerequisite = relation.get("prerequisite")
-            dependent = relation.get("dependent")
-            if not isinstance(prerequisite, str) or not isinstance(dependent, str):
-                continue
-            prerequisite = prerequisite.strip()
-            dependent = dependent.strip()
-            if not prerequisite or not dependent:
-                continue
-            prerequisites.setdefault(dependent, [])
-            if prerequisite not in prerequisites[dependent]:
-                prerequisites[dependent].append(prerequisite)
-        return prerequisites
+        """Compatibility wrapper for callers that used the old loader."""
+        return SkillDependencyResolver(path, strict=True).prerequisites
 
     @classmethod
     def _load_skill_groups(cls, path: Path) -> dict[str, list[str]]:
@@ -278,55 +265,18 @@ class LearningPathScheduler:
         return profile, path
 
     def _topological_route(self, targets: Iterable[str], current_skills: set[str]) -> list[str]:
-        targets = self._unique(self.canonicalize(skill) for skill in targets if skill.strip())
-        current_skills = self._expand_known_skills(current_skills)
-        target_set = set(targets)
-        visited: set[str] = set()
-        visiting: set[str] = set()
-        ordered: list[str] = []
-
-        def visit(skill: str) -> None:
-            if skill in visited:
-                return
-            if skill in visiting:
-                raise ValueError(f"Cyclic dependency detected at skill: {skill}")
-            visiting.add(skill)
-            for prerequisite in self._prerequisites.get(skill, []):
-                prerequisite = self.canonicalize(prerequisite)
-                if prerequisite not in current_skills or prerequisite in target_set:
-                    visit(prerequisite)
-            visiting.remove(skill)
-            visited.add(skill)
-            if skill not in current_skills or skill in target_set:
-                ordered.append(skill)
-
-        for target in targets:
-            visit(target)
-        return ordered
+        return self._dependency_resolver.topological_route(
+            targets,
+            current_skills,
+            canonicalize=self.canonicalize,
+        )
 
     def _expand_known_skills(self, current_skills: Iterable[str]) -> set[str]:
         """Treat prerequisites of mastered skills as mastered transitively."""
-        known = {self.canonicalize(skill) for skill in current_skills if skill.strip()}
-        visited: set[str] = set()
-        visiting: set[str] = set()
-
-        def visit(skill: str) -> None:
-            skill = self.canonicalize(skill)
-            if skill in visited:
-                return
-            if skill in visiting:
-                raise ValueError(f"Cyclic dependency detected at skill: {skill}")
-            visiting.add(skill)
-            for prerequisite in self._prerequisites.get(skill, []):
-                prerequisite = self.canonicalize(prerequisite)
-                visit(prerequisite)
-                known.add(prerequisite)
-            visiting.remove(skill)
-            visited.add(skill)
-
-        for skill in list(known):
-            visit(skill)
-        return known
+        return self._dependency_resolver.expand_known_skills(
+            current_skills,
+            canonicalize=self.canonicalize,
+        )
 
     def _stage_for(self, skill: str) -> str:
         if skill not in self._prerequisites and skill not in self._resources:
@@ -339,12 +289,11 @@ class LearningPathScheduler:
         return "advanced"
 
     def _dependency_depth(self, skill: str, stack: set[str]) -> int:
-        if skill in stack:
-            raise ValueError(f"Cyclic dependency detected at skill: {skill}")
-        prerequisites = self._prerequisites.get(skill, [])
-        if not prerequisites:
-            return 0
-        return 1 + max(self._dependency_depth(item, stack | {skill}) for item in prerequisites)
+        return self._dependency_resolver.dependency_depth(
+            skill,
+            canonicalize=self.canonicalize,
+            stack=stack,
+        )
 
     def _cluster_title(self, skills: list[str], fallback: str) -> str:
         skill_set = set(skills)
