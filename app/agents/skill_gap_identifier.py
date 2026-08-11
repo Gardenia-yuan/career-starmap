@@ -20,6 +20,7 @@ from app.prompts.skill_gap import (
     SKILL_GAP_IDENTIFIER_TASK_PROMPT,
 )
 from app.services.ats_scorer import get_resume_text
+from app.services.skill_dependency import SkillDependencyResolver
 
 _LEVEL_ORDER = {
     LevelCurrent.unlearned.value: 0,
@@ -45,7 +46,12 @@ def _as_json_object(value: Any, context: str) -> dict[str, Any]:
 class SkillGapIdentifier:
     """Infer current levels and return one consistent gap item per requirement."""
 
-    def __init__(self, model: Any = None, agent: Optional[Any] = None) -> None:
+    def __init__(
+        self,
+        model: Any = None,
+        agent: Optional[Any] = None,
+        dependency_resolver: Optional[SkillDependencyResolver] = None,
+    ) -> None:
         if agent is None and model is None:
             raise ValueError("Either model or agent must be provided.")
         self._agent = agent or BaseAgent(
@@ -54,6 +60,7 @@ class SkillGapIdentifier:
             json_output=True,
             exclude_think=True,
         )
+        self._dependency_resolver = dependency_resolver or SkillDependencyResolver()
 
     def identify_skill_gaps(
         self,
@@ -108,7 +115,51 @@ class SkillGapIdentifier:
                     level_confidence=confidence,
                 )
             )
-        return SkillGaps(skill_gaps=reconciled)
+        return self._validate_dependency_consistency(SkillGaps(skill_gaps=reconciled))
+
+    def _validate_dependency_consistency(self, gaps: SkillGaps) -> SkillGaps:
+        """Ensure learned skills do not have unlearned prerequisites.
+
+        The LLM can infer a level for a dependent skill without explicitly
+        mentioning the learner's prerequisite knowledge.  The dependency
+        catalog supplies a conservative consistency rule: every prerequisite
+        of a non-unlearned skill is at least beginner/了解.  Only existing gap
+        items are changed; this layer never invents a new job requirement.
+        """
+        by_name = {gap.name.casefold(): gap for gap in gaps.skill_gaps}
+        learned = [
+            gap
+            for gap in gaps.skill_gaps
+            if gap.current_level != LevelCurrent.unlearned
+        ]
+
+        updates: dict[str, SkillGap] = {}
+        for dependent in learned:
+            for prerequisite_name in self._dependency_resolver.all_prerequisites(dependent.name):
+                prerequisite = by_name.get(prerequisite_name.casefold())
+                if prerequisite is None or prerequisite.current_level != LevelCurrent.unlearned:
+                    continue
+                required = prerequisite.required_level
+                inferred_level = LevelCurrent.beginner
+                inferred_is_gap = _LEVEL_ORDER[inferred_level.value] < _LEVEL_ORDER[required.value]
+                reason = (
+                    f"根据依赖关系推断：已具备“{dependent.name}”的非零掌握程度，"
+                    f"其前置技能“{prerequisite.name}”至少应达到了解程度。"
+                )
+                updates[prerequisite.name.casefold()] = prerequisite.model_copy(
+                    update={
+                        "current_level": inferred_level,
+                        "is_gap": inferred_is_gap,
+                        "reason": reason[:80],
+                        "level_confidence": Confidence.medium,
+                    }
+                )
+
+        if not updates:
+            return gaps
+        return SkillGaps(
+            skill_gaps=[updates.get(gap.name.casefold(), gap) for gap in gaps.skill_gaps]
+        )
 
 
 __all__ = ["SkillGapIdentifier"]
