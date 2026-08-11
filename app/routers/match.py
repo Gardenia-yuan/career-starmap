@@ -8,8 +8,9 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
+from pydantic import BaseModel, Field
 
-from app.models import MatchResponse
+from app.models import MatchResponse, ResumeData
 from app.services.matcher import JobMatcher
 from app.services.parser import convert_document, parse_markdown_to_resume
 
@@ -17,6 +18,12 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1/match", tags=["matching"])
 _ALLOWED_EXTENSIONS = {".pdf", ".docx", ".doc"}
+
+
+class MatchFromResumeRequest(BaseModel):
+    resume: ResumeData
+    top_k: int = Field(default=10, ge=1, le=20)
+    target_role: str | None = Field(default=None, max_length=120)
 
 
 def get_matcher(request: Request) -> JobMatcher:
@@ -67,4 +74,17 @@ async def match_jobs(
         resume=resume,
         top_k=top_k,
         target_role=target_role.strip() if target_role else None,
+    )
+
+
+@router.post("/jobs/from-resume", response_model=MatchResponse)
+async def match_jobs_from_resume(
+    payload: MatchFromResumeRequest,
+    matcher: JobMatcher = Depends(get_matcher),
+) -> MatchResponse:
+    """Match jobs from a previously parsed ResumeData payload."""
+    return await matcher.match_async(
+        resume=payload.resume,
+        top_k=payload.top_k,
+        target_role=payload.target_role.strip() if payload.target_role else None,
     )

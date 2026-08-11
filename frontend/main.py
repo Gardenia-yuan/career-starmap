@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import streamlit as st
 from frontend.config import config
+from frontend.components.resume_panel import render_global_resume_panel
 
 st.set_page_config(
     page_title=config.page_title,
@@ -25,6 +26,8 @@ st.sidebar.checkbox(
     value=False,
     key="json_import_mode",
 )
+
+render_global_resume_panel()
 
 st.sidebar.markdown("---")
 st.sidebar.markdown("**PJF Baseline** v0.1.0")

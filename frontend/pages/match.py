@@ -7,11 +7,11 @@ import json
 import streamlit as st
 
 from frontend.components.job_card import render_job_card
-from frontend.utils.api_client import match_jobs
+from frontend.components.resume_panel import get_parsed_resume
+from frontend.utils.api_client import match_jobs_from_resume
 from frontend.utils.json_import import load_uploaded_json, require_path
 
 MATCH_RESULT_KEY = "match_result"
-MATCH_FILE_KEY = "job_match_resume_upload"
 MATCH_ROLE_KEY = "job_match_target_role"
 MATCH_TOP_K_KEY = "job_match_top_k"
 
@@ -77,43 +77,34 @@ def render_match_page() -> None:
     st.markdown("上传简历，系统将从 JD 库中检索最匹配的岗位。")
     _render_json_import()
 
-    form_col, preference_col = st.columns([3, 2])
-    with form_col:
-        uploaded_file = st.file_uploader(
-            "上传简历 (PDF / Word)",
-            type=["pdf", "docx", "doc"],
-            key=MATCH_FILE_KEY,
-        )
-    with preference_col:
-        target_role = st.text_input(
-            "期望岗位（可选）",
-            placeholder="例如：后端开发工程师",
-            key=MATCH_ROLE_KEY,
-        )
-        top_k = st.slider(
-            "推荐岗位数",
-            min_value=1,
-            max_value=20,
-            key=MATCH_TOP_K_KEY,
-        )
+    resume = get_parsed_resume()
+    if resume is None:
+        st.info("请先在侧边栏完成简历解析")
+    target_role = st.text_input(
+        "期望岗位（可选）",
+        placeholder="例如：后端开发工程师",
+        key=MATCH_ROLE_KEY,
+    )
+    top_k = st.slider(
+        "推荐岗位数",
+        min_value=1,
+        max_value=20,
+        key=MATCH_TOP_K_KEY,
+    )
 
-    if st.button("开始匹配", type="primary", disabled=uploaded_file is None):
-        if uploaded_file is None:
-            st.warning("请先上传简历。")
-        else:
-            with st.spinner("正在解析简历并检索岗位..."):
-                try:
-                    # Update only after a successful response so a transient
-                    # failure cannot erase the previous cached result.
-                    result = match_jobs(
-                        uploaded_file.getvalue(),
-                        uploaded_file.name,
-                        top_k=top_k,
-                        target_role=target_role,
-                    )
-                    st.session_state[MATCH_RESULT_KEY] = result
-                except Exception as exc:
-                    st.error(f"匹配失败：{exc}")
+    if st.button("开始匹配", type="primary", disabled=resume is None):
+        with st.spinner("正在根据已解析的简历检索岗位..."):
+            try:
+                # Update only after a successful response so a transient
+                # failure cannot erase the previous cached result.
+                result = match_jobs_from_resume(
+                    resume,
+                    top_k=top_k,
+                    target_role=target_role,
+                )
+                st.session_state[MATCH_RESULT_KEY] = result
+            except Exception as exc:
+                st.error(f"匹配失败：{exc}")
 
     _render_cached_result()
 

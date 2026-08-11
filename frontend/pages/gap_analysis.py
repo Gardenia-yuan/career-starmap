@@ -7,7 +7,8 @@ import json
 import streamlit as st
 
 from frontend.components.gap_chart import render_gap_radar
-from frontend.utils.api_client import analyze_gap
+from frontend.components.resume_panel import get_parsed_resume
+from frontend.utils.api_client import analyze_gap_from_resume
 from frontend.utils.json_import import load_uploaded_json, require_path
 
 
@@ -74,19 +75,14 @@ def render_gap_analysis_page() -> None:
     st.caption("上传简历并选择目标岗位，查看岗位能力要求与当前能力的差距。")
     _render_json_import()
 
-    upload_col, role_col = st.columns([3, 2])
-    with upload_col:
-        uploaded_file = st.file_uploader(
-            "上传简历",
-            type=["pdf", "docx", "doc"],
-            key="gap_resume",
-        )
-    with role_col:
-        target_role = st.text_input(
-            "期望岗位名称",
-            placeholder="例如：NLP 算法工程师",
-            key="gap_target_role",
-        )
+    resume = get_parsed_resume()
+    if resume is None:
+        st.info("请先在侧边栏完成简历解析")
+    target_role = st.text_input(
+        "期望岗位名称",
+        placeholder="例如：NLP 算法工程师",
+        key="gap_target_role",
+    )
 
     with st.expander("补充目标岗位描述（可选）"):
         target_job_description = st.text_area(
@@ -96,13 +92,12 @@ def render_gap_analysis_page() -> None:
             key="gap_target_jd",
         )
 
-    can_analyze = uploaded_file is not None and bool(target_role.strip())
+    can_analyze = resume is not None and bool(target_role.strip())
     if st.button("分析差距", type="primary", disabled=not can_analyze):
-        with st.spinner("正在解析简历、检索岗位要求并分析能力差距..."):
+        with st.spinner("正在根据已解析的简历分析能力差距..."):
             try:
-                st.session_state[GAP_RESULT_KEY] = analyze_gap(
-                    uploaded_file.getvalue(),
-                    uploaded_file.name,
+                st.session_state[GAP_RESULT_KEY] = analyze_gap_from_resume(
+                    resume,
                     target_role=target_role,
                     target_job_description=target_job_description,
                 )
