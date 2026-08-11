@@ -11,6 +11,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import math
+from collections import defaultdict
 from collections.abc import Sequence
 from typing import Any, Optional
 
@@ -184,12 +185,159 @@ class JobMatcher:
         top_k: int,
         target_role: Optional[str],
     ) -> tuple[str, list[tuple[JobRecord, float]]]:
+        """Recall jobs from independent resume dimensions and fuse by weighted RRF.
+
+        A complete resume is a heterogeneous document: a long project
+        description can otherwise drown out a short but important skill or
+        target-role signal.  Each populated dimension is retrieved separately;
+        only rank is fused so backend score scales do not affect the result.
+        """
         resume_text = get_resume_text(resume)
-        query = " ".join(piece for piece in (target_role, resume_text) if piece).strip()
-        if not query:
+        queries = self._build_retrieval_queries(resume, target_role)
+        if not queries:
             return resume_text, []
-        candidate_k = max(top_k, top_k * 2)
-        return resume_text, self.evidence_store.retrieve_with_scores(query, k=candidate_k)
+
+        candidate_k = max(top_k * 2, 10)
+        results_by_dimension = {
+            dimension: self.evidence_store.retrieve_with_scores(query, k=candidate_k)
+            for dimension, (query, _weight) in queries.items()
+        }
+        fused = self._fuse_retrieval_results(results_by_dimension, queries, candidate_k)
+        return resume_text, fused
+
+    @staticmethod
+    def _build_retrieval_queries(
+        resume: ResumeData,
+        target_role: Optional[str],
+    ) -> dict[str, tuple[str, float]]:
+        """Build compact, semantically focused queries for populated fields."""
+
+        def clean(value: Any) -> str:
+            return " ".join(str(value or "").split()).strip()
+
+        def unique(values: Sequence[Any]) -> list[str]:
+            result: list[str] = []
+            seen: set[str] = set()
+            for value in values:
+                text = clean(value)
+                key = text.casefold()
+                if text and key not in seen:
+                    seen.add(key)
+                    result.append(text)
+            return result
+
+        queries: dict[str, tuple[str, float]] = {}
+        role = clean(target_role)
+        if role:
+            queries["target_role"] = (role, 0.15)
+
+        skills = unique(getattr(resume, "technical_skills", []) or [])
+        if skills:
+            queries["technical_skills"] = (" ".join(skills), 0.30)
+
+        experiences: list[str] = []
+        for experience in getattr(resume, "work_experience", []) or []:
+            parts = [
+                getattr(experience, "role", ""),
+                getattr(experience, "description", ""),
+                getattr(experience, "company", ""),
+                getattr(experience, "years", ""),
+            ]
+            description = getattr(experience, "description", "")
+            if isinstance(description, (list, tuple)):
+                parts[1] = " ".join(unique(description))
+            text = clean(" ".join(clean(part) for part in parts))
+            if text:
+                experiences.append(text)
+        if experiences:
+            queries["work_experience"] = (" ".join(unique(experiences)), 0.25)
+
+        projects: list[str] = []
+        for project in getattr(resume, "projects", []) or []:
+            technologies = getattr(project, "technologies", []) or []
+            if isinstance(technologies, (list, tuple)):
+                technologies = " ".join(unique(technologies))
+            text = clean(
+                " ".join(
+                    clean(part)
+                    for part in (
+                        getattr(project, "name", ""),
+                        getattr(project, "description", ""),
+                        technologies,
+                    )
+                )
+            )
+            if text:
+                projects.append(text)
+        if projects:
+            queries["projects"] = (" ".join(unique(projects)), 0.20)
+
+        summary = clean(getattr(resume, "summary", ""))
+        if summary:
+            queries["summary"] = (summary, 0.05)
+
+        education: list[str] = []
+        for item in getattr(resume, "education", []) or []:
+            text = clean(
+                " ".join(
+                    clean(getattr(item, field, ""))
+                    for field in ("institution", "degree", "field", "years")
+                )
+            )
+            if text:
+                education.append(text)
+        if education:
+            queries["education"] = (" ".join(unique(education)), 0.03)
+
+        certifications = unique(getattr(resume, "certifications", []) or [])
+        if certifications:
+            queries["certifications"] = (" ".join(certifications), 0.02)
+
+        # Keep the original text as a last-resort query for partially parsed
+        # resumes; structured dimensions remain the normal retrieval path.
+        raw_text = clean(getattr(resume, "raw_text", ""))
+        if not queries and raw_text:
+            queries["raw_text"] = (raw_text, 1.0)
+
+        return queries
+
+    @staticmethod
+    def _fuse_retrieval_results(
+        results_by_dimension: dict[str, Sequence[tuple[JobRecord, float]]],
+        queries: dict[str, tuple[str, float]],
+        limit: int,
+        rrf_k: int = 60,
+    ) -> list[tuple[JobRecord, float]]:
+        """Fuse per-dimension ranked results with weighted reciprocal rank."""
+        populated = [dimension for dimension, results in results_by_dimension.items() if results]
+        if not populated:
+            return []
+
+        weight_total = sum(queries[dimension][1] for dimension in populated)
+        if weight_total <= 0:
+            return []
+
+        scores: defaultdict[str, float] = defaultdict(float)
+        records: dict[str, JobRecord] = {}
+        for dimension in populated:
+            weight = queries[dimension][1] / weight_total
+            seen_in_dimension: set[str] = set()
+            for rank, item in enumerate(results_by_dimension[dimension], start=1):
+                if not isinstance(item, (tuple, list)) or not item:
+                    continue
+                record = item[0]
+                evidence_id = getattr(record, "evidence_id", "")
+                if not evidence_id or evidence_id in seen_in_dimension:
+                    continue
+                seen_in_dimension.add(evidence_id)
+                records.setdefault(evidence_id, record)
+                scores[evidence_id] += weight / (rrf_k + rank)
+
+        ordered_ids = sorted(
+            records,
+            key=lambda evidence_id: (-scores[evidence_id], evidence_id),
+        )
+        return [(records[evidence_id], scores[evidence_id]) for evidence_id in ordered_ids[:limit]]
 
     async def match_async(
         self,
