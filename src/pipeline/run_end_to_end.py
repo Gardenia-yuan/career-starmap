@@ -12,6 +12,7 @@ from pathlib import Path
 import subprocess
 import sys
 from typing import Any, Iterable, Mapping
+import unicodedata
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -179,7 +180,11 @@ def build_main_command(
             "--scenario-api-max-calls", str(llm["scenario_max_calls"]),
         ])
     if "responsibility" in components:
-        command.append("--enable-responsibility")
+        command.extend([
+            "--enable-responsibility",
+            "--responsibility-api-budget-cny", str(llm["responsibility_budget_cny"]),
+            "--responsibility-api-max-calls", str(llm["responsibility_max_calls"]),
+        ])
 
     for stage in profile.get("downstream") or []:
         try:
@@ -217,17 +222,23 @@ def successful_cache_rows(path: Path) -> tuple[int, float]:
 
 def llm_execution_evidence(main_manifest: Mapping[str, Any], output_dir: Path) -> dict[str, Any]:
     current_calls = 0
+    current_cost = 0.0
     cache_hits = 0
     for name in ("position_api", "scenario_api", "responsibility_api"):
         report = main_manifest.get(name) or {}
         current_calls += int(report.get("called") or 0)
-        current_calls += int(report.get("confirm_called") or 0)
+        current_cost += float(report.get("estimated_cost_cny") or 0.0)
         cache_hits += int(report.get("cache_hits") or 0)
         cache_hits += int(report.get("confirm_cache_hits") or 0)
 
     cached_results = 0
     cached_cost = 0.0
-    for name in ("position_semantic_cache.jsonl", "scenario_semantic_cache.jsonl", "responsibility_semantic_cache.jsonl"):
+    for name in (
+        "position_semantic_cache.jsonl",
+        "scenario_semantic_cache.jsonl",
+        "responsibility_semantic_cache.jsonl",
+        "responsibility_verify_cache.jsonl",
+    ):
         count, cost = successful_cache_rows(output_dir / name)
         cached_results += count
         cached_cost += cost
@@ -240,13 +251,53 @@ def llm_execution_evidence(main_manifest: Mapping[str, Any], output_dir: Path) -
         skill_cost = float(skill_report.get("cost_cny") or 0)
         for key in ("flash_extraction_cost_cny", "pro_review_cost_cny", "flash_verifier_cost_cny"):
             skill_stages += int(float(skill_report.get(key) or 0) > 0)
+    observed_api_results = current_calls if current_calls else cached_results
     return {
         "current_successful_calls": current_calls,
         "current_cache_hits": cache_hits,
         "cached_successful_results": cached_results,
         "skill_paid_stages": skill_stages,
-        "successful_result_evidence": current_calls + cached_results + skill_stages,
-        "estimated_cost_cny": round(cached_cost + skill_cost, 6),
+        "successful_result_evidence": observed_api_results + skill_stages,
+        "current_estimated_cost_cny": round(current_cost + skill_cost, 6),
+        "cached_historical_cost_cny": round(cached_cost, 6),
+        "estimated_cost_cny": round(
+            (current_cost if current_calls else cached_cost) + skill_cost,
+            6,
+        ),
+    }
+
+
+def responsibility_evidence_validation(path: Path) -> dict[str, Any]:
+    rows = 0
+    rows_with_mentions = 0
+    mention_count = 0
+    normalized_count = 0
+    supported_count = 0
+    with path.open("r", encoding="utf-8-sig") as handle:
+        for line in handle:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            rows += 1
+            jd_text = unicodedata.normalize("NFKC", str(row.get("jd_text") or ""))
+            jd_text = " ".join(jd_text.split())
+            mentions = list(row.get("responsibility_mentions") or [])
+            normalized_count += len(row.get("normalized_responsibilities") or [])
+            mention_count += len(mentions)
+            rows_with_mentions += int(bool(mentions))
+            for mention in mentions:
+                evidence = unicodedata.normalize("NFKC", str(mention.get("evidence") or ""))
+                evidence = " ".join(evidence.split())
+                supported_count += int(bool(evidence) and evidence in jd_text)
+    pass_rate = supported_count / mention_count if mention_count else 0.0
+    return {
+        "rows": rows,
+        "rows_with_mentions": rows_with_mentions,
+        "mention_count": mention_count,
+        "normalized_responsibility_count": normalized_count,
+        "contiguous_evidence_supported": supported_count,
+        "contiguous_evidence_pass_rate": round(pass_rate, 6),
+        "passed": bool(mention_count and supported_count == mention_count),
     }
 
 
@@ -275,19 +326,36 @@ def verify_outputs(
         raise RuntimeError("精度通道已声明启用LLM，但没有观察到成功调用或可核验费用")
     if not llm_enabled and observed_results:
         raise RuntimeError("零LLM通道观察到外部模型调用")
+    responsibility_validation: dict[str, Any] | None = None
+    components = set((profile.get("llm") or {}).get("components") or [])
+    if "responsibility" in components:
+        responsibility_validation = responsibility_evidence_validation(
+            resolved["structured_jds"]
+        )
+        if not responsibility_validation["passed"]:
+            raise RuntimeError("职责抽取存在无连续JD原文证据的结果")
     return {
         "passed": True,
         "profile": profile_name,
         "rows_processed": int(main_manifest.get("rows_processed") or 0),
         "llm_enabled": llm_enabled,
         "llm_execution_evidence": llm_evidence,
+        **(
+            {"responsibility_validation": responsibility_validation}
+            if responsibility_validation is not None
+            else {}
+        ),
         "outputs": {name: str(path) for name, path in resolved.items()},
     }
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="两通道JD端到端统一入口")
-    parser.add_argument("--profile", choices=["precision", "batch-local"], required=True)
+    parser.add_argument(
+        "--profile",
+        choices=["precision", "competition-responsibility", "batch-local"],
+        required=True,
+    )
     parser.add_argument("--profiles-config", default=str(DEFAULT_PROFILES))
     parser.add_argument("--input", help="覆盖profile默认输入；batch-local不传时自动构造跨年离线样本")
     parser.add_argument("--output-dir", required=True)

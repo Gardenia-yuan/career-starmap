@@ -1,0 +1,71 @@
+{
+  "schema_version": "agent_governance_schema_v1",
+  "workflow_version": "agent_governance_stage_f_v1",
+  "default_mode": "plan",
+  "api_enabled": false,
+  "max_candidates": 3,
+  "c2_limits": {
+    "novelty_agent": {
+      "max_iterations": 3,
+      "max_tool_calls": 3,
+      "max_shadow_model_calls": 1
+    },
+    "falsifier_agent": {
+      "max_iterations": 5,
+      "max_tool_calls": 5,
+      "max_shadow_model_calls": 3
+    },
+    "auditor_agent": {
+      "max_iterations": 4,
+      "max_tool_calls": 4,
+      "max_shadow_model_calls": 1
+    },
+    "arbitrator_max_shadow_model_calls": 1,
+    "max_shadow_model_calls_per_candidate": 6,
+    "tool_timeout_ms": 1000
+  },
+  "experiment_defaults": {
+    "offline_replay_only": true,
+    "api_execution_allowed": false,
+    "formal_evaluation_claim_allowed": false,
+    "required_variants": ["A", "B", "C1", "C2", "D"],
+    "required_c1_c2_slices": [
+      "C1_INITIAL",
+      "C1_FIXED_EXTENDED",
+      "C2_AUTONOMOUS_TOOLS"
+    ]
+  },
+  "support_thresholds": {
+    "low_min_clusters": 3,
+    "low_min_companies": 2,
+    "high_min_clusters": 5,
+    "high_min_companies": 3,
+    "high_min_sources": 2,
+    "source_concentration_warning": 0.8
+  },
+  "data_isolation": {
+    "forbidden_path_components": [
+      "evaluation",
+      "test",
+      "tests",
+      "gold",
+      "raw-out",
+      "blind",
+      "holdout",
+      "newtest",
+      "盲测"
+    ],
+    "allowed_dataset_roles": [
+      "development",
+      "production",
+      "synthetic"
+    ],
+    "memory_forbidden_dataset_roles": [
+      "evaluation",
+      "gold",
+      "blind",
+      "holdout",
+      "synthetic"
+    ]
+  }
+}

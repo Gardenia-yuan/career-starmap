@@ -239,6 +239,271 @@ class DiscoveryPipelineTest(unittest.TestCase):
         self.assertEqual(set().union(*(group for group, _, _ in parts)), nodes)
         self.assertTrue(all(was_split for _, _, was_split in parts))
 
+    def test_strict_data_views_keep_future_records_out_of_discovery(self):
+        records = [
+            make_record("H", 2022, "Java", "JOB_OLD", "Java工程师", [("S1", "Java"), ("S2", "SQL")], ("D1", "开发"), "企业H"),
+            make_record("T", 2023, "Agent", "JOB_PENDING", "待审核", [("S3", "Agent"), ("S4", "RAG"), ("S5", "LLM")], ("D2", "智能体开发"), "企业T"),
+            make_record("F", 2024, "Future", "JOB_PENDING", "待审核", [("SF", "FutureOnly"), ("S4", "RAG"), ("S5", "LLM")], ("D3", "未来职责"), "企业F"),
+        ]
+        views = MODULE.strict_data_views(records, 2023)
+        self.assertEqual([row["jd_id"] for row in views["as_of_records"]], ["H", "T"])
+        self.assertEqual([row["jd_id"] for row in views["future_validation_records"]], ["F"])
+
+    def test_duplicate_aware_graph_and_support_count_each_repost_once(self):
+        skills = [("S1", "Agent"), ("S2", "RAG"), ("S3", "LLM")]
+        records = [
+            make_record("A", 2023, "Agent", "JOB_PENDING", "待审核", skills, ("D", "开发"), "企业A"),
+            make_record("B", 2023, "Agent repost", "JOB_PENDING", "待审核", skills, ("D", "开发"), "企业B"),
+            make_record("C", 2023, "Agent", "JOB_PENDING", "待审核", skills, ("D", "开发"), "企业C"),
+        ]
+        records[0]["content_hash"] = records[1]["content_hash"] = "same-content"
+        graph = MODULE.build_year_graph(records, MODULE.idf_weights(records), {item[0]: item[1] for item in skills}, MODULE.DiscoveryConfig(min_skill_df=1, min_edge_cooccurrence=1))
+        self.assertEqual(graph["skill_document_frequency"]["S1"], 2)
+        support = MODULE.supporting_records(records, {"S1", "S2", "S3"})
+        self.assertEqual(len(support), 2)
+        self.assertEqual(sum(row["duplicate_member_count"] for row in support), 3)
+
+    def test_unified_v2_score_keeps_quality_flags_outside_the_rank_score(self):
+        cluster = {"support_count": 3, "cohesion": 0.8, "skills": ["S1", "S2", "S3"]}
+        records = [make_record(str(index), 2023, "Agent", "JOB_PENDING", "待审核", [("S1", "Agent"), ("S2", "RAG"), ("S3", "LLM")], ("D", "开发"), f"企业{index}") for index in range(3)]
+        score, flags = MODULE.unified_score_v2(
+            cluster, 0.3, records, [], 10,
+            {"prior_support_count": 0, "emergence_score": 0.9}, True,
+            MODULE.DiscoveryConfig(min_candidate_support=3, min_candidate_companies=2),
+        )
+        self.assertEqual(set(score), {"demand", "emergence", "cohesion", "skill_novelty", "market_diffusion", "overall"})
+        self.assertIn("NO_PRIOR_SUPPORT_FOR_EMERGENCE", flags)
+
+    def test_duplicate_cluster_counts_once_per_year_not_once_globally(self):
+        records = [
+            make_record("A", 2022, "旧", "JOB", "岗位", [("S1", "A")], ("D", "职责"), "企业A"),
+            make_record("B", 2022, "旧转载", "JOB", "岗位", [("S1", "A")], ("D", "职责"), "企业B"),
+            make_record("C", 2023, "新转载", "JOB", "岗位", [("S1", "A")], ("D", "职责"), "企业C"),
+        ]
+        for row in records:
+            row["duplicate_cluster_id"] = "CROSS_YEAR_CLUSTER"
+        units, audit = MODULE.duplicate_aware_records(records)
+        self.assertEqual(len(units), 2)
+        self.assertEqual(audit["duplicate_rows_excluded_from_statistics"], 1)
+
+    def test_market_diffusion_fractionalizes_cross_company_copy(self):
+        copied = make_record("A", 2023, "A", "JOB", "岗位", [("S1", "A")], ("D", "职责"), "企业A")
+        copied["duplicate_member_companies"] = ["企业A", "企业B", "企业C"]
+        copied["duplicate_member_count"] = 3
+        effective, weights, risk = MODULE.effective_company_support([copied])
+        self.assertAlmostEqual(effective, 1.0)
+        self.assertTrue(risk)
+        self.assertEqual(set(weights), {"企业A", "企业B", "企业C"})
+
+    def test_skill_novelty_is_null_without_historical_role_baseline(self):
+        cluster = {"support_count": 3, "cohesion": 0.8, "skills": ["S1", "S2", "S3"]}
+        records = [make_record(str(i), 2023, "方向", "P", "待审", [("S1", "A"), ("S2", "B"), ("S3", "C")], ("D", "职责"), f"企业{i}") for i in range(3)]
+        score, flags = MODULE.unified_score_v2(
+            cluster, None, records, [], 100,
+            {"prior_support_count": 0, "emergence_score": 0.8}, False,
+            MODULE.DiscoveryConfig(),
+        )
+        self.assertIsNone(score["skill_novelty"])
+        self.assertIsNone(score["overall"])
+        self.assertIn("NO_HISTORICAL_BASELINE", flags)
+        self.assertNotIn("universality", score)
+        self.assertNotIn("independence", score)
+
+    def test_cluster_emergence_uses_v3_smoothing_and_components(self):
+        cluster = {"support_count": 20, "skills": ["S1", "S2", "S3"]}
+        prior = [make_record(str(i), 2022, "旧", "JOB", "岗位", [("X", "X")], ("D", "职责"), f"企业{i}") for i in range(100)]
+        metrics = MODULE.cluster_temporal_metrics(cluster, prior, 100)
+        self.assertAlmostEqual(metrics["target_rate"], 21 / 200, places=6)
+        self.assertAlmostEqual(metrics["prior_rate"], 1 / 200, places=6)
+        self.assertEqual(metrics["lift_component"], 1.0)
+        self.assertGreater(metrics["share_component"], 0.9)
+
+    def test_asof_idf_excludes_future_years(self):
+        historical = make_record(
+            "H", 2022, "historical", "JOB", "existing",
+            [("S1", "shared"), ("S2", "past-only")], ("D", "duty"), "A",
+        )
+        target = make_record(
+            "T", 2023, "target", "JOB", "existing",
+            [("S1", "shared"), ("S3", "target-only")], ("D", "duty"), "B",
+        )
+        future = make_record(
+            "F", 2024, "future", "JOB", "existing",
+            [("S1", "shared"), ("S4", "future-only")], ("D", "duty"), "C",
+        )
+        views = MODULE.strict_data_views([historical, target, future], 2023)
+        weights = MODULE.idf_weights(views["as_of_records"])
+        self.assertNotIn("S4", weights)
+        self.assertEqual(weights, MODULE.idf_weights([historical, target]))
+
+    def test_historical_baseline_no_future_fallback(self):
+        target = make_record(
+            "T", 2023, "target", "JOB_TARGET", "target role",
+            [("S1", "target")], ("D", "duty"), "A",
+        )
+        future = make_record(
+            "F", 2024, "future", "JOB_FUTURE", "future role",
+            [("S2", "future")], ("D", "duty"), "B",
+        )
+        self.assertEqual(MODULE.comparison_baselines([target, future], 2023), [])
+
+    def test_cluster_emergence_for_louvain(self):
+        cluster = {
+            "cluster_method": "louvain", "support_count": 10,
+            "skills": ["S1", "S2", "S3"],
+        }
+        metrics = MODULE.cluster_temporal_metrics(cluster, [], 100)
+        self.assertGreater(metrics["emergence_score"], 0)
+        self.assertEqual(cluster["cluster_method"], "louvain")
+
+    def test_cluster_emergence_for_emerging(self):
+        cluster = {
+            "cluster_method": "emerging_seed_ego", "support_count": 10,
+            "skills": ["S1", "S2", "S3"],
+        }
+        metrics = MODULE.cluster_temporal_metrics(cluster, [], 100)
+        self.assertGreater(metrics["emergence_score"], 0)
+        self.assertEqual(cluster["cluster_method"], "emerging_seed_ego")
+
+    def test_candidate_fingerprint_is_stable_and_channel_scoped(self):
+        first = MODULE.stable_candidate_fingerprint(2023, ["S3", "S1", "S2"], "louvain")
+        second = MODULE.stable_candidate_fingerprint(2023, ["S2", "S3", "S1"], "louvain")
+        emerging = MODULE.stable_candidate_fingerprint(2023, ["S1", "S2", "S3"], "emerging_seed_ego")
+        self.assertEqual(first, second)
+        self.assertNotEqual(first, emerging)
+
+    def test_future_validation_records_do_not_change_graph_or_ranking(self):
+        historical = [make_record(f"H{i}", 2022, "历史岗位", "JOB_OLD", "历史岗位", [("O1", "OldA"), ("O2", "OldB"), ("O3", "OldC")], ("DO", "旧职责"), f"旧企业{i}") for i in range(3)]
+        target = [make_record(f"T{i}", 2023, "新方向", "JOB_PENDING", "待审", [("N1", "NewA"), ("N2", "NewB"), ("N3", "NewC")], ("DN", "新职责"), f"新企业{i}") for i in range(3)]
+        future = [make_record("F", 2024, "未来方向", "JOB_PENDING", "待审", [("F1", "FutureOnly"), ("N2", "NewB"), ("N3", "NewC")], ("DF", "未来职责"), "未来企业")]
+        config = MODULE.DiscoveryConfig(
+            min_window_jds=3, low_confidence_window_jds=3,
+            min_skill_df=1, min_edge_cooccurrence=1,
+            min_cluster_support=1, min_candidate_support=3,
+            enable_emerging_seed_clusters=False,
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            snapshots = []
+            for name, rows in (("without_future", historical + target), ("with_future", historical + target + future)):
+                input_path = root / f"{name}.json"
+                output_dir = root / name
+                input_path.write_text(json.dumps({"records": rows}, ensure_ascii=False), encoding="utf-8")
+                MODULE.run_pipeline(input_path, output_dir, config, target_year=2023, discovery_only=True)
+                graph = json.loads((output_dir / "目标窗口技能共现图.json").read_text(encoding="utf-8"))
+                candidates = json.loads((output_dir / "候选新岗位发现结果表.json").read_text(encoding="utf-8"))
+                snapshots.append((graph, [(row["stable_candidate_id"], row["overall_score"]) for row in candidates]))
+            self.assertEqual(snapshots[0], snapshots[1])
+
+    def test_unified_score_has_no_title_or_duty_dependency(self):
+        historical = [make_record(f"H{i}", 2022, "历史岗位", "JOB_OLD", "历史岗位", [("O1", "OldA"), ("O2", "OldB"), ("O3", "OldC")], ("DO", "旧职责"), f"旧企业{i}") for i in range(3)]
+        base_target = [make_record(f"T{i}", 2023, "标题甲", "JOB_PENDING", "待审", [("N1", "NewA"), ("N2", "NewB"), ("N3", "NewC")], ("D1", "职责甲"), f"新企业{i}") for i in range(3)]
+        changed_target = [make_record(f"T{i}", 2023, "完全不同标题", "JOB_PENDING", "待审", [("N1", "NewA"), ("N2", "NewB"), ("N3", "NewC")], ("D2", "完全不同职责"), f"新企业{i}") for i in range(3)]
+        config = MODULE.DiscoveryConfig(
+            min_window_jds=3, low_confidence_window_jds=3,
+            min_skill_df=1, min_edge_cooccurrence=1,
+            min_cluster_support=1, min_candidate_support=3,
+            enable_emerging_seed_clusters=False,
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            scores = []
+            for index, rows in enumerate((historical + base_target, historical + changed_target)):
+                input_path = root / f"input_{index}.json"
+                output_dir = root / f"out_{index}"
+                input_path.write_text(json.dumps({"records": rows}, ensure_ascii=False), encoding="utf-8")
+                MODULE.run_pipeline(input_path, output_dir, config, target_year=2023, discovery_only=True)
+                candidates = json.loads((output_dir / "候选新岗位发现结果表.json").read_text(encoding="utf-8"))
+                scores.append(candidates[0]["unified_v2"])
+            self.assertEqual(scores[0], scores[1])
+
+    def test_single_company_candidate_is_not_dropped_by_hard_gate(self):
+        skills = [("N1", "NewA"), ("N2", "NewB"), ("N3", "NewC")]
+        records = [make_record(f"T{i}", 2023, "新方向", "JOB_PENDING", "待审", skills, ("D", "职责"), "同一企业") for i in range(3)]
+        config = MODULE.DiscoveryConfig(
+            min_window_jds=3, low_confidence_window_jds=3,
+            min_skill_df=1, min_edge_cooccurrence=1,
+            min_cluster_support=1, min_candidate_support=3,
+            enable_emerging_seed_clusters=False,
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            input_path = Path(temporary) / "input.json"
+            output_dir = Path(temporary) / "out"
+            input_path.write_text(json.dumps({"records": records}, ensure_ascii=False), encoding="utf-8")
+            MODULE.run_pipeline(input_path, output_dir, config, target_year=2023, discovery_only=True)
+            candidate = json.loads((output_dir / "候选新岗位发现结果表.json").read_text(encoding="utf-8"))[0]
+            self.assertTrue(candidate["candidate_gate_passed"])
+            self.assertIn("SINGLE_COMPANY_SUPPORT", candidate["quality_flags"])
+
+    def test_raw_and_deduplicated_ranking_behavior(self):
+        historical = [
+            make_record(
+                f"H{i}", 2022, "historical", "JOB_OLD", "existing",
+                [("O1", "OldA"), ("O2", "OldB"), ("O3", "OldC")],
+                ("DO", "old duty"), f"OldCo{i}",
+            )
+            for i in range(3)
+        ]
+        target = []
+        for index in range(3):
+            row = make_record(
+                f"A{index}", 2023, "cluster A", "JOB_PENDING", "pending",
+                [("A1", "A1"), ("A2", "A2"), ("A3", "A3")],
+                ("DA", "A duty"), f"A-Co-{index}",
+            )
+            row["duplicate_cluster_id"] = f"DUP_A{index}"
+            target.append(row)
+        for index in range(5):
+            row = dict(target[0])
+            row["jd_id"] = f"A-copy-{index}"
+            target.append(row)
+        for index in range(4):
+            row = make_record(
+                f"B{index}", 2023, "cluster B", "JOB_PENDING", "pending",
+                [("B1", "B1"), ("B2", "B2"), ("B3", "B3")],
+                ("DB", "B duty"), f"B-Co-{index}",
+            )
+            row["duplicate_cluster_id"] = f"DUP_B{index}"
+            target.append(row)
+        config = MODULE.DiscoveryConfig(
+            min_window_jds=1, low_confidence_window_jds=1,
+            min_skill_df=1, min_edge_cooccurrence=1,
+            min_cluster_support=1, min_candidate_support=2,
+            enable_emerging_seed_clusters=False,
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            input_path = root / "input.json"
+            input_path.write_text(
+                json.dumps({"records": historical + target}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            results = {}
+            for label, duplicate_aware in (("deduplicated", True), ("raw", False)):
+                output_dir = root / label
+                MODULE.run_pipeline(
+                    input_path, output_dir, config, target_year=2023,
+                    discovery_only=True,
+                    duplicate_aware_statistics=duplicate_aware,
+                )
+                table = json.loads(next(
+                    path for path in output_dir.glob("*.json")
+                    if path.stat().st_size > 1_000 and "LLM" not in path.name
+                    and isinstance(json.loads(path.read_text(encoding="utf-8")), list)
+                    and json.loads(path.read_text(encoding="utf-8"))
+                    and "stable_candidate_id" in json.loads(path.read_text(encoding="utf-8"))[0]
+                ).read_text(encoding="utf-8"))
+                results[label] = {
+                    frozenset(row["required_skills"]): row for row in table
+                }
+            cluster_a = frozenset({"A1", "A2", "A3"})
+            self.assertEqual(results["deduplicated"][cluster_a]["window_support"]["support_jd_count"], 3)
+            self.assertEqual(results["raw"][cluster_a]["window_support"]["support_jd_count"], 8)
+            self.assertGreater(
+                results["raw"][cluster_a]["overall_score"],
+                results["deduplicated"][cluster_a]["overall_score"],
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

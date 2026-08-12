@@ -1474,22 +1474,29 @@ class ResponsibilitySemanticExtractor:
             raw_items = []
 
         mentions: list[dict[str, Any]] = []
+        normalized_description = clean(description)
         for item in raw_items:
             if not isinstance(item, dict):
                 continue
             raw = clean(item.get("raw_responsibility", ""))
             hint = clean(item.get("normalized_hint", "")) or raw
+            evidence = clean(item.get("evidence", ""))
             try:
                 conf = float(item.get("confidence") or 0.0)
             except (TypeError, ValueError):
                 conf = 0.0
-            if conf < 0.5 or not (raw or hint):
+            if (
+                conf < 0.5
+                or not (raw or hint)
+                or not evidence
+                or evidence not in normalized_description
+            ):
                 continue
             mentions.append({
                 "raw_responsibility": raw,
                 "normalized_hint": hint,
                 "level1": clean(item.get("level1", "")),
-                "evidence": clean(item.get("evidence", "")),
+                "evidence": evidence,
                 "confidence": round(conf, 4),
                 "responsibility_id": "",
                 "standard_name": "",
@@ -1686,13 +1693,16 @@ class MainPipeline:
             raise ValueError("职责抽取默认不进入主流程；调用职责API前需显式启用职责模块。")
         if execute_responsibility_api:
             resp_client = DeepSeekJsonClient(DeepSeekConfig.load(self.position_flash_config_path))
+            responsibility_cache_path = responsibility_api_cache or (
+                self.config_path.parent / "responsibility_semantic_cache.jsonl"
+            )
             self.responsibility_semantic = ResponsibilitySemanticExtractor(
                 responsibilities,
                 resp_client,
-                responsibility_api_cache or (self.config_path.parent / "responsibility_semantic_cache.jsonl"),
+                responsibility_cache_path,
                 budget_cny=responsibility_api_budget_cny,
                 max_calls=responsibility_api_max_calls,
-                verify_cache_path=self.config_path.parent / "responsibility_verify_cache.jsonl",
+                verify_cache_path=responsibility_cache_path.parent / "responsibility_verify_cache.jsonl",
             )
 
     def transform(self, row: Mapping[str, Any], index: int) -> dict[str, Any]:
@@ -1858,6 +1868,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--allow-large-run", action="store_true")
     parser.add_argument("--resume", action="store_true", help="大批量零LLM流式任务从检查点继续")
     parser.add_argument("--force-streaming", action="store_true", help="强制使用分块流式模式（测试/低内存环境）")
+    parser.add_argument(
+        "--disable-local-batch-semantic",
+        action="store_true",
+        help="关闭本地BGE增强，仅保留规则、字典和证据门控；用于可重复的快速消融/回放。",
+    )
     parser.add_argument("--allow-restricted-input", action="store_true")
     parser.add_argument(
         "--career-source-export", action="store_true",
@@ -1937,7 +1952,7 @@ def main() -> None:
         responsibility_api_cache=output_dir / "responsibility_semantic_cache.jsonl",
         responsibility_api_budget_cny=args.responsibility_api_budget_cny,
         responsibility_api_max_calls=args.responsibility_api_max_calls,
-        enable_local_batch_semantic=not any_external_api,
+        enable_local_batch_semantic=not any_external_api and not args.disable_local_batch_semantic,
     )
     rows: list[dict[str, Any]] = []
     year_match = re.search(r"20(?:2[0-6])", input_path.name)
@@ -1948,8 +1963,11 @@ def main() -> None:
     streaming_threshold = int(local_cfg.get("streaming_threshold") or 5000)
     chunk_size = max(1, int(local_cfg.get("chunk_size") or 256))
     streaming_mode = bool(
-        pipeline.local_batch_semantic is not None
-        and (args.force_streaming or args.max_records == 0 or args.max_records > streaming_threshold)
+        args.force_streaming
+        or (
+            pipeline.local_batch_semantic is not None
+            and (args.max_records == 0 or args.max_records > streaming_threshold)
+        )
     )
     processed_count = 0
     streaming_counts = Counter()
@@ -1975,6 +1993,30 @@ def main() -> None:
             processed_count = resume_from
             streaming_counts.update(checkpoint.get("counts") or {})
             previous_local_stats = dict(checkpoint.get("local_batch_semantic") or {})
+            # A crash can happen after a chunk is flushed but before the atomic
+            # checkpoint replace.  Align the append-only output to the last
+            # committed row so resume never duplicates that chunk.
+            aligned_path = structured_path.with_suffix(".resume_aligned.tmp")
+            copied_rows = 0
+            had_uncommitted_rows = False
+            with structured_path.open("r", encoding="utf-8") as source, aligned_path.open(
+                "w", encoding="utf-8", newline="\n"
+            ) as target:
+                for line in source:
+                    if copied_rows < resume_from:
+                        target.write(line)
+                        copied_rows += 1
+                    elif line.strip():
+                        had_uncommitted_rows = True
+            if copied_rows != resume_from:
+                aligned_path.unlink(missing_ok=True)
+                raise ValueError(
+                    f"结构化输出仅有{copied_rows}条，少于检查点{resume_from}条，拒绝续跑。"
+                )
+            if had_uncommitted_rows:
+                aligned_path.replace(structured_path)
+            else:
+                aligned_path.unlink(missing_ok=True)
 
         def combined_local_report() -> dict[str, Any]:
             current = pipeline.enhance_local_batch([])

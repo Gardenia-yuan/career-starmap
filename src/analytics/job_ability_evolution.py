@@ -90,6 +90,27 @@ def record_year(record: Dict[str, Any]) -> Optional[int]:
         return None
 
 
+def duplicate_aware_records(records: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+    """Use one deterministic JD unit per upstream duplicate cluster in evolution statistics."""
+    grouped: Dict[str, List[Tuple[int, Dict[str, Any]]]] = defaultdict(list)
+    for index, record in enumerate(records):
+        cluster = str(record.get("duplicate_cluster_id") or record.get("content_hash") or record.get("jd_id") or f"row_{index}")
+        # Cross-year reposts contribute once in each year, never once globally.
+        grouped[f"{record_year(record)}:{cluster}"].append((index, record))
+    units = []
+    for cluster, members in sorted(grouped.items()):
+        members.sort(key=lambda item: (str(item[1].get("source_version_id") or ""), str(item[1].get("jd_id") or ""), item[0]))
+        unit = dict(members[0][1])
+        unit["duplicate_member_count"] = len(members)
+        unit["duplicate_cluster_id"] = cluster
+        units.append(unit)
+    return units, {
+        "raw_record_count": len(records),
+        "independent_jd_unit_count": len(units),
+        "duplicate_rows_excluded_from_statistics": len(records) - len(units),
+    }
+
+
 def item_list(record: Dict[str, Any], item_type: str) -> List[Dict[str, Any]]:
     key = "normalized_skills" if item_type == "技能" else "normalized_responsibilities"
     id_key = "skill_id" if item_type == "技能" else "responsibility_id"
@@ -554,7 +575,10 @@ def run_pipeline(
     partial_years: Sequence[int],
 ) -> Dict[str, Any]:
     assert_allowed_path(input_path, "既有岗位能力更新")
-    result = calculate_evolution(load_records(input_path), config, target_year, partial_years)
+    raw_records = load_records(input_path)
+    records, duplicate_audit = duplicate_aware_records(raw_records)
+    result = calculate_evolution(records, config, target_year, partial_years)
+    result["metadata"]["duplicate_aware"] = duplicate_audit
     output_dir.mkdir(parents=True, exist_ok=True)
     write_json(output_dir / "岗位能力变化明细.json", result["changes"])
     write_json(output_dir / "岗位能力演化汇总.json", result["summaries"])

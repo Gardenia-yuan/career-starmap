@@ -1,0 +1,20 @@
+{
+  "records": [
+    {
+      "jd_id": "SYNTHETIC_001",
+      "year": 2023,
+      "raw_job_title": "示例岗位",
+      "company": "示例企业A",
+      "unique_skill_ids": [
+        "SYN_A",
+        "SYN_B",
+        "SYN_C"
+      ],
+      "unique_skill_names": [
+        "示例技能A",
+        "示例技能B",
+        "示例技能C"
+      ]
+    }
+  ]
+}

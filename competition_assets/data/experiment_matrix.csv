@@ -1,0 +1,7 @@
+﻿experiment,status,candidate_identity,statistical_unit,as_of_view,primary_result
+A_DUPLICATE_GOVERNANCE,CLOSED,stable_candidate_id,duplicate-aware independent JD,year<=target; future excluded,"{""graph_statistics_changed"": true, ""candidate_ranking_changed"": true, ""aidd_rank_changed"": true, ""conclusion"": ""Duplicate-aware statistics materially changed at least one graph, support, candidate-count, or rank metric.""}"
+B_NOVELTY_REPAIR,CLOSED,stable_candidate_id,duplicate-aware independent JD,year<=target; future excluded,"""The current novelty removes title/duty double counting. The 9-case sample cannot attribute over-creation reduction to novelty alone; that reduction is evaluated in Experiment F."""
+C_LEGACY_6D_VS_NEW_5D,CLOSED,stable_candidate_id,duplicate-aware independent JD,year<=target; future excluded,{}
+D_LOUVAIN_VS_LOUVAIN_PLUS_EMERGING,CLOSED,stable_candidate_id,duplicate-aware independent JD,year<=target; future excluded,"""Emerging-seed added local structures not represented by exact Louvain skill sets. Practical high-value contribution is demonstrated in the reviewed set."""
+E_AIDD_STRICT_REPLAY,CLOSED,stable_candidate_id,duplicate-aware independent JD,year<=target; future excluded,{}
+F_AGENT_COUNTEREVIDENCE_VALUE,CLOSED,stable_candidate_id,duplicate-aware independent JD,year<=target; future excluded,"""Semantic duties plus advocate/falsifier/auditor governance reduced the naive 'novel skills = new job' calls in this reviewed sample."""

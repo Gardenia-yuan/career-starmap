@@ -1,0 +1,34 @@
+{
+  "schema_version": "phase5_5_semantic_boundary_v1",
+  "prompt_version": "phase5_5_shared_semantic_extractor_v2_bounded",
+  "embedding_model": "BAAI/bge-small-zh-v1.5",
+  "sampling": {
+    "representative_jd_count": 40,
+    "algorithm": "deterministic_composite_k_center_v1",
+    "semantic_weight": 0.7,
+    "new_company_weight": 0.12,
+    "new_raw_title_weight": 0.08,
+    "skill_combination_weight": 0.1
+  },
+  "contemporary_control": {
+    "enabled": true,
+    "year": 2023,
+    "representative_jd_count": 25
+  },
+  "aggregation": {
+    "semantic_cluster_threshold": 0.68
+  },
+  "diagnostic_thresholds": {
+    "coverage_high": 0.75,
+    "coverage_medium": 0.4,
+    "independent_company_high": 3,
+    "independent_company_medium": 2
+  },
+  "llm": {
+    "config": "config/llm.deepseek.json",
+    "expected_output_tokens_per_task": 2400,
+    "budget_cny": 20.0,
+    "concurrency": 4,
+    "retries": 0
+  }
+}

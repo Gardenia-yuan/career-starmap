@@ -19,6 +19,21 @@
       "downstream": ["skill_trends", "job_heat", "new_job_discovery", "job_ability_evolution"],
       "partial_years": []
     },
+    "competition-responsibility": {
+      "description": "比赛专项职责证据抽取：复用冻结200条的无金标推理输入，仅对显式限制的小样本调用DeepSeek；不计入岗位/技能/场景约90%的核心指标。",
+      "default_input": "data/evaluation/challenge_cup_latest_gold_200_after_fp_arbitration/ChallengeCup_latest_gold_200_inference_only.jsonl",
+      "max_records": 10,
+      "input_contract": "direct_raw_jd",
+      "allow_restricted_input": true,
+      "llm": {
+        "enabled": true,
+        "components": ["responsibility"],
+        "responsibility_budget_cny": 0.5,
+        "responsibility_max_calls": 20
+      },
+      "downstream": [],
+      "partial_years": []
+    },
     "batch-local": {
       "description": "数十万条目标通道：零LLM、零外部API，本地规则+BGE+证据门控；默认构造2022至2026离线采集样本。",
       "max_records": 10,
