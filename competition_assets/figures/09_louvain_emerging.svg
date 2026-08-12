@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-08-12T13:16:30.570218</dc:date>
+    <dc:date>2026-08-12T14:12:21.248826</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 165.8304 189.78048 165.8304 197.26488
 L 165.8304 393.85512
 Q 165.8304 401.33952 179.2224 401.33952
 z
-" clip-path="url(#p98f1b3f346)" style="fill: #e6f2ff; stroke: #3a6f9f; stroke-width: 1.8; stroke-linejoin: miter"/>
+" clip-path="url(#p5280cb9685)" style="fill: #e6f2ff; stroke: #3a6f9f; stroke-width: 1.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 625.6224 401.33952
@@ -53,7 +53,7 @@ Q 612.2304 189.78048 612.2304 197.26488
 L 612.2304 393.85512
 Q 612.2304 401.33952 625.6224 401.33952
 z
-" clip-path="url(#p98f1b3f346)" style="fill: #eaf6ee; stroke: #3a6f9f; stroke-width: 1.8; stroke-linejoin: miter"/>
+" clip-path="url(#p5280cb9685)" style="fill: #eaf6ee; stroke: #3a6f9f; stroke-width: 1.8; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- Louvain -->
@@ -1644,7 +1644,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p98f1b3f346">
+  <clipPath id="p5280cb9685">
    <rect x="105.12" y="46.08" width="892.8" height="498.96"/>
   </clipPath>
  </defs>

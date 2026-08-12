@@ -3,7 +3,16 @@
   "updated_at": "2026-08-12",
   "status": "P8_COMPETITION_DELIVERY_READY",
   "documentation_entry": "docs/project_docs/current/README.md",
+  "documentation_file_count": 21,
+  "long_form_writing_package": "deliverables/Career_Starmap_项目总材料_供挑战杯总文档整合.md",
   "fact_source": "competition_fact_sheet.json",
+  "repository_inventory": {
+    "json": "repository_inventory.json",
+    "csv": "repository_file_roles.csv",
+    "generator": "scripts/audit_current_repository.py",
+    "scope": "local_repository_governance",
+    "included_in_public_export": false
+  },
   "current_scripts": [
     "scripts/run_discovery_phase0_to4.py",
     "scripts/run_phase5_candidate_semantic_enrichment.py",
@@ -15,6 +24,12 @@
     "scripts/run_p8_competition_evidence.py",
     "scripts/build_p8_competition_delivery.py",
     "scripts/run_github_smoke.py"
+  ],
+  "supporting_current_scripts": [
+    "scripts/run_phase6_candidate_agent_governance.py",
+    "scripts/build_phase6_2_human_review_workbook.mjs",
+    "scripts/run_full_batch_zero_llm.py",
+    "scripts/audit_current_repository.py"
   ],
   "current_source_roots": [
     "src/discovery",
@@ -37,6 +52,15 @@
     "src/discovery/llm_workflow.py",
     "src/discovery/run_guarded_llm_tasks.py"
   ],
+  "current_configs": [
+    "config/main_pipeline_candidate_v2.json",
+    "config/phase5_5_semantic_baseline_v1.json",
+    "config/phase6_governance_rules_v2.json",
+    "config/agent_governance_v1.json",
+    "config/project_scope_20260803.json",
+    "config/career_source_integration_v1.json"
+  ],
+  "current_dictionary_root": "data/dictionaries/versions/main_pipeline_candidate_v2",
   "current_outputs": [
     "outputs/discovery_phase0_to4_v3",
     "outputs/phase5_candidate_semantic_enrichment_v1",

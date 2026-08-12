@@ -1,11 +1,12 @@
-# 当前源码分层
+# 当前源代码分层
 
-- `discovery/`：当前候选发现、职责补证和已有岗位基线；
-- `agent_governance/`：当前反证、审核和双通道回流；
-- `competition/`：P8冻结事实与展示适配；
-- `pipeline/`、`preprocessing/`：JD结构化与技能抽取底座；
-- `acquisition/`、`analytics/`、`common/`：数据接入、趋势/能力分析和公共组件。
+| 层 | 目录 | 当前角色 |
+|---|---|---|
+| 发现核心 | `discovery/` | P0—P5.5：图、双通道、5D、职责证据、已有岗位基线 |
+| 治理核心 | `agent_governance/` | Phase 6—7、Agent 证据框架、人审和能力更新 |
+| 比赛适配 | `competition/` | P8 实验和冻结证据汇总 |
+| 数据底座 | `acquisition/`、`pipeline/`、`preprocessing/` | 输入适配、结构化和技能路由 |
+| 分析底座 | `analytics/` | 技能趋势、岗位热度和岗位能力时序变化 |
+| 公共能力 | `common/` | 数据隔离、字典路径和显式授权 LLM 客户端 |
 
-`pipeline/restored_skill_v33/`是冻结兼容实现，`discovery/llm_workflow.py`是内部兼容组件；它们仍被底座或历史验证引用，但不是团队运行入口。当前脚本白名单见根目录`current_main_chain_manifest.json`。
-
-根目录`career-starmap-agent-jd-data-acquisition/services/jd-source-hub/`是可选输入服务，保持独立边界，不从其旧文档理解当前发现主链。
+`pipeline/restored_skill_v33/` 是默认关闭但仍受配置和测试引用的兼容层；在引用完全消除前不归档。逐文件说明见 `docs/project_docs/current/14_代码配置与文件角色总表.md`。

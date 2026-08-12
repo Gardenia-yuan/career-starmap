@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-08-12T13:16:29.663799</dc:date>
+    <dc:date>2026-08-12T14:12:20.240041</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 183.6864 149.86368 183.6864 157.34808
 L 183.6864 204.25032
 Q 183.6864 211.73472 197.0784 211.73472
 z
-" clip-path="url(#p3770c193eb)" style="fill: #fff3d9; stroke: #3a6f9f; stroke-width: 1.8; stroke-linejoin: miter"/>
+" clip-path="url(#pf2fa5db6cf)" style="fill: #fff3d9; stroke: #3a6f9f; stroke-width: 1.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 197.0784 286.57872
@@ -53,7 +53,7 @@ Q 183.6864 224.70768 183.6864 232.19208
 L 183.6864 279.09432
 Q 183.6864 286.57872 197.0784 286.57872
 z
-" clip-path="url(#p3770c193eb)" style="fill: #fff3d9; stroke: #3a6f9f; stroke-width: 1.8; stroke-linejoin: miter"/>
+" clip-path="url(#pf2fa5db6cf)" style="fill: #fff3d9; stroke: #3a6f9f; stroke-width: 1.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 197.0784 361.42272
@@ -66,7 +66,7 @@ Q 183.6864 299.55168 183.6864 307.03608
 L 183.6864 353.93832
 Q 183.6864 361.42272 197.0784 361.42272
 z
-" clip-path="url(#p3770c193eb)" style="fill: #fff3d9; stroke: #3a6f9f; stroke-width: 1.8; stroke-linejoin: miter"/>
+" clip-path="url(#pf2fa5db6cf)" style="fill: #fff3d9; stroke: #3a6f9f; stroke-width: 1.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 197.0784 436.26672
@@ -79,7 +79,7 @@ Q 183.6864 374.39568 183.6864 381.88008
 L 183.6864 428.78232
 Q 183.6864 436.26672 197.0784 436.26672
 z
-" clip-path="url(#p3770c193eb)" style="fill: #fff3d9; stroke: #3a6f9f; stroke-width: 1.8; stroke-linejoin: miter"/>
+" clip-path="url(#pf2fa5db6cf)" style="fill: #fff3d9; stroke: #3a6f9f; stroke-width: 1.8; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- SOURCE_CONCENTRATED -->
@@ -2803,7 +2803,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p3770c193eb">
+  <clipPath id="pf2fa5db6cf">
    <rect x="105.12" y="46.08" width="892.8" height="498.96"/>
   </clipPath>
  </defs>

@@ -98,10 +98,13 @@ def test_ppt_video_and_defense_handoff_contracts_are_complete():
 def test_project_master_material_has_required_sections_and_claim_corrections():
     material = next((ROOT / "deliverables").glob("Career_Starmap_*.md"))
     text = material.read_text(encoding="utf-8")
-    assert all(f"## {index}." in text for index in range(1, 31))
-    assert "可直接用于项目书/答辩文档的标准表述" in text
-    assert "AIDD被人工确认为新岗位候选资产" in text
-    assert "88.89%是系统准确率" in text  # appears only inside the explicit forbidden-expression correction
+    assert len(text.splitlines()) >= 500
+    assert "项目完整材料包" in text
+    assert "技能图、候选生成与五维评分算法" in text
+    assert "代码、配置与文件角色总表" in text
+    assert "数据、表格、模型缓存与成果资产逐项清单" in text
+    assert "项目书、大型报告与论文写作材料组织指南" in text
+    assert "88.89% 不是准确率" in text
 
 
 def test_documentation_audit_has_no_unclassified_outdated_current_document():
@@ -124,6 +127,8 @@ def test_github_export_contains_expected_handoff_without_prohibited_assets():
         "README.md", "QUICKSTART.md", "HANDOFF.md", "competition_fact_sheet.json",
         "src/discovery/new_job_discovery.py", "scripts/run_github_smoke.py",
         "tests/test_p8_competition_evidence.py", "docs/project_docs/current/00_项目总览与当前状态.md",
+        "docs/project_docs/current/14_代码配置与文件角色总表.md",
+        "docs/project_docs/current/18_PPT答辩与可视化材料设计.md",
         "competition_assets/figure_index.md", "sample_data/synthetic_jd_sample.json",
         "github_friendly_manifest.json",
     ]

@@ -9,6 +9,8 @@
 - [`ppt/figure_index.md`](ppt/figure_index.md)：图表与结论对应关系。
 - [`ppt/slide_material_map.md`](ppt/slide_material_map.md)：页面与素材映射。
 - [`ppt/claim_boundary.md`](ppt/claim_boundary.md)：允许陈述与禁止外推的边界。
+- [`ppt/逐页PPT内容草案.md`](ppt/逐页PPT内容草案.md)：12页逐页内容、讲法和附录建议。
+- [`ppt/图表讲解词与风险提示.md`](ppt/图表讲解词与风险提示.md)：14组图的短讲稿和风险边界。
 
 ## 答辩材料
 
@@ -16,6 +18,7 @@
 - [`defense/risk_questions.md`](defense/risk_questions.md)：高风险追问。
 - [`defense/claim_boundary.md`](defense/claim_boundary.md)：答辩口径边界。
 - [`defense/ten_minute_story_reference.md`](defense/ten_minute_story_reference.md)：十分钟陈述参考。
+- [`defense/完整答辩题库.md`](defense/完整答辩题库.md)：数据、算法、案例、实验、工程和创新的扩展问答。
 
 ## 视频材料
 

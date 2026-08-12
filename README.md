@@ -10,11 +10,12 @@ Career Starmap从招聘JD中的能力结构变化出发，通过重复转载治�
 
 ## 从这里开始
 
-- 唯一当前文档入口：[docs/project_docs/current/README.md](docs/project_docs/current/README.md)
+- 完整当前知识库（21篇）：[docs/project_docs/current/README.md](docs/project_docs/current/README.md)
 - 五分钟运行：[QUICKSTART.md](QUICKSTART.md)
 - 团队接手：[HANDOFF.md](HANDOFF.md)
 - 统一事实源：`competition_fact_sheet.json`
 - 当前主链白名单：`current_main_chain_manifest.json`
+- 全仓文件角色清单：`repository_inventory.json` / `repository_file_roles.csv`
 
 不要从`docs/project_docs/archive/`、阶段性TodoList、旧T编号报告或旧全量运行目录理解当前状态。
 
@@ -51,7 +52,7 @@ Career Starmap从招聘JD中的能力结构变化出发，通过重复转载治�
 - Raw / 去重候选：230 / 219；
 - Louvain / Emerging：211 / 8；
 - Experiment F：9→1，样本内过度新增调用减少88.89%，不是准确率；
-- P8回归：177/177；仓库治理合并回归：182/182；冻结资产：63项，哈希变化0。
+- P8回归：177/177；知识库与仓库治理合并回归：184/184；冻结资产：63项，哈希变化0。
 
 ## 目录分层
 

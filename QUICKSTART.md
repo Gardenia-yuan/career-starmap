@@ -9,6 +9,8 @@
 3. `docs/project_docs/current/02_当前主链代码与运行入口.md`
 4. `competition_assets/cases/aidd_case.md`
 
+需要完整理解项目时，不要停在快速指南；按 current README 的 30 分钟、技术、工程和写作四条阅读路径继续。
+
 ## 2. 环境
 
 ```powershell
@@ -38,7 +40,8 @@ python -m venv .venv
   tests\test_phase6_3_human_review_validation.py `
   tests\test_phase7_existing_position_dual_channel.py `
   tests\test_p8_competition_evidence.py `
-  tests\test_p8_competition_delivery.py -q
+  tests\test_p8_competition_delivery.py `
+  tests\test_repository_governance.py -q
 ```
 
 ## 5. 重建P8比赛交付

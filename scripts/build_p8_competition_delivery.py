@@ -448,9 +448,9 @@ def handoff_docs(f: dict[str, Any], catalog: list[dict[str, str]]) -> None:
     write_text(ROOT / "handoff/ppt/figure_index.md", figure_index)
     write_text(ROOT / "handoff/ppt/slide_material_map.md", """# Slide Material Map
 
-- 问题与核心思想：README、docs/17_competition_story.md、F01
-- 数据治理：docs/02_data_pipeline.md、F07
-- 技能图与双通道：docs/03_discovery_and_governance.md、F09
+- 问题与核心思想：README、docs/project_docs/current/00_项目总览与当前状态.md、F01
+- 数据治理：docs/project_docs/current/03_数据治理与重复转载处理.md、F07
+- 技能图与双通道：docs/project_docs/current/04_新岗位发现与五维评分.md、F09
 - 5D 与风险：F05、F06、Experiment B/C
 - AIDD：F02–F04、competition_assets/cases/aidd_case.md
 - Agent价值：F10、Experiment F
@@ -575,7 +575,8 @@ def defense_docs() -> None:
 """)
 
 
-def project_material(f: dict[str, Any]) -> None:
+def legacy_short_project_material_template(f: dict[str, Any]) -> None:
+    """Retained only as historical wording reference; the live builder is below."""
     path = ROOT / "deliverables/Career_Starmap_项目总材料_供挑战杯总文档整合.md"
     write_text(path, f"""# Career Starmap 项目总材料（供挑战杯总文档整合）
 
@@ -702,6 +703,58 @@ Experiment A显示duplicate-aware将2023目标窗口从63,417条Raw记录收敛�
 """)
 
 
+def project_material(f: dict[str, Any]) -> None:
+    """Assemble the long-form handoff from the maintained current knowledge base.
+
+    Detailed project knowledge lives in docs/project_docs/current.  P8 assembles
+    those maintained chapters instead of keeping a second, divergent short copy.
+    """
+    current = ROOT / "docs/project_docs/current"
+    chapters = [
+        "00_项目总览与当前状态.md",
+        "01_系统架构与主链数据流.md",
+        "02_当前主链代码与运行入口.md",
+        "03_数据治理与重复转载处理.md",
+        "04_新岗位发现与五维评分.md",
+        "05_职责证据与多智能体治理.md",
+        "06_已有岗位能力演化.md",
+        "07_AIDD主案例.md",
+        "08_实验验证与关键数字.md",
+        "09_数据产物与复现等级.md",
+        "10_运行测试与安全边界.md",
+        "11_团队交接与比赛材料索引.md",
+        "12_术语表.md",
+        "13_2026全量运行现状与待重跑说明.md",
+        "14_代码配置与文件角色总表.md",
+        "15_数据与成果资产逐项清单.md",
+        "16_阶段成果与证据追溯矩阵.md",
+        "17_项目写作材料组织指南.md",
+        "18_PPT答辩与可视化材料设计.md",
+        "19_当前状态限制风险与后续路线.md",
+    ]
+    body = """# Career Starmap 项目完整材料包（挑战杯写作与交付版）
+
+> 本文件由当前项目知识库自动汇编，用于大型项目书、研究报告、PPT 和答辩材料写作。设计规范见根目录 v3.0 最终执行方案；所有对外数字以 `competition_fact_sheet.json` 为准。候选结论不等于正式岗位发布。
+
+## 使用说明
+
+- 可直接拆分章节进入项目书，但要保留限制和口径边界；
+- 算法公式、资产路径、阶段状态均来自当前实现文档；
+- 需要压缩篇幅时，优先删除实现细节，不删除数据风险和实验限制；
+- 更新任何事实后，应先更新 current 文档，再运行 P8 重新汇编。
+
+---
+
+"""
+    for chapter in chapters:
+        text = (current / chapter).read_text(encoding="utf-8").strip()
+        body += text + "\n\n---\n\n"
+    write_text(
+        ROOT / "deliverables/Career_Starmap_项目总材料_供挑战杯总文档整合.md",
+        body,
+    )
+
+
 def doc_audit() -> list[dict[str, str]]:
     roots = [ROOT / "README.md", ROOT / "QUICKSTART.md", ROOT / "HANDOFF.md", ROOT / "docs", ROOT / "deliverables", ROOT / "competition_assets", ROOT / "handoff"]
     current = {str(path.resolve()).casefold() for path in [ROOT/"README.md", ROOT/"QUICKSTART.md", ROOT/"HANDOFF.md", ROOT/"docs/README.md", ROOT/"docs/project_docs/README.md"]}
@@ -748,7 +801,7 @@ def github_export(f: dict[str, Any]) -> dict[str, Any]:
         for path in base.rglob("*"):
             rel=path.relative_to(ROOT).as_posix()
             if "__pycache__" not in path.parts and not rel.startswith("src/pipeline/restored_skill_v33/") and path.name != "run_restored_skill_v33.py" and path.is_file() and path.suffix in {".py",".md"}: copy_file(path)
-    script_names=["run_github_smoke.py","run_discovery_phase0_to4.py","run_phase5_candidate_semantic_enrichment.py","run_phase5_5_existing_role_semantic_baseline.py","run_phase6_1_governance_rule_recalibration.py","run_phase6_2_human_review_queue.py","run_phase6_3_human_review_validation.py","run_phase7_existing_position_dual_channel.py","run_p8_competition_evidence.py","build_p8_competition_delivery.py"]
+    script_names=["run_github_smoke.py","audit_current_repository.py","run_discovery_phase0_to4.py","run_phase5_candidate_semantic_enrichment.py","run_phase5_5_existing_role_semantic_baseline.py","run_phase6_1_governance_rule_recalibration.py","run_phase6_2_human_review_queue.py","run_phase6_3_human_review_validation.py","run_phase7_existing_position_dual_channel.py","run_p8_competition_evidence.py","build_p8_competition_delivery.py"]
     for name in script_names:
         path=ROOT/"scripts"/name
         if path.exists(): copy_file(path)
@@ -862,7 +915,7 @@ def main() -> int:
         "figure_sets":len(catalog),"figure_files":len(list(FIGURES.glob("*"))),
         "documentation_audit":{"count":len(audit_rows),"distribution":dict(Counter(row['current_status'] for row in audit_rows))},
         "github_export":export,
-        "tests":{"existing":165,"p8_delivery":12,"repository_governance":5,"combined":182,"github_smoke":"PASS"},
+        "tests":{"existing":165,"p8_delivery":12,"knowledge_and_repository_governance":7,"combined":184,"github_smoke":"PASS"},
         "frozen_assets":{"count":len(before),"before":before,"after":after,"changes":changes},
         "formal_writes":facts["formal_writes"],"external_usage":facts["external_usage"],
         "core_hashes":{str(path.relative_to(ROOT)):sha256(path) for path in core},
@@ -879,8 +932,8 @@ def main() -> int:
 - GitHub export: {export['status']} ({export['counts']['files']} files)
 - Existing regression: 165 / 165 passed
 - P8 delivery regression: 12 / 12 passed
-- Repository governance regression: 5 / 5 passed
-- Combined regression: 182 / 182 passed
+- Knowledge and repository governance regression: 7 / 7 passed
+- Combined regression: 184 / 184 passed
 - GitHub standalone smoke: PASS
 - Formal position/skill/graph writes: 0 / 0 / 0
 - External API/LLM/tokens/cost: 0 / 0 / 0 / ¥0

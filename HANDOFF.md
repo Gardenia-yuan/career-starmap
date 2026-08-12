@@ -6,9 +6,10 @@ Career Starmap负责把招聘JD中的能力结构变化转化为可审计的新�
 
 1. `docs/project_docs/current/README.md`
 2. `current_main_chain_manifest.json`
-3. `competition_fact_sheet.json`
-4. `scripts/README.md`
-5. `outputs/README.md`
+3. `repository_inventory.json` / `repository_file_roles.csv`
+4. `competition_fact_sheet.json`
+5. `scripts/README.md`
+6. `outputs/README.md`
 
 ## 核心入口
 
@@ -18,6 +19,7 @@ Career Starmap负责把招聘JD中的能力结构变化转化为可审计的新�
 - 治理与人工审核：`src/agent_governance/`
 - 比赛证据：`src/competition/p8_evidence.py`
 - P0—P8脚本白名单：`current_main_chain_manifest.json`
+- 逐文件与资产角色：current 文档 14—16 和机器清单
 
 ## 重要边界
 
