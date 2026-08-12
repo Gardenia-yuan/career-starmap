@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REVIEWED_DIR = ROOT / "outputs/phase6_3_reviewed_governance_v1"
 PHASE7_DIR = ROOT / "outputs/phase7_existing_position_dual_channel_v1"
-TEMPORAL_DIR = ROOT / "outputs/current/full_run_zero_llm_20220807/job_ability_evolution_2025_complete"
+TEMPORAL_DIR = ROOT / "outputs/historical_pre_p8/full_run_zero_llm_20220807/job_ability_evolution_2025_complete"
 
 
 def load_json(path: Path):

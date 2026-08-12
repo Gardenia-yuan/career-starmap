@@ -21,7 +21,7 @@ from .tools.reviewed_case_tools import ReviewedCaseRepository
 
 
 ROOT = Path(__file__).resolve().parents[2]
-FULL_RUN = ROOT / "outputs" / "current" / "full_run_zero_llm_20220807"
+FULL_RUN = ROOT / "outputs" / "historical_pre_p8" / "full_run_zero_llm_20220807"
 JOB_DIR = FULL_RUN / "new_job_discovery_v2_guarded"
 ABILITY_DIR = FULL_RUN / "job_ability_evolution"
 ACCEPTANCE = ROOT / "outputs" / "agent_governance_v1_3_acceptance"

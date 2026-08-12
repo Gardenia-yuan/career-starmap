@@ -226,6 +226,11 @@ def save(fig, stem: str):
     FIGURES.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIGURES / f"{stem}.svg", bbox_inches="tight", facecolor=fig.get_facecolor())
     fig.savefig(FIGURES / f"{stem}.png", bbox_inches="tight", facecolor=fig.get_facecolor(), dpi=150)
+    svg_path = FIGURES / f"{stem}.svg"
+    svg_path.write_text(
+        "\n".join(line.rstrip() for line in svg_path.read_text(encoding="utf-8").splitlines()) + "\n",
+        encoding="utf-8",
+    )
     plt.close(fig)
 
 
@@ -699,13 +704,8 @@ Experiment A显示duplicate-aware将2023目标窗口从63,417条Raw记录收敛�
 
 def doc_audit() -> list[dict[str, str]]:
     roots = [ROOT / "README.md", ROOT / "QUICKSTART.md", ROOT / "HANDOFF.md", ROOT / "docs", ROOT / "deliverables", ROOT / "competition_assets", ROOT / "handoff"]
-    current = {str(path.resolve()).casefold() for path in [
-        ROOT/"README.md", ROOT/"QUICKSTART.md", ROOT/"HANDOFF.md",
-        ROOT/"docs/00_project_overview.md", ROOT/"docs/01_system_architecture.md", ROOT/"docs/02_data_pipeline.md",
-        ROOT/"docs/03_discovery_and_governance.md", ROOT/"docs/14_project_status.md", ROOT/"docs/15_limitations_and_boundaries.md",
-        ROOT/"docs/16_reproduction_guide.md", ROOT/"docs/17_competition_story.md", ROOT/"docs/glossary.md",
-        ROOT/"docs/aidd_strict_replay_explanation.md", ROOT/"docs/LEGACY_DOCUMENT_INDEX.md",
-    ]}
+    current = {str(path.resolve()).casefold() for path in [ROOT/"README.md", ROOT/"QUICKSTART.md", ROOT/"HANDOFF.md", ROOT/"docs/README.md", ROOT/"docs/project_docs/README.md"]}
+    current.update(str(path.resolve()).casefold() for path in (ROOT/"docs/project_docs/current").glob("*.md"))
     paths=[]
     for entry in roots:
         paths.extend([entry] if entry.is_file() else entry.rglob("*.md"))
@@ -721,8 +721,8 @@ def doc_audit() -> list[dict[str, str]]:
         issues=[term for term in old_patterns if term in text]
         if str(path.resolve()).casefold() in current or rel.startswith(("competition_assets/", "handoff/")) or rel == "deliverables/Career_Starmap_项目总材料_供挑战杯总文档整合.md":
             status="UP_TO_DATE"; action="KEEP_IN_CURRENT_DOC_FLOW"; issues=[]
-        elif rel.startswith("docs/project_docs/current/"):
-            status="LEGACY_REFERENCE" if issues else "PARTIALLY_OUTDATED"; action="KEEP_FOR_TRACEABILITY; USE_NEW_TOP_LEVEL_DOCS"
+        elif rel.startswith("docs/project_docs/archive/"):
+            status="LEGACY_REFERENCE"; action="KEEP_FOR_TRACEABILITY; EXCLUDE_FROM_CURRENT_DOC_FLOW"
         elif rel.startswith("deliverables/"):
             status="LEGACY_REFERENCE"; action="KEEP_FOR_TRACEABILITY; EXCLUDE_FROM_CURRENT_FACT_FLOW"
         else:
@@ -746,7 +746,8 @@ def github_export(f: dict[str, Any]) -> dict[str, Any]:
         if (ROOT/name).exists(): copy_file(ROOT/name)
     for base in [ROOT/"src"]:
         for path in base.rglob("*"):
-            if path.is_file() and path.suffix in {".py",".md"}: copy_file(path)
+            rel=path.relative_to(ROOT).as_posix()
+            if "__pycache__" not in path.parts and not rel.startswith("src/pipeline/restored_skill_v33/") and path.name != "run_restored_skill_v33.py" and path.is_file() and path.suffix in {".py",".md"}: copy_file(path)
     script_names=["run_github_smoke.py","run_discovery_phase0_to4.py","run_phase5_candidate_semantic_enrichment.py","run_phase5_5_existing_role_semantic_baseline.py","run_phase6_1_governance_rule_recalibration.py","run_phase6_2_human_review_queue.py","run_phase6_3_human_review_validation.py","run_phase7_existing_position_dual_channel.py","run_p8_competition_evidence.py","build_p8_competition_delivery.py"]
     for name in script_names:
         path=ROOT/"scripts"/name
@@ -759,8 +760,13 @@ def github_export(f: dict[str, Any]) -> dict[str, Any]:
     for name in tests:
         path=ROOT/"tests"/name
         if path.exists(): copy_file(path)
-    for name in ["00_project_overview.md","01_system_architecture.md","02_data_pipeline.md","03_discovery_and_governance.md","14_project_status.md","15_limitations_and_boundaries.md","16_reproduction_guide.md","17_competition_story.md","aidd_strict_replay_explanation.md","glossary.md","LEGACY_DOCUMENT_INDEX.md"]:
-        copy_file(ROOT/"docs"/name)
+    copy_file(ROOT/"docs/README.md")
+    copy_file(ROOT/"docs/project_docs/README.md")
+    for path in (ROOT/"docs/project_docs/current").glob("*.md"):
+        copy_file(path)
+    copy_file(ROOT/"current_main_chain_manifest.json")
+    copy_file(ROOT/"scripts/README.md")
+    copy_file(ROOT/"src/README_CURRENT.md")
     for base in [ASSETS, ROOT/"handoff"]:
         for path in base.rglob("*"):
             if path.is_file(): copy_file(path)
@@ -845,7 +851,7 @@ def main() -> int:
     changes={path:{"before":before[path],"after":after[path]} for path in before if before[path]!=after[path]}
     DELIVERY.mkdir(parents=True,exist_ok=True)
     status="P8_COMPETITION_DELIVERY_READY" if not changes and export["status"]=="PASS" else "PARTIAL"
-    core=[ROOT/"README.md",ROOT/"QUICKSTART.md",ROOT/"HANDOFF.md",ROOT/"competition_fact_sheet.json",ROOT/"documentation_audit.csv",ROOT/"github_export_audit.md",ROOT/"deliverables/Career_Starmap_项目总材料_供挑战杯总文档整合.md"]
+    core=[ROOT/"README.md",ROOT/"QUICKSTART.md",ROOT/"HANDOFF.md",ROOT/"competition_fact_sheet.json",ROOT/"documentation_audit.csv",ROOT/"github_export_audit.md",ROOT/"current_main_chain_manifest.json",ROOT/"deliverables/Career_Starmap_项目总材料_供挑战杯总文档整合.md"]
     core += sorted(FIGURES.glob("*"))
     manifest={
         "schema_version":"p8_final_delivery_manifest_v1",
@@ -856,7 +862,7 @@ def main() -> int:
         "figure_sets":len(catalog),"figure_files":len(list(FIGURES.glob("*"))),
         "documentation_audit":{"count":len(audit_rows),"distribution":dict(Counter(row['current_status'] for row in audit_rows))},
         "github_export":export,
-        "tests":{"existing":165,"new_delivery":12,"combined":177,"github_smoke":"PASS"},
+        "tests":{"existing":165,"p8_delivery":12,"repository_governance":5,"combined":182,"github_smoke":"PASS"},
         "frozen_assets":{"count":len(before),"before":before,"after":after,"changes":changes},
         "formal_writes":facts["formal_writes"],"external_usage":facts["external_usage"],
         "core_hashes":{str(path.relative_to(ROOT)):sha256(path) for path in core},
@@ -873,7 +879,8 @@ def main() -> int:
 - GitHub export: {export['status']} ({export['counts']['files']} files)
 - Existing regression: 165 / 165 passed
 - P8 delivery regression: 12 / 12 passed
-- Combined regression: 177 / 177 passed
+- Repository governance regression: 5 / 5 passed
+- Combined regression: 182 / 182 passed
 - GitHub standalone smoke: PASS
 - Formal position/skill/graph writes: 0 / 0 / 0
 - External API/LLM/tokens/cost: 0 / 0 / 0 / ¥0

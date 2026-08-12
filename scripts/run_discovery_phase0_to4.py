@@ -38,11 +38,11 @@ T15_MAP = (
     / "jd_near_duplicate_audit" / "duplicate_cluster_map.jsonl"
 )
 FROZEN_DISCOVERY = (
-    ROOT / "outputs" / "current" / "full_run_zero_llm_20220807"
+    ROOT / "outputs" / "historical_pre_p8" / "full_run_zero_llm_20220807"
     / "new_job_discovery_v2_guarded"
 )
 FROZEN_EVOLUTION = (
-    ROOT / "outputs" / "current" / "full_run_zero_llm_20220807"
+    ROOT / "outputs" / "historical_pre_p8" / "full_run_zero_llm_20220807"
     / "job_ability_evolution_2025_complete"
 )
 

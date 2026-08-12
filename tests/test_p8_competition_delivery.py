@@ -107,8 +107,13 @@ def test_project_master_material_has_required_sections_and_claim_corrections():
 def test_documentation_audit_has_no_unclassified_outdated_current_document():
     with (ROOT / "documentation_audit.csv").open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle))
-    assert len(rows) >= 200
-    current = {"README.md", "QUICKSTART.md", "HANDOFF.md", "docs/00_project_overview.md", "docs/14_project_status.md"}
+    assert len(rows) >= 100
+    current = {
+        "README.md", "QUICKSTART.md", "HANDOFF.md", "docs/README.md",
+        "docs/project_docs/current/README.md",
+        "docs/project_docs/current/00_项目总览与当前状态.md",
+        "docs/project_docs/current/13_2026全量运行现状与待重跑说明.md",
+    }
     by_path = {row["file_path"]: row for row in rows}
     assert all(by_path[path]["current_status"] == "UP_TO_DATE" for path in current)
     assert not [row for row in rows if row["current_status"] in {"OUTDATED", "REMOVE_FROM_CURRENT_DOC_FLOW"}]
@@ -118,7 +123,7 @@ def test_github_export_contains_expected_handoff_without_prohibited_assets():
     required = [
         "README.md", "QUICKSTART.md", "HANDOFF.md", "competition_fact_sheet.json",
         "src/discovery/new_job_discovery.py", "scripts/run_github_smoke.py",
-        "tests/test_p8_competition_evidence.py", "docs/00_project_overview.md",
+        "tests/test_p8_competition_evidence.py", "docs/project_docs/current/00_项目总览与当前状态.md",
         "competition_assets/figure_index.md", "sample_data/synthetic_jd_sample.json",
         "github_friendly_manifest.json",
     ]

@@ -26,7 +26,7 @@ REVIEWED_OUTPUT = ROOT / "outputs/phase6_3_reviewed_governance_v1"
 PHASE7_OUTPUT = ROOT / "outputs/phase7_existing_position_dual_channel_v1"
 QUEUE_SOURCE = ROOT / "outputs/phase6_2_human_review_queue_v1/phase6_2_review_queue_source.json"
 PHASE62_MANIFEST = ROOT / "outputs/phase6_2_human_review_queue_v1/phase6_2_review_package_manifest.json"
-TEMPORAL_DIR = ROOT / "outputs/current/full_run_zero_llm_20220807/job_ability_evolution_2025_complete"
+TEMPORAL_DIR = ROOT / "outputs/historical_pre_p8/full_run_zero_llm_20220807/job_ability_evolution_2025_complete"
 
 
 def _summary_markdown(reviewed: dict) -> str:

@@ -1,8 +1,15 @@
-# Career Starmap Quick Start
+# 五分钟运行指南
 
-## 1. 环境
+## 1. 阅读
 
-Windows PowerShell，Python 3.11+。推荐使用仓库内 `.venv`：
+依次阅读：
+
+1. `README.md`
+2. `docs/project_docs/current/README.md`
+3. `docs/project_docs/current/02_当前主链代码与运行入口.md`
+4. `competition_assets/cases/aidd_case.md`
+
+## 2. 环境
 
 ```powershell
 python -m venv .venv
@@ -10,58 +17,34 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-test.txt
 ```
 
-比赛图表重建还需要：
+重建图表还需安装`requirements-visualization.txt`。
+
+## 3. 无原始数据最小验证
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-visualization.txt
+.\.venv\Scripts\python.exe scripts\run_github_smoke.py
 ```
 
-## 2. 五分钟理解项目
-
-依次阅读：
-
-1. `README.md`
-2. `docs/00_project_overview.md`
-3. `docs/01_system_architecture.md`
-4. `competition_assets/cases/aidd_case.md`
-5. `docs/14_project_status.md`
-
-## 3. 最小验证
-
-不需要原始 JD 或外部 API：
+## 4. 当前相关回归
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest --basetemp=.pytest_tmp_quickstart `
-  tests/test_p8_competition_evidence.py `
-  tests/test_p8_competition_delivery.py -q
+.\.venv\Scripts\python.exe -m pytest `
+  tests\test_new_job_discovery.py `
+  tests\test_phase5_semantic_enrichment.py `
+  tests\test_phase5_5_existing_role_semantic_baseline.py `
+  tests\test_phase6_frozen_governance.py `
+  tests\test_phase6_1_governance_recalibration.py `
+  tests\test_phase6_2_human_review_queue.py `
+  tests\test_phase6_3_human_review_validation.py `
+  tests\test_phase7_existing_position_dual_channel.py `
+  tests\test_p8_competition_evidence.py `
+  tests\test_p8_competition_delivery.py -q
 ```
 
-GitHub export 中运行：
+## 5. 重建P8比赛交付
 
 ```powershell
-python scripts/run_github_smoke.py
+.\.venv\Scripts\python.exe scripts\build_p8_competition_delivery.py
 ```
 
-## 4. 查看比赛材料
-
-- 冻结事实源：`outputs/p8_competition_evidence_v1/`
-- 最终图表：`competition_assets/figures/`
-- AIDD 案例：`competition_assets/cases/aidd_case.md`
-- 编译器案例：`competition_assets/cases/compiler_case.md`
-- PPT 交接：`handoff/ppt/`
-- 视频交接：`handoff/video/`
-- 答辩交接：`handoff/defense/`
-
-## 5. 重建最终交付
-
-```powershell
-.\.venv\Scripts\python.exe scripts/build_p8_competition_delivery.py
-```
-
-该命令只读取冻结结果并生成文档、图表、GitHub export 和验收清单，不调用外部 API/LLM，不写正式字典或正式图谱。
-
-## 6. 主链运行边界
-
-完整发现重放入口为 `scripts/run_discovery_phase0_to4.py`，Phase 5–7 分别有对应脚本。完整运行依赖未随仓库发布的合法本地 JD 数据和冻结语义证据；不要用受限评测集作为业务输入。
-
-高精度抽取配置可能触发付费外部模型，比赛交付和 GitHub smoke 不需要它。未经授权不要配置或调用付费 API。
+该命令不会调用外部API/LLM，也不会写正式字典或正式图谱。完整P0—P7重放依赖合法本地JD、冻结证据和人工审核文件；禁止用受限评测数据作为业务输入。
