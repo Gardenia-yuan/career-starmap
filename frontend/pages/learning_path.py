@@ -156,6 +156,7 @@ def render_learning_path_page() -> None:
     with st.expander("学习起点", expanded=False):
         left, right = st.columns(2)
         left.write(f"已有技能：{_skill_text(profile.get('current_skills', []))}")
+        left.write(f"已有优势：{_skill_text(profile.get('existing_strengths', []))}")
         right.write(f"缺失/待提升技能：{_skill_text(profile.get('missing_skills', []))}")
         right.write(f"待补前置：{_skill_text(profile.get('prerequisite_skills_to_learn', []))}")
 
