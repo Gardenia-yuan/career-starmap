@@ -60,6 +60,7 @@ archive/legacy_workflows/
 # Local app/agent state
 .agents/
 .claude/
+.worktrees/
 
 # Resume matching and learning-path runtime state
 build/
