@@ -28,7 +28,7 @@
 
 **Interfaces:**
 - Consumes: current FastAPI `/` response and the existing IDs used by `src/platform/static/app.js`.
-- Produces: `data-visual-system="starmap-console"`, workspace eyebrow labels, a navigation sequence label, and the unchanged workflow IDs.
+- Produces: `data-visual-system="starmap-console"`, a refined orbital brand mark, and the unchanged workflow IDs.
 
 - [ ] **Step 1: Write the failing presentation-contract test**
 
@@ -39,8 +39,7 @@ def test_dashboard_exposes_starmap_visual_language_without_changing_workflows() 
     html = TestClient(app).get("/").text
 
     assert 'data-visual-system="starmap-console"' in html
-    assert 'class="workspace-kicker"' in html
-    assert 'class="nav-sequence"' in html
+    assert 'class="brand-orbit"' in html
     for target in (
         'id="run-analysis"',
         'id="discovery-result"',
@@ -55,7 +54,7 @@ def test_dashboard_exposes_starmap_visual_language_without_changing_workflows() 
 
 Run: `.venv/bin/pytest tests/test_product_ui.py::test_dashboard_exposes_starmap_visual_language_without_changing_workflows -q`
 
-Expected: FAIL because the three visual-language hooks are absent.
+Expected: FAIL because the visual-system attribute and orbital mark are absent.
 
 - [ ] **Step 3: Add the minimal semantic hooks**
 
@@ -65,19 +64,13 @@ In `src/platform/static/index.html`:
 <body data-visual-system="starmap-console">
 ```
 
-Add a non-interactive sequence marker inside `.product-sidebar`:
+Extend the existing brand SVG with code-native orbital geometry:
 
 ```html
-<p class="nav-sequence" aria-hidden="true">OBSERVATION MODULES · 04</p>
+<g class="brand-orbit" aria-hidden="true">
+  <ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(-24 20 20)" />
+</g>
 ```
-
-Add one short kicker before each workspace `h1`, using the existing business truth:
-
-```html
-<p class="workspace-kicker">01 · MARKET SIGNAL SCAN</p>
-```
-
-Use `02 · ABILITY TRAJECTORY`, `03 · KNOWLEDGE CONSTELLATION`, and `04 · CAREER NAVIGATION` for the remaining panels.
 
 - [ ] **Step 4: Run the focused and existing product UI tests**
 

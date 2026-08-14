@@ -76,6 +76,33 @@ class PlatformStaticContractTests(unittest.TestCase):
         self.assertIn(":focus-visible", self.styles)
         self.assertIn("prefers-reduced-motion", self.styles)
 
+    def test_starmap_design_tokens_and_accessibility_guards_are_present(
+        self,
+    ) -> None:
+        for token in (
+            "--nav-deep:",
+            "--signal-cyan:",
+            "--font-data:",
+            "--grid-line:",
+        ):
+            self.assertIn(token, self.styles)
+        self.assertIn("body::before", self.styles)
+        self.assertIn("min-height: 44px", self.styles)
+        self.assertIn("prefers-reduced-motion: reduce", self.styles)
+        self.assertNotIn("font-family: Inter", self.styles)
+
+    def test_navigation_and_busy_state_publish_visual_semantics(self) -> None:
+        self.assertIn(
+            'document.body.dataset.workspace = tab.id.replace("tab-", "")',
+            self.script,
+        )
+        self.assertIn(
+            'button.setAttribute("aria-busy", String(busy))',
+            self.script,
+        )
+        self.assertIn("#panorama-graph", self.styles)
+        self.assertIn("--graph-night:", self.styles)
+
 
 if __name__ == "__main__":
     unittest.main()

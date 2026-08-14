@@ -74,6 +74,7 @@
   }
 
   function setBusy(button, busy, label) {
+    button.setAttribute("aria-busy", String(busy));
     if (busy) {
       button.dataset.label = button.textContent.trim();
       button.textContent = label;
@@ -92,6 +93,7 @@
   };
 
   function activateTab(tab, focus = false) {
+    document.body.dataset.workspace = tab.id.replace("tab-", "");
     qa('[role="tab"]').forEach((item) => {
       const selected = item === tab;
       item.setAttribute("aria-selected", String(selected));
@@ -120,6 +122,7 @@
       const open = document.body.classList.toggle("nav-open");
       event.currentTarget.setAttribute("aria-expanded", String(open));
     });
+    activateTab(tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0]);
   }
 
   function normalizeSkillName(item) {

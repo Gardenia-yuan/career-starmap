@@ -41,6 +41,21 @@ def test_dashboard_has_responsive_product_shell_landmarks() -> None:
     assert '<meta name="viewport" content="width=device-width, initial-scale=1">' in html
 
 
+def test_dashboard_exposes_starmap_visual_language_without_changing_workflows() -> None:
+    html = TestClient(app).get("/").text
+
+    assert 'data-visual-system="starmap-console"' in html
+    assert 'class="brand-orbit"' in html
+    for target in (
+        'id="run-analysis"',
+        'id="discovery-result"',
+        'id="evolution-result"',
+        'id="panorama-graph"',
+        'id="diagnosis-form"',
+    ):
+        assert target in html
+
+
 def test_dashboard_favicon_does_not_create_a_console_404() -> None:
     response = TestClient(app).get("/favicon.ico")
 
