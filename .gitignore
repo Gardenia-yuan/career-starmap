@@ -15,4 +15,5 @@ data/resume_uploads
 data/pjf_baseline.db
 data/skill_embedding
 data/evaluation
+data/resume_cache
 output/

@@ -7,9 +7,14 @@ import json
 import streamlit as st
 
 from frontend.components.gap_chart import render_gap_radar
-from frontend.components.resume_panel import get_parsed_resume
+from frontend.components.resume_panel import get_parsed_resume, get_resume_cache_id
 from frontend.utils.api_client import analyze_gap_from_resume
 from frontend.utils.json_import import load_uploaded_json, require_path
+from frontend.utils.resume_cache import (
+    cache_choice_widget_key,
+    load_stage_result,
+    save_stage_result,
+)
 
 
 GAP_RESULT_KEY = "gap_analysis_result"
@@ -93,17 +98,41 @@ def render_gap_analysis_page() -> None:
         )
 
     can_analyze = resume is not None and bool(target_role.strip())
+    cache_id = get_resume_cache_id()
+    cache_context = {
+        "target_role": target_role.strip(),
+        "target_job_description": target_job_description.strip(),
+    }
+    cached_result = load_stage_result(cache_id, "gap_analysis", cache_context)
+    use_cached_result = True
+    if cached_result is not None and cache_id is not None:
+        st.info("已找到相同目标岗位和岗位描述的差距分析缓存。")
+        use_cached_result = st.radio(
+            "分析方式",
+            ("使用原有结果", "重新生成"),
+            horizontal=True,
+            key=cache_choice_widget_key(cache_id, "gap_analysis", cache_context),
+        ) == "使用原有结果"
     if st.button("分析差距", type="primary", disabled=not can_analyze):
-        with st.spinner("正在根据已解析的简历分析能力差距..."):
-            try:
-                st.session_state[GAP_RESULT_KEY] = analyze_gap_from_resume(
-                    resume,
-                    target_role=target_role,
-                    target_job_description=target_job_description,
-                )
-                st.session_state.pop("learning_path_result", None)
-            except Exception as exc:
-                st.error(f"差距分析失败：{exc}")
+        if cached_result is not None and use_cached_result:
+            st.session_state[GAP_RESULT_KEY] = cached_result
+            st.session_state.pop("learning_path_result", None)
+            st.success("已使用差距分析缓存")
+        else:
+            with st.spinner("正在根据已解析的简历分析能力差距..."):
+                try:
+                    result = analyze_gap_from_resume(
+                        resume,
+                        target_role=target_role,
+                        target_job_description=target_job_description,
+                    )
+                    st.session_state[GAP_RESULT_KEY] = result
+                    st.session_state.pop("learning_path_result", None)
+                    save_stage_result(cache_id, "gap_analysis", cache_context, result)
+                    if cache_id:
+                        st.success("差距分析完成并已缓存")
+                except Exception as exc:
+                    st.error(f"差距分析失败：{exc}")
 
     result = st.session_state.get(GAP_RESULT_KEY)
     if not result:

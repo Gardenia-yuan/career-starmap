@@ -9,8 +9,15 @@ import streamlit as st
 
 from app.config import settings
 from frontend.components.skill_dependency_graph import render_skill_dependency_graph
+from frontend.components.resume_panel import get_resume_cache_id
 from frontend.utils.api_client import generate_learning_path
 from frontend.utils.json_import import load_uploaded_json, require_path
+from frontend.utils.resume_cache import (
+    cache_choice_widget_key,
+    load_stage_result,
+    payload_digest,
+    save_stage_result,
+)
 
 
 def _skill_text(skills: list[str]) -> str:
@@ -127,12 +134,32 @@ def render_learning_path_page() -> None:
     if gap_analysis:
         role = gap_analysis.get("target_role", "目标岗位")
         st.caption(f"目标岗位：{role}")
+        cache_id = get_resume_cache_id()
+        cache_context = {"gap_analysis_digest": payload_digest(gap_analysis)}
+        cached_result = load_stage_result(cache_id, "learning_path", cache_context)
+        use_cached_result = True
+        if cached_result is not None and cache_id is not None:
+            st.info("已找到当前差距分析对应的学习路径缓存。")
+            use_cached_result = st.radio(
+                "生成方式",
+                ("使用原有结果", "重新生成"),
+                horizontal=True,
+                key=cache_choice_widget_key(cache_id, "learning_path", cache_context),
+            ) == "使用原有结果"
         if st.button("生成学习路径", type="primary", key="generate_learning_path"):
-            with st.spinner("正在生成学习路径..."):
-                try:
-                    st.session_state["learning_path_result"] = generate_learning_path(gap_analysis)
-                except Exception as exc:
-                    st.error(f"学习路径生成失败：{exc}")
+            if cached_result is not None and use_cached_result:
+                st.session_state["learning_path_result"] = cached_result
+                st.success("已使用学习路径缓存")
+            else:
+                with st.spinner("正在生成学习路径..."):
+                    try:
+                        result = generate_learning_path(gap_analysis)
+                        st.session_state["learning_path_result"] = result
+                        save_stage_result(cache_id, "learning_path", cache_context, result)
+                        if cache_id:
+                            st.success("学习路径生成完成并已缓存")
+                    except Exception as exc:
+                        st.error(f"学习路径生成失败：{exc}")
 
     result = st.session_state.get("learning_path_result")
     if not result:
