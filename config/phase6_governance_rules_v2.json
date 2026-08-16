@@ -1,0 +1,76 @@
+{
+  "schema_version": "phase6_governance_rules_v2",
+  "runtime_mode": "MIXED_EVIDENCE_SHADOW_POLICY_TEST",
+  "policy_scope": "generic_emerging_role_boundary_governance",
+  "governance_dimensions": [
+    "existing_role_coverage",
+    "duty_closure_difference",
+    "output_difference",
+    "cross_company_boundary_repeat"
+  ],
+  "thresholds": {
+    "existing_role_high_title_companies": 3,
+    "existing_role_high_skill_coverage": 0.65,
+    "existing_role_medium_title_companies": 1,
+    "existing_role_medium_skill_coverage": 0.2,
+    "duty_low_role_labeled_coverage": 0.6,
+    "duty_medium_role_labeled_coverage": 0.25,
+    "output_low_role_labeled_coverage": 0.6,
+    "output_medium_role_labeled_coverage": 0.25,
+    "cross_company_medium": 2,
+    "cross_company_high": 5,
+    "stable_bundle_min_responsibility_patterns": 2
+  },
+  "hard_gates": {
+    "arbitration_must_be_clear": true,
+    "formal_dictionary_write": false,
+    "registry_write": false,
+    "phase7_enabled": false
+  },
+  "decision_precedence": [
+    "PROPOSE_NEW_POSITION",
+    "UPDATE_EXISTING_POSITION",
+    "DIRECTION_OR_VARIANT",
+    "REJECT"
+  ],
+  "decision_rules": {
+    "PROPOSE_NEW_POSITION": {
+      "existing_role_coverage": ["MEDIUM"],
+      "duty_closure_difference": ["HIGH"],
+      "output_difference": ["MEDIUM", "HIGH"],
+      "cross_company_boundary_repeat": ["HIGH"],
+      "single_company_forbidden": true,
+      "unresolved_unsupported_forbidden": true
+    },
+    "UPDATE_EXISTING_POSITION": {
+      "existing_role_coverage": ["HIGH"],
+      "duty_closure_difference": ["MEDIUM"],
+      "cross_company_boundary_repeat": ["MEDIUM", "HIGH"],
+      "stable_bundle_required": true
+    },
+    "DIRECTION_OR_VARIANT": {
+      "existing_role_coverage": ["HIGH"],
+      "duty_closure_difference": ["LOW"],
+      "cross_company_boundary_repeat": ["MEDIUM", "HIGH"]
+    },
+    "REJECT": {
+      "existing_role_coverage": ["HIGH"],
+      "duty_closure_difference": ["LOW"],
+      "output_difference": ["LOW"],
+      "stable_bundle_forbidden": true
+    },
+    "fallback": "DEFER"
+  },
+  "arbitration": {
+    "require_supported_advocate_boundary_claim": true,
+    "require_supported_falsifier_existing_role_claim": true,
+    "conflict_pairs": [
+      ["duty_closure_difference:HIGH", "existing_role_coverage:HIGH"],
+      ["output_difference:HIGH", "existing_role_coverage:HIGH"],
+      ["duty_closure_difference:HIGH", "duty_closure_difference:LOW"]
+    ]
+  },
+  "formal_dictionary_write": false,
+  "registry_write": false,
+  "phase7_enabled": false
+}
