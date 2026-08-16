@@ -8,9 +8,15 @@ import sqlite3
 from pathlib import Path
 from typing import Annotated, Any, TypedDict
 
-from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
+
+try:
+    from langgraph.checkpoint.sqlite import SqliteSaver
+except ModuleNotFoundError as exc:
+    if exc.name != "langgraph.checkpoint.sqlite":
+        raise
+    SqliteSaver = None  # type: ignore[assignment,misc]
 
 from ..schemas import HumanCorrection, HumanReviewItem
 from .store import ReviewStore
@@ -30,6 +36,11 @@ def make_review_thread_id(review_id: str, bundle_hash: str, workflow_version: st
 
 class HumanReviewWorkflow:
     def __init__(self, database_path: Path) -> None:
+        if SqliteSaver is None:
+            raise RuntimeError(
+                "HumanReviewWorkflow requires langgraph-checkpoint-sqlite; "
+                "install the declared project dependency before starting review workflows"
+            )
         database_path.parent.mkdir(parents=True, exist_ok=True)
         self.store = ReviewStore(database_path)
         self.checkpoint_connection = sqlite3.connect(
@@ -120,4 +131,3 @@ class HumanReviewWorkflow:
 
     def __exit__(self, exc_type, exc, traceback) -> None:
         self.close()
-

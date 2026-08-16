@@ -254,9 +254,25 @@ def test_phase6_no_registry_write():
 
 def test_phase6_preserves_phase0_to5_hashes(tmp_path: Path):
     frozen = tmp_path / "frozen.json"
-    frozen.write_text('{"rank":38,"score":0.8079}', encoding="utf-8")
+    frozen.write_text(json.dumps(bundle("CAND_A", "A"), ensure_ascii=False), encoding="utf-8")
     before = file_sha256(frozen)
-    _ = copy.deepcopy(json.loads(frozen.read_text(encoding="utf-8")))
+    frozen_bundle = json.loads(frozen.read_text(encoding="utf-8"))
+    layer = FrozenEvidenceToolLayer(
+        {"CAND_A": frozen_bundle},
+        {
+            "CAND_A": {
+                "stable_candidate_id": "CAND_A",
+                "baseline_candidates": [
+                    {"job_id": "POS_1", "job_name": "算法工程师"}
+                ],
+                "aliases": ["算法工程师"],
+            }
+        },
+        [],
+    )
+    candidate_view = layer.get_candidate_bundle("CAND_A")
+    candidate_view["discovery_snapshot"]["discovery_score"] = 1.0
+    assert layer.get_candidate_bundle("CAND_A")["discovery_snapshot"]["discovery_score"] == 0.8
     assert file_sha256(frozen) == before
 
 
@@ -264,4 +280,3 @@ def test_no_aidd_specific_governance_rule():
     text = (ROOT / "config" / "phase6_governance_rules_v2.json").read_text(encoding="utf-8").lower()
     assert "cand_2023_d7080b349414" not in text
     assert "aidd" not in text
-

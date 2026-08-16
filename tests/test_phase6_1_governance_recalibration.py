@@ -121,8 +121,19 @@ def test_shadow_governance_disables_formal_writes_and_phase7(rules: dict) -> Non
 
 
 def test_shadow_evaluation_does_not_modify_frozen_fixture(tmp_path: Path, rules: dict) -> None:
-    frozen = tmp_path / "phase5_5.json"
-    frozen.write_text('{"candidate":"CAND_A","score":0.8}', encoding="utf-8")
-    before = hashlib.sha256(frozen.read_bytes()).hexdigest()
-    apply_shadow_governance_rule(dimensions(), context(), rules)
-    assert hashlib.sha256(frozen.read_bytes()).hexdigest() == before
+    dimensions_path = tmp_path / "phase5_5_dimensions.json"
+    context_path = tmp_path / "frozen_context.json"
+    rules_path = tmp_path / "rules.json"
+    dimensions_path.write_text(json.dumps(dimensions(), ensure_ascii=False), encoding="utf-8")
+    context_path.write_text(json.dumps(context(), ensure_ascii=False), encoding="utf-8")
+    rules_path.write_text(json.dumps(rules, ensure_ascii=False), encoding="utf-8")
+    paths = (dimensions_path, context_path, rules_path)
+    before = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+    result = apply_shadow_governance_rule(
+        json.loads(dimensions_path.read_text(encoding="utf-8")),
+        json.loads(context_path.read_text(encoding="utf-8")),
+        json.loads(rules_path.read_text(encoding="utf-8")),
+    )
+    after = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+    assert result["decision"] == "PROPOSE_NEW_POSITION"
+    assert after == before

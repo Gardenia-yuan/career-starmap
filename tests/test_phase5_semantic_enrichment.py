@@ -4,7 +4,7 @@ import copy
 
 import pytest
 
-from src.agent_governance.evidence.bundle_builder import canonical_hash
+from src.agent_governance.evidence.bundle_builder import build_new_job_bundles, canonical_hash
 from src.agent_governance.evidence.claim_evidence_validator import validate_claim
 from src.agent_governance.schemas import (
     ClaimInput,
@@ -107,12 +107,60 @@ def test_governance_bundle_forbids_formal_publication() -> None:
 
 
 def test_bundle_assembly_preserves_locked_candidate_fields() -> None:
-    candidate = {"candidate_id": "CAND_A", "score": 0.8123, "rank": 2}
-    before = copy.deepcopy(candidate)
-    bundle = _bundle()
-    assert candidate == before
-    assert bundle.source_candidate["score"] == 0.8123
-    assert bundle.source_candidate["rank"] == 2
+    candidates = [
+        {
+            "candidate_id": "CAND_A",
+            "source_cluster_id": "CLUSTER_A",
+            "target_window": 2023,
+            "overall_score": 0.8123,
+            "rank": 2,
+            "classification": "candidate",
+        }
+    ]
+    evidence = [
+        {
+            "evidence_id": "E1",
+            "candidate_id": "CAND_A",
+            "jd_id": "JD1",
+            "evidence_type": "RESPONSIBILITY",
+            "evidence_text": "负责开发算法模型",
+        }
+    ]
+    records = [
+        {
+            "jd_id": "JD1",
+            "year": 2023,
+            "company": "企业甲",
+            "source_name": "source-a",
+            "jd_text": "负责开发算法模型",
+        }
+    ]
+    clusters = [{"cluster_id": "CLUSTER_A", "support_jd_ids": ["JD1"]}]
+    config = {
+        "schema_version": "v1",
+        "workflow_version": "v1",
+        "support_thresholds": {
+            "source_concentration_warning": 0.8,
+            "low_min_clusters": 1,
+            "low_min_companies": 1,
+            "high_min_clusters": 3,
+            "high_min_companies": 3,
+            "high_min_sources": 2,
+        },
+    }
+    before = copy.deepcopy((candidates, evidence, records, clusters))
+    bundles = build_new_job_bundles(
+        candidates,
+        evidence,
+        records,
+        clusters,
+        config,
+        input_hash="a" * 64,
+        config_hash="b" * 64,
+    )
+    assert (candidates, evidence, records, clusters) == before
+    assert bundles[0].source_candidate["overall_score"] == 0.8123
+    assert bundles[0].source_candidate["rank"] == 2
 
 
 def test_canonical_hash_is_stable_across_mapping_order() -> None:

@@ -8,18 +8,6 @@ import json
 from pathlib import Path
 from typing import Any
 
-from .ablation_shadow import run_actual_ab_variant
-from .acceptance import load_review_rows, write_actual_ablation_report
-from .ability_shadow import run_ability_offline_replay, run_real_ability_shadow
-from .c2_shadow import run_real_c2_shadow
-from .evolution.challenger import build_challenger
-from .evolution.diagnosis import diagnose_error_patterns
-from .evolution.genome import default_genome
-from .evolution.schemas import ReviewedCase
-from .shadow import run_real_shadow
-from .tools.reviewed_case_tools import ReviewedCaseRepository
-
-
 ROOT = Path(__file__).resolve().parents[2]
 FULL_RUN = ROOT / "outputs" / "historical_pre_p8" / "full_run_zero_llm_20220807"
 JOB_DIR = FULL_RUN / "new_job_discovery_v2_guarded"
@@ -40,7 +28,10 @@ def _pick_json(directory: Path, required: set[str]) -> Path:
     raise FileNotFoundError(f"No JSON input with keys {sorted(required)} under {directory}")
 
 
-def _reviewed_repository() -> tuple[ReviewedCaseRepository, list[ReviewedCase]]:
+def _reviewed_repository():
+    from .evolution.schemas import ReviewedCase
+    from .tools.reviewed_case_tools import ReviewedCaseRepository
+
     raw = json.loads(REVIEWED_CASES.read_text(encoding="utf-8"))
     cases = [ReviewedCase.model_validate_json(json.dumps(row)) for row in raw]
     return ReviewedCaseRepository.from_cases(cases), cases
@@ -57,23 +48,59 @@ def _common_paths() -> dict[str, Path]:
     }
 
 
-def command_status() -> dict[str, Any]:
+def _input_status(path: Path, *, review_rows: bool = False) -> dict[str, Any]:
+    result: dict[str, Any] = {"path": str(path), "available": path.is_file(), "count": 0}
+    if not result["available"]:
+        return result
+    try:
+        if review_rows:
+            from .acceptance import load_review_rows
+
+            result["count"] = len(load_review_rows(path))
+        else:
+            value = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(value, list):
+                raise ValueError("INPUT_MUST_BE_A_JSON_LIST")
+            result["count"] = len(value)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        result.update(available=False, error=f"{type(exc).__name__}: {exc}")
+    return result
+
+
+def command_status(
+    review_rows_path: Path = REVIEW_ROWS,
+    reviewed_cases_path: Path = REVIEWED_CASES,
+) -> dict[str, Any]:
     packages = {}
     for name in ("pydantic", "langgraph", "langgraph-checkpoint-sqlite"):
         try:
             packages[name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:
             packages[name] = None
+    review_rows = _input_status(review_rows_path, review_rows=True)
+    reviewed_cases = _input_status(reviewed_cases_path)
     return {
         "python_governance_entry": "python -m src.agent_governance",
         "packages": packages,
-        "review_row_count": len(load_review_rows(REVIEW_ROWS)),
-        "reviewed_memory_case_count": len(json.loads(REVIEWED_CASES.read_text(encoding="utf-8"))),
+        "review_row_count": review_rows["count"],
+        "reviewed_memory_case_count": reviewed_cases["count"],
+        "inputs": {
+            "review_rows": review_rows,
+            "reviewed_cases": reviewed_cases,
+        },
         "formal_publication_allowed": False,
     }
 
 
 def command_shadow(variant: str, output_dir: Path, budget: float) -> dict[str, Any]:
+    from .ablation_shadow import run_actual_ab_variant
+    from .acceptance import load_review_rows
+    from .c2_shadow import run_real_c2_shadow
+    from .evolution.challenger import build_challenger
+    from .evolution.diagnosis import diagnose_error_patterns
+    from .evolution.genome import default_genome
+    from .shadow import run_real_shadow
+
     paths = _common_paths()
     ids = [str(row["candidate_id"]) for row in load_review_rows(REVIEW_ROWS)]
     if variant in {"A", "B"}:
@@ -117,6 +144,8 @@ def command_shadow(variant: str, output_dir: Path, budget: float) -> dict[str, A
 
 
 def command_ability(output_dir: Path, budget: float, max_candidates: int) -> dict[str, Any]:
+    from .ability_shadow import run_real_ability_shadow
+
     return run_real_ability_shadow(
         changes_file=_pick_json(ABILITY_DIR, {"change_id", "change_type", "baseline_years", "target_year"}),
         evidence_file=_pick_json(ABILITY_DIR, {"evidence_id", "change_id", "evidence_text", "jd_id"}),
@@ -130,6 +159,8 @@ def command_ability(output_dir: Path, budget: float, max_candidates: int) -> dic
 
 
 def command_ability_replay(output_dir: Path, max_candidates: int) -> dict[str, Any]:
+    from .ability_shadow import run_ability_offline_replay
+
     return run_ability_offline_replay(
         changes_file=_pick_json(ABILITY_DIR, {"change_id", "change_type", "baseline_years", "target_year"}),
         evidence_file=_pick_json(ABILITY_DIR, {"evidence_id", "change_id", "evidence_text", "jd_id"}),
@@ -143,7 +174,9 @@ def command_ability_replay(output_dir: Path, max_candidates: int) -> dict[str, A
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="v1.3多智能体岗位治理统一入口")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("status")
+    status = sub.add_parser("status")
+    status.add_argument("--review-rows", type=Path, default=REVIEW_ROWS)
+    status.add_argument("--reviewed-cases", type=Path, default=REVIEWED_CASES)
     shadow = sub.add_parser("shadow")
     shadow.add_argument("--variant", choices=["A", "B", "C1_INITIAL", "C1_FIXED_EXTENDED", "C2", "D"], required=True)
     shadow.add_argument("--output-dir", type=Path, required=True)
@@ -166,7 +199,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     if args.command == "status":
-        value = command_status()
+        value = command_status(args.review_rows, args.reviewed_cases)
     elif args.command == "shadow":
         value = command_shadow(args.variant, args.output_dir, args.budget_cny)
     elif args.command == "ability-shadow":
@@ -174,6 +207,8 @@ def main() -> None:
     elif args.command == "ability-replay":
         value = command_ability_replay(args.output_dir, args.max_candidates)
     elif args.command == "acceptance-report":
+        from .acceptance import write_actual_ablation_report
+
         cells = {}
         for item in args.cell:
             name, raw_paths = item.split("=", 1)
