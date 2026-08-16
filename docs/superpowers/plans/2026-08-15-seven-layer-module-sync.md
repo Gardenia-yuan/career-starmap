@@ -86,9 +86,9 @@ Expected: each module reports its own baseline independently. Do not run nested 
 - Consumes: normalized evidence rows, frozen candidate IDs, `src.common.deepseek_client` and the current review boundary.
 - Produces: `GovernanceBundle`, `EvidenceRecord`, `ClaimEvidenceLink`, review queue records, and dual-channel ability-update bundles without formal writes.
 
-- [ ] **Step 1: Write the integration contract test before porting code**
+- [ ] **Step 1: Port and adapt the governance tests before production code**
 
-Create `tests/test_agent_governance_integration.py` with a minimal evidence-scoping test:
+First copy the source assertions into the current `tests/` package while replacing hard-coded historical output paths with `tmp_path` fixtures. Retain assertions for evidence scoping, immutable candidates, no formal dictionary writes, stable IDs, generic governance thresholds, review validation, and dual-channel ability updates. Then create `tests/test_agent_governance_integration.py` with a minimal schema-boundary test:
 
 ```python
 import pytest
@@ -109,12 +109,12 @@ def test_evidence_record_requires_exactly_one_subject() -> None:
         )
 ```
 
-- [ ] **Step 2: Run the contract test and confirm the missing package failure**
+- [ ] **Step 2: Run the complete governance test set and confirm the missing-package failures**
 
 Run:
 
 ```bash
-.venv/bin/pytest tests/test_agent_governance_integration.py -q
+.venv/bin/pytest tests/test_agent_governance_integration.py tests/test_phase5_semantic_enrichment.py tests/test_phase5_5_existing_role_semantic_baseline.py tests/test_phase6_frozen_governance.py tests/test_phase6_1_governance_recalibration.py tests/test_phase6_2_human_review_queue.py tests/test_phase7_existing_position_dual_channel.py -q
 ```
 
 Expected: FAIL because `src.agent_governance` is absent on current main.
@@ -135,11 +135,7 @@ from .schemas import (
 
 Do not port deletions from commit `4357ff9` or documentation/competition asset rewrites from `c77806b` and `686350c`.
 
-- [ ] **Step 4: Adapt source tests to repository-independent fixtures**
-
-Move the algorithm assertions into current `tests/` while replacing hard-coded historical output paths with `tmp_path` fixtures. Retain assertions for evidence scoping, immutable candidates, no formal dictionary writes, stable IDs, generic governance thresholds, review validation, and dual-channel ability updates.
-
-- [ ] **Step 5: Run the governance suite**
+- [ ] **Step 4: Run the governance suite**
 
 Run:
 
@@ -149,7 +145,7 @@ Run:
 
 Expected: PASS without network calls or formal graph/dictionary writes.
 
-- [ ] **Step 6: Commit the governance engine**
+- [ ] **Step 5: Commit the governance engine**
 
 ```bash
 git add src/agent_governance config/agent_governance_v1.json config/phase5_5_semantic_baseline_v1.json config/phase6_governance_rules_v2.json tests/test_agent_governance_integration.py tests/test_phase5_semantic_enrichment.py tests/test_phase5_5_existing_role_semantic_baseline.py tests/test_phase6_frozen_governance.py tests/test_phase6_1_governance_recalibration.py tests/test_phase6_2_human_review_queue.py tests/test_phase7_existing_position_dual_channel.py
