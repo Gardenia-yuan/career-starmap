@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -129,11 +130,16 @@ def test_shadow_evaluation_does_not_modify_frozen_fixture(tmp_path: Path, rules:
     rules_path.write_text(json.dumps(rules, ensure_ascii=False), encoding="utf-8")
     paths = (dimensions_path, context_path, rules_path)
     before = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+    loaded_dimensions = json.loads(dimensions_path.read_text(encoding="utf-8"))
+    loaded_context = json.loads(context_path.read_text(encoding="utf-8"))
+    loaded_rules = json.loads(rules_path.read_text(encoding="utf-8"))
+    in_memory_before = copy.deepcopy((loaded_dimensions, loaded_context, loaded_rules))
     result = apply_shadow_governance_rule(
-        json.loads(dimensions_path.read_text(encoding="utf-8")),
-        json.loads(context_path.read_text(encoding="utf-8")),
-        json.loads(rules_path.read_text(encoding="utf-8")),
+        loaded_dimensions,
+        loaded_context,
+        loaded_rules,
     )
     after = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
     assert result["decision"] == "PROPOSE_NEW_POSITION"
+    assert (loaded_dimensions, loaded_context, loaded_rules) == in_memory_before
     assert after == before

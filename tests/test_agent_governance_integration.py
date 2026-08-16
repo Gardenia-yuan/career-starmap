@@ -93,3 +93,48 @@ def test_status_accepts_request_scoped_input_paths(tmp_path: Path) -> None:
     assert status["reviewed_memory_case_count"] == 2
     assert status["inputs"]["review_rows"]["available"] is True
     assert status["inputs"]["reviewed_cases"]["available"] is True
+
+
+@pytest.mark.parametrize(
+    ("arguments", "command_name"),
+    [
+        (
+            ["shadow", "--variant", "A", "--output-dir", "<TMP>/shadow", "--budget-cny", "0"],
+            "shadow",
+        ),
+        (
+            ["ability-shadow", "--output-dir", "<TMP>/ability", "--budget-cny", "0"],
+            "ability-shadow",
+        ),
+        (["ability-replay", "--output-dir", "<TMP>/replay"], "ability-replay"),
+        (
+            [
+                "acceptance-report",
+                "--output",
+                "<TMP>/acceptance.json",
+                "--cell",
+                "A=<TMP>/missing-manifest.json",
+            ],
+            "acceptance-report",
+        ),
+        (["demo"], "demo"),
+    ],
+)
+def test_non_status_commands_without_request_inputs_are_deterministically_unavailable(
+    tmp_path: Path, arguments: list[str], command_name: str
+) -> None:
+    resolved = [value.replace("<TMP>", str(tmp_path)) for value in arguments]
+    completed = subprocess.run(
+        [sys.executable, "-m", "src.agent_governance", *resolved],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stderr
+    result = json.loads(completed.stdout)
+    assert result["status"] == "UNAVAILABLE"
+    assert result["command"] == command_name
+    assert result["executed"] is False
+    assert result["missing_inputs"]
+    assert result["formal_publication_allowed"] is False
