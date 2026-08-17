@@ -25,13 +25,17 @@ from src.resume.extractors import (
     DocumentExtractionError,
     DocumentExtractor,
 )
-from src.resume.json_import import parse_json_bytes
+from src.resume.json_import import parse_json_bytes, validate_json_object
 from src.resume.source_alignment import evaluate_resume_source
 
 MAX_FILE_BYTES = 10 * 1024 * 1024
 MAX_DOCX_UNCOMPRESSED_BYTES = 30 * 1024 * 1024
 MAX_PDF_PAGES = 50
 MAX_TEXT_CHARS = 200_000
+MAX_SHORT_TEXT_CHARS = 300
+MAX_SKILL_NAME_CHARS = 200
+MAX_EVIDENCE_CHARS = 2_000
+MAX_JSON_COLLECTION_ITEMS = 500
 SUPPORTED_SUFFIXES = {".txt", ".md", ".pdf", ".docx", ".json"}
 DocumentParserName = Literal["builtin", "mineru"]
 DocumentParserStatus = Literal["builtin", "enhanced", "fallback"]
@@ -53,6 +57,42 @@ EDUCATION_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("本科", re.compile(r"本科|学士|Bachelor", re.IGNORECASE)),
     ("大专", re.compile(r"大专|专科|Associate", re.IGNORECASE)),
     ("高中", re.compile(r"高中|中专")),
+)
+
+MONTH_NUMBERS = {
+    "jan": 1,
+    "january": 1,
+    "feb": 2,
+    "february": 2,
+    "mar": 3,
+    "march": 3,
+    "apr": 4,
+    "april": 4,
+    "may": 5,
+    "jun": 6,
+    "june": 6,
+    "jul": 7,
+    "july": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "oct": 10,
+    "october": 10,
+    "nov": 11,
+    "november": 11,
+    "dec": 12,
+    "december": 12,
+}
+DATE_TOKEN_RE = re.compile(
+    r"(?P<iso>(?P<iso_year>(?:19|20)\d{2})[-/.年](?P<iso_month>1[0-2]|0?[1-9])月?)"
+    r"|(?P<named>(?P<named_month>Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|"
+    r"Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|"
+    r"Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(?P<named_year>(?:19|20)\d{2}))"
+    r"|(?P<present>Present|Current|至今|现在)"
+    r"|(?P<year>(?:19|20)\d{2})",
+    flags=re.IGNORECASE,
 )
 
 
@@ -201,6 +241,10 @@ class ResumeParser:
 
         if not isinstance(payload, Mapping):
             raise ResumeParseError("JSON 简历根节点必须是对象")
+        try:
+            validate_json_object(payload)
+        except ValueError as exc:
+            raise ResumeParseError(str(exc)) from exc
         skills_payload = payload.get("skills", [])
         if not isinstance(skills_payload, list):
             raise ResumeParseError("JSON 简历 skills 必须是数组")
@@ -213,7 +257,11 @@ class ResumeParser:
             raise ResumeParseError("JSON 简历包含重复技能")
 
         self._validate_json_nested_fields(payload)
-        education = self._optional_json_text(payload, "education_level")
+        education = self._optional_json_text(
+            payload,
+            "education_level",
+            maximum=MAX_SHORT_TEXT_CHARS,
+        )
         experience = self._optional_json_number(
             payload,
             "experience_years",
@@ -233,6 +281,8 @@ class ResumeParser:
         if raw_text is not None:
             if not isinstance(raw_text, str) or not raw_text.strip():
                 raise ResumeParseError("JSON 简历 raw_text 必须是非空字符串")
+            if len(raw_text) > MAX_TEXT_CHARS:
+                raise ResumeParseError("JSON 简历 raw_text 超过20万字符限制")
             alignment = evaluate_resume_source(
                 {"skills": [skill.to_dict() for skill in skills]},
                 raw_text,
@@ -291,20 +341,18 @@ class ResumeParser:
             item = {}
         if not name:
             raise ResumeParseError("JSON 简历技能必须是非空字符串或包含 name 的对象")
+        if len(name) > MAX_SKILL_NAME_CHARS:
+            raise ResumeParseError(f"JSON 简历技能 name 超过{MAX_SKILL_NAME_CHARS}字符")
 
-        direct_matches = [
-            match
-            for match in self.matcher.match(name)
-            if not match.get("inferred_from")
-        ]
-        if len(direct_matches) != 1:
+        canonical = self._canonical_json_skill(name)
+        if canonical is None:
             raise ResumeParseError(f"JSON 简历包含不受支持的技能：{name}")
-        matched = direct_matches[0]
+        definition = self.matcher.definitions[canonical]
 
         level = item.get("level", "unknown")
         if level not in {"unknown", "basic", "familiar", "proficient", "expert"}:
             raise ResumeParseError(f"JSON 简历技能 {name} 的 level 无效")
-        confidence = item.get("confidence", matched.get("confidence", 0.82))
+        confidence = item.get("confidence", 0.82)
         if (
             isinstance(confidence, bool)
             or not isinstance(confidence, (int, float))
@@ -313,17 +361,47 @@ class ResumeParser:
         ):
             raise ResumeParseError(f"JSON 简历技能 {name} 的 confidence 无效")
         evidence = item.get("evidence", name)
-        if not isinstance(evidence, str):
-            raise ResumeParseError(f"JSON 简历技能 {name} 的 evidence 必须是字符串")
+        if not isinstance(evidence, str) or not evidence.strip():
+            raise ResumeParseError(f"JSON 简历技能 {name} 的 evidence 必须是非空字符串")
+        if len(evidence) > MAX_EVIDENCE_CHARS:
+            raise ResumeParseError(
+                f"JSON 简历技能 {name} 的 evidence 超过{MAX_EVIDENCE_CHARS}字符"
+            )
         return ResumeSkill(
-            skill_id=str(matched.get("skill_id") or ""),
-            name=str(matched.get("standard_name") or name),
-            category=matched.get("category"),
-            layer=matched.get("parent_skill"),
+            skill_id=self.matcher.skill_ids[canonical],
+            name=canonical,
+            category=definition.get("category"),
+            layer=definition.get("layer"),
             level=level,
             confidence=round(float(confidence), 4),
             evidence=_redact_pii(evidence)[:240],
         )
+
+    def _canonical_json_skill(self, name: str) -> str | None:
+        normalized = name.casefold()
+        alias_candidates = {
+            canonical
+            for alias, canonical, _ in self.matcher.aliases
+            if alias == normalized
+        }
+        if len(alias_candidates) == 1:
+            return alias_candidates.pop()
+        case_sensitive_candidates = {
+            canonical
+            for alias, canonical in self.matcher.case_sensitive_aliases
+            if alias == name
+        }
+        if len(case_sensitive_candidates) == 1:
+            return case_sensitive_candidates.pop()
+        canonical_candidates = {
+            canonical
+            for canonical, definition in self.matcher.definitions.items()
+            if definition.get("direct_match_enabled", True)
+            and canonical.casefold() == normalized
+        }
+        if len(canonical_candidates) != 1:
+            return None
+        return canonical_candidates.pop()
 
     @classmethod
     def _validate_json_nested_fields(cls, payload: Mapping[str, Any]) -> None:
@@ -341,11 +419,37 @@ class ResumeParser:
                 cls._validate_json_record(field, index, record)
         if "certifications" in payload:
             certifications = payload["certifications"]
-            if not isinstance(certifications, list) or any(
-                not isinstance(value, str) or not value.strip()
-                for value in certifications
+            if (
+                not isinstance(certifications, list)
+                or len(certifications) > MAX_JSON_COLLECTION_ITEMS
+                or any(
+                    not isinstance(value, str)
+                    or not value.strip()
+                    or len(value) > MAX_SHORT_TEXT_CHARS
+                    for value in certifications
+                )
             ):
-                raise ResumeParseError("JSON 简历 certifications 必须是非空字符串数组")
+                raise ResumeParseError(
+                    "JSON 简历 certifications 必须是最多500项、每项最多300字符的非空字符串数组"
+                )
+
+    @staticmethod
+    def _validate_json_text_list(
+        value: Any,
+        *,
+        field_path: str,
+        maximum_item_length: int,
+    ) -> None:
+        if (
+            not isinstance(value, list)
+            or len(value) > MAX_JSON_COLLECTION_ITEMS
+            or any(
+                not isinstance(item, str)
+                or len(item) > maximum_item_length
+                for item in value
+            )
+        ):
+            raise ResumeParseError(f"JSON 简历 {field_path} 格式无效")
 
     @classmethod
     def _validate_json_record(
@@ -357,16 +461,27 @@ class ResumeParser:
         for key, value in record.items():
             if key in {"description", "technologies"}:
                 if isinstance(value, str) and key == "description":
+                    if len(value) > MAX_EVIDENCE_CHARS:
+                        raise ResumeParseError(
+                            f"JSON 简历 {field}[{index}].{key} 超过{MAX_EVIDENCE_CHARS}字符"
+                        )
                     continue
-                if not isinstance(value, list) or any(
-                    not isinstance(item, str) for item in value
-                ):
-                    raise ResumeParseError(
-                        f"JSON 简历 {field}[{index}].{key} 格式无效"
-                    )
+                cls._validate_json_text_list(
+                    value,
+                    field_path=f"{field}[{index}].{key}",
+                    maximum_item_length=(
+                        MAX_SKILL_NAME_CHARS
+                        if key == "technologies"
+                        else MAX_EVIDENCE_CHARS
+                    ),
+                )
             elif value is not None and not isinstance(value, str):
                 raise ResumeParseError(
                     f"JSON 简历 {field}[{index}].{key} 格式无效"
+                )
+            elif isinstance(value, str) and len(value) > MAX_EVIDENCE_CHARS:
+                raise ResumeParseError(
+                    f"JSON 简历 {field}[{index}].{key} 超过{MAX_EVIDENCE_CHARS}字符"
                 )
 
         start = record.get("start_date")
@@ -388,11 +503,39 @@ class ResumeParser:
                 raise ResumeParseError(
                     f"JSON 简历 {field}[{index}].years 必须是字符串"
                 )
-            year_values = [int(value) for value in re.findall(r"(?:19|20)\d{2}", years)]
-            if len(year_values) >= 2 and year_values[0] > year_values[-1]:
+            date_points = cls._date_points(years)
+            if not date_points:
+                raise ResumeParseError(
+                    f"JSON 简历 {field}[{index}] 的日期格式无效"
+                )
+            if len(date_points) >= 2 and date_points[0] > date_points[-1]:
                 raise ResumeParseError(
                     f"JSON 简历 {field}[{index}] 的日期范围前后颠倒"
                 )
+
+    @staticmethod
+    def _date_points(value: str) -> list[tuple[int, int]]:
+        matches = list(DATE_TOKEN_RE.finditer(value.strip()))
+        points: list[tuple[int, int]] = []
+        for index, match in enumerate(matches):
+            if match.group("present"):
+                points.append((9999, 12))
+            elif match.group("iso"):
+                points.append(
+                    (int(match.group("iso_year")), int(match.group("iso_month")))
+                )
+            elif match.group("named"):
+                points.append(
+                    (
+                        int(match.group("named_year")),
+                        MONTH_NUMBERS[match.group("named_month").casefold()],
+                    )
+                )
+            else:
+                points.append(
+                    (int(match.group("year")), 12 if index == len(matches) - 1 else 1)
+                )
+        return points
 
     @staticmethod
     def _date_key(value: str, *, allow_present: bool) -> tuple[int, int]:
@@ -404,21 +547,32 @@ class ResumeParser:
             "现在",
         }:
             return (9999, 12)
-        match = re.fullmatch(
-            r"((?:19|20)\d{2})(?:[-/.年](0?[1-9]|1[0-2])月?)?",
-            normalized,
-        )
-        if not match:
+        match = DATE_TOKEN_RE.fullmatch(normalized)
+        if not match or match.group("present"):
             raise ResumeParseError("JSON 简历日期格式无效")
-        return int(match.group(1)), int(match.group(2) or 1)
+        if match.group("iso"):
+            return int(match.group("iso_year")), int(match.group("iso_month"))
+        if match.group("named"):
+            return (
+                int(match.group("named_year")),
+                MONTH_NUMBERS[match.group("named_month").casefold()],
+            )
+        return int(match.group("year")), 1
 
     @staticmethod
-    def _optional_json_text(payload: Mapping[str, Any], field: str) -> str | None:
+    def _optional_json_text(
+        payload: Mapping[str, Any],
+        field: str,
+        *,
+        maximum: int,
+    ) -> str | None:
         value = payload.get(field)
         if value is None:
             return None
         if not isinstance(value, str) or not value.strip():
             raise ResumeParseError(f"JSON 简历 {field} 必须是非空字符串")
+        if len(value.strip()) > maximum:
+            raise ResumeParseError(f"JSON 简历 {field} 超过{maximum}字符")
         return value.strip()
 
     @staticmethod

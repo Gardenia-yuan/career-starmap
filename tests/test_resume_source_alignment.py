@@ -51,3 +51,29 @@ def test_source_alignment_does_not_return_raw_source() -> None:
 
     assert raw_text not in repr(report)
     assert "raw_text" not in report
+
+
+def test_source_alignment_counts_discoverable_omitted_skill_as_false_negative() -> None:
+    report = evaluate_resume_source(
+        {"skills": ["Python"]},
+        "技能：Python、Kubernetes。",
+    )
+
+    metric = report["components"]["skill_evidence"]
+    assert metric["tp"] == 1
+    assert metric["fn"] == 1
+    assert metric["recall"] == 0.5
+    assert report["omitted_skills"] == ["Kubernetes"]
+
+
+def test_source_alignment_canonicalizes_profile_alias_for_source_inventory() -> None:
+    report = evaluate_resume_source(
+        {"skills": ["K8s"]},
+        "技能：Kubernetes。",
+    )
+
+    metric = report["components"]["skill_evidence"]
+    assert metric["tp"] == 1
+    assert metric["fp"] == 0
+    assert metric["fn"] == 0
+    assert metric["recall"] == 1.0

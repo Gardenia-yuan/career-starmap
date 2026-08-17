@@ -247,14 +247,33 @@ class PlatformApiTests(unittest.TestCase):
         self.assertIn("JSON", response.json()["detail"])
         self.assertNotIn("Traceback", response.text)
 
-    def test_json_upload_rejects_content_type_outside_allowlist(self) -> None:
+    def test_supported_extension_remains_authoritative_over_content_type(self) -> None:
         response = self.client.post(
             "/api/v1/resumes/upload",
             files={"file": ("resume.json", b'{"skills":[]}', "text/html")},
         )
 
-        self.assertEqual(response.status_code, 422)
-        self.assertIn("Content-Type", response.json()["detail"])
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["data"]["source_type"], "json")
+
+    def test_legacy_pdf_docx_content_types_reach_existing_parser(self) -> None:
+        parsed = {
+            "schema_version": "1.1",
+            "source_type": "pdf",
+            "skills": [],
+        }
+        with patch.object(api.SERVICE, "parse_resume_file", return_value=parsed):
+            for filename, media_type in (
+                ("resume.pdf", "application/x-pdf"),
+                ("resume.docx", "binary/octet-stream"),
+            ):
+                with self.subTest(filename=filename, media_type=media_type):
+                    response = self.client.post(
+                        "/api/v1/resumes/upload",
+                        files={"file": (filename, b"legacy-document", media_type)},
+                    )
+                    self.assertEqual(response.status_code, 200)
+                    self.assertEqual(response.json()["data"], parsed)
 
     def test_json_upload_preserves_resume_size_limit(self) -> None:
         oversized = b'{"skills":[],"padding":"' + (b"x" * MAX_FILE_BYTES) + b'"}'
@@ -266,6 +285,19 @@ class PlatformApiTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 422)
         self.assertIn("10MB", response.json()["detail"])
+
+    def test_malformed_json_constants_and_unicode_return_422(self) -> None:
+        for payload in (
+            b'{"skills":[],"score":NaN}',
+            b'{"skills":[],"education_level":"\\ud800"}',
+        ):
+            with self.subTest(payload=payload):
+                response = self.client.post(
+                    "/api/v1/resumes/upload",
+                    files={"file": ("resume.json", payload, "application/json")},
+                )
+                self.assertEqual(response.status_code, 422)
+                self.assertNotIn("Traceback", response.text)
 
 
 if __name__ == "__main__":

@@ -22,6 +22,10 @@ def _normalized(value: str) -> str:
     return re.sub(r"[\s\W_]+", "", display, flags=re.UNICODE)
 
 
+def _alias_key(value: str) -> str:
+    return " ".join(unicodedata.normalize("NFKC", value or "").casefold().split())
+
+
 def _skill_name(value: Any) -> str:
     if isinstance(value, str):
         name = value.strip()
@@ -54,17 +58,35 @@ def _skill_catalog() -> tuple[dict[str, Any], dict[str, Any]]:
     return skill_data.get("skills", {}), skill_data.get("skill_synonyms", {})
 
 
+@lru_cache(maxsize=1)
+def _alias_catalog() -> dict[str, str]:
+    definitions, synonym_catalog = _skill_catalog()
+    aliases: dict[str, str] = {}
+    for canonical, values in synonym_catalog.items():
+        if canonical not in definitions or not definitions[canonical].get(
+            "direct_match_enabled", True
+        ):
+            continue
+        for value in values:
+            if isinstance(value, str) and value.strip():
+                aliases.setdefault(_alias_key(value), canonical)
+    for canonical, definition in definitions.items():
+        if not isinstance(canonical, str) or not definition.get(
+            "direct_match_enabled", True
+        ):
+            continue
+        aliases.setdefault(_alias_key(canonical), canonical)
+    return aliases
+
+
+def _canonical_skill_name(skill_name: str) -> str:
+    return _alias_catalog().get(_alias_key(skill_name), skill_name.strip())
+
+
 @lru_cache(maxsize=512)
 def _skill_aliases(skill_name: str) -> tuple[str, ...]:
     definitions, synonym_catalog = _skill_catalog()
-    canonical = next(
-        (
-            name
-            for name in definitions
-            if isinstance(name, str) and name.casefold() == skill_name.casefold()
-        ),
-        skill_name,
-    )
+    canonical = _canonical_skill_name(skill_name)
     synonyms = synonym_catalog.get(canonical, [])
     return tuple(
         dict.fromkeys(
@@ -95,11 +117,25 @@ def _is_supported(source_text: str, skill_name: str) -> bool:
     )
 
 
+def _source_skill_inventory(source_text: str) -> set[str]:
+    definitions, _ = _skill_catalog()
+    return {
+        _canonical_skill_name(canonical)
+        for canonical, definition in definitions.items()
+        if definition.get("direct_match_enabled", True)
+        and _is_supported(source_text, canonical)
+    }
+
+
 def evaluate_resume_source(profile: Any, raw_text: str) -> dict[str, Any]:
     """Count extracted skills supported by the request-scoped source text."""
 
     if not isinstance(raw_text, str) or not raw_text.strip():
         raise ValueError("raw_text is required for source alignment evaluation")
+    try:
+        source_bytes = raw_text.encode("utf-8")
+    except UnicodeEncodeError as exc:
+        raise ValueError("raw_text contains invalid Unicode") from exc
     payload = _profile_mapping(profile)
     raw_skills = payload.get("skills", [])
     if not isinstance(raw_skills, list):
@@ -107,13 +143,29 @@ def evaluate_resume_source(profile: Any, raw_text: str) -> dict[str, Any]:
 
     supported: list[str] = []
     unsupported: list[str] = []
+    predicted_skills: set[str] = set()
     for value in raw_skills:
         name = _skill_name(value)
-        target = supported if _is_supported(raw_text, name) else unsupported
+        canonical = _canonical_skill_name(name)
+        predicted_skills.add(canonical)
+        target = supported if _is_supported(raw_text, canonical) else unsupported
         target.append(name)
 
+    source_skills = _source_skill_inventory(raw_text)
+    omitted = sorted(source_skills - predicted_skills)
     total = len(supported) + len(unsupported)
     precision = round(len(supported) / total, 4) if total else None
+    recall_denominator = len(supported) + len(omitted)
+    recall = (
+        round(len(supported) / recall_denominator, 4)
+        if recall_denominator
+        else None
+    )
+    f1 = (
+        round(2 * precision * recall / (precision + recall), 4)
+        if precision is not None and recall is not None and precision + recall
+        else (0.0 if total or omitted else None)
+    )
     skill_evidence = {
         "total": total,
         "supported": len(supported),
@@ -123,21 +175,20 @@ def evaluate_resume_source(profile: Any, raw_text: str) -> dict[str, Any]:
     }
     return {
         "source_characters": len(raw_text),
-        "source_sha256": hashlib.sha256(raw_text.encode("utf-8")).hexdigest(),
+        "source_sha256": hashlib.sha256(source_bytes).hexdigest(),
+        "source_candidate_counts": {"skill_elements": len(source_skills)},
+        "source_candidate_hits": len(source_skills & predicted_skills),
+        "omitted_skills": omitted,
         "skill_evidence": skill_evidence,
         "components": {
             "skill_evidence": {
                 "available": bool(total),
                 "tp": len(supported),
                 "fp": len(unsupported),
-                "fn": 0,
+                "fn": len(omitted),
                 "precision": precision,
-                "recall": 1.0 if total else None,
-                "f1": (
-                    round(2 * precision / (precision + 1.0), 4)
-                    if precision is not None and precision > 0
-                    else (0.0 if total else None)
-                ),
+                "recall": recall,
+                "f1": f1,
             }
         },
     }

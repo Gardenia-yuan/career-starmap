@@ -64,6 +64,19 @@ class TestBackendJsonResumeParser:
                 }
             )
 
+    @pytest.mark.parametrize(
+        "years",
+        ["2024-12 - 2024-01", "Dec 2024 - Jan 2024"],
+    )
+    def test_parse_json_rejects_reversed_month_level_years(self, years):
+        with pytest.raises(ResumeParseError, match="日期"):
+            ResumeParser().parse_json(
+                {
+                    "skills": ["Python"],
+                    "work_experience": [{"company": "A", "years": years}],
+                }
+            )
+
     def test_parse_json_rejects_malformed_nested_record_field(self):
         with pytest.raises(ResumeParseError, match="company"):
             ResumeParser().parse_json(
@@ -77,6 +90,22 @@ class TestBackendJsonResumeParser:
         with pytest.raises(ResumeParseError, match="skill|技能"):
             ResumeParser().parse_json({"skills": ["DefinitelyUnsupportedSkill"]})
 
+    def test_parse_json_accepts_entire_supported_alias(self):
+        profile = ResumeParser().parse_json({"skills": ["K8s"]})
+
+        assert [skill.name for skill in profile.skills] == ["Kubernetes"]
+
+    @pytest.mark.parametrize(
+        "skill",
+        [
+            "Python and DefinitelyUnsupportedSkill",
+            "Built with Python in production",
+        ],
+    )
+    def test_parse_json_rejects_skill_strings_containing_arbitrary_prose(self, skill):
+        with pytest.raises(ResumeParseError, match="技能"):
+            ResumeParser().parse_json({"skills": [skill]})
+
     def test_parse_json_rejects_skill_unsupported_by_supplied_raw_source(self):
         with pytest.raises(ResumeParseError, match="Kubernetes"):
             ResumeParser().parse_json(
@@ -84,6 +113,29 @@ class TestBackendJsonResumeParser:
                     "skills": ["Python", "Kubernetes"],
                     "raw_text": "技能：Python。",
                 }
+            )
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {"skills": [], "metadata": {"score": float("nan")}},
+            {"skills": [], "metadata": {"score": float("inf")}},
+            {"skills": [], "education_level": "\ud800"},
+        ],
+    )
+    def test_parse_json_rejects_non_finite_or_unencodable_nested_values(self, payload):
+        with pytest.raises(ResumeParseError, match="JSON|Unicode|UTF-8"):
+            ResumeParser().parse_json(payload)
+
+    def test_parse_json_enforces_resume_profile_text_lengths(self):
+        with pytest.raises(ResumeParseError, match="education_level"):
+            ResumeParser().parse_json(
+                {"skills": ["Python"], "education_level": "x" * 301}
+            )
+
+        with pytest.raises(ResumeParseError, match="evidence"):
+            ResumeParser().parse_json(
+                {"skills": [{"name": "Python", "evidence": "x" * 2001}]}
             )
 
 

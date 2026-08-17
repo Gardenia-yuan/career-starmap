@@ -64,11 +64,19 @@ SkillStatus = Literal[
 ]
 
 RESUME_UPLOAD_CONTENT_TYPES: dict[str, frozenset[str]] = {
-    ".pdf": frozenset({"application/pdf", "application/octet-stream"}),
+    ".pdf": frozenset(
+        {
+            "application/pdf",
+            "application/x-pdf",
+            "application/octet-stream",
+            "binary/octet-stream",
+        }
+    ),
     ".docx": frozenset(
         {
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             "application/octet-stream",
+            "binary/octet-stream",
         }
     ),
     ".txt": frozenset({"text/plain", "application/octet-stream"}),
@@ -101,9 +109,9 @@ class ResumeUploadMetadata(BaseModel):
         allowed_types = RESUME_UPLOAD_CONTENT_TYPES.get(suffix)
         if allowed_types is None:
             raise ValueError("仅支持PDF、DOCX、TXT、Markdown和JSON简历")
-        media_type = self.content_type.partition(";")[0].strip().casefold()
-        if media_type not in allowed_types:
-            raise ValueError(f"{suffix} 简历的 Content-Type 不受支持")
+        # Extension remains authoritative for backward compatibility. The
+        # allowlist documents known media types without rejecting legacy or
+        # browser-supplied alternatives before the existing parser sees them.
         return self
 
 
