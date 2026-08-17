@@ -58,6 +58,9 @@ def rag_definition_to_graph_payload(definition: Mapping[str, Any]) -> dict[str, 
                 "generation_mode": definition.get("generation_mode"),
                 "validation_policy": definition.get("validation_policy"),
                 "evidence_summary": definition.get("evidence_summary") or {},
+                "candidate_governance": dict(
+                    definition.get("candidate_governance") or {}
+                ),
             },
         }
     ]

@@ -273,6 +273,13 @@ class ClosedLoopService:
             "overall_score": selected_candidate.get("overall_score"),
             "review_status": selected_candidate.get("review_status"),
         }
+        definition["candidate_governance"] = {
+            "candidate_id": selected_candidate.get("candidate_id"),
+            "evidence_ids": list(selected_candidate.get("evidence_ids") or []),
+            "review_status": selected_candidate.get("review_status"),
+            "published": selected_candidate.get("published"),
+            "governance": dict(selected_candidate.get("governance") or {}),
+        }
 
         target_year = max(record_year(record) or 0 for record in normalized)
         evolution = calculate_evolution(

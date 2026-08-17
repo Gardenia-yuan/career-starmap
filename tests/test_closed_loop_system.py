@@ -24,6 +24,30 @@ class ClosedLoopServiceTests(unittest.TestCase):
         self.assertFalse(candidate["published"])
         self.assertTrue(candidate["evidence_ids"])
         self.assertEqual(candidate["governance"]["source_ref"], "686350c")
+
+        reviewed = result["review_payloads"]["job_definition"]["candidate_governance"]
+        self.assertEqual(reviewed["candidate_id"], candidate["candidate_id"])
+        self.assertEqual(reviewed["evidence_ids"], candidate["evidence_ids"])
+        self.assertEqual(reviewed["review_status"], "待人工审核")
+        self.assertFalse(reviewed["published"])
+        self.assertEqual(
+            reviewed["governance"]["semantic_decision_trace"],
+            candidate["governance"]["semantic_decision_trace"],
+        )
+
+        position = next(
+            node for node in result["graph"]["nodes"]
+            if node["label"] == "Position"
+            and node["properties"].get("candidate_governance")
+        )
+        graph_candidate = position["properties"]["candidate_governance"]
+        self.assertEqual(graph_candidate["evidence_ids"], candidate["evidence_ids"])
+        self.assertEqual(graph_candidate["review_status"], "待人工审核")
+        self.assertFalse(graph_candidate["published"])
+        self.assertEqual(
+            graph_candidate["governance"]["semantic_decision_trace"],
+            candidate["governance"]["semantic_decision_trace"],
+        )
         self.assertTrue(
             all(
                 item["review_status"] == "待人工审核"

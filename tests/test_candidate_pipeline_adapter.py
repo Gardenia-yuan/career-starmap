@@ -62,4 +62,50 @@ def test_ability_change_graph_retains_evidence_ids() -> None:
         }
     ])
 
-    assert payload["relationships"][0]["properties"]["evidence_ids"] == ["ev_a"]
+    properties = payload["relationships"][0]["properties"]
+    assert properties["evidence_ids"] == ["jd_a"]
+    assert properties["change_evidence_ids"] == ["ev_a"]
+
+
+def test_candidate_evidence_ids_exclude_null_and_blank_values() -> None:
+    adapter = CandidatePipelineAdapter()
+
+    result = adapter.govern(
+        {"candidate_id": "candidate_a", "evidence_ids": [None, "", "ev_a"]},
+        [{"evidence_id": None}, {"evidence_id": ""}],
+    )
+
+    assert result["evidence_ids"] == ["ev_a"]
+
+
+def test_ability_evidence_ids_exclude_null_and_blank_values() -> None:
+    adapter = CandidatePipelineAdapter()
+
+    result = adapter.ability_updates([
+        {
+            "standard_job_name": "算法工程师",
+            "item_name": "Agent",
+            "change_type": "增强",
+            "evidence_ids": [None, "", "ev_a"],
+        }
+    ])
+
+    assert result[0]["evidence_ids"] == ["ev_a"]
+    assert result[0]["governance"]["semantic_decision_trace"]["evidence_ids"] == ["ev_a"]
+
+
+def test_ability_fallback_trace_reports_actual_semantic_backend() -> None:
+    adapter = CandidatePipelineAdapter()
+
+    result = adapter.ability_updates([
+        {
+            "standard_job_name": "算法工程师",
+            "item_name": "Agent",
+            "change_type": "增强",
+            "evidence_ids": ["ev_a"],
+        }
+    ])[0]["governance"]["semantic_decision_trace"]
+
+    assert result["execution_mode"] == "offline_deterministic_fallback"
+    assert result["semantic_backend"] == "structural_rules"
+    assert result["semantic_similarity_used_for_recall_only"] is False

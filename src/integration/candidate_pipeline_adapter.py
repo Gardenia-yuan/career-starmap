@@ -22,7 +22,11 @@ class CandidatePipelineAdapter:
             for item in evidence_records
             if item.get("evidence_id") not in (None, "")
         }
-        candidate_ids = {str(item) for item in candidate.get("evidence_ids") or [] if str(item)}
+        candidate_ids = {
+            str(item)
+            for item in candidate.get("evidence_ids") or []
+            if item not in (None, "")
+        }
         return sorted(record_ids | candidate_ids)
 
     def enrich_candidate(
@@ -68,7 +72,11 @@ class CandidatePipelineAdapter:
         updates: list[dict[str, Any]] = []
         for record in records:
             update = dict(record)
-            ids = sorted({str(item) for item in update.get("evidence_ids") or [] if str(item)})
+            ids = sorted({
+                str(item)
+                for item in update.get("evidence_ids") or []
+                if item not in (None, "")
+            })
             update["evidence_ids"] = ids
             trace = build_existing_role_semantic_trace(
                 update, [{"evidence_id": item} for item in ids]

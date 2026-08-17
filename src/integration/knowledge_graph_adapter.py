@@ -223,8 +223,8 @@ def ability_changes_to_graph_payload(
                     "confidence": change.get("confidence"),
                     "partial_year": bool(change.get("partial_year")),
                     "review_status": change.get("review_status"),
-                    "evidence_ids": change.get("evidence_ids") or [],
-                    "representative_jd_ids": change.get("representative_jd_ids") or [],
+                    "evidence_ids": change.get("representative_jd_ids") or [],
+                    "change_evidence_ids": change.get("evidence_ids") or [],
                 },
             }
         )
