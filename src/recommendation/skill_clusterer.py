@@ -35,6 +35,11 @@ class ConstrainedSkillClusterer:
             self._load_embeddings(Path(embedding_path)) if embedding_path else {}
         )
 
+    def has_embeddings_for(self, skills: Iterable[str]) -> bool:
+        """Return whether every requested skill has a semantic vector."""
+        keys = [skill.casefold() for skill in skills]
+        return bool(keys) and all(key in self._embeddings for key in keys)
+
     @staticmethod
     def _load_embeddings(path: Path) -> dict[str, list[float]]:
         try:

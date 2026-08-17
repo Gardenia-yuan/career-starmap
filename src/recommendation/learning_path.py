@@ -198,6 +198,22 @@ class LearningPathService:
         matches = [value for name, value in catalog.items() if name.casefold() == skill.casefold()]
         return matches[0] if len(matches) == 1 else None
 
+    def _group_skills(self, ordered: list[str]) -> list[list[str]]:
+        if self._clusterer.has_embeddings_for(ordered):
+            return self._clusterer.cluster(ordered)
+        groups: list[list[str]] = []
+        for skill in ordered:
+            if not groups or _phase(groups[-1][0]) != _phase(skill):
+                groups.append([skill])
+            else:
+                groups[-1].append(skill)
+        return groups
+
+    @staticmethod
+    def _group_phase(skills: list[str]) -> str:
+        phases = {_phase(skill) for skill in skills}
+        return phases.pop() if len(phases) == 1 else "混合阶段"
+
     def build(
         self,
         match: MatchResult | Mapping[str, Any],
@@ -205,13 +221,18 @@ class LearningPathService:
         known_skills: Iterable[str] = (),
         max_steps: int = 12,
     ) -> LearningPath:
+        """Build a path whose complete dependency closure is never truncated.
+
+        ``max_steps`` remains a compatibility soft budget. Required targets and
+        their prerequisites are an atomic route and may exceed that budget.
+        """
         value = match.to_dict() if isinstance(match, MatchResult) else dict(match)
         missing = [str(skill) for skill in value.get("missing_required_skills") or []]
         for gap in value.get("level_gaps") or []:
             skill = str(gap.get("skill") or "")
             if skill and skill not in missing:
                 missing.append(skill)
-        ordered = self._dependencies.topological_route(missing, known_skills)[:max_steps]
+        ordered = self._dependencies.topological_route(missing, known_skills)
         missing_keys = {normalize_skill(skill) for skill in missing}
         steps: list[LearningStep] = []
         for index, skill in enumerate(ordered, start=1):
@@ -235,10 +256,10 @@ class LearningPathService:
         groups = [
             {
                 "order": index,
-                "phase": _phase(skills[0]),
+                "phase": self._group_phase(skills),
                 "skills": skills,
             }
-            for index, skills in enumerate(self._clusterer.cluster(ordered), start=1)
+            for index, skills in enumerate(self._group_skills(ordered), start=1)
         ]
         ordered_keys = {normalize_skill(skill) for skill in ordered}
         dependency_edges = [

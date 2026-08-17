@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 
+import pytest
+
 from src.recommendation.learning_path import LearningPathService
 
 
@@ -128,3 +130,181 @@ def test_learning_path_missing_optional_assets_is_stable_and_empty(tmp_path) -> 
         "Unknown B",
         "Unknown C",
     ]
+
+
+def test_missing_embeddings_group_only_contiguous_skills_in_the_same_phase(
+    tmp_path,
+) -> None:
+    dependency_path = tmp_path / "dependencies.json"
+    _write_json(
+        dependency_path,
+        {
+            "relations": [
+                {"prerequisite": "Python", "dependent": "FastAPI"},
+                {"prerequisite": "FastAPI", "dependent": "RAG"},
+            ]
+        },
+    )
+    missing = tmp_path / "missing.json"
+
+    payload = LearningPathService(
+        dependency_path=dependency_path,
+        descriptions_path=missing,
+        resources_path=missing,
+        embedding_path=missing,
+    ).build(
+        {
+            "role_name": "Platform engineer",
+            "missing_required_skills": ["RAG", "Docker"],
+        }
+    ).to_dict()
+
+    assert payload["groups"] == [
+        {"order": 1, "phase": "基础能力", "skills": ["Python"]},
+        {"order": 2, "phase": "工程实践", "skills": ["FastAPI"]},
+        {"order": 3, "phase": "岗位场景", "skills": ["RAG"]},
+        {"order": 4, "phase": "工程实践", "skills": ["Docker"]},
+    ]
+
+
+def test_incomplete_embeddings_use_phase_fallback_for_the_whole_route(tmp_path) -> None:
+    dependency_path = tmp_path / "dependencies.json"
+    embedding_path = tmp_path / "embeddings.json"
+    _write_json(
+        dependency_path,
+        {
+            "relations": [
+                {"prerequisite": "Python", "dependent": "FastAPI"},
+                {"prerequisite": "FastAPI", "dependent": "RAG"},
+            ]
+        },
+    )
+    _write_json(
+        embedding_path,
+        {"embeddings": [{"skill": "Python", "embedding": [1.0, 0.0]}]},
+    )
+    missing = tmp_path / "missing.json"
+
+    payload = LearningPathService(
+        dependency_path=dependency_path,
+        descriptions_path=missing,
+        resources_path=missing,
+        embedding_path=embedding_path,
+    ).build(
+        {"role_name": "Platform engineer", "missing_required_skills": ["RAG"]}
+    ).to_dict()
+
+    assert payload["groups"] == [
+        {"order": 1, "phase": "基础能力", "skills": ["Python"]},
+        {"order": 2, "phase": "工程实践", "skills": ["FastAPI"]},
+        {"order": 3, "phase": "岗位场景", "skills": ["RAG"]},
+    ]
+
+
+@pytest.mark.parametrize(
+    ("target", "expected_route"),
+    [
+        (
+            "LangChain",
+            [
+                "NGS",
+                "SDK",
+                "Python",
+                "SAS",
+                "Machine Learning",
+                "MNN",
+                "Deep Learning",
+                "Transformer",
+                "LLM",
+                "Knowledge Graph",
+                "向量数据库",
+                "RAG",
+                "LangChain",
+            ],
+        ),
+        (
+            "LangGraph",
+            [
+                "NGS",
+                "SDK",
+                "Python",
+                "SAS",
+                "Machine Learning",
+                "MNN",
+                "Deep Learning",
+                "Transformer",
+                "LLM",
+                "Knowledge Graph",
+                "向量数据库",
+                "RAG",
+                "LangChain",
+                "工具调用",
+                "Agent",
+                "Workflow Orchestration",
+                "LangGraph",
+            ],
+        ),
+        (
+            "Milvus",
+            [
+                "SAS",
+                "Machine Learning",
+                "MNN",
+                "Deep Learning",
+                "Transformer",
+                "LLM",
+                "Knowledge Graph",
+                "NGS",
+                "SDK",
+                "Python",
+                "向量数据库",
+                "RAG",
+                "Milvus",
+            ],
+        ),
+        (
+            "Apache Hudi",
+            [
+                "NGS",
+                "SDK",
+                "Python",
+                "Scala",
+                "UML",
+                "Java",
+                "Impala",
+                "Hadoop",
+                "Kafka",
+                "SQL",
+                "Spark",
+                "Flink",
+                "Apache Hudi",
+            ],
+        ),
+    ],
+)
+def test_shipped_deep_targets_keep_complete_enriched_dependency_route(
+    target,
+    expected_route,
+) -> None:
+    payload = LearningPathService().build(
+        {"role_name": "Target role", "missing_required_skills": [target]}
+    ).to_dict()
+    step_skills = [step["skill"] for step in payload["steps"]]
+
+    assert step_skills == expected_route
+    assert [skill for group in payload["groups"] for skill in group["skills"]] == step_skills
+    for group in payload["groups"]:
+        phases = {
+            step["phase"]
+            for step in payload["steps"]
+            if step["skill"] in group["skills"]
+        }
+        assert phases == {group["phase"]}
+    positions = {skill.casefold(): index for index, skill in enumerate(step_skills)}
+    assert all(
+        positions[edge["prerequisite"].casefold()]
+        < positions[edge["dependent"].casefold()]
+        for edge in payload["dependency_edges"]
+    )
+    assert payload["features"][target]["brief"]
+    assert payload["resources"][target][0]["url"].startswith("https://")
