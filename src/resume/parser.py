@@ -110,7 +110,7 @@ DATE_RANGE_RE = re.compile(
     rf"(?:"
     rf"(?:-|\u2013|\u2014|\bto\b)\s*"
     rf"(?P<end>{DATE_VALUE_PATTERN}|{CURRENT_DATE_PATTERN})"
-    rf"|至\s*(?P<zh_end>{DATE_VALUE_PATTERN}|今|现在)"
+    rf"|至\s*(?P<zh_end>{DATE_VALUE_PATTERN}|Present|Current|今|现在)"
     rf")\s*",
     flags=re.IGNORECASE,
 )

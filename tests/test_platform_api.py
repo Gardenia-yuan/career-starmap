@@ -324,6 +324,8 @@ class PlatformApiTests(unittest.TestCase):
             "2024-01 - 2023-01 - 2025-01",
             "2020-13至今",
             "2020至今额外",
+            "2020至Present extra",
+            "2020至Current-2025",
             "2020-今",
         ):
             with self.subTest(years=years):
@@ -344,6 +346,8 @@ class PlatformApiTests(unittest.TestCase):
             "2020至今",
             "2020-01至今",
             "2020年1月至今",
+            "2020至Present",
+            "2020至Current",
             "2020 - Present",
             "2020 - Current",
             "2020-至今",
