@@ -14,7 +14,7 @@ import httpx
 from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, Response
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, ValidationError, model_validator
 from starlette.concurrency import run_in_threadpool
 from starlette.staticfiles import StaticFiles
 
@@ -30,6 +30,7 @@ from src.platform.request_models import (
     GraphPreviewRequest,
     LearningPathRequest,
     NormalizedJDGraphPreviewRequest,
+    ResumeUploadMetadata,
 )
 from src.platform.review_auth import require_review_token, review_auth_required
 from src.platform.review_store import ReviewConflict, ReviewNotFound, ReviewStore
@@ -40,6 +41,7 @@ from src.resume.parser import (
     ResumeParseError,
     ResumeServiceUnavailable,
 )
+from src.resume.json_import import parse_json_bytes
 
 ROOT = Path(__file__).resolve().parents[2]
 STATIC_INDEX = Path(__file__).resolve().parent / "static" / "index.html"
@@ -95,6 +97,24 @@ def _release_resume_slot(
         pass
     finally:
         limiter.release()
+
+
+def _resume_upload_validation_detail(exc: ValidationError) -> str:
+    error = exc.errors(include_url=False)[0]
+    context_error = error.get("ctx", {}).get("error")
+    if context_error is not None:
+        return str(context_error)
+    return str(error.get("msg", "简历上传元数据无效")).removeprefix("Value error, ")
+
+
+def _parse_json_resume_upload(payload: bytes) -> dict[str, Any]:
+    if len(payload) > MAX_FILE_BYTES:
+        raise ResumeParseError("简历文件超过10MB限制")
+    try:
+        imported = parse_json_bytes(payload)
+    except ValueError as exc:
+        raise ResumeParseError(str(exc)) from exc
+    return SERVICE.resume_parser.parse_json(imported).to_dict()
 
 
 def response(data: Any, *, message: str = "success", code: int = 200) -> dict[str, Any]:
@@ -251,6 +271,16 @@ async def parse_resume_upload(
     parse_task: asyncio.Task[dict[str, Any]] | None = None
     try:
         try:
+            metadata = ResumeUploadMetadata(
+                filename=file.filename or "resume",
+                content_type=file.content_type or "application/octet-stream",
+            )
+        except ValidationError as exc:
+            raise HTTPException(
+                status_code=422,
+                detail=_resume_upload_validation_detail(exc),
+            ) from exc
+        try:
             await asyncio.wait_for(
                 limiter.acquire(),
                 timeout=RESUME_UPLOAD_QUEUE_TIMEOUT_SECONDS,
@@ -263,12 +293,13 @@ async def parse_resume_upload(
             ) from exc
         acquired = True
         payload = await file.read(MAX_FILE_BYTES + 1)
+        parse_upload = (
+            _parse_json_resume_upload
+            if Path(metadata.filename).suffix.lower() == ".json"
+            else lambda content: SERVICE.parse_resume_file(content, metadata.filename)
+        )
         parse_task = asyncio.create_task(
-            run_in_threadpool(
-                SERVICE.parse_resume_file,
-                payload,
-                file.filename or "resume",
-            )
+            run_in_threadpool(parse_upload, payload)
         )
         try:
             parsed = await asyncio.wait_for(

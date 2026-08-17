@@ -10,8 +10,10 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import math
 import re
 import zipfile
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Literal
@@ -23,12 +25,14 @@ from src.resume.extractors import (
     DocumentExtractionError,
     DocumentExtractor,
 )
+from src.resume.json_import import parse_json_bytes
+from src.resume.source_alignment import evaluate_resume_source
 
 MAX_FILE_BYTES = 10 * 1024 * 1024
 MAX_DOCX_UNCOMPRESSED_BYTES = 30 * 1024 * 1024
 MAX_PDF_PAGES = 50
 MAX_TEXT_CHARS = 200_000
-SUPPORTED_SUFFIXES = {".txt", ".md", ".pdf", ".docx"}
+SUPPORTED_SUFFIXES = {".txt", ".md", ".pdf", ".docx", ".json"}
 DocumentParserName = Literal["builtin", "mineru"]
 DocumentParserStatus = Literal["builtin", "enhanced", "fallback"]
 
@@ -85,7 +89,7 @@ class ResumeSkill:
 class ResumeProfile:
     schema_version: Literal["1.1"]
     profile_id: str
-    source_type: Literal["text", "txt", "md", "pdf", "docx"]
+    source_type: Literal["text", "txt", "md", "pdf", "docx", "json"]
     dictionary_version: str
     skills: list[ResumeSkill]
     education_level: str | None
@@ -143,11 +147,17 @@ class ResumeParser:
         if suffix not in SUPPORTED_SUFFIXES:
             if suffix == ".doc":
                 raise ResumeParseError("旧版DOC请先另存为DOCX或PDF")
-            raise ResumeParseError("仅支持PDF、DOCX、TXT和Markdown简历")
+            raise ResumeParseError("仅支持PDF、DOCX、TXT、Markdown和JSON简历")
         parser_name: DocumentParserName = "builtin"
         parser_version: str | None = None
         parser_status: DocumentParserStatus = "builtin"
         parser_warnings: list[str] = []
+        if suffix == ".json":
+            try:
+                imported = parse_json_bytes(payload)
+            except ValueError as exc:
+                raise ResumeParseError(str(exc)) from exc
+            return self.parse_json(imported)
         if suffix == ".pdf":
             builtin_text = self._extract_pdf(
                 payload,
@@ -185,6 +195,251 @@ class ResumeParser:
             document_parser_status=parser_status,
             initial_warnings=parser_warnings,
         )
+
+    def parse_json(self, payload: Mapping[str, Any]) -> ResumeProfile:
+        """Validate a structured resume object against the current dictionary."""
+
+        if not isinstance(payload, Mapping):
+            raise ResumeParseError("JSON 简历根节点必须是对象")
+        skills_payload = payload.get("skills", [])
+        if not isinstance(skills_payload, list):
+            raise ResumeParseError("JSON 简历 skills 必须是数组")
+        if len(skills_payload) > 500:
+            raise ResumeParseError("JSON 简历技能超过500项限制")
+
+        skills = [self._json_skill(value) for value in skills_payload]
+        names = [skill.name.casefold() for skill in skills]
+        if len(names) != len(set(names)):
+            raise ResumeParseError("JSON 简历包含重复技能")
+
+        self._validate_json_nested_fields(payload)
+        education = self._optional_json_text(payload, "education_level")
+        experience = self._optional_json_number(
+            payload,
+            "experience_years",
+            minimum=0.0,
+            maximum=80.0,
+        )
+        confidence = self._optional_json_number(
+            payload,
+            "parse_confidence",
+            minimum=0.0,
+            maximum=1.0,
+        )
+        if confidence is None:
+            confidence = 1.0 if skills else 0.2
+
+        raw_text = payload.get("raw_text")
+        if raw_text is not None:
+            if not isinstance(raw_text, str) or not raw_text.strip():
+                raise ResumeParseError("JSON 简历 raw_text 必须是非空字符串")
+            alignment = evaluate_resume_source(
+                {"skills": [skill.to_dict() for skill in skills]},
+                raw_text,
+            )
+            unsupported = alignment["skill_evidence"]["unsupported_skills"]
+            if unsupported:
+                raise ResumeParseError(
+                    "JSON 简历包含原文不支持的技能：" + "、".join(unsupported)
+                )
+
+        fingerprint_payload = {
+            "skills": [skill.to_dict() for skill in skills],
+            "education_level": education,
+            "experience_years": experience,
+        }
+        profile_hash = hashlib.sha256(
+            json.dumps(
+                fingerprint_payload,
+                ensure_ascii=False,
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode("utf-8")
+        ).hexdigest()
+        warnings: list[str] = []
+        if not skills:
+            warnings.append("未识别到生产技能词典中的技能")
+        if education is None:
+            warnings.append("未识别到明确学历")
+        if experience is None:
+            warnings.append("未识别到明确工作年限")
+        return ResumeProfile(
+            schema_version="1.1",
+            profile_id=f"resume_{profile_hash[:20]}",
+            source_type="json",
+            dictionary_version=self.dictionary_version,
+            skills=skills,
+            education_level=education,
+            experience_years=experience,
+            parse_confidence=round(confidence, 4),
+            document_parser="builtin",
+            document_parser_version=None,
+            document_parser_status="builtin",
+            warnings=warnings,
+        )
+
+    def _json_skill(self, value: Any) -> ResumeSkill:
+        if isinstance(value, str):
+            name = value.strip()
+            item: Mapping[str, Any] = {}
+        elif isinstance(value, Mapping):
+            raw_name = value.get("name", value.get("skill"))
+            name = raw_name.strip() if isinstance(raw_name, str) else ""
+            item = value
+        else:
+            name = ""
+            item = {}
+        if not name:
+            raise ResumeParseError("JSON 简历技能必须是非空字符串或包含 name 的对象")
+
+        direct_matches = [
+            match
+            for match in self.matcher.match(name)
+            if not match.get("inferred_from")
+        ]
+        if len(direct_matches) != 1:
+            raise ResumeParseError(f"JSON 简历包含不受支持的技能：{name}")
+        matched = direct_matches[0]
+
+        level = item.get("level", "unknown")
+        if level not in {"unknown", "basic", "familiar", "proficient", "expert"}:
+            raise ResumeParseError(f"JSON 简历技能 {name} 的 level 无效")
+        confidence = item.get("confidence", matched.get("confidence", 0.82))
+        if (
+            isinstance(confidence, bool)
+            or not isinstance(confidence, (int, float))
+            or not math.isfinite(float(confidence))
+            or not 0.0 <= float(confidence) <= 1.0
+        ):
+            raise ResumeParseError(f"JSON 简历技能 {name} 的 confidence 无效")
+        evidence = item.get("evidence", name)
+        if not isinstance(evidence, str):
+            raise ResumeParseError(f"JSON 简历技能 {name} 的 evidence 必须是字符串")
+        return ResumeSkill(
+            skill_id=str(matched.get("skill_id") or ""),
+            name=str(matched.get("standard_name") or name),
+            category=matched.get("category"),
+            layer=matched.get("parent_skill"),
+            level=level,
+            confidence=round(float(confidence), 4),
+            evidence=_redact_pii(evidence)[:240],
+        )
+
+    @classmethod
+    def _validate_json_nested_fields(cls, payload: Mapping[str, Any]) -> None:
+        for field in ("work_experience", "education", "projects"):
+            if field not in payload:
+                continue
+            records = payload[field]
+            if not isinstance(records, list):
+                raise ResumeParseError(f"JSON 简历 {field} 必须是数组")
+            if len(records) > 500:
+                raise ResumeParseError(f"JSON 简历 {field} 超过500项限制")
+            for index, record in enumerate(records):
+                if not isinstance(record, Mapping):
+                    raise ResumeParseError(f"JSON 简历 {field}[{index}] 必须是对象")
+                cls._validate_json_record(field, index, record)
+        if "certifications" in payload:
+            certifications = payload["certifications"]
+            if not isinstance(certifications, list) or any(
+                not isinstance(value, str) or not value.strip()
+                for value in certifications
+            ):
+                raise ResumeParseError("JSON 简历 certifications 必须是非空字符串数组")
+
+    @classmethod
+    def _validate_json_record(
+        cls,
+        field: str,
+        index: int,
+        record: Mapping[str, Any],
+    ) -> None:
+        for key, value in record.items():
+            if key in {"description", "technologies"}:
+                if isinstance(value, str) and key == "description":
+                    continue
+                if not isinstance(value, list) or any(
+                    not isinstance(item, str) for item in value
+                ):
+                    raise ResumeParseError(
+                        f"JSON 简历 {field}[{index}].{key} 格式无效"
+                    )
+            elif value is not None and not isinstance(value, str):
+                raise ResumeParseError(
+                    f"JSON 简历 {field}[{index}].{key} 格式无效"
+                )
+
+        start = record.get("start_date")
+        end = record.get("end_date")
+        if start is not None or end is not None:
+            if not isinstance(start, str) or not isinstance(end, str):
+                raise ResumeParseError(
+                    f"JSON 简历 {field}[{index}] 的日期范围格式无效"
+                )
+            start_key = cls._date_key(start, allow_present=False)
+            end_key = cls._date_key(end, allow_present=True)
+            if start_key > end_key:
+                raise ResumeParseError(
+                    f"JSON 简历 {field}[{index}] 的日期范围前后颠倒"
+                )
+        years = record.get("years")
+        if years is not None:
+            if not isinstance(years, str):
+                raise ResumeParseError(
+                    f"JSON 简历 {field}[{index}].years 必须是字符串"
+                )
+            year_values = [int(value) for value in re.findall(r"(?:19|20)\d{2}", years)]
+            if len(year_values) >= 2 and year_values[0] > year_values[-1]:
+                raise ResumeParseError(
+                    f"JSON 简历 {field}[{index}] 的日期范围前后颠倒"
+                )
+
+    @staticmethod
+    def _date_key(value: str, *, allow_present: bool) -> tuple[int, int]:
+        normalized = value.strip()
+        if allow_present and normalized.casefold() in {
+            "present",
+            "current",
+            "至今",
+            "现在",
+        }:
+            return (9999, 12)
+        match = re.fullmatch(
+            r"((?:19|20)\d{2})(?:[-/.年](0?[1-9]|1[0-2])月?)?",
+            normalized,
+        )
+        if not match:
+            raise ResumeParseError("JSON 简历日期格式无效")
+        return int(match.group(1)), int(match.group(2) or 1)
+
+    @staticmethod
+    def _optional_json_text(payload: Mapping[str, Any], field: str) -> str | None:
+        value = payload.get(field)
+        if value is None:
+            return None
+        if not isinstance(value, str) or not value.strip():
+            raise ResumeParseError(f"JSON 简历 {field} 必须是非空字符串")
+        return value.strip()
+
+    @staticmethod
+    def _optional_json_number(
+        payload: Mapping[str, Any],
+        field: str,
+        *,
+        minimum: float,
+        maximum: float,
+    ) -> float | None:
+        value = payload.get(field)
+        if value is None:
+            return None
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not math.isfinite(float(value))
+            or not minimum <= float(value) <= maximum
+        ):
+            raise ResumeParseError(f"JSON 简历 {field} 数值无效")
+        return float(value)
 
     def _enhance_document_text(
         self,

@@ -9,6 +9,7 @@ changing matching, recommendation, or graph algorithms.
 from __future__ import annotations
 
 from collections.abc import Iterator, Mapping
+from pathlib import Path
 from typing import Annotated, Any, Literal
 
 from pydantic import (
@@ -61,6 +62,49 @@ SkillStatus = Literal[
     "rejected",
     "已驳回",
 ]
+
+RESUME_UPLOAD_CONTENT_TYPES: dict[str, frozenset[str]] = {
+    ".pdf": frozenset({"application/pdf", "application/octet-stream"}),
+    ".docx": frozenset(
+        {
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "application/octet-stream",
+        }
+    ),
+    ".txt": frozenset({"text/plain", "application/octet-stream"}),
+    ".md": frozenset(
+        {"text/markdown", "text/plain", "application/octet-stream"}
+    ),
+    ".json": frozenset(
+        {"application/json", "text/json", "application/octet-stream"}
+    ),
+}
+
+
+class ResumeUploadMetadata(BaseModel):
+    """Small request-boundary allowlist for resume multipart metadata."""
+
+    filename: Annotated[
+        str,
+        StringConstraints(strip_whitespace=True, min_length=1, max_length=255),
+    ]
+    content_type: Annotated[
+        str,
+        StringConstraints(strip_whitespace=True, min_length=1, max_length=200),
+    ]
+
+    @model_validator(mode="after")
+    def validate_extension_and_content_type(self) -> ResumeUploadMetadata:
+        if "\x00" in self.filename:
+            raise ValueError("简历文件名无效")
+        suffix = Path(self.filename).suffix.lower()
+        allowed_types = RESUME_UPLOAD_CONTENT_TYPES.get(suffix)
+        if allowed_types is None:
+            raise ValueError("仅支持PDF、DOCX、TXT、Markdown和JSON简历")
+        media_type = self.content_type.partition(";")[0].strip().casefold()
+        if media_type not in allowed_types:
+            raise ValueError(f"{suffix} 简历的 Content-Type 不受支持")
+        return self
 
 
 class PayloadModel(BaseModel, Mapping[str, Any]):

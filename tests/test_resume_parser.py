@@ -6,11 +6,85 @@ from pathlib import Path
 
 import pytest
 
+from src.resume.parser import ResumeParseError, ResumeParser
+
 from app.services.parser import (
     _extract_markdown_dates,
     restore_dates_from_markdown,
 )
 from app.models import ResumeData
+
+
+class TestBackendJsonResumeParser:
+    """Contract tests for the unified FastAPI parser's JSON input."""
+
+    def test_parse_json_builds_current_profile_without_raw_source(self):
+        profile = ResumeParser().parse_json(
+            {
+                "skills": [
+                    {
+                        "name": "Python",
+                        "level": "proficient",
+                        "confidence": 0.9,
+                        "evidence": "Built Python services",
+                    }
+                ],
+                "education_level": "本科",
+                "experience_years": 3,
+            }
+        )
+
+        serialized = profile.to_dict()
+        assert serialized["source_type"] == "json"
+        assert serialized["skills"][0]["name"] == "Python"
+        assert serialized["skills"][0]["level"] == "proficient"
+        assert "raw_text" not in serialized
+
+    @pytest.mark.parametrize(
+        "skills",
+        [
+            "Python",
+            [7],
+            [{}],
+            [{"name": ["Python"]}],
+        ],
+    )
+    def test_parse_json_rejects_malformed_nested_skills(self, skills):
+        with pytest.raises(ResumeParseError):
+            ResumeParser().parse_json({"skills": skills})
+
+    def test_parse_json_rejects_reversed_date_range(self):
+        with pytest.raises(ResumeParseError, match="date|日期|时间"):
+            ResumeParser().parse_json(
+                {
+                    "skills": ["Python"],
+                    "work_experience": [
+                        {"start_date": "2024-01", "end_date": "2020-01"}
+                    ],
+                }
+            )
+
+    def test_parse_json_rejects_malformed_nested_record_field(self):
+        with pytest.raises(ResumeParseError, match="company"):
+            ResumeParser().parse_json(
+                {
+                    "skills": ["Python"],
+                    "work_experience": [{"company": 7, "years": "2020-2024"}],
+                }
+            )
+
+    def test_parse_json_rejects_skill_outside_dictionary(self):
+        with pytest.raises(ResumeParseError, match="skill|技能"):
+            ResumeParser().parse_json({"skills": ["DefinitelyUnsupportedSkill"]})
+
+    def test_parse_json_rejects_skill_unsupported_by_supplied_raw_source(self):
+        with pytest.raises(ResumeParseError, match="Kubernetes"):
+            ResumeParser().parse_json(
+                {
+                    "skills": ["Python", "Kubernetes"],
+                    "raw_text": "技能：Python。",
+                }
+            )
 
 
 # ---------------------------------------------------------------------------

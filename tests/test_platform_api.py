@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 
 from src.platform import api
 from src.platform.review_store import ReviewStore
-from src.resume.parser import ResumeServiceUnavailable
+from src.resume.parser import MAX_FILE_BYTES, ResumeServiceUnavailable
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -207,6 +207,65 @@ class PlatformApiTests(unittest.TestCase):
             time.sleep(0.03)
         self.assertEqual(timed_out.status_code, 504)
         self.assertFalse(timeout_limiter.locked())
+
+    def test_json_and_markdown_resume_uploads_preserve_api_contract(self) -> None:
+        imported = self.client.post(
+            "/api/v1/resumes/upload",
+            files={
+                "file": (
+                    "resume.json",
+                    b'{"skills":["Python"],"education_level":"Bachelor"}',
+                    "application/json",
+                )
+            },
+        )
+        self.assertEqual(imported.status_code, 200)
+        self.assertEqual(imported.json()["code"], 200)
+        self.assertEqual(imported.json()["data"]["source_type"], "json")
+        self.assertNotIn("raw_text", imported.json()["data"])
+
+        markdown = self.client.post(
+            "/api/v1/resumes/upload",
+            files={
+                "file": (
+                    "resume.md",
+                    "# Resume\n本科，3年Python开发经验。".encode(),
+                    "text/markdown",
+                )
+            },
+        )
+        self.assertEqual(markdown.status_code, 200)
+        self.assertEqual(markdown.json()["data"]["source_type"], "md")
+
+    def test_malformed_json_upload_returns_safe_validation_error(self) -> None:
+        response = self.client.post(
+            "/api/v1/resumes/upload",
+            files={"file": ("resume.json", b'{"skills":[}', "application/json")},
+        )
+
+        self.assertEqual(response.status_code, 422)
+        self.assertIn("JSON", response.json()["detail"])
+        self.assertNotIn("Traceback", response.text)
+
+    def test_json_upload_rejects_content_type_outside_allowlist(self) -> None:
+        response = self.client.post(
+            "/api/v1/resumes/upload",
+            files={"file": ("resume.json", b'{"skills":[]}', "text/html")},
+        )
+
+        self.assertEqual(response.status_code, 422)
+        self.assertIn("Content-Type", response.json()["detail"])
+
+    def test_json_upload_preserves_resume_size_limit(self) -> None:
+        oversized = b'{"skills":[],"padding":"' + (b"x" * MAX_FILE_BYTES) + b'"}'
+
+        response = self.client.post(
+            "/api/v1/resumes/upload",
+            files={"file": ("resume.json", oversized, "application/json")},
+        )
+
+        self.assertEqual(response.status_code, 422)
+        self.assertIn("10MB", response.json()["detail"])
 
 
 if __name__ == "__main__":
