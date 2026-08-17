@@ -167,6 +167,26 @@ def test_ability_trace_does_not_claim_a_backend_without_semantic_text() -> None:
     assert result["all_claims_evidence_bound"] is False
 
 
+def test_phase5_id_only_trace_reports_metadata_only_execution() -> None:
+    trace = build_candidate_semantic_trace(
+        {"candidate_id": "candidate_a"},
+        [{
+            "evidence_id": "ev_a",
+            "jd_id": "jd_a",
+            "duplicate_cluster_id": "dup_a",
+        }],
+    )
+
+    assert trace["pipeline_execution"]["executed_stages"] == [
+        "collapse_duplicate_units",
+        "select_supporting_jds",
+    ]
+    assert trace["execution_mode"] == "metadata_only_no_semantic_input"
+    assert trace["validated_record_count"] == 0
+    assert trace["exact_raw_span_validation"] is False
+    assert trace["all_claims_evidence_bound"] is False
+
+
 def test_phase5_extracts_exact_raw_spans_and_keeps_requirements_out_of_duties() -> None:
     text = (
         "岗位职责：负责设计药物研发算法模型并交付候选分子。"

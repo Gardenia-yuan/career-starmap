@@ -51,9 +51,15 @@ def build_publication_preview(review_item: Mapping[str, Any]) -> dict[str, Any]:
                     "partial_year"
                 ):
                     blockers.append(f"第 {index} 条删除候选来自不完整年度")
-                # The outer item approval is the auditable decision for each
-                # validated change in this review payload.
-                changes.append({**change, "review_status": "approved"})
+                # This explicit, approved publication context is the auditable
+                # decision that advances the separate publication gate. Normal
+                # closed-loop and adapter outputs remain pending/unpublished.
+                changes.append({
+                    **change,
+                    "review_status": "approved",
+                    "publication_review_status": "approved",
+                    "published": True,
+                })
             input_change_count = len(changes)
             graph = ability_changes_to_graph_payload(changes)
         else:

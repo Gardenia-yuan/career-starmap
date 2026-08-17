@@ -8,14 +8,55 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
+from src.integration.knowledge_graph_adapter import ability_changes_to_graph_payload
 from src.platform import api
 from src.platform.closed_loop import ClosedLoopService
 from src.platform.graph_store import GraphPublicationStore
 from src.platform.pipeline_store import PipelineRunStore
+from src.platform.publication import build_publication_preview
 from src.platform.review_store import ReviewStore
 
 
 class ClosedLoopServiceTests(unittest.TestCase):
+    def test_approved_publication_advances_governed_ability_gate(self) -> None:
+        result = ClosedLoopService().run()
+        review_payload = result["review_payloads"]["ability_change"]
+        changes = review_payload["changes"]
+
+        pending_graph = ability_changes_to_graph_payload(changes)
+        self.assertTrue(changes)
+        self.assertTrue(all(change["published"] is False for change in changes))
+        self.assertTrue(
+            all(
+                relationship["type"].startswith("CANDIDATE_")
+                for relationship in pending_graph["relationships"]
+            )
+        )
+
+        preview = build_publication_preview({
+            "item_id": "review_closed_loop_ability",
+            "item_type": "ability_change",
+            "status": "approved",
+            "version": 1,
+            "reviewer_note": "evidence reviewed",
+            "payload": review_payload,
+        })
+
+        self.assertTrue(preview["external_publish_eligible"])
+        self.assertEqual(preview["candidate_relationship_count"], 0)
+        self.assertEqual(
+            preview["formal_relationship_count"], len(changes)
+        )
+        self.assertTrue(
+            all(
+                not relationship["type"].startswith("CANDIDATE_")
+                and relationship["properties"]["publication_review_status"]
+                == "approved"
+                and relationship["properties"]["published"] is True
+                for relationship in preview["graph_payload"]["relationships"]
+            )
+        )
+
     @patch("src.platform.closed_loop.calculate_evolution")
     def test_approved_ability_change_stays_candidate_until_publication_review(
         self, calculate_evolution_mock

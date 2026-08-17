@@ -580,6 +580,10 @@ def build_candidate_semantic_trace(
     claim_count = 0
     evidenced_claim_count = 0
     validated_record_count = 0
+    executed_stages = [
+        "collapse_duplicate_units",
+        "select_supporting_jds",
+    ]
     for index, record in enumerate(selected_records, start=1):
         source_evidence_id = _normalized_evidence_id(record.get("evidence_id"))
         if not source_evidence_id:
@@ -630,6 +634,28 @@ def build_candidate_semantic_trace(
                 "jd_id": jd_id,
             })
 
+    if validated_record_count:
+        executed_stages.extend([
+            "extract_semantic_payload",
+            "validate_semantic_extraction_payload",
+            "aggregate_repeated_patterns",
+        ])
+        execution_mode = "request_scoped_deterministic_rules"
+        repeated_responsibilities = _aggregate_trace_patterns(
+            pattern_observations["responsibilities"]
+        )
+        repeated_scenarios = _aggregate_trace_patterns(
+            pattern_observations["scenarios"]
+        )
+        repeated_outputs = _aggregate_trace_patterns(
+            pattern_observations["business_outputs"]
+        )
+    else:
+        execution_mode = "metadata_only_no_semantic_input"
+        repeated_responsibilities = []
+        repeated_scenarios = []
+        repeated_outputs = []
+
     return {
         "algorithm": "phase5_rule_evidence_extractor",
         "schema_version": PHASE5_SCHEMA_VERSION,
@@ -637,13 +663,8 @@ def build_candidate_semantic_trace(
         "candidate_id": candidate.get("candidate_id"),
         "evidence_ids": valid_ids,
         "pipeline_execution": {
-            "steps": [
-                "collapse_duplicate_units",
-                "select_supporting_jds",
-                "extract_semantic_payload",
-                "validate_semantic_extraction_payload",
-                "aggregate_repeated_patterns",
-            ],
+            "steps": executed_stages,
+            "executed_stages": executed_stages,
             **pipeline_counts,
             "selection_policy": (
                 "duplicate_cluster_unique_then_company_title_skill_combo_diversity"
@@ -655,15 +676,9 @@ def build_candidate_semantic_trace(
         "output_evidence_ids": sorted(category_ids["business_outputs"]),
         "skill_context_evidence_ids": sorted(category_ids["skill_contexts"]),
         "cross_evidence_patterns": {
-            "repeated_responsibilities": _aggregate_trace_patterns(
-                pattern_observations["responsibilities"]
-            ),
-            "repeated_scenarios": _aggregate_trace_patterns(
-                pattern_observations["scenarios"]
-            ),
-            "repeated_outputs": _aggregate_trace_patterns(
-                pattern_observations["business_outputs"]
-            ),
+            "repeated_responsibilities": repeated_responsibilities,
+            "repeated_scenarios": repeated_scenarios,
+            "repeated_outputs": repeated_outputs,
         },
         "claim_count": claim_count,
         "evidenced_claim_count": evidenced_claim_count,
@@ -672,7 +687,7 @@ def build_candidate_semantic_trace(
             claim_count > 0 and evidenced_claim_count == claim_count
         ),
         "exact_raw_span_validation": bool(validated_record_count),
-        "execution_mode": "request_scoped_deterministic_rules",
+        "execution_mode": execution_mode,
         "offline_deterministic": True,
         "formal_dictionary_write": False,
     }
