@@ -111,26 +111,27 @@
           <div class="workspace-heading"><div><h1>从简历到成长路径，一次完成</h1><p>解析你的经历，对照目标岗位能力要求完成匹配、差距分析，并生成可验收的学习路径。</p></div></div>
           <ol class="diagnosis-steps" aria-label="职业诊断步骤"><li class="active"><span>1</span><strong>简历与目标</strong></li><li><span>2</span><strong>匹配结果</strong></li><li><span>3</span><strong>能力差距</strong></li><li><span>4</span><strong>学习路径</strong></li></ol>
           <form class="diagnosis-form" id="diagnosis-form" novalidate>
-            <fieldset class="resume-input-pane"><legend>上传或粘贴简历</legend><label class="upload-field" for="resume-file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 15v4h14v-4"/></svg><strong>选择 PDF、DOCX、TXT、Markdown 或 JSON</strong><span>文件不超过 10 MB；也可以直接在下方粘贴文本</span></label><input id="resume-file" type="file" accept=".pdf,.docx,.txt,.md,.json" hidden><div class="or-divider"><span>或</span></div><label for="resume-text">简历文本</label><textarea id="resume-text" rows="10" minlength="3" maxlength="200000" placeholder="粘贴教育背景、工作经历、项目经验与技能…"></textarea></fieldset>
+            <fieldset class="resume-input-pane"><legend>上传或粘贴简历</legend><input class="visually-hidden-input" id="resume-file" type="file" accept=".pdf,.docx,.txt,.md,.json"><label class="upload-field" for="resume-file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 15v4h14v-4"/></svg><strong>选择 PDF、DOCX、TXT、Markdown 或 JSON</strong><span>文件不超过 10 MB；也可以直接在下方粘贴文本</span></label><div class="or-divider"><span>或</span></div><label for="resume-text">简历文本</label><textarea id="resume-text" rows="10" minlength="3" maxlength="200000" placeholder="粘贴教育背景、工作经历、项目经验与技能…"></textarea></fieldset>
             <fieldset class="target-input-pane"><legend>选择目标岗位</legend><label for="target-role">目标岗位<input id="target-role" required></label><div class="field-row"><label for="target-education">学历要求<select id="target-education"><option value="">不限</option><option>专科</option><option>本科</option><option>硕士</option><option>博士</option></select></label><label for="target-experience">工作经验（年）<input id="target-experience" type="number" min="0" max="60" step="0.5"></label></div><label for="required-skills">必备技能 <small>以中文逗号分隔</small><textarea id="required-skills" rows="4" required></textarea></label><label for="bonus-skills">加分技能 <small>以中文逗号分隔</small><textarea id="bonus-skills" rows="3"></textarea></label><button class="primary-button diagnose-button" id="run-diagnosis" type="submit">开始职业诊断</button></fieldset>
           </form>
-          <section class="diagnosis-results" id="diagnosis-results" hidden aria-live="polite">
+          <section class="diagnosis-results" id="diagnosis-results" hidden>
             <div class="result-spine" aria-hidden="true"></div>
             <article class="result-block" id="match-result"></article>
             <article class="result-block" id="profile-result"></article>
             <article class="result-block" id="gap-result"></article>
             <article class="result-block learning-result" id="learning-result">
               <div id="learning-heading"></div>
-              <p class="learning-state" id="learning-state" data-state="empty" role="status" aria-live="polite">完成诊断后显示阶段、依赖关系与学习任务。</p>
+              <p class="learning-state" id="learning-state" data-state="empty">完成诊断后显示阶段、依赖关系与学习任务。</p>
               <div class="learning-overview">
                 <section class="learning-groups-panel" aria-labelledby="learning-groups-title">
                   <h3 id="learning-groups-title">阶段分组</h3>
-                  <div id="learning-groups" role="list" aria-live="polite"></div>
+                  <div id="learning-groups" role="list"></div>
                 </section>
                 <figure class="dependency-figure">
                   <h3 id="dependency-graph-title">技能依赖</h3>
                   <svg id="skill-dependency-graph" viewBox="0 0 720 240" role="img" aria-labelledby="dependency-graph-title dependency-graph-status"></svg>
-                  <figcaption id="dependency-graph-status" role="status" aria-live="polite">完成诊断后显示前置技能与目标技能的关系。</figcaption>
+                  <ol class="dependency-list" id="dependency-list" role="list" aria-label="技能依赖明细"></ol>
+                  <figcaption id="dependency-graph-status">完成诊断后显示前置技能与目标技能的关系。</figcaption>
                 </figure>
               </div>
               <ol class="learning-timeline" id="learning-timeline" aria-label="学习任务"></ol>

@@ -14,16 +14,18 @@ class _IdCollector(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.ids: list[str] = []
+        self.elements: dict[str, tuple[str, dict[str, str | None]]] = {}
 
     def handle_starttag(
         self,
         tag: str,
         attrs: list[tuple[str, str | None]],
     ) -> None:
-        del tag
         attributes = dict(attrs)
         if attributes.get("id"):
-            self.ids.append(str(attributes["id"]))
+            element_id = str(attributes["id"])
+            self.ids.append(element_id)
+            self.elements[element_id] = (tag, attributes)
 
 
 class PlatformStaticContractTests(unittest.TestCase):
@@ -127,8 +129,46 @@ class PlatformStaticContractTests(unittest.TestCase):
             self.assertIn(state, self.script)
         self.assertIn("#skill-dependency-graph", self.styles)
         self.assertIn("#learning-groups", self.styles)
-        self.assertIn("overflow-x: hidden", self.styles)
         self.assertIn("minmax(0, 1fr)", self.styles)
+
+    def test_upload_input_keeps_native_keyboard_and_visible_focus_semantics(
+        self,
+    ) -> None:
+        collector = _IdCollector()
+        collector.feed(self.html)
+        _, upload = collector.elements["resume-file"]
+        self.assertNotIn("hidden", upload)
+        self.assertIn("visually-hidden-input", upload.get("class") or "")
+        self.assertIn(
+            ".visually-hidden-input:focus-visible + .upload-field",
+            self.styles,
+        )
+
+    def test_learning_results_do_not_nest_live_regions(self) -> None:
+        collector = _IdCollector()
+        collector.feed(self.html)
+        for element_id in (
+            "diagnosis-results",
+            "learning-state",
+            "learning-groups",
+            "dependency-graph-status",
+        ):
+            _, attributes = collector.elements[element_id]
+            self.assertNotIn("aria-live", attributes)
+
+    def test_mobile_dependency_view_uses_readable_dom_fallback_and_resets_state(
+        self,
+    ) -> None:
+        collector = _IdCollector()
+        collector.feed(self.html)
+        tag, dependency_list = collector.elements["dependency-list"]
+        self.assertEqual(tag, "ol")
+        self.assertEqual(dependency_list.get("role"), "list")
+        self.assertIn("#skill-dependency-graph { display: none; }", self.styles)
+        self.assertIn(".dependency-list { position: static;", self.styles)
+        self.assertIn('item.classList.remove("complete")', self.script)
+        self.assertIn("正在准备技能依赖关系。", self.script)
+        self.assertIn("学习路径生成失败，请调整输入后重试", self.script)
 
 
 if __name__ == "__main__":

@@ -69,5 +69,14 @@ def test_dashboard_exposes_json_resume_and_accessible_learning_states() -> None:
 
     assert "PDF、DOCX、TXT、Markdown 或 JSON" in html
     assert 'accept=".pdf,.docx,.txt,.md,.json"' in html
+    assert 'class="visually-hidden-input"' in html
+    assert 'id="resume-file" type="file"' in html
+    assert 'accept=".pdf,.docx,.txt,.md,.json" hidden' not in html
     assert 'id="learning-state"' in html
     assert 'aria-live="polite"' in html
+
+
+def test_dashboard_exposes_mobile_dependency_fallback() -> None:
+    html = TestClient(app).get("/").text
+
+    assert 'id="dependency-list"' in html

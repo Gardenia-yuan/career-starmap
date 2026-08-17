@@ -32,10 +32,19 @@ def test_seven_layer_platform_keeps_routes_and_adds_learning_governance_data() -
     data = diagnosis.json()["data"]
     assert "match" in data
     assert "learning_path" in data
-    assert data["learning_path"]["steps"]
-    assert data["learning_path"]["groups"]
-    assert data["learning_path"]["dependency_edges"]
-    assert data["learning_path"]["evidence_ids"] == ["jd_rag_1"]
+    path = data["learning_path"]
+    assert {
+        "schema_version",
+        "role_name",
+        "generated_from_match_score",
+        "steps",
+        "evidence_ids",
+        "note",
+    } <= path.keys()
+    assert path["steps"]
+    assert path["groups"]
+    assert path["dependency_edges"]
+    assert path["evidence_ids"] == ["jd_rag_1"]
 
 
 def test_malformed_resume_import_is_safe_and_does_not_change_upload_route() -> None:

@@ -489,6 +489,7 @@
   function clearLearningOutput() {
     clear(q("#learning-groups"));
     clear(q("#skill-dependency-graph"));
+    clear(q("#dependency-list"));
     clear(q("#learning-timeline"));
   }
 
@@ -560,6 +561,7 @@
   function renderDependencyGraph(path) {
     const svg = q("#skill-dependency-graph");
     const status = q("#dependency-graph-status");
+    const dependencyList = q("#dependency-list");
     const steps = Array.isArray(path?.steps) ? path.steps : [];
     const skills = [...new Set(steps.map((step) => String(step?.skill || "")).filter(Boolean))];
     const skillSet = new Set(skills);
@@ -575,6 +577,7 @@
     Object.entries({ role: "img", "aria-label": "学习路径技能依赖图" }).forEach(([key, value]) => svg.setAttribute(key, value));
 
     if (!skills.length) {
+      dependencyList.append(text("li", "当前没有必须补齐的技能依赖。", "dependency-empty"));
       status.textContent = "当前没有必须补齐的技能依赖。";
       return;
     }
@@ -634,6 +637,11 @@
       caption.textContent = skill.length > 16 ? `${skill.slice(0, 15)}…` : skill;
       node.append(title, caption);
       svg.append(node);
+
+      const dependencyItem = document.createElement("li");
+      dependencyItem.append(text("strong", skill));
+      dependencyItem.append(text("span", incoming.length ? `前置技能：${incoming.join("、")}` : "无路径内前置技能"));
+      dependencyList.append(dependencyItem);
     });
     status.textContent = edges.length
       ? `已展示 ${skills.length} 项技能与 ${edges.length} 条依赖关系，方向为前置技能到目标技能。`
@@ -677,7 +685,12 @@
     const button = q("#run-diagnosis"); const results = q("#diagnosis-results");
     results.hidden = false;
     ["#match-result", "#profile-result", "#gap-result"].forEach((selector) => clear(q(selector)));
+    qa(".diagnosis-steps li").forEach((item, index) => {
+      item.classList.remove("complete");
+      item.classList.toggle("active", index === 0);
+    });
     clearLearningOutput();
+    q("#dependency-graph-status").textContent = "正在准备技能依赖关系。";
     const learningHeading = q("#learning-heading");
     clear(learningHeading);
     learningHeading.append(resultHeading("04", "学习路径", "正在读取技能依赖与阶段数据"));
@@ -704,6 +717,8 @@
       results.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
     } catch (error) {
       clearLearningOutput();
+      clear(learningHeading);
+      learningHeading.append(resultHeading("04", "学习路径", "学习路径生成失败，请调整输入后重试"));
       setLearningState("error", error.message);
       q("#dependency-graph-status").textContent = "学习路径生成失败；请根据错误提示调整输入后重试。";
       announce(error.message, "error");
