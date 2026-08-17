@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 
 from src.platform import api
 from src.platform.review_store import ReviewStore
+from src.platform.service import PlatformService, PlatformServiceUnavailable
 from src.recommendation.learning_path import LearningPathService
 from src.resume.parser import MAX_FILE_BYTES, ResumeServiceUnavailable
 
@@ -150,37 +151,61 @@ class PlatformApiTests(unittest.TestCase):
             self.assertNotIn("Traceback", response.text)
 
     def test_learning_routes_map_unavailable_shared_service_to_503(self) -> None:
-        previous = api.SERVICE.learning_paths
-        api.SERVICE.learning_paths = None
-        try:
-            direct = self.client.post(
-                "/api/v1/learning-paths",
-                json={
-                    "match_result": {
-                        "role_name": "RAG 工程师",
-                        "missing_required_skills": ["RAG"],
-                    }
-                },
-            )
-            diagnosed = self.client.post(
-                "/api/v1/matches/diagnose",
-                json={
-                    "resume_profile": {"skills": ["Python"]},
-                    "target_role": {
-                        "role_name": "RAG 工程师",
-                        "required_skills": [
-                            {"skill": "RAG", "status": "已验证"}
-                        ],
-                    },
-                },
-            )
-        finally:
-            api.SERVICE.learning_paths = previous
+        def unavailable_factory() -> LearningPathService:
+            raise PlatformServiceUnavailable("学习目录初始化失败")
 
-        for response in (direct, diagnosed):
-            self.assertEqual(response.status_code, 503)
-            self.assertEqual(response.json()["detail"], "学习路径服务暂时不可用")
-            self.assertNotIn("Traceback", response.text)
+        for factory in (lambda: None, unavailable_factory):
+            with self.subTest(factory=factory.__name__):
+                service = PlatformService(learning_path_factory=factory)
+                previous = api.SERVICE
+                api.SERVICE = service
+                try:
+                    health = self.client.get("/health")
+                    parsed = self.client.post(
+                        "/api/v1/resumes/parse-text",
+                        json={"text": "本科，熟练掌握 Python。"},
+                    )
+                    direct = self.client.post(
+                        "/api/v1/learning-paths",
+                        json={
+                            "match_result": {
+                                "role_name": "RAG 工程师",
+                                "missing_required_skills": ["RAG"],
+                            }
+                        },
+                    )
+                    diagnosed = self.client.post(
+                        "/api/v1/matches/diagnose",
+                        json={
+                            "resume_profile": {"skills": ["Python"]},
+                            "target_role": {
+                                "role_name": "RAG 工程师",
+                                "required_skills": [
+                                    {"skill": "RAG", "status": "已验证"}
+                                ],
+                            },
+                        },
+                    )
+                finally:
+                    api.SERVICE = previous
+
+                self.assertEqual(health.status_code, 200)
+                self.assertFalse(health.json()["data"]["learning_path_ready"])
+                self.assertEqual(parsed.status_code, 200)
+                for response in (direct, diagnosed):
+                    self.assertEqual(response.status_code, 503)
+                    self.assertEqual(
+                        response.json()["detail"],
+                        "学习路径服务暂时不可用",
+                    )
+                    self.assertNotIn("Traceback", response.text)
+
+    def test_learning_path_factory_does_not_hide_programming_failures(self) -> None:
+        def broken_factory() -> LearningPathService:
+            raise RuntimeError("unexpected learning factory bug")
+
+        with self.assertRaisesRegex(RuntimeError, "unexpected learning factory bug"):
+            PlatformService(learning_path_factory=broken_factory)
 
     def test_graph_and_trust_endpoints_preserve_evidence_policy(self) -> None:
         graph = self.client.post(

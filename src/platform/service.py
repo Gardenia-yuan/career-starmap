@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -25,7 +25,14 @@ class PlatformServiceUnavailable(RuntimeError):
 
 
 class PlatformService:
-    def __init__(self, *, dictionary_version: str = "production") -> None:
+    def __init__(
+        self,
+        *,
+        dictionary_version: str = "production",
+        learning_path_factory: Callable[
+            [], LearningPathService | None
+        ] = LearningPathService,
+    ) -> None:
         document_extractor = MinerUDocumentExtractor.from_environment()
         document_extractor_required = environment_flag("CAREER_MINERU_REQUIRED")
         if document_extractor_required and document_extractor is None:
@@ -38,7 +45,10 @@ class PlatformService:
             document_extractor_required=document_extractor_required,
         )
         self.matcher = MatchingService()
-        self.learning_paths: LearningPathService | None = LearningPathService()
+        try:
+            self.learning_paths = learning_path_factory()
+        except PlatformServiceUnavailable:
+            self.learning_paths = None
         self.dictionary_version = dictionary_version
 
     def parse_resume_text(self, text: str) -> dict[str, Any]:

@@ -144,17 +144,30 @@ class PlatformStaticContractTests(unittest.TestCase):
             self.styles,
         )
 
-    def test_learning_results_do_not_nest_live_regions(self) -> None:
+    def test_global_status_is_the_only_page_live_region(self) -> None:
         collector = _IdCollector()
         collector.feed(self.html)
-        for element_id in (
-            "diagnosis-results",
-            "learning-state",
-            "learning-groups",
-            "dependency-graph-status",
-        ):
-            _, attributes = collector.elements[element_id]
-            self.assertNotIn("aria-live", attributes)
+        live_regions = sorted(
+            element_id
+            for element_id, (_, attributes) in collector.elements.items()
+            if attributes.get("aria-live")
+        )
+        _, global_status = collector.elements["app-status"]
+
+        self.assertEqual(live_regions, ["app-status"])
+        self.assertEqual(global_status.get("role"), "status")
+        self.assertEqual(global_status.get("aria-live"), "polite")
+
+    def test_resource_links_keep_44px_target_without_mobile_overflow(self) -> None:
+        self.assertRegex(
+            self.styles,
+            r"\.learning-resources a \{[^}]*min-height: 44px;"
+            r"[^}]*min-width: 44px;[^}]*max-width: 100%;",
+        )
+        self.assertIn(
+            ".learning-resources li { width: 100%;",
+            self.styles,
+        )
 
     def test_mobile_dependency_view_uses_readable_dom_fallback_and_resets_state(
         self,
