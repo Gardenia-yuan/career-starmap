@@ -183,6 +183,22 @@ class PlatformStaticContractTests(unittest.TestCase):
         self.assertIn("正在准备技能依赖关系。", self.script)
         self.assertIn("学习路径生成失败，请调整输入后重试", self.script)
 
+    def test_dependency_graph_captions_use_a_centered_bounded_label_lane(
+        self,
+    ) -> None:
+        self.assertIn("const width = 720;", self.script)
+        self.assertIn("const dependencyCaptionLimit = 12;", self.script)
+        self.assertIn("const rowGap = 112;", self.script)
+        self.assertRegex(
+            self.script,
+            r'const caption = svgNode\("text", \{\s*class: "dependency-caption",'
+            r'\s*x: 0,\s*y: 42,\s*"text-anchor": "middle",\s*\}\);',
+        )
+        self.assertIn("caption.textContent = truncateDependencyCaption(skill);", self.script)
+        self.assertIn("title.textContent = label;", self.script)
+        self.assertIn('dependencyItem.append(text("strong", skill));', self.script)
+        self.assertIn("paint-order: stroke;", self.styles)
+
 
 if __name__ == "__main__":
     unittest.main()

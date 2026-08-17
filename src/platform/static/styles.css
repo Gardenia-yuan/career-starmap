@@ -296,6 +296,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--blue); outline: 
 #dependency-arrow path { fill: #6f94bd; stroke: none; }
 .dependency-node circle { fill: var(--graph-raised); stroke: var(--signal-cyan); stroke-width: 2; filter: drop-shadow(0 5px 9px rgba(0, 8, 20, .42)); }
 .dependency-node text { fill: #dceafa; stroke: none; font-family: var(--font-sans); font-size: 12px; }
+.dependency-node .dependency-caption { stroke: var(--graph-night); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; pointer-events: none; }
 .dependency-node:focus { outline: none; }
 .dependency-node:focus circle { stroke: #fff; stroke-width: 4; }
 .dependency-list { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; list-style: none; }

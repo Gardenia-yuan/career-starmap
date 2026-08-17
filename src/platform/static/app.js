@@ -40,6 +40,13 @@
     if (!Number.isFinite(number)) return "—";
     return `${Math.round(Math.abs(number) <= 1 ? number * 100 : number)}%`;
   };
+  const dependencyCaptionLimit = 12;
+  const truncateDependencyCaption = (value) => {
+    const caption = String(value || "");
+    return caption.length > dependencyCaptionLimit
+      ? `${caption.slice(0, dependencyCaptionLimit - 1).trimEnd()}…`
+      : caption;
+  };
 
   class ApiError extends Error {}
 
@@ -571,7 +578,8 @@
     const width = 720;
     const columnCount = Math.min(3, Math.max(skills.length, 1));
     const rowCount = Math.max(1, Math.ceil(skills.length / columnCount));
-    const height = Math.max(240, rowCount * 92 + 56);
+    const rowGap = 112;
+    const height = Math.max(260, rowCount * rowGap + 56);
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     svg.style.height = `${height}px`;
     Object.entries({ role: "img", "aria-label": "学习路径技能依赖图" }).forEach(([key, value]) => svg.setAttribute(key, value));
@@ -594,8 +602,8 @@
       const offset = index % columnCount;
       const column = row % 2 === 0 ? offset : columnCount - 1 - offset;
       const x = ((column + 1) * width) / (columnCount + 1);
-      const y = 54 + row * 92;
-      positions.set(skill, { x, y, labelOnLeft: column === columnCount - 1 });
+      const y = 54 + row * rowGap;
+      positions.set(skill, { x, y });
     });
     edges.forEach((edge) => {
       const from = positions.get(String(edge.prerequisite));
@@ -630,11 +638,12 @@
       const title = svgNode("title");
       title.textContent = label;
       const caption = svgNode("text", {
-        x: point.labelOnLeft ? -30 : 30,
-        y: 4,
-        "text-anchor": point.labelOnLeft ? "end" : "start",
+        class: "dependency-caption",
+        x: 0,
+        y: 42,
+        "text-anchor": "middle",
       });
-      caption.textContent = skill.length > 16 ? `${skill.slice(0, 15)}…` : skill;
+      caption.textContent = truncateDependencyCaption(skill);
       node.append(title, caption);
       svg.append(node);
 
