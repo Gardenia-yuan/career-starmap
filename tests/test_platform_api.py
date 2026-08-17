@@ -322,6 +322,9 @@ class PlatformApiTests(unittest.TestCase):
         for years in (
             "2024-13 - 2025-01",
             "2024-01 - 2023-01 - 2025-01",
+            "2020-13至今",
+            "2020至今额外",
+            "2020-今",
         ):
             with self.subTest(years=years):
                 payload = json.dumps(
@@ -335,6 +338,30 @@ class PlatformApiTests(unittest.TestCase):
                     files={"file": ("resume.json", payload, "application/json")},
                 )
                 self.assertEqual(response.status_code, 422)
+
+    def test_natural_chinese_current_date_ranges_return_200(self) -> None:
+        for years in (
+            "2020至今",
+            "2020-01至今",
+            "2020年1月至今",
+            "2020 - Present",
+            "2020 - Current",
+            "2020-至今",
+        ):
+            with self.subTest(years=years):
+                payload = json.dumps(
+                    {
+                        "skills": ["Python"],
+                        "work_experience": [{"company": "A", "years": years}],
+                    },
+                    ensure_ascii=False,
+                ).encode()
+                response = self.client.post(
+                    "/api/v1/resumes/upload",
+                    files={"file": ("resume.json", payload, "application/json")},
+                )
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json()["data"]["source_type"], "json")
 
 
 if __name__ == "__main__":

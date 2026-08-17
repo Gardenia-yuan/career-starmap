@@ -107,8 +107,11 @@ DATE_TOKEN_RE = re.compile(
 )
 DATE_RANGE_RE = re.compile(
     rf"\s*(?P<start>{DATE_VALUE_PATTERN})\s*"
-    rf"(?:-|\u2013|\u2014|\bto\b|至)\s*"
-    rf"(?P<end>{DATE_VALUE_PATTERN}|{CURRENT_DATE_PATTERN})\s*",
+    rf"(?:"
+    rf"(?:-|\u2013|\u2014|\bto\b)\s*"
+    rf"(?P<end>{DATE_VALUE_PATTERN}|{CURRENT_DATE_PATTERN})"
+    rf"|至\s*(?P<zh_end>{DATE_VALUE_PATTERN}|今|现在)"
+    rf")\s*",
     flags=re.IGNORECASE,
 )
 
@@ -543,9 +546,12 @@ class ResumeParser:
         date_range = DATE_RANGE_RE.fullmatch(normalized)
         if date_range is None:
             return []
+        end = date_range.group("end") or date_range.group("zh_end")
+        if end == "今":
+            end = "至今"
         return [
             ResumeParser._date_key(date_range.group("start"), allow_present=False),
-            ResumeParser._date_key(date_range.group("end"), allow_present=True),
+            ResumeParser._date_key(end, allow_present=True),
         ]
 
     @staticmethod

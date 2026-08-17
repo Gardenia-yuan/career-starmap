@@ -82,6 +82,9 @@ class TestBackendJsonResumeParser:
         [
             "2024-13 - 2025-01",
             "2024-01 - 2023-01 - 2025-01",
+            "2020-13至今",
+            "2020至今额外",
+            "2020-今",
         ],
     )
     def test_parse_json_rejects_invalid_or_extra_token_date_ranges(self, years):
@@ -99,7 +102,11 @@ class TestBackendJsonResumeParser:
             "2020-2023",
             "2020-01 - 2023-12",
             "Jan 2022 - Present",
+            "2020 - Current",
             "2020年1月-至今",
+            "2020至今",
+            "2020-01至今",
+            "2020年1月至今",
         ],
     )
     def test_parse_json_accepts_supported_complete_date_ranges(self, years):
