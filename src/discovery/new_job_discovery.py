@@ -33,6 +33,7 @@ from discovery.apply_definition_collision_guardrail import (  # noqa: E402
     normalize_name as normalize_position_name,
     position_aliases,
 )
+from discovery.phase5_semantic_enrichment import build_candidate_semantic_trace  # noqa: E402
 DEFAULT_INPUT = WORKSPACE_ROOT / "data" / "processed" / "sample_2022_2026" / "normalized_jds_2022_2026.json"
 DEFAULT_OUTPUT = WORKSPACE_ROOT / "outputs" / "sample_2022_2026" / "new_job_discovery"
 DEFAULT_POSITION_DICTIONARY = (
@@ -1127,6 +1128,7 @@ def evaluate_cluster(
         "low_confidence_due_to_window_size": window_low_confidence,
         "baseline_fallback_used": nearest["baseline_fallback_used"],
     }
+    candidate["semantic_enrichment"] = build_candidate_semantic_trace(candidate, evidence)
     return candidate, evidence
 
 

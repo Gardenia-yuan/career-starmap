@@ -16,6 +16,23 @@ from src.platform.review_store import ReviewStore
 
 
 class ClosedLoopServiceTests(unittest.TestCase):
+    def test_discovery_and_evolution_outputs_remain_governed_until_review(self) -> None:
+        result = ClosedLoopService().run()
+
+        candidate = result["discovery"]["selected_candidate"]
+        self.assertEqual(candidate["review_status"], "待人工审核")
+        self.assertFalse(candidate["published"])
+        self.assertTrue(candidate["evidence_ids"])
+        self.assertEqual(candidate["governance"]["source_ref"], "686350c")
+        self.assertTrue(
+            all(
+                item["review_status"] == "待人工审核"
+                and item["published"] is False
+                and item["evidence_ids"]
+                for item in result["evolution"]["changes"]
+            )
+        )
+
     def test_bundled_demo_completes_all_seven_layers(self) -> None:
         result = ClosedLoopService().run()
 

@@ -24,6 +24,9 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 WORKSPACE_ROOT = SCRIPT_DIR.parents[1]
 sys.path.append(str(WORKSPACE_ROOT / "src"))
 from common.data_isolation import assert_allowed_path  # noqa: E402
+from discovery.phase5_5_existing_role_semantic import (  # noqa: E402
+    build_existing_role_semantic_trace,
+)
 DEFAULT_INPUT = WORKSPACE_ROOT / "data" / "processed" / "sample_2022_2026" / "normalized_jds_2022_2026.json"
 DEFAULT_OUTPUT = WORKSPACE_ROOT / "outputs" / "sample_2022_2026" / "job_evolution"
 
@@ -394,6 +397,10 @@ def calculate_evolution(
                     evidence_score = min(len(evidence) / 3.0, 1.0)
                     confidence = 0.30 * support_score + 0.25 * baseline_score + 0.25 * average_confidence + 0.20 * evidence_score
                     change_id = f"CHANGE_{len(changes) + 1:04d}"
+                    evidence_ids = [
+                        f"{change_id}_EV{index:02d}"
+                        for index, _item in enumerate(evidence, start=1)
+                    ]
                     row = {
                         "change_id": change_id,
                         "standard_job_id": job_id,
@@ -421,7 +428,11 @@ def calculate_evolution(
                         "partial_year": current_year in partial_set,
                         "review_status": "待人工审核" if current_year not in partial_set else "不完整年度，仅供观察",
                         "representative_jd_ids": [item["jd_id"] for item in evidence],
+                        "evidence_ids": evidence_ids,
                     }
+                    row["semantic_enrichment"] = build_existing_role_semantic_trace(
+                        row, [{"evidence_id": evidence_id} for evidence_id in evidence_ids]
+                    )
                     changes.append(row)
                     changes_by_job[job_id].append(row)
                     for index, item in enumerate(evidence, start=1):

@@ -24,6 +24,7 @@ from src.integration.knowledge_graph_adapter import (
     merge_graph_payloads,
     normalized_jd_to_graph_payload,
 )
+from src.integration.candidate_pipeline_adapter import CandidatePipelineAdapter
 from src.integration.rag_adapter import rag_definition_to_graph_payload
 from src.integration.rag_runtime import build_evidence_constrained_definition
 from src.integration.source_hub_cleaning import SourceHubCleaningBridge
@@ -219,6 +220,7 @@ class ClosedLoopService:
         self.dictionary_version = dictionary_version
         self.cleaner = SourceHubCleaningBridge(dictionary_version)
         self.platform = PlatformService(dictionary_version=dictionary_version)
+        self.candidate_pipeline = CandidatePipelineAdapter()
 
     def run(
         self,
@@ -238,6 +240,16 @@ class ClosedLoopService:
         trust = assess_evidence_group([_trust_record(record) for record in source_records]).to_dict()
 
         new_job_candidates, support = _discover_new_jobs(normalized)
+        new_job_candidates = [
+            self.candidate_pipeline.govern(
+                candidate,
+                [
+                    {"evidence_id": evidence_id}
+                    for evidence_id in candidate.get("evidence_ids") or []
+                ],
+            )
+            for candidate in new_job_candidates
+        ]
         selected_candidate, definition_records = _select_new_job_support(
             new_job_candidates,
             support,
@@ -268,7 +280,8 @@ class ClosedLoopService:
             EvolutionConfig(),
             target_year=target_year,
         )
-        changes = evolution["changes"]
+        changes = self.candidate_pipeline.ability_updates(evolution["changes"])
+        evolution["changes"] = changes
 
         graph_payload = merge_graph_payloads(
             [
