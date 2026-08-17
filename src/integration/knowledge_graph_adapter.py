@@ -184,11 +184,21 @@ def ability_changes_to_graph_payload(
         base_type = CHANGE_RELATION_TYPES.get(str(change.get("change_type") or ""))
         if base_type is None:
             continue
-        approved = str(change.get("review_status") or "").casefold() in {
-            "approved",
-            "已批准",
-            "已审核通过",
-        }
+        approval_values = {"approved", "已批准", "已审核通过"}
+        has_publication_gate = (
+            "published" in change or "publication_review_status" in change
+        )
+        if has_publication_gate:
+            approved = (
+                change.get("published") is True
+                and str(change.get("publication_review_status") or "").casefold()
+                in approval_values
+            )
+        else:
+            approved = (
+                str(change.get("review_status") or "").casefold()
+                in approval_values
+            )
         relation_type = base_type if approved else f"CANDIDATE_{base_type}"
         nodes.extend(
             [
@@ -223,6 +233,10 @@ def ability_changes_to_graph_payload(
                     "confidence": change.get("confidence"),
                     "partial_year": bool(change.get("partial_year")),
                     "review_status": change.get("review_status"),
+                    "publication_review_status": change.get(
+                        "publication_review_status"
+                    ),
+                    "published": change.get("published"),
                     "evidence_ids": change.get("representative_jd_ids") or [],
                     "change_evidence_ids": change.get("evidence_ids") or [],
                 },

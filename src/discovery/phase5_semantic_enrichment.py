@@ -479,12 +479,92 @@ def _aggregate_trace_patterns(
     )
 
 
+def _select_request_scoped_evidence(
+    candidate: Mapping[str, Any],
+    evidence_records: Sequence[Mapping[str, Any]],
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    """Collapse duplicate units and run the source diversity sampler in memory."""
+
+    prepared: list[dict[str, Any]] = []
+    for index, record in enumerate(evidence_records, start=1):
+        source_evidence_id = _normalized_evidence_id(record.get("evidence_id"))
+        if not source_evidence_id:
+            continue
+        prepared.append({
+            **dict(record),
+            "jd_id": str(record.get("jd_id") or f"evidence_{index}"),
+            "_source_evidence_id": source_evidence_id,
+        })
+
+    grouped: dict[str, list[tuple[int, dict[str, Any]]]] = defaultdict(list)
+    for index, record in enumerate(prepared):
+        duplicate_key = str(
+            record.get("duplicate_cluster_id")
+            or record.get("content_hash")
+            or record["jd_id"]
+        ).strip()
+        grouped[duplicate_key].append((index, record))
+
+    representative_ids: set[str] = set()
+    representative_by_cluster: dict[str, str] = {}
+    for duplicate_key, members in grouped.items():
+        members.sort(key=lambda item: (
+            str(item[1].get("source_version_id") or ""),
+            str(item[1].get("jd_id") or ""),
+            item[0],
+        ))
+        representative_id = str(members[0][1]["jd_id"])
+        representative_ids.add(representative_id)
+        representative_by_cluster[duplicate_key] = representative_id
+
+    metadata = {str(record["jd_id"]): record for record in prepared}
+    duplicate_map: dict[str, dict[str, Any]] = {}
+    for record in prepared:
+        duplicate_key = str(
+            record.get("duplicate_cluster_id")
+            or record.get("content_hash")
+            or record["jd_id"]
+        ).strip()
+        jd_id = str(record["jd_id"])
+        duplicate_map[jd_id] = {
+            "duplicate_cluster_id": duplicate_key,
+            "representative_jd_id": representative_by_cluster[duplicate_key],
+            "counts_as_independent_support": jd_id in representative_ids,
+        }
+    target_count = min(10, len(representative_ids))
+    selected_metadata = (
+        select_supporting_jds(
+            [str(record["jd_id"]) for record in prepared],
+            metadata,
+            duplicate_map,
+            [
+                str(value).strip()
+                for value in candidate.get("skill_ids") or []
+                if str(value).strip()
+            ],
+            target_count=target_count,
+        )
+        if target_count
+        else []
+    )
+    selected = [metadata[item["jd_id"]] for item in selected_metadata]
+    return selected, {
+        "input_record_count": len(prepared),
+        "independent_duplicate_unit_count": len(representative_ids),
+        "duplicate_record_count": len(prepared) - len(representative_ids),
+        "selected_representative_count": len(selected),
+    }
+
+
 def build_candidate_semantic_trace(
     candidate: Mapping[str, Any], evidence_records: Sequence[Mapping[str, Any]],
 ) -> dict[str, Any]:
     """Run the Phase 5 extractor in memory and emit a non-governing trace."""
 
     valid_ids = evidence_ids(evidence_records)
+    selected_records, pipeline_counts = _select_request_scoped_evidence(
+        candidate, evidence_records
+    )
     skills = _candidate_skill_records(candidate)
     category_ids: dict[str, set[str]] = {
         "responsibilities": set(),
@@ -500,7 +580,7 @@ def build_candidate_semantic_trace(
     claim_count = 0
     evidenced_claim_count = 0
     validated_record_count = 0
-    for index, record in enumerate(evidence_records, start=1):
+    for index, record in enumerate(selected_records, start=1):
         source_evidence_id = _normalized_evidence_id(record.get("evidence_id"))
         if not source_evidence_id:
             continue
@@ -556,6 +636,19 @@ def build_candidate_semantic_trace(
         "source_ref": "686350c",
         "candidate_id": candidate.get("candidate_id"),
         "evidence_ids": valid_ids,
+        "pipeline_execution": {
+            "steps": [
+                "collapse_duplicate_units",
+                "select_supporting_jds",
+                "extract_semantic_payload",
+                "validate_semantic_extraction_payload",
+                "aggregate_repeated_patterns",
+            ],
+            **pipeline_counts,
+            "selection_policy": (
+                "duplicate_cluster_unique_then_company_title_skill_combo_diversity"
+            ),
+        },
         "responsibility_evidence_ids": sorted(category_ids["responsibilities"]),
         "duty_evidence_ids": sorted(category_ids["responsibilities"]),
         "scenario_evidence_ids": sorted(category_ids["scenarios"]),

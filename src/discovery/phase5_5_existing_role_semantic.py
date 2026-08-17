@@ -996,38 +996,154 @@ def compare_profiles(
     }
 
 
+def _deterministic_semantic_result(row: Mapping[str, Any]) -> dict[str, Any]:
+    """Produce bounded fallback semantics only from recalled source spans."""
+
+    closures: list[dict[str, Any]] = []
+    outputs: list[dict[str, Any]] = []
+    for index, span in enumerate(row.get("recalled_spans") or [], start=1):
+        evidence_id = _normalized_evidence_id(span.get("evidence_id"))
+        raw_span = normalized_text(span.get("raw_span"))
+        if not evidence_id or not raw_span:
+            continue
+        actions = list(dict.fromkeys(
+            term for term in ACTION_TERMS if term in raw_span
+        ))
+        deliverable = next((term for term in OUTPUT_TERMS if term in raw_span), "")
+        closures.append({
+            "closure_id": f"CLS_{sha256_text(str(row.get('jd_id')) + str(index))[:12].upper()}",
+            "object": {"text": raw_span, "evidence_ids": [evidence_id]},
+            "core_actions": [
+                {"action": action, "evidence_ids": [evidence_id]}
+                for action in actions
+            ],
+            "responsibility_goal": {"text": "", "evidence_ids": []},
+            "ownership_or_decision": {"text": "", "evidence_ids": []},
+            "deliverable": {
+                "text": deliverable,
+                "evidence_ids": [evidence_id] if deliverable else [],
+            },
+            "business_goal": {"text": "", "evidence_ids": []},
+            "confidence": "DETERMINISTIC_RULE",
+        })
+        if deliverable:
+            outputs.append({
+                "output_id": f"OUT_{sha256_text(str(row.get('jd_id')) + str(index))[:12].upper()}",
+                "technical_artifact": {
+                    "text": deliverable,
+                    "evidence_ids": [evidence_id],
+                },
+                "domain_deliverable": {"text": "", "evidence_ids": []},
+                "downstream_user": {"text": "", "evidence_ids": []},
+                "business_or_research_result": {"text": "", "evidence_ids": []},
+                "evidence_ids": [evidence_id],
+                "confidence": "DETERMINISTIC_RULE",
+            })
+    return {
+        "responsibility_closures": closures,
+        "business_outputs": outputs,
+    }
+
+
 def build_existing_role_semantic_trace(
     change: Mapping[str, Any], evidence_records: Sequence[Mapping[str, Any]],
 ) -> dict[str, Any]:
-    """Run duplicate-aware action recall when semantic text is actually present."""
+    """Execute the in-memory Phase 5.5 pipeline and emit an audit-only trace."""
 
-    valid_ids = sorted({
-        evidence_id
-        for record in evidence_records
-        if (evidence_id := _normalized_evidence_id(record.get("evidence_id")))
-    })
-    recalled_source_ids: list[str] = []
-    recalled_span_count = 0
+    valid_ids: list[str] = []
+    prepared: list[dict[str, Any]] = []
     for index, record in enumerate(evidence_records, start=1):
         source_evidence_id = _normalized_evidence_id(record.get("evidence_id"))
         if not source_evidence_id:
             continue
+        valid_ids.append(source_evidence_id)
         text = next((
             str(record.get(field) or "").strip()
             for field in ("jd_text", "evidence_text", "text", "raw_span")
             if str(record.get(field) or "").strip()
         ), "")
-        if not text:
-            continue
-        spans = recall_action_spans({
-            **dict(record),
+        prepared.append({
+            **copy.deepcopy(dict(record)),
             "jd_id": str(record.get("jd_id") or f"evidence_{index}"),
             "jd_text": text,
+            "_source_evidence_id": source_evidence_id,
         })
-        if spans:
-            recalled_source_ids.append(source_evidence_id)
-            recalled_span_count += len(spans)
-    semantic_ran = recalled_span_count > 0
+    valid_ids = sorted(set(valid_ids))
+
+    units = collapse_duplicate_units(prepared)
+    eligible, recall_audit = attach_recalled_spans(units)
+    embedder = DeterministicSemanticEmbedder()
+    sampled: list[dict[str, Any]] = []
+    steps = ["collapse_duplicate_units", "attach_recalled_spans"]
+    if eligible:
+        documents = [sampling_document(row) for row in eligible]
+        embeddings, _cache_hit, _fingerprint = embedder.encode(
+            documents, "phase5_5_request_sampling"
+        )
+        sampled = diversity_sample(
+            eligible, embeddings, sample_size=min(40, len(eligible))
+        )
+        steps.append("diversity_sample")
+
+    extractions: list[dict[str, Any]] = []
+    validation_claim_count = 0
+    validation_dropped_count = 0
+    if sampled:
+        for row in sampled:
+            task = semantic_task(
+                row,
+                subject_type="existing_role_ability_change",
+                model=embedder.backend_name,
+            )
+            supplied_result = row.get("semantic_result")
+            semantic_result = (
+                copy.deepcopy(dict(supplied_result))
+                if isinstance(supplied_result, Mapping)
+                else _deterministic_semantic_result(row)
+            )
+            extraction = validate_semantic_result(task, semantic_result)
+            extractions.append(extraction)
+            validation = extraction["validation"]
+            validation_claim_count += int(validation["claim_count"])
+            validation_dropped_count += int(
+                validation["dropped_or_unsupported_item_count"]
+            )
+        steps.append("validate_semantic_result")
+
+    if sampled:
+        profile = aggregate_profile(
+            subject={
+                "subject_id": str(change.get("change_id") or "ability_change"),
+                "standard_job_name": change.get("standard_job_name"),
+            },
+            selected_jds=sampled,
+            extractions=extractions,
+            embedder=embedder,
+            semantic_cluster_threshold=0.78,
+        )
+        comparison = compare_profiles(profile, profile, embedder)
+        steps.extend(["aggregate_profile", "compare_profiles"])
+    else:
+        profile = {
+            "responsibility_closures": [],
+            "business_outputs": [],
+            "evidence_quality": {
+                "claim_count": 0,
+                "all_claims_evidence_bound": False,
+            },
+        }
+        comparison = {
+            "shared_responsibility_closures": [],
+            "shared_business_outputs": [],
+        }
+
+    recalled_source_ids = sorted({
+        str(row.get("_source_evidence_id"))
+        for row in sampled
+        if row.get("recalled_spans") and row.get("_source_evidence_id")
+    })
+    profile_quality = profile["evidence_quality"]
+    semantic_ran = bool(sampled)
     return {
         "algorithm": "phase5_5_duplicate_aware_semantic_boundary",
         "schema_version": SCHEMA_VERSION,
@@ -1036,18 +1152,51 @@ def build_existing_role_semantic_trace(
         "item_name": change.get("item_name"),
         "change_type": change.get("change_type"),
         "evidence_ids": valid_ids,
-        "recalled_action_evidence_ids": sorted(set(recalled_source_ids)),
-        "recalled_action_span_count": recalled_span_count,
+        "recalled_action_evidence_ids": recalled_source_ids,
+        "recalled_action_span_count": sum(
+            len(row.get("recalled_spans") or []) for row in sampled
+        ),
+        "pipeline_execution": {
+            "steps": steps,
+            "input_record_count": len(prepared),
+            "independent_duplicate_unit_count": len(units),
+            "duplicate_record_count": len(prepared) - len(units),
+            "eligible_action_unit_count": int(recall_audit["eligible_jd_count"]),
+            "sampled_unit_count": len(sampled),
+            "sampling_backend": embedder.backend_name if sampled else "none",
+        },
+        "semantic_validation": {
+            "claim_count": validation_claim_count,
+            "dropped_or_unsupported_item_count": validation_dropped_count,
+        },
+        "profile_aggregation": {
+            "responsibility_pattern_count": len(profile["responsibility_closures"]),
+            "business_output_pattern_count": len(profile["business_outputs"]),
+            "claim_count": int(profile_quality["claim_count"]),
+            "all_claims_evidence_bound": bool(
+                profile_quality["all_claims_evidence_bound"]
+            ),
+        },
+        "structural_comparison": {
+            "mode": "self_consistency_diagnostic_not_governance",
+            "shared_responsibility_pattern_count": len(
+                comparison["shared_responsibility_closures"]
+            ),
+            "shared_business_output_pattern_count": len(
+                comparison["shared_business_outputs"]
+            ),
+            "embedding_direct_governance_decision": False,
+        },
         "execution_mode": (
-            "request_scoped_action_span_recall"
+            "request_scoped_full_semantic_pipeline"
             if semantic_ran else "metadata_only_no_semantic_input"
         ),
-        "semantic_backend": "source_rule_span_recall" if semantic_ran else "none",
-        "semantic_similarity_used_for_recall_only": False,
+        "semantic_backend": embedder.backend_name if semantic_ran else "none",
+        "semantic_similarity_used_for_recall_only": semantic_ran,
         "embedding_direct_governance_decision": False,
-        "claim_count": recalled_span_count,
+        "claim_count": validation_claim_count,
         "all_claims_evidence_bound": bool(
-            semantic_ran and len(set(recalled_source_ids)) <= len(valid_ids)
+            profile_quality["all_claims_evidence_bound"]
         ),
         "offline_deterministic": True,
         "formal_dictionary_write": False,

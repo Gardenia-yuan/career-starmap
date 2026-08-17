@@ -83,6 +83,45 @@ def test_ability_change_graph_retains_evidence_ids() -> None:
     assert properties["change_evidence_ids"] == ["ev_a"]
 
 
+def test_ability_graph_honors_unpublished_gate_over_approved_semantic_status() -> None:
+    governed = CandidatePipelineAdapter().ability_updates([{
+        "change_id": "change_a",
+        "standard_job_id": "job_a",
+        "standard_job_name": "算法工程师",
+        "item_type": "技能",
+        "item_id": "skill_a",
+        "item_name": "Agent",
+        "change_type": "增强",
+        "review_status": "approved",
+        "representative_jd_ids": ["jd_a"],
+        "evidence_ids": ["ev_a"],
+    }])[0]
+
+    relationship = ability_changes_to_graph_payload([governed])["relationships"][0]
+    assert governed["review_status"] == "approved"
+    assert governed["publication_review_status"] == "待人工审核"
+    assert governed["published"] is False
+    assert relationship["type"] == "CANDIDATE_ABILITY_ENHANCED"
+    assert relationship["properties"]["review_status"] == "approved"
+    assert relationship["properties"]["publication_review_status"] == "待人工审核"
+    assert relationship["properties"]["published"] is False
+
+
+def test_ability_graph_keeps_legacy_approved_behavior_without_publication_fields() -> None:
+    relationship = ability_changes_to_graph_payload([{
+        "change_id": "change_a",
+        "standard_job_id": "job_a",
+        "standard_job_name": "算法工程师",
+        "item_type": "技能",
+        "item_id": "skill_a",
+        "item_name": "Agent",
+        "change_type": "增强",
+        "review_status": "approved",
+    }])["relationships"][0]
+
+    assert relationship["type"] == "ABILITY_ENHANCED"
+
+
 def test_candidate_evidence_ids_exclude_null_and_blank_values() -> None:
     adapter = CandidatePipelineAdapter()
 
@@ -188,6 +227,43 @@ def test_phase5_trace_aggregates_repeated_patterns_across_evidence() -> None:
     assert patterns[0]["evidence_ids"] == ["ev_a", "ev_b"]
 
 
+def test_phase5_trace_collapses_duplicate_clusters_before_sampling_and_extraction() -> None:
+    trace = build_candidate_semantic_trace(
+        {"candidate_id": "candidate_a"},
+        [
+            {
+                "evidence_id": "ev_a",
+                "jd_id": "jd_a",
+                "duplicate_cluster_id": "dup_a",
+                "company": "A",
+                "text": "负责开发算法模型",
+            },
+            {
+                "evidence_id": "ev_b",
+                "jd_id": "jd_b",
+                "duplicate_cluster_id": "dup_a",
+                "company": "B",
+                "text": "负责构建算法模型",
+            },
+            {
+                "evidence_id": "ev_c",
+                "jd_id": "jd_c",
+                "duplicate_cluster_id": "dup_c",
+                "company": "C",
+                "text": "负责优化算法模型",
+            },
+        ],
+    )
+
+    pipeline = trace["pipeline_execution"]
+    assert pipeline["input_record_count"] == 3
+    assert pipeline["independent_duplicate_unit_count"] == 2
+    assert pipeline["selected_representative_count"] == 2
+    pattern = trace["cross_evidence_patterns"]["repeated_responsibilities"][0]
+    assert pattern["independent_jd_count"] == 2
+    assert pattern["evidence_ids"] == ["ev_a", "ev_c"]
+
+
 def test_phase5_5_ports_duplicate_recall_sampling_and_structural_comparison() -> None:
     duplicates = collapse_duplicate_units([
         {"year": 2024, "jd_id": "jd_b", "duplicate_cluster_id": "dup_a", "source_version_id": "2"},
@@ -280,6 +356,82 @@ def test_phase5_5_semantic_task_is_bounded_to_recalled_evidence() -> None:
         {"evidence_id": "ev_a", "raw_span": "负责开发算法模型"}
     ]
     assert semantic_cache_key(task) == semantic_cache_key({**task, "task_id": "different"})
+
+
+def test_phase5_5_production_trace_executes_full_duplicate_semantic_pipeline() -> None:
+    trace = build_existing_role_semantic_trace(
+        {"change_id": "change_a", "standard_job_name": "算法工程师"},
+        [
+            {
+                "evidence_id": "ev_a",
+                "jd_id": "jd_a",
+                "year": 2025,
+                "duplicate_cluster_id": "dup_a",
+                "company": "A",
+                "text": "岗位职责：负责开发推荐算法模型。",
+            },
+            {
+                "evidence_id": "ev_b",
+                "jd_id": "jd_b",
+                "year": 2025,
+                "duplicate_cluster_id": "dup_a",
+                "company": "B",
+                "text": "岗位职责：负责开发推荐算法模型。",
+            },
+            {
+                "evidence_id": "ev_c",
+                "jd_id": "jd_c",
+                "year": 2025,
+                "duplicate_cluster_id": "dup_c",
+                "company": "C",
+                "text": "岗位职责：负责优化推荐算法模型。",
+            },
+        ],
+    )
+
+    pipeline = trace["pipeline_execution"]
+    assert pipeline["steps"] == [
+        "collapse_duplicate_units",
+        "attach_recalled_spans",
+        "diversity_sample",
+        "validate_semantic_result",
+        "aggregate_profile",
+        "compare_profiles",
+    ]
+    assert pipeline["input_record_count"] == 3
+    assert pipeline["independent_duplicate_unit_count"] == 2
+    assert pipeline["sampled_unit_count"] == 2
+    assert trace["semantic_validation"]["claim_count"] > 0
+    assert trace["profile_aggregation"]["responsibility_pattern_count"] > 0
+    assert trace["structural_comparison"]["mode"] == "self_consistency_diagnostic_not_governance"
+    assert trace["structural_comparison"]["shared_responsibility_pattern_count"] > 0
+    assert trace["all_claims_evidence_bound"] is True
+
+
+def test_phase5_5_production_trace_rejects_invalid_semantic_span_references() -> None:
+    trace = build_existing_role_semantic_trace(
+        {"change_id": "change_a", "standard_job_name": "算法工程师"},
+        [{
+            "evidence_id": "ev_a",
+            "jd_id": "jd_a",
+            "duplicate_cluster_id": "dup_a",
+            "text": "岗位职责：负责开发推荐算法模型。",
+            "semantic_result": {
+                "responsibility_closures": [{
+                    "object": {"text": "推荐算法", "evidence_ids": ["invalid_span"]},
+                    "core_actions": [
+                        {"action": "开发", "evidence_ids": ["invalid_span"]}
+                    ],
+                }],
+                "business_outputs": [],
+            },
+        }],
+    )
+
+    assert trace["semantic_validation"]["claim_count"] == 0
+    assert trace["semantic_validation"]["dropped_or_unsupported_item_count"] == 1
+    assert trace["profile_aggregation"]["responsibility_pattern_count"] == 0
+    assert trace["all_claims_evidence_bound"] is False
 
 
 def test_adapter_preserves_upstream_semantic_review_states() -> None:

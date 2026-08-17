@@ -16,6 +16,38 @@ from src.platform.review_store import ReviewStore
 
 
 class ClosedLoopServiceTests(unittest.TestCase):
+    @patch("src.platform.closed_loop.calculate_evolution")
+    def test_approved_ability_change_stays_candidate_until_publication_review(
+        self, calculate_evolution_mock
+    ) -> None:
+        calculate_evolution_mock.return_value = {
+            "changes": [{
+                "change_id": "change_approved",
+                "standard_job_id": "job_a",
+                "standard_job_name": "算法工程师",
+                "item_type": "技能",
+                "item_id": "skill_agent",
+                "item_name": "Agent",
+                "change_type": "增强",
+                "review_status": "approved",
+                "representative_jd_ids": ["jd_a"],
+                "evidence_ids": ["ev_a"],
+            }],
+            "evidence": [],
+        }
+
+        result = ClosedLoopService().run()
+        change = result["evolution"]["changes"][0]
+        relationship = next(
+            item for item in result["graph"]["relationships"]
+            if item["properties"].get("change_id") == "change_approved"
+        )
+
+        self.assertEqual(change["review_status"], "approved")
+        self.assertEqual(change["publication_review_status"], "待人工审核")
+        self.assertFalse(change["published"])
+        self.assertEqual(relationship["type"], "CANDIDATE_ABILITY_ENHANCED")
+
     def test_discovery_and_evolution_outputs_remain_governed_until_review(self) -> None:
         result = ClosedLoopService().run()
 
