@@ -28,6 +28,11 @@
     node.textContent = String(content ?? "");
     return node;
   };
+  const svgNode = (name, attrs = {}) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, String(value)));
+    return node;
+  };
   const clear = (node) => node.replaceChildren();
   const clamp = (value, minimum = 0, maximum = 100) => Math.max(minimum, Math.min(maximum, Number(value) || 0));
   const percent = (value) => {
@@ -345,11 +350,6 @@
       q("#panorama-summary").textContent = "暂无可展示的图谱数据。";
       return;
     }
-    const svgNode = (name, attrs = {}) => {
-      const item = document.createElementNS("http://www.w3.org/2000/svg", name);
-      Object.entries(attrs).forEach(([key, value]) => item.setAttribute(key, value));
-      return item;
-    };
     const positions = new Map();
     const center = { x: 500, y: 300 };
     const positionNodes = nodes.filter((node) => nodeType(node) === "position");
@@ -480,19 +480,208 @@
     rows.append(missing, levels); container.append(rows);
   }
 
+  function setLearningState(kind, message) {
+    const status = q("#learning-state");
+    status.dataset.state = kind;
+    status.textContent = message;
+  }
+
+  function clearLearningOutput() {
+    clear(q("#learning-groups"));
+    clear(q("#skill-dependency-graph"));
+    clear(q("#learning-timeline"));
+  }
+
+  function safeExternalUrl(value) {
+    try {
+      const url = new URL(String(value || ""));
+      return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+    } catch {
+      return "";
+    }
+  }
+
+  function renderLearningGroups(path) {
+    const container = q("#learning-groups");
+    const groups = Array.isArray(path?.groups) ? path.groups : [];
+    const features = path?.features && typeof path.features === "object" ? path.features : {};
+    const resources = path?.resources && typeof path.resources === "object" ? path.resources : {};
+    if (!groups.length) {
+      container.append(text("p", "本次结果未返回阶段分组。", "learning-empty"));
+      return;
+    }
+    groups.forEach((group, index) => {
+      const section = document.createElement("section");
+      section.className = "learning-group";
+      section.setAttribute("role", "listitem");
+      const header = document.createElement("header");
+      const order = Number.isFinite(Number(group?.order)) ? Number(group.order) : index + 1;
+      const skills = Array.isArray(group?.skills) ? group.skills.map(String).filter(Boolean) : [];
+      header.append(
+        text("h4", `阶段 ${order} · ${group?.phase || "未标注阶段"}`),
+        text("span", `${skills.length} 项能力`),
+      );
+      section.append(header);
+      skills.forEach((skill) => {
+        const row = document.createElement("div");
+        row.className = "learning-skill-row";
+        row.append(text("strong", skill));
+        const feature = features[skill];
+        if (feature?.brief) row.append(text("p", feature.brief));
+        const skillResources = Array.isArray(resources[skill]) ? resources[skill] : [];
+        if (skillResources.length) {
+          const list = document.createElement("ul");
+          list.className = "learning-resources";
+          skillResources.forEach((resource) => {
+            const item = document.createElement("li");
+            const title = String(resource?.title || resource?.name || "学习资源");
+            const href = safeExternalUrl(resource?.url);
+            if (href) {
+              const link = text("a", title);
+              link.href = href;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.setAttribute("aria-label", `${title}（在新窗口打开）`);
+              item.append(link);
+            } else {
+              item.append(text("span", title));
+            }
+            if (resource?.provider) item.append(text("small", resource.provider));
+            list.append(item);
+          });
+          row.append(list);
+        }
+        section.append(row);
+      });
+      container.append(section);
+    });
+  }
+
+  function renderDependencyGraph(path) {
+    const svg = q("#skill-dependency-graph");
+    const status = q("#dependency-graph-status");
+    const steps = Array.isArray(path?.steps) ? path.steps : [];
+    const skills = [...new Set(steps.map((step) => String(step?.skill || "")).filter(Boolean))];
+    const skillSet = new Set(skills);
+    const edges = (Array.isArray(path?.dependency_edges) ? path.dependency_edges : []).filter(
+      (edge) => skillSet.has(String(edge?.prerequisite || "")) && skillSet.has(String(edge?.dependent || "")),
+    );
+    const width = 720;
+    const columnCount = Math.min(3, Math.max(skills.length, 1));
+    const rowCount = Math.max(1, Math.ceil(skills.length / columnCount));
+    const height = Math.max(240, rowCount * 92 + 56);
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    svg.style.height = `${height}px`;
+    Object.entries({ role: "img", "aria-label": "学习路径技能依赖图" }).forEach(([key, value]) => svg.setAttribute(key, value));
+
+    if (!skills.length) {
+      status.textContent = "当前没有必须补齐的技能依赖。";
+      return;
+    }
+
+    const defs = svgNode("defs");
+    const marker = svgNode("marker", { id: "dependency-arrow", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" });
+    marker.append(svgNode("path", { d: "M 0 0 L 10 5 L 0 10 z" }));
+    defs.append(marker);
+    svg.append(defs);
+
+    const positions = new Map();
+    skills.forEach((skill, index) => {
+      const row = Math.floor(index / columnCount);
+      const offset = index % columnCount;
+      const column = row % 2 === 0 ? offset : columnCount - 1 - offset;
+      const x = ((column + 1) * width) / (columnCount + 1);
+      const y = 54 + row * 92;
+      positions.set(skill, { x, y, labelOnLeft: column === columnCount - 1 });
+    });
+    edges.forEach((edge) => {
+      const from = positions.get(String(edge.prerequisite));
+      const to = positions.get(String(edge.dependent));
+      if (!from || !to) return;
+      const deltaX = to.x - from.x;
+      const deltaY = to.y - from.y;
+      const distance = Math.hypot(deltaX, deltaY) || 1;
+      const offsetX = (deltaX / distance) * 26;
+      const offsetY = (deltaY / distance) * 26;
+      svg.append(svgNode("line", {
+        x1: from.x + offsetX,
+        y1: from.y + offsetY,
+        x2: to.x - offsetX,
+        y2: to.y - offsetY,
+        "marker-end": "url(#dependency-arrow)",
+      }));
+    });
+    skills.forEach((skill) => {
+      const point = positions.get(skill);
+      if (!point) return;
+      const incoming = edges.filter((edge) => String(edge.dependent) === skill).map((edge) => String(edge.prerequisite));
+      const label = incoming.length ? `${skill}，前置技能：${incoming.join("、")}` : `${skill}，无路径内前置技能`;
+      const node = svgNode("g", {
+        class: "dependency-node",
+        transform: `translate(${point.x} ${point.y})`,
+        tabindex: 0,
+        role: "img",
+        "aria-label": label,
+      });
+      node.append(svgNode("circle", { r: 22 }));
+      const title = svgNode("title");
+      title.textContent = label;
+      const caption = svgNode("text", {
+        x: point.labelOnLeft ? -30 : 30,
+        y: 4,
+        "text-anchor": point.labelOnLeft ? "end" : "start",
+      });
+      caption.textContent = skill.length > 16 ? `${skill.slice(0, 15)}…` : skill;
+      node.append(title, caption);
+      svg.append(node);
+    });
+    status.textContent = edges.length
+      ? `已展示 ${skills.length} 项技能与 ${edges.length} 条依赖关系，方向为前置技能到目标技能。`
+      : `已展示 ${skills.length} 项技能；当前路径没有显式依赖关系。`;
+  }
+
+  function renderLearningTimeline(path) {
+    const list = q("#learning-timeline");
+    const steps = Array.isArray(path?.steps) ? path.steps : [];
+    steps.forEach((step, index) => {
+      const item = document.createElement("li");
+      item.append(text("span", step?.order || index + 1));
+      const body = document.createElement("div");
+      body.append(text("h3", `${step?.skill || "学习任务"} · ${step?.phase || "能力提升"}`));
+      if (step?.objective) body.append(text("p", step.objective));
+      const meta = document.createElement("dl");
+      if (Array.isArray(step?.prerequisites) && step.prerequisites.length) meta.append(text("dt", "前置"), text("dd", step.prerequisites.join("、")));
+      if (step?.acceptance_criteria) meta.append(text("dt", "验收"), text("dd", step.acceptance_criteria));
+      if (meta.children.length) body.append(meta);
+      item.append(body);
+      list.append(item);
+    });
+    if (!steps.length) list.append(text("li", "当前没有必须补齐的学习任务。", "no-step"));
+  }
+
   function renderLearning(path) {
-    const container = q("#learning-result"); clear(container);
-    const steps = path?.steps || [];
-    container.append(resultHeading("04", "学习路径", steps.length ? `${steps.length} 个阶段化学习任务` : "当前没有必须补齐的学习任务"));
-    const list = document.createElement("ol"); list.className = "learning-timeline";
-    steps.forEach((step, index) => { const item = document.createElement("li"); item.append(text("span", index + 1)); const body = document.createElement("div"); body.append(text("h3", `${step.skill || "学习任务"} · ${step.phase || "能力提升"}`)); if (step.objective) body.append(text("p", step.objective)); const meta = document.createElement("dl"); if ((step.prerequisites || []).length) meta.append(text("dt", "前置"), text("dd", step.prerequisites.join("、"))); if (step.acceptance_criteria) meta.append(text("dt", "验收"), text("dd", step.acceptance_criteria)); body.append(meta); item.append(body); list.append(item); });
-    if (!steps.length) list.append(text("li", "继续通过项目实践保持能力更新。", "no-step"));
-    container.append(list);
+    clearLearningOutput();
+    const steps = Array.isArray(path?.steps) ? path.steps : [];
+    const groups = Array.isArray(path?.groups) ? path.groups : [];
+    const heading = q("#learning-heading");
+    clear(heading);
+    heading.append(resultHeading("04", "学习路径", steps.length ? `${groups.length} 个学习阶段 · ${steps.length} 项可验收任务` : "当前没有必须补齐的学习任务"));
+    renderLearningGroups(path);
+    renderDependencyGraph(path);
+    renderLearningTimeline(path);
+    setLearningState(steps.length ? "success" : "empty", steps.length ? "学习路径已生成，可按阶段查看依赖关系与学习任务。" : "当前能力已覆盖目标岗位的已验证必备要求。");
   }
 
   async function runDiagnosis(event) {
     event.preventDefault();
     const button = q("#run-diagnosis"); const results = q("#diagnosis-results");
+    results.hidden = false;
+    ["#match-result", "#profile-result", "#gap-result"].forEach((selector) => clear(q(selector)));
+    clearLearningOutput();
+    const learningHeading = q("#learning-heading");
+    clear(learningHeading);
+    learningHeading.append(resultHeading("04", "学习路径", "正在读取技能依赖与阶段数据"));
+    setLearningState("loading", "正在生成依赖关系与阶段化学习路径…");
     setBusy(button, true, "正在生成诊断…"); announce("正在解析简历并计算岗位匹配…");
     try {
       const target = targetFromForm(); const file = q("#resume-file").files[0]; const resumeText = q("#resume-text").value.trim();
@@ -508,11 +697,17 @@
         const known = (profile.skills || []).map(normalizeSkillName).filter(Boolean);
         learning = await apiFetch(ROUTES.learningPath, { method: "POST", json: { match_result: match, known_skills: known } });
       }
-      results.hidden = false; renderMatch(match); renderProfile(profile); renderGap(match); renderLearning(learning);
+      renderMatch(match); renderProfile(profile); renderGap(match); renderLearning(learning);
       qa(".diagnosis-steps li").forEach((item) => item.classList.add("complete"));
       announce("职业诊断已生成，可依次查看匹配、差距和学习路径。", "success");
-      results.scrollIntoView({ behavior: "smooth", block: "start" });
-    } catch (error) { announce(error.message, "error"); }
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      results.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    } catch (error) {
+      clearLearningOutput();
+      setLearningState("error", error.message);
+      q("#dependency-graph-status").textContent = "学习路径生成失败；请根据错误提示调整输入后重试。";
+      announce(error.message, "error");
+    }
     finally { setBusy(button, false); }
   }
 

@@ -34,8 +34,7 @@ from src.platform.request_models import (
 )
 from src.platform.review_auth import require_review_token, review_auth_required
 from src.platform.review_store import ReviewConflict, ReviewNotFound, ReviewStore
-from src.platform.service import PlatformService
-from src.recommendation.learning_path import LearningPathService
+from src.platform.service import PlatformService, PlatformServiceUnavailable
 from src.resume.parser import (
     MAX_FILE_BYTES,
     ResumeParseError,
@@ -347,17 +346,24 @@ def diagnose(request: DiagnoseRequest) -> dict[str, Any]:
                 target_role=request.target_role.to_payload(),
             )
         )
+    except PlatformServiceUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     except (TypeError, ValueError) as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 @app.post("/api/v1/learning-paths")
 def learning_path(request: LearningPathRequest) -> dict[str, Any]:
-    path = LearningPathService().build(
-        request.match_result.to_payload(),
-        known_skills=request.known_skills,
-    )
-    return response(path.to_dict())
+    try:
+        path = SERVICE.build_learning_path(
+            request.match_result.to_payload(),
+            known_skills=request.known_skills,
+        )
+        return response(path.to_dict())
+    except PlatformServiceUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 @app.post("/api/v1/trust/assess")

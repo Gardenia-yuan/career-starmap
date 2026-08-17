@@ -103,6 +103,33 @@ class PlatformStaticContractTests(unittest.TestCase):
         self.assertIn("#panorama-graph", self.styles)
         self.assertIn("--graph-night:", self.styles)
 
+    def test_diagnosis_exposes_accessible_dependency_and_grouped_learning_views(
+        self,
+    ) -> None:
+        for target in (
+            'id="skill-dependency-graph"',
+            'id="learning-groups"',
+            'id="learning-timeline"',
+            'id="learning-state"',
+        ):
+            self.assertIn(target, self.html)
+        self.assertIn('aria-labelledby="dependency-graph-title dependency-graph-status"', self.html)
+        self.assertIn('role="status" aria-live="polite"', self.html)
+        self.assertIn('accept=".pdf,.docx,.txt,.md,.json"', self.html)
+        self.assertIn('role: "img"', self.script)
+        self.assertIn('aria-label', self.script)
+        self.assertNotIn("innerHTML", self.script)
+
+    def test_learning_workspace_has_complete_states_and_mobile_overflow_guards(
+        self,
+    ) -> None:
+        for state in ('"loading"', '"empty"', '"error"', '"success"'):
+            self.assertIn(state, self.script)
+        self.assertIn("#skill-dependency-graph", self.styles)
+        self.assertIn("#learning-groups", self.styles)
+        self.assertIn("overflow-x: hidden", self.styles)
+        self.assertIn("minmax(0, 1fr)", self.styles)
+
 
 if __name__ == "__main__":
     unittest.main()

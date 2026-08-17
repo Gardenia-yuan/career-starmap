@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -13,11 +13,15 @@ from src.integration.knowledge_graph_adapter import (
 )
 from src.integration.rag_adapter import rag_definition_to_graph_payload
 from src.integration.trust import assess_evidence_group
-from src.matching.service import MatchingService
+from src.matching.service import MatchingService, MatchResult
 from src.platform.catalog import build_platform_overview
-from src.recommendation.learning_path import LearningPathService
+from src.recommendation.learning_path import LearningPath, LearningPathService
 from src.resume.extractors import MinerUDocumentExtractor, environment_flag
 from src.resume.parser import ResumeParser
+
+
+class PlatformServiceUnavailable(RuntimeError):
+    """Raised when an optional platform capability is not initialized."""
 
 
 class PlatformService:
@@ -34,7 +38,7 @@ class PlatformService:
             document_extractor_required=document_extractor_required,
         )
         self.matcher = MatchingService()
-        self.learning_paths = LearningPathService()
+        self.learning_paths: LearningPathService | None = LearningPathService()
         self.dictionary_version = dictionary_version
 
     def parse_resume_text(self, text: str) -> dict[str, Any]:
@@ -60,8 +64,19 @@ class PlatformService:
                 name = ""
             if name:
                 known.append(name)
-        path = self.learning_paths.build(result, known_skills=known)
+        path = self.build_learning_path(result, known_skills=known)
         return {"match": result.to_dict(), "learning_path": path.to_dict()}
+
+    def build_learning_path(
+        self,
+        match_result: MatchResult | Mapping[str, Any],
+        *,
+        known_skills: Iterable[str],
+    ) -> LearningPath:
+        """Build through the process-wide service initialized by this facade."""
+        if self.learning_paths is None:
+            raise PlatformServiceUnavailable("学习路径服务暂时不可用")
+        return self.learning_paths.build(match_result, known_skills=known_skills)
 
     @staticmethod
     def assess_trust(records: list[Mapping[str, Any]]) -> dict[str, Any]:
@@ -108,6 +123,7 @@ class PlatformService:
             "service_status_semantics": "code_present_not_runtime_ready",
             "external_readiness_checked": False,
             "resume_matching": True,
+            "learning_path_ready": self.learning_paths is not None,
             "resume_document_parser": parser_name,
             "resume_document_parser_ready": True if parser_name == "builtin" else None,
             "dictionary_version": self.resume_parser.dictionary_version,

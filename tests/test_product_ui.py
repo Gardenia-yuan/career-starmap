@@ -27,6 +27,8 @@ def test_dashboard_keeps_real_workflow_targets() -> None:
         'id="match-result"',
         'id="gap-result"',
         'id="learning-result"',
+        'id="learning-groups"',
+        'id="skill-dependency-graph"',
     )
     for target in required_targets:
         assert target in html
@@ -60,3 +62,12 @@ def test_dashboard_favicon_does_not_create_a_console_404() -> None:
     response = TestClient(app).get("/favicon.ico")
 
     assert response.status_code == 204
+
+
+def test_dashboard_exposes_json_resume_and_accessible_learning_states() -> None:
+    html = TestClient(app).get("/").text
+
+    assert "PDF、DOCX、TXT、Markdown 或 JSON" in html
+    assert 'accept=".pdf,.docx,.txt,.md,.json"' in html
+    assert 'id="learning-state"' in html
+    assert 'aria-live="polite"' in html

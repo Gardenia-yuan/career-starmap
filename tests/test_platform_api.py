@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 
 from src.platform import api
 from src.platform.review_store import ReviewStore
+from src.recommendation.learning_path import LearningPathService
 from src.resume.parser import MAX_FILE_BYTES, ResumeServiceUnavailable
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,6 +73,114 @@ class PlatformApiTests(unittest.TestCase):
         self.assertIn("LangChain", result["match"]["missing_required_skills"])
         self.assertIn("Kubernetes", result["match"]["excluded_pending_skills"])
         self.assertEqual(result["learning_path"]["steps"][-1]["skill"], "LangChain")
+
+    def test_diagnosis_contains_dependency_aware_learning_path(self) -> None:
+        diagnosed = self.client.post(
+            "/api/v1/matches/diagnose",
+            json={
+                "resume_profile": {"skills": ["Python"]},
+                "target_role": {
+                    "role_name": "RAG 工程师",
+                    "required_skills": [{"skill": "RAG", "status": "已验证"}],
+                },
+            },
+        )
+
+        self.assertEqual(diagnosed.status_code, 200)
+        path = diagnosed.json()["data"]["learning_path"]
+        for field in ("steps", "groups", "dependency_edges", "features", "resources"):
+            self.assertIn(field, path)
+        self.assertTrue(path["groups"])
+        self.assertTrue(path["dependency_edges"])
+
+    def test_learning_routes_share_service_and_map_dependency_cycles_to_422(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            dependencies = root / "dependencies.json"
+            dependencies.write_text(
+                json.dumps(
+                    {
+                        "relations": [
+                            {"prerequisite": "A", "dependent": "B"},
+                            {"prerequisite": "B", "dependent": "A"},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            service = LearningPathService(
+                dependency_path=dependencies,
+                descriptions_path=root / "missing-descriptions.json",
+                resources_path=root / "missing-resources.json",
+                embedding_path=root / "missing-embeddings.json",
+            )
+            previous = api.SERVICE.learning_paths
+            api.SERVICE.learning_paths = service
+            try:
+                direct = self.client.post(
+                    "/api/v1/learning-paths",
+                    json={
+                        "match_result": {
+                            "role_name": "Cycle role",
+                            "missing_required_skills": ["A"],
+                        },
+                        "known_skills": [],
+                    },
+                )
+                diagnosed = self.client.post(
+                    "/api/v1/matches/diagnose",
+                    json={
+                        "resume_profile": {"skills": []},
+                        "target_role": {
+                            "role_name": "Cycle role",
+                            "required_skills": [
+                                {"skill": "A", "status": "已验证"}
+                            ],
+                        },
+                    },
+                )
+            finally:
+                api.SERVICE.learning_paths = previous
+
+        for response in (direct, diagnosed):
+            self.assertEqual(response.status_code, 422)
+            self.assertIn("Cyclic dependency", response.json()["detail"])
+            self.assertNotIn("Traceback", response.text)
+
+    def test_learning_routes_map_unavailable_shared_service_to_503(self) -> None:
+        previous = api.SERVICE.learning_paths
+        api.SERVICE.learning_paths = None
+        try:
+            direct = self.client.post(
+                "/api/v1/learning-paths",
+                json={
+                    "match_result": {
+                        "role_name": "RAG 工程师",
+                        "missing_required_skills": ["RAG"],
+                    }
+                },
+            )
+            diagnosed = self.client.post(
+                "/api/v1/matches/diagnose",
+                json={
+                    "resume_profile": {"skills": ["Python"]},
+                    "target_role": {
+                        "role_name": "RAG 工程师",
+                        "required_skills": [
+                            {"skill": "RAG", "status": "已验证"}
+                        ],
+                    },
+                },
+            )
+        finally:
+            api.SERVICE.learning_paths = previous
+
+        for response in (direct, diagnosed):
+            self.assertEqual(response.status_code, 503)
+            self.assertEqual(response.json()["detail"], "学习路径服务暂时不可用")
+            self.assertNotIn("Traceback", response.text)
 
     def test_graph_and_trust_endpoints_preserve_evidence_policy(self) -> None:
         graph = self.client.post(
