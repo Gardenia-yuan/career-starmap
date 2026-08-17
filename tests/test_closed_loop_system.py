@@ -29,6 +29,7 @@ class ClosedLoopServiceTests(unittest.TestCase):
         self.assertEqual(reviewed["candidate_id"], candidate["candidate_id"])
         self.assertEqual(reviewed["evidence_ids"], candidate["evidence_ids"])
         self.assertEqual(reviewed["review_status"], "待人工审核")
+        self.assertEqual(reviewed["publication_review_status"], "待人工审核")
         self.assertFalse(reviewed["published"])
         self.assertEqual(
             reviewed["governance"]["semantic_decision_trace"],
@@ -43,6 +44,7 @@ class ClosedLoopServiceTests(unittest.TestCase):
         graph_candidate = position["properties"]["candidate_governance"]
         self.assertEqual(graph_candidate["evidence_ids"], candidate["evidence_ids"])
         self.assertEqual(graph_candidate["review_status"], "待人工审核")
+        self.assertEqual(graph_candidate["publication_review_status"], "待人工审核")
         self.assertFalse(graph_candidate["published"])
         self.assertEqual(
             graph_candidate["governance"]["semantic_decision_trace"],

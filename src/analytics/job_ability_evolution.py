@@ -430,8 +430,12 @@ def calculate_evolution(
                         "representative_jd_ids": [item["jd_id"] for item in evidence],
                         "evidence_ids": evidence_ids,
                     }
+                    semantic_evidence = [
+                        {"evidence_id": evidence_id, **item}
+                        for evidence_id, item in zip(evidence_ids, evidence)
+                    ]
                     row["semantic_enrichment"] = build_existing_role_semantic_trace(
-                        row, [{"evidence_id": evidence_id} for evidence_id in evidence_ids]
+                        row, semantic_evidence
                     )
                     changes.append(row)
                     changes_by_job[job_id].append(row)

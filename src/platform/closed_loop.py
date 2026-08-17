@@ -277,6 +277,9 @@ class ClosedLoopService:
             "candidate_id": selected_candidate.get("candidate_id"),
             "evidence_ids": list(selected_candidate.get("evidence_ids") or []),
             "review_status": selected_candidate.get("review_status"),
+            "publication_review_status": selected_candidate.get(
+                "publication_review_status"
+            ),
             "published": selected_candidate.get("published"),
             "governance": dict(selected_candidate.get("governance") or {}),
         }
