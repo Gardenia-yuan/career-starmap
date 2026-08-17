@@ -1,0 +1,7088 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-08-10",
+  "source_config": "rag/config.py",
+  "skill_count": 228,
+  "covered_skill_count": 228,
+  "description_count": 228,
+  "description_semantics": {
+    "brief": "技能的核心定义和边界",
+    "target_roles": "通常使用该技能的岗位类型，不表示岗位的唯一要求",
+    "value_proposition": "该技能在工程或业务中的主要价值",
+    "use_cases": "该技能的典型应用场景",
+    "core_topics": "学习该技能时建议覆盖的核心主题",
+    "evidence": "用于核对技能定义和学习范围的公开资料"
+  },
+  "descriptions": [
+    {
+      "id": "desc-001",
+      "skill": "Java",
+      "description": {
+        "brief": "一种面向对象、静态类型且可跨平台运行的通用编程语言，核心程序通常编译为 JVM 字节码",
+        "target_roles": [
+          "Java 后端开发工程师",
+          "Android 开发工程师",
+          "大数据开发工程师"
+        ],
+        "value_proposition": "依靠成熟的标准库、虚拟机和企业级生态支撑长期维护的大型服务和应用",
+        "use_cases": [
+          "Spring 企业服务",
+          "Android 应用开发",
+          "Hadoop/Spark 数据处理程序"
+        ],
+        "core_topics": [
+          "类、接口、泛型和异常",
+          "集合、并发和 I/O",
+          "JVM 内存、构建工具与测试"
+        ],
+        "evidence": [
+          {
+            "title": "dev.java Learn",
+            "url": "https://dev.java/learn/",
+            "source_type": "official_documentation",
+            "evidence": "Java 官方学习入口覆盖语言基础、面向对象、集合、并发和工具链。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-002",
+      "skill": "Python",
+      "description": {
+        "brief": "强调可读性和快速开发的解释型通用语言，拥有数据分析、Web 和人工智能领域的广泛生态",
+        "target_roles": [
+          "Python 后端开发工程师",
+          "数据分析师",
+          "机器学习工程师"
+        ],
+        "value_proposition": "用较少的样板代码连接数据处理、服务开发和模型实验，适合快速验证和自动化",
+        "use_cases": [
+          "FastAPI/Flask 服务",
+          "Pandas 数据清洗",
+          "机器学习训练脚本和运维自动化"
+        ],
+        "core_topics": [
+          "语法、数据结构和函数",
+          "模块、虚拟环境和包管理",
+          "异常、测试、并发与性能"
+        ],
+        "evidence": [
+          {
+            "title": "Python Tutorial",
+            "url": "https://docs.python.org/3/tutorial/",
+            "source_type": "official_documentation",
+            "evidence": "Python 官方教程覆盖语法、数据结构、模块、异常、类和标准库使用。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-003",
+      "skill": "C++",
+      "description": {
+        "brief": "支持面向对象、泛型和底层资源控制的编译型语言，适合构建高性能系统软件",
+        "target_roles": [
+          "C++ 软件工程师",
+          "游戏引擎工程师",
+          "嵌入式/机器人开发工程师"
+        ],
+        "value_proposition": "在保留较强硬件控制能力的同时提供抽象机制，满足低延迟和高吞吐场景",
+        "use_cases": [
+          "游戏和图形引擎",
+          "机器人与实时控制",
+          "数据库、浏览器和基础设施组件"
+        ],
+        "core_topics": [
+          "对象生命周期、引用和指针",
+          "模板、STL 和现代 C++",
+          "并发、内存管理、CMake 与调试"
+        ],
+        "evidence": [
+          {
+            "title": "ISO C++ Get Started",
+            "url": "https://isocpp.org/get-started",
+            "source_type": "official_community",
+            "evidence": "ISO C++ 社区提供语言标准、编译器和 C++ 学习资源入口。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-004",
+      "skill": "C#",
+      "description": {
+        "brief": "运行在 .NET 平台上的现代静态类型语言，支持面向对象、泛型、异步和函数式编程特性",
+        "target_roles": [
+          ".NET 后端开发工程师",
+          "Unity 游戏开发工程师",
+          "企业应用开发工程师"
+        ],
+        "value_proposition": "通过 .NET 类库、工具链和跨平台运行时高效构建服务、桌面应用和互动内容",
+        "use_cases": [
+          "ASP.NET Core Web 服务",
+          "Unity 游戏脚本",
+          "WPF/桌面业务应用"
+        ],
+        "core_topics": [
+          "类型、类、接口和 LINQ",
+          "异步任务、异常和资源管理",
+          ".NET 项目、测试与发布"
+        ],
+        "evidence": [
+          {
+            "title": "Tour of C#",
+            "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/",
+            "source_type": "official_documentation",
+            "evidence": "Microsoft 官方文档介绍 C# 类型系统、面向对象、异常、异步和语言核心能力。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-005",
+      "skill": "Go",
+      "description": {
+        "brief": "强调简洁语法、静态编译和并发原语的编程语言，常用于网络服务和基础设施",
+        "target_roles": [
+          "Go 后端开发工程师",
+          "云原生工程师",
+          "基础设施开发工程师"
+        ],
+        "value_proposition": "用较短的编译和部署链路构建高并发、易运维的服务程序",
+        "use_cases": [
+          "HTTP/gRPC 微服务",
+          "命令行和运维工具",
+          "容器、代理和云基础设施组件"
+        ],
+        "core_topics": [
+          "包、接口、结构体和错误处理",
+          "goroutine、channel 和并发控制",
+          "Go modules、测试、性能分析与发布"
+        ],
+        "evidence": [
+          {
+            "title": "A Tour of Go",
+            "url": "https://go.dev/tour/",
+            "source_type": "official_documentation",
+            "evidence": "Go 官方交互式教程覆盖语法、方法、接口、并发和标准库。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-006",
+      "skill": "Rust",
+      "description": {
+        "brief": "通过所有权、借用和生命周期在编译期约束内存安全的系统级编程语言",
+        "target_roles": [
+          "Rust 系统开发工程师",
+          "基础设施工程师",
+          "区块链/高性能服务工程师"
+        ],
+        "value_proposition": "在无需垃圾回收的情况下兼顾接近 C/C++ 的性能和较强的内存、线程安全保证",
+        "use_cases": [
+          "系统和网络服务",
+          "命令行与开发工具",
+          "嵌入式、WebAssembly 和性能敏感组件"
+        ],
+        "core_topics": [
+          "所有权、借用和生命周期",
+          "trait、泛型、枚举和模式匹配",
+          "Cargo、并发、错误处理与 FFI"
+        ],
+        "evidence": [
+          {
+            "title": "The Rust Programming Language",
+            "url": "https://doc.rust-lang.org/book/",
+            "source_type": "official_documentation",
+            "evidence": "Rust 官方 The Book 以所有权、结构体、trait、错误处理和并发为主线介绍语言。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-007",
+      "skill": "PHP",
+      "description": {
+        "brief": "以 Web 服务端脚本开发见长、可嵌入 HTML 的通用语言，并拥有成熟的 Web 扩展生态",
+        "target_roles": [
+          "PHP 后端开发工程师",
+          "Web 全栈开发工程师",
+          "CMS 开发工程师"
+        ],
+        "value_proposition": "降低动态 Web 应用的开发门槛，并通过框架和扩展快速交付内容与业务系统",
+        "use_cases": [
+          "Laravel/Symfony Web 应用",
+          "WordPress 等内容管理系统",
+          "表单、会话和数据库驱动的业务站点"
+        ],
+        "core_topics": [
+          "语法、数组、函数和面向对象",
+          "HTTP、会话、表单和安全",
+          "Composer、数据库访问、测试与部署"
+        ],
+        "evidence": [
+          {
+            "title": "PHP Manual - What is PHP?",
+            "url": "https://www.php.net/manual/en/intro-whatis.php",
+            "source_type": "official_documentation",
+            "evidence": "PHP 官方手册说明 PHP 的服务端脚本定位及其 Web 输出、扩展和运行方式。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-008",
+      "skill": "JavaScript",
+      "description": {
+        "brief": "Web 平台原生支持的动态语言，也可通过 Node.js 在服务端和工具链中运行",
+        "target_roles": [
+          "前端开发工程师",
+          "Node.js 后端开发工程师",
+          "全栈开发工程师"
+        ],
+        "value_proposition": "直接驱动浏览器交互，并以同一语言连接页面、服务端和前端构建工具",
+        "use_cases": [
+          "DOM 交互和浏览器应用",
+          "Node.js API 与脚本",
+          "React/Vue 等前端框架开发"
+        ],
+        "core_topics": [
+          "作用域、闭包、原型和模块",
+          "事件循环、Promise 和异步编程",
+          "DOM、Fetch、调试与安全"
+        ],
+        "evidence": [
+          {
+            "title": "MDN JavaScript Guide",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+            "source_type": "official_documentation",
+            "evidence": "MDN JavaScript 指南覆盖语法、函数、对象、异步、模块和 Web API 使用基础。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-009",
+      "skill": "TypeScript",
+      "description": {
+        "brief": "在 JavaScript 基础上增加静态类型检查和类型工具的语言，可编译为 JavaScript",
+        "target_roles": [
+          "前端开发工程师",
+          "TypeScript 全栈工程师",
+          "前端架构师"
+        ],
+        "value_proposition": "在大型前端或 Node.js 项目中提前发现接口和类型错误，提升重构安全性",
+        "use_cases": [
+          "React/Vue 类型化应用",
+          "Node.js 服务和 SDK",
+          "共享前后端数据模型"
+        ],
+        "core_topics": [
+          "类型、接口、联合类型和泛型",
+          "类型收窄、模块与声明文件",
+          "tsconfig、构建、测试和渐进式迁移"
+        ],
+        "evidence": [
+          {
+            "title": "TypeScript Handbook",
+            "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+            "source_type": "official_documentation",
+            "evidence": "TypeScript 官方 Handbook 介绍类型系统、函数、对象、泛型、模块和编译配置。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-010",
+      "skill": "Shell",
+      "description": {
+        "brief": "通过命令解释器组合操作系统命令、管道和脚本来完成系统管理与自动化的能力",
+        "target_roles": [
+          "系统运维工程师",
+          "DevOps 工程师",
+          "后端/数据平台工程师"
+        ],
+        "value_proposition": "把文件、进程、网络和构建工具串成可重复执行的自动化流程",
+        "use_cases": [
+          "Linux 环境部署",
+          "日志和文件批处理",
+          "CI/CD 构建与发布脚本"
+        ],
+        "core_topics": [
+          "命令、路径、重定向和管道",
+          "变量、条件、循环和函数",
+          "退出码、信号、权限与脚本可移植性"
+        ],
+        "evidence": [
+          {
+            "title": "POSIX Shell Command Language",
+            "url": "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html",
+            "source_type": "standard_documentation",
+            "evidence": "POSIX 标准定义 Shell 的词法、重定向、管道、命令替换和脚本执行语义。"
+          },
+          {
+            "title": "GNU Bash Manual",
+            "url": "https://www.gnu.org/software/bash/manual/",
+            "source_type": "official_documentation",
+            "evidence": "GNU Bash 官方手册补充 Bash 的参数展开、控制结构、函数和作业控制。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-011",
+      "skill": "Bash",
+      "description": {
+        "brief": "GNU 项目提供的 Shell 解释器，扩展了 POSIX Shell 并广泛用于 Unix/Linux 自动化",
+        "target_roles": [
+          "Linux 运维工程师",
+          "DevOps 工程师",
+          "平台开发工程师"
+        ],
+        "value_proposition": "通过变量展开、控制结构和命令组合把重复运维操作变成可审计脚本",
+        "use_cases": [
+          "服务器初始化",
+          "备份和日志处理",
+          "CI/CD 任务编排"
+        ],
+        "core_topics": [
+          "参数展开、引号和数组",
+          "管道、重定向和进程替换",
+          "脚本调试、退出状态和信号"
+        ],
+        "evidence": [
+          {
+            "title": "GNU Bash Reference Manual",
+            "url": "https://www.gnu.org/software/bash/manual/",
+            "source_type": "official_documentation",
+            "evidence": "Bash 官方手册定义 Shell 语法、扩展、控制结构、函数和作业控制。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-012",
+      "skill": "SQL",
+      "description": {
+        "brief": "用于定义、查询、更新和授权关系型数据的声明式语言及标准体系",
+        "target_roles": [
+          "后端开发工程师",
+          "数据库工程师",
+          "数据分析师"
+        ],
+        "value_proposition": "用统一的关系运算表达数据查询和变更，支撑事务系统和分析报表",
+        "use_cases": [
+          "业务 CRUD",
+          "多表分析报表",
+          "数据清洗和聚合"
+        ],
+        "core_topics": [
+          "SELECT、JOIN、聚合和窗口函数",
+          "事务、约束和隔离级别",
+          "索引、执行计划和权限"
+        ],
+        "evidence": [
+          {
+            "title": "PostgreSQL SQL Language",
+            "url": "https://www.postgresql.org/docs/current/sql.html",
+            "source_type": "official_documentation",
+            "evidence": "PostgreSQL 官方文档系统介绍 SQL 命令、查询、数据定义、事务和权限。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-013",
+      "skill": "Spring Boot",
+      "description": {
+        "brief": "基于 Spring 的约定优先应用框架，通过自动配置和 starter 简化 Java 服务创建",
+        "target_roles": [
+          "Java 后端开发工程师",
+          "微服务开发工程师",
+          "平台开发工程师"
+        ],
+        "value_proposition": "减少基础配置和部署样板，让团队快速交付可观测、可测试的 Java 服务",
+        "use_cases": [
+          "REST API",
+          "消息消费者",
+          "企业微服务和批处理应用"
+        ],
+        "core_topics": [
+          "自动配置、Bean 和依赖注入",
+          "配置管理、Actuator 和日志",
+          "Web、数据访问、测试与打包"
+        ],
+        "evidence": [
+          {
+            "title": "Spring Boot Reference Documentation",
+            "url": "https://docs.spring.io/spring-boot/reference/",
+            "source_type": "official_documentation",
+            "evidence": "Spring 官方文档覆盖自动配置、外部化配置、Actuator、Web 和数据访问。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-014",
+      "skill": "Spring Cloud",
+      "description": {
+        "brief": "围绕 Spring 应用提供配置、服务发现、路由、容错和分布式治理能力的项目集合",
+        "target_roles": [
+          "微服务架构师",
+          "Java 微服务工程师",
+          "平台工程师"
+        ],
+        "value_proposition": "为拆分后的服务提供一致的配置、通信和治理机制，降低分布式系统维护成本",
+        "use_cases": [
+          "服务注册与发现",
+          "API 网关",
+          "配置中心和熔断限流"
+        ],
+        "core_topics": [
+          "服务发现与配置管理",
+          "Gateway 路由和负载均衡",
+          "熔断、重试、链路追踪与安全"
+        ],
+        "evidence": [
+          {
+            "title": "Spring Cloud Documentation",
+            "url": "https://spring.io/projects/spring-cloud",
+            "source_type": "official_project_page",
+            "evidence": "Spring 官方项目页列出 Spring Cloud 的配置、发现、路由、断路器和分布式模式组件。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-015",
+      "skill": "Spring MVC",
+      "description": {
+        "brief": "Spring Web 模块中的 MVC Web 框架，用 DispatcherServlet 和注解处理 HTTP 请求",
+        "target_roles": [
+          "Java Web 开发工程师",
+          "后端开发工程师",
+          "API 开发工程师"
+        ],
+        "value_proposition": "把请求映射、参数绑定、业务调用和响应序列化组织成可测试的 Web 层",
+        "use_cases": [
+          "REST 控制器",
+          "服务端页面渲染",
+          "文件上传和参数校验"
+        ],
+        "core_topics": [
+          "DispatcherServlet 和请求映射",
+          "参数绑定、验证和异常处理",
+          "消息转换器、拦截器和异步请求"
+        ],
+        "evidence": [
+          {
+            "title": "Spring MVC Documentation",
+            "url": "https://docs.spring.io/spring-framework/reference/web/webmvc.html",
+            "source_type": "official_documentation",
+            "evidence": "Spring Framework 官方文档覆盖 MVC 请求映射、控制器、数据绑定、验证和异常处理。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-016",
+      "skill": "MyBatis",
+      "description": {
+        "brief": "Java 持久层框架，通过 SQL 映射和 Mapper 接口连接对象模型与关系型数据库",
+        "target_roles": [
+          "Java 后端开发工程师",
+          "数据库应用开发工程师"
+        ],
+        "value_proposition": "保留 SQL 表达力的同时减少 JDBC 样板代码和结果映射工作",
+        "use_cases": [
+          "复杂查询和报表",
+          "事务型 CRUD",
+          "遗留数据库接入"
+        ],
+        "core_topics": [
+          "Mapper 接口和 XML/注解映射",
+          "参数、结果集和动态 SQL",
+          "事务、缓存和批量操作"
+        ],
+        "evidence": [
+          {
+            "title": "MyBatis 3 Documentation",
+            "url": "https://mybatis.org/mybatis-3/",
+            "source_type": "official_documentation",
+            "evidence": "MyBatis 官方文档介绍 SQL 映射、Mapper、动态 SQL、缓存和事务集成。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-017",
+      "skill": "Hibernate",
+      "description": {
+        "brief": "实现 Jakarta Persistence 规范的 Java ORM 框架，将对象状态映射到关系型数据库",
+        "target_roles": [
+          "Java 后端开发工程师",
+          "企业应用开发工程师"
+        ],
+        "value_proposition": "减少重复 SQL 和对象映射代码，统一实体、关系、事务和生命周期管理",
+        "use_cases": [
+          "领域模型持久化",
+          "事务型企业应用",
+          "复杂实体关系查询"
+        ],
+        "core_topics": [
+          "实体、关联和级联",
+          "JPQL/HQL、抓取和缓存",
+          "事务、脏检查与性能调优"
+        ],
+        "evidence": [
+          {
+            "title": "Hibernate ORM Documentation",
+            "url": "https://hibernate.org/orm/documentation/",
+            "source_type": "official_documentation",
+            "evidence": "Hibernate 官方文档覆盖 ORM 映射、实体状态、查询、事务和缓存。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-018",
+      "skill": "Dubbo",
+      "description": {
+        "brief": "面向 Java 的高性能 RPC 和微服务治理框架，提供服务暴露、引用、路由和治理能力",
+        "target_roles": [
+          "Java 分布式系统工程师",
+          "微服务开发工程师"
+        ],
+        "value_proposition": "把跨进程调用、服务发现和负载治理标准化，减少分布式服务通信代码",
+        "use_cases": [
+          "内部 RPC 服务",
+          "服务注册与发现",
+          "集群负载和路由治理"
+        ],
+        "core_topics": [
+          "服务接口和序列化",
+          "注册中心、路由和负载均衡",
+          "超时、重试、容错与监控"
+        ],
+        "evidence": [
+          {
+            "title": "Apache Dubbo Documentation",
+            "url": "https://dubbo.apache.org/en/overview/what/",
+            "source_type": "official_documentation",
+            "evidence": "Apache Dubbo 官方文档说明其 RPC、服务治理、注册发现和扩展机制。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-019",
+      "skill": "Django",
+      "description": {
+        "brief": "Python 全功能 Web 框架，内置 ORM、路由、模板、管理后台和安全机制",
+        "target_roles": [
+          "Python Web 开发工程师",
+          "后端开发工程师",
+          "全栈开发工程师"
+        ],
+        "value_proposition": "以约定和内置组件快速搭建数据驱动的安全 Web 应用",
+        "use_cases": [
+          "管理后台",
+          "内容和电商系统",
+          "Django REST API"
+        ],
+        "core_topics": [
+          "项目、应用、URL 和视图",
+          "模型、ORM、迁移和管理后台",
+          "模板、认证、CSRF、缓存与部署"
+        ],
+        "evidence": [
+          {
+            "title": "Django Documentation",
+            "url": "https://docs.djangoproject.com/en/stable/intro/",
+            "source_type": "official_documentation",
+            "evidence": "Django 官方教程从项目、模型、视图、模板和管理后台构建完整 Web 应用。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-020",
+      "skill": "Flask",
+      "description": {
+        "brief": "Python 轻量级 WSGI Web 框架，提供路由、请求处理和扩展机制而不过度规定项目结构",
+        "target_roles": [
+          "Python 后端开发工程师",
+          "API 开发工程师",
+          "原型开发工程师"
+        ],
+        "value_proposition": "以小而灵活的核心快速构建 API 或定制化 Web 服务",
+        "use_cases": [
+          "轻量 REST API",
+          "内部工具和原型",
+          "Jinja 模板 Web 应用"
+        ],
+        "core_topics": [
+          "应用对象、路由和视图函数",
+          "请求、响应、上下文和错误处理",
+          "蓝图、扩展、部署与安全"
+        ],
+        "evidence": [
+          {
+            "title": "Flask Quickstart",
+            "url": "https://flask.palletsprojects.com/en/stable/quickstart/",
+            "source_type": "official_documentation",
+            "evidence": "Flask 官方 Quickstart 展示应用、路由、模板、请求、响应和静态文件。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-021",
+      "skill": "FastAPI",
+      "description": {
+        "brief": "基于 Python 类型提示构建高性能 API 的现代 Web 框架，内置数据校验和 OpenAPI 文档",
+        "target_roles": [
+          "Python 后端开发工程师",
+          "AI 应用工程师",
+          "API 平台工程师"
+        ],
+        "value_proposition": "用类型声明同时获得请求校验、序列化、交互式文档和异步接口能力",
+        "use_cases": [
+          "模型推理 API",
+          "微服务接口",
+          "异步数据服务"
+        ],
+        "core_topics": [
+          "路径操作和依赖注入",
+          "Pydantic 数据模型与校验",
+          "异步、认证、后台任务和部署"
+        ],
+        "evidence": [
+          {
+            "title": "FastAPI Documentation",
+            "url": "https://fastapi.tiangolo.com/",
+            "source_type": "official_documentation",
+            "evidence": "FastAPI 官方文档覆盖路径操作、类型校验、依赖注入、异步和 OpenAPI。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-022",
+      "skill": "Vue",
+      "description": {
+        "brief": "以组件和响应式数据为核心的渐进式 JavaScript Web 用户界面框架",
+        "target_roles": [
+          "Vue 前端开发工程师",
+          "全栈开发工程师",
+          "Web UI 工程师"
+        ],
+        "value_proposition": "用组件、模板和响应式状态降低交互页面的开发与维护复杂度",
+        "use_cases": [
+          "后台管理系统",
+          "单页应用",
+          "可复用业务组件库"
+        ],
+        "core_topics": [
+          "模板语法和组件通信",
+          "响应式状态、计算属性和侦听器",
+          "路由、状态管理、构建与测试"
+        ],
+        "evidence": [
+          {
+            "title": "Vue Guide",
+            "url": "https://vuejs.org/guide/introduction.html",
+            "source_type": "official_documentation",
+            "evidence": "Vue 官方指南介绍声明式渲染、组件、响应式、单文件组件和应用组织方式。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-023",
+      "skill": "React",
+      "description": {
+        "brief": "通过组件、Props 和状态组合用户界面的 JavaScript UI 库",
+        "target_roles": [
+          "React 前端开发工程师",
+          "全栈开发工程师",
+          "前端架构师"
+        ],
+        "value_proposition": "以可组合组件和单向数据流支持复杂交互界面的渐进式演进",
+        "use_cases": [
+          "单页应用",
+          "跨团队组件库",
+          "服务端渲染和全栈 Web 应用"
+        ],
+        "core_topics": [
+          "JSX、组件和 Props",
+          "状态、事件、Hooks 和 Effect",
+          "路由、性能、测试与服务端渲染"
+        ],
+        "evidence": [
+          {
+            "title": "React Learn",
+            "url": "https://react.dev/learn",
+            "source_type": "official_documentation",
+            "evidence": "React 官方学习路径覆盖组件、状态、事件、Hooks 和组件间数据共享。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-024",
+      "skill": "Angular",
+      "description": {
+        "brief": "提供组件、依赖注入、路由、表单和构建工具的完整 TypeScript Web 应用框架",
+        "target_roles": [
+          "Angular 前端开发工程师",
+          "企业前端工程师"
+        ],
+        "value_proposition": "为大型团队提供约定明确的应用结构、类型检查和内置工程能力",
+        "use_cases": [
+          "企业后台系统",
+          "复杂表单应用",
+          "长期维护的模块化 Web 平台"
+        ],
+        "core_topics": [
+          "组件、模板和依赖注入",
+          "路由、表单和 HttpClient",
+          "RxJS、测试、构建与性能"
+        ],
+        "evidence": [
+          {
+            "title": "Angular Documentation",
+            "url": "https://angular.dev/overview",
+            "source_type": "official_documentation",
+            "evidence": "Angular 官方文档覆盖组件、模板、依赖注入、路由、表单和测试。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-025",
+      "skill": "Node.js",
+      "description": {
+        "brief": "基于 V8 的 JavaScript 运行时，使用事件驱动和非阻塞 I/O 处理服务端任务",
+        "target_roles": [
+          "Node.js 后端开发工程师",
+          "全栈开发工程师",
+          "前端工具链工程师"
+        ],
+        "value_proposition": "使用 JavaScript 构建 I/O 密集型服务、实时应用和开发工具，并共享前端生态",
+        "use_cases": [
+          "REST/gRPC 服务",
+          "WebSocket 实时服务",
+          "构建、测试和脚手架工具"
+        ],
+        "core_topics": [
+          "事件循环和异步 I/O",
+          "模块、npm 和流",
+          "HTTP、进程、性能与安全"
+        ],
+        "evidence": [
+          {
+            "title": "Node.js Learn",
+            "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs",
+            "source_type": "official_documentation",
+            "evidence": "Node.js 官方学习资料介绍运行时、事件循环、异步 I/O、模块和 HTTP。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-026",
+      "skill": "HTML5",
+      "description": {
+        "brief": "定义 Web 文档语义、结构、表单、多媒体和浏览器平台能力的 HTML 标准",
+        "target_roles": [
+          "前端开发工程师",
+          "Web UI 工程师",
+          "Web 内容开发者"
+        ],
+        "value_proposition": "为页面提供可访问、可解析和可被搜索引擎理解的结构基础",
+        "use_cases": [
+          "语义化页面",
+          "表单和媒体内容",
+          "无障碍 Web 界面"
+        ],
+        "core_topics": [
+          "文档结构和语义元素",
+          "表单、验证和可访问性",
+          "Canvas、媒体、存储与 Web API"
+        ],
+        "evidence": [
+          {
+            "title": "MDN HTML Learn",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content",
+            "source_type": "official_documentation",
+            "evidence": "MDN 官方学习路径介绍 HTML 文档结构、语义、链接、图片、表格和表单。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-027",
+      "skill": "CSS3",
+      "description": {
+        "brief": "控制 Web 文档样式、布局、动画和响应式适配的层叠样式表技术",
+        "target_roles": [
+          "前端开发工程师",
+          "Web UI 工程师",
+          "设计系统工程师"
+        ],
+        "value_proposition": "在不改变内容结构的情况下实现一致、响应式和可维护的视觉呈现",
+        "use_cases": [
+          "响应式页面",
+          "组件主题和设计系统",
+          "过渡、动画和交互状态"
+        ],
+        "core_topics": [
+          "选择器、层叠和继承",
+          "盒模型、Flexbox 和 Grid",
+          "媒体查询、动画与可访问性"
+        ],
+        "evidence": [
+          {
+            "title": "MDN CSS Learn",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics",
+            "source_type": "official_documentation",
+            "evidence": "MDN 官方 CSS 学习内容覆盖选择器、盒模型、布局、响应式和样式组织。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-028",
+      "skill": "MySQL",
+      "description": {
+        "brief": "面向事务型 Web 和企业业务的开源关系型数据库管理系统",
+        "target_roles": [
+          "MySQL 数据库工程师",
+          "后端开发工程师",
+          "数据运维工程师"
+        ],
+        "value_proposition": "提供成熟的 SQL、事务、索引和复制能力，支撑常见在线业务数据持久化",
+        "use_cases": [
+          "电商和管理系统",
+          "用户、订单和库存数据",
+          "读写分离的业务数据库"
+        ],
+        "core_topics": [
+          "表设计、SQL 和约束",
+          "InnoDB 事务和索引",
+          "执行计划、备份、复制与权限"
+        ],
+        "evidence": [
+          {
+            "title": "MySQL 8.4 Reference Manual",
+            "url": "https://dev.mysql.com/doc/refman/8.4/en/",
+            "source_type": "official_documentation",
+            "evidence": "MySQL 官方手册覆盖 SQL、存储引擎、事务、索引、复制和管理。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-029",
+      "skill": "Oracle",
+      "description": {
+        "brief": "提供事务、分析、PL/SQL 和企业级高可用能力的商业关系型数据库平台",
+        "target_roles": [
+          "Oracle 数据库工程师",
+          "企业应用 DBA",
+          "后端开发工程师"
+        ],
+        "value_proposition": "为关键业务提供成熟的并发控制、备份恢复、集群和安全管理能力",
+        "use_cases": [
+          "金融和 ERP 核心库",
+          "复杂报表和批处理",
+          "高可用企业数据库"
+        ],
+        "core_topics": [
+          "SQL、PL/SQL 和数据字典",
+          "索引、执行计划和事务",
+          "RMAN、Data Guard、分区和权限"
+        ],
+        "evidence": [
+          {
+            "title": "Oracle Database Documentation",
+            "url": "https://docs.oracle.com/en/database/oracle/oracle-database/",
+            "source_type": "official_documentation",
+            "evidence": "Oracle 官方文档提供数据库 SQL、管理、高可用、备份和安全主题。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-030",
+      "skill": "PostgreSQL",
+      "description": {
+        "brief": "强调标准兼容性、扩展能力和复杂查询的开源对象关系型数据库",
+        "target_roles": [
+          "PostgreSQL 数据库工程师",
+          "后端开发工程师",
+          "数据平台工程师"
+        ],
+        "value_proposition": "在可靠事务基础上支持复杂 SQL、扩展类型、全文检索和地理空间能力",
+        "use_cases": [
+          "事务型 Web 应用",
+          "分析查询和数据服务",
+          "PostGIS 空间数据系统"
+        ],
+        "core_topics": [
+          "SQL、MVCC 和事务",
+          "索引、查询计划和扩展",
+          "备份恢复、复制、权限与监控"
+        ],
+        "evidence": [
+          {
+            "title": "PostgreSQL Documentation",
+            "url": "https://www.postgresql.org/docs/current/",
+            "source_type": "official_documentation",
+            "evidence": "PostgreSQL 官方手册覆盖 SQL、服务器管理、索引、并发、复制和扩展。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-031",
+      "skill": "SQL Server",
+      "description": {
+        "brief": "Microsoft 提供的关系型数据库和数据平台，集成 T-SQL、事务、分析和企业管理能力",
+        "target_roles": [
+          "SQL Server DBA",
+          ".NET 后端开发工程师",
+          "商业智能工程师"
+        ],
+        "value_proposition": "与 Microsoft 企业生态集成，为业务系统和分析平台提供可管理的数据服务",
+        "use_cases": [
+          ".NET 企业应用",
+          "数据仓库和报表",
+          "事务数据库与高可用部署"
+        ],
+        "core_topics": [
+          "T-SQL、表和索引",
+          "执行计划、事务和锁",
+          "备份恢复、Always On、权限与 SSIS/SSRS"
+        ],
+        "evidence": [
+          {
+            "title": "SQL Server Documentation",
+            "url": "https://learn.microsoft.com/en-us/sql/sql-server/",
+            "source_type": "official_documentation",
+            "evidence": "Microsoft 官方文档覆盖 SQL Server 数据库引擎、T-SQL、管理、高可用和分析服务。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-032",
+      "skill": "MongoDB",
+      "description": {
+        "brief": "以 BSON 文档、灵活模式和水平扩展为特点的文档型 NoSQL 数据库",
+        "target_roles": [
+          "NoSQL 数据库工程师",
+          "后端开发工程师",
+          "数据平台工程师"
+        ],
+        "value_proposition": "让结构变化较快的应用以文档形式存取数据，并通过副本集和分片扩展容量",
+        "use_cases": [
+          "内容和用户画像",
+          "日志与事件文档",
+          "高并发读写服务"
+        ],
+        "core_topics": [
+          "文档模型和 CRUD",
+          "索引、聚合管道和事务",
+          "副本集、分片、备份与安全"
+        ],
+        "evidence": [
+          {
+            "title": "MongoDB Manual",
+            "url": "https://www.mongodb.com/docs/manual/",
+            "source_type": "official_documentation",
+            "evidence": "MongoDB 官方手册覆盖文档数据模型、查询、聚合、索引、副本集和分片。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-033",
+      "skill": "Redis",
+      "description": {
+        "brief": "基于内存的数据结构服务器，支持字符串、哈希、列表、集合、Stream 等结构",
+        "target_roles": [
+          "后端开发工程师",
+          "缓存架构师",
+          "分布式系统工程师"
+        ],
+        "value_proposition": "以低延迟读写缓解数据库压力，并提供缓存、计数、队列和发布订阅原语",
+        "use_cases": [
+          "热点数据缓存",
+          "分布式锁和限流",
+          "会话、排行榜和消息队列"
+        ],
+        "core_topics": [
+          "数据结构和过期策略",
+          "持久化、事务和 Lua",
+          "哨兵、集群、内存淘汰与安全"
+        ],
+        "evidence": [
+          {
+            "title": "Redis Documentation",
+            "url": "https://redis.io/docs/latest/",
+            "source_type": "official_documentation",
+            "evidence": "Redis 官方文档介绍数据类型、命令、持久化、复制、集群和客户端使用。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-034",
+      "skill": "Elasticsearch",
+      "description": {
+        "brief": "基于 Lucene 倒排索引的分布式搜索和分析引擎，支持全文检索与聚合",
+        "target_roles": [
+          "搜索工程师",
+          "数据平台工程师",
+          "后端开发工程师"
+        ],
+        "value_proposition": "在大规模文档集合上提供相关性搜索、过滤、聚合和近实时分析",
+        "use_cases": [
+          "站内搜索",
+          "日志检索与分析",
+          "商品、知识库和推荐检索"
+        ],
+        "core_topics": [
+          "索引、映射和分析器",
+          "查询 DSL、相关性和聚合",
+          "分片、副本、集群运维与安全"
+        ],
+        "evidence": [
+          {
+            "title": "Elasticsearch Guide",
+            "url": "https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html",
+            "source_type": "official_documentation",
+            "evidence": "Elastic 官方文档覆盖索引、查询、分析、聚合、集群和安全配置。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-035",
+      "skill": "HBase",
+      "description": {
+        "brief": "构建在 HDFS 上、面向稀疏大表和随机读写的分布式宽列数据库",
+        "target_roles": [
+          "大数据开发工程师",
+          "数据平台工程师",
+          "Hadoop 工程师"
+        ],
+        "value_proposition": "在海量数据规模下提供按行键定位的低延迟读写和水平扩展能力",
+        "use_cases": [
+          "时序和画像数据",
+          "海量明细查询",
+          "Hadoop 数据湖在线服务"
+        ],
+        "core_topics": [
+          "表、行键、列族和版本",
+          "Region、读写路径和协处理器",
+          "集群部署、压缩、备份与一致性"
+        ],
+        "evidence": [
+          {
+            "title": "Apache HBase Reference Guide",
+            "url": "https://hbase.apache.org/book.html",
+            "source_type": "official_documentation",
+            "evidence": "Apache HBase 官方指南介绍数据模型、客户端、架构、性能和集群管理。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-036",
+      "skill": "ClickHouse",
+      "description": {
+        "brief": "面向在线分析处理的列式分布式数据库，擅长大规模聚合和实时分析查询",
+        "target_roles": [
+          "数据仓库工程师",
+          "数据分析工程师",
+          "数据平台工程师"
+        ],
+        "value_proposition": "通过列式存储、向量化执行和并行查询降低分析型查询延迟",
+        "use_cases": [
+          "实时数仓",
+          "日志和埋点分析",
+          "指标与运营报表"
+        ],
+        "core_topics": [
+          "MergeTree 表引擎和分区",
+          "列式执行、聚合和物化视图",
+          "分布式表、数据摄取与资源管理"
+        ],
+        "evidence": [
+          {
+            "title": "ClickHouse Documentation",
+            "url": "https://clickhouse.com/docs/en",
+            "source_type": "official_documentation",
+            "evidence": "ClickHouse 官方文档覆盖 SQL、表引擎、列式存储、聚合和分布式部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-037",
+      "skill": "Hadoop",
+      "description": {
+        "brief": "由 HDFS、YARN 和 MapReduce 等组件组成的分布式大数据基础平台",
+        "target_roles": [
+          "Hadoop 大数据工程师",
+          "数据平台工程师",
+          "数据工程师"
+        ],
+        "value_proposition": "把海量文件存储和批量计算分布到多台机器，并提供容错和资源管理能力",
+        "use_cases": [
+          "离线数仓",
+          "海量日志处理",
+          "数据湖基础存储"
+        ],
+        "core_topics": [
+          "HDFS 文件、块和副本",
+          "YARN 资源调度",
+          "MapReduce 作业、容错与集群运维"
+        ],
+        "evidence": [
+          {
+            "title": "Apache Hadoop Documentation",
+            "url": "https://hadoop.apache.org/docs/",
+            "source_type": "official_documentation",
+            "evidence": "Apache Hadoop 官方文档分别介绍 HDFS、YARN、MapReduce 和 Common 模块。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-038",
+      "skill": "Spark",
+      "description": {
+        "brief": "支持批处理、流处理、SQL 和机器学习的统一分布式计算引擎",
+        "target_roles": [
+          "Spark 大数据开发工程师",
+          "数据工程师",
+          "数据科学家"
+        ],
+        "value_proposition": "用统一的 DataFrame/RDD 计算模型处理大规模数据，并复用 SQL 和流处理能力",
+        "use_cases": [
+          "离线 ETL",
+          "Structured Streaming 实时计算",
+          "特征工程和分布式分析"
+        ],
+        "core_topics": [
+          "RDD、DataFrame 和 DAG",
+          "Spark SQL、分区和 Shuffle",
+          "Structured Streaming、资源配置与性能调优"
+        ],
+        "evidence": [
+          {
+            "title": "Apache Spark Documentation",
+            "url": "https://spark.apache.org/docs/latest/",
+            "source_type": "official_documentation",
+            "evidence": "Apache Spark 官方文档覆盖编程指南、SQL、流处理、机器学习和集群运行。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-039",
+      "skill": "Flink",
+      "description": {
+        "brief": "以事件时间和状态管理为核心、同时支持流处理与批处理的分布式计算框架",
+        "target_roles": [
+          "实时计算工程师",
+          "大数据开发工程师",
+          "数据平台工程师"
+        ],
+        "value_proposition": "在低延迟场景中提供有状态计算、精确一致性和乱序事件处理能力",
+        "use_cases": [
+          "实时指标",
+          "风控和告警",
+          "流式 ETL 与 CDC"
+        ],
+        "core_topics": [
+          "DataStream/Table API",
+          "事件时间、窗口和 Watermark",
+          "状态、Checkpoint、Savepoint 与容错"
+        ],
+        "evidence": [
+          {
+            "title": "Apache Flink Documentation",
+            "url": "https://nightlies.apache.org/flink/flink-docs-stable/",
+            "source_type": "official_documentation",
+            "evidence": "Apache Flink 官方文档覆盖有状态流处理、时间语义、窗口、检查点和 SQL。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-040",
+      "skill": "Hive",
+      "description": {
+        "brief": "建立在 Hadoop 生态上的 SQL 数据仓库工具，将表查询转换为分布式计算任务",
+        "target_roles": [
+          "Hive 数仓开发工程师",
+          "数据仓库工程师",
+          "大数据开发工程师"
+        ],
+        "value_proposition": "让熟悉 SQL 的团队能够在分布式文件上进行批量查询和数仓建模",
+        "use_cases": [
+          "离线数仓分层",
+          "日志明细汇总",
+          "批量数据质量检查"
+        ],
+        "core_topics": [
+          "表、分区、桶和文件格式",
+          "HiveQL、Join 和窗口函数",
+          "执行引擎、元数据、压缩与性能"
+        ],
+        "evidence": [
+          {
+            "title": "Apache Hive LanguageManual",
+            "url": "https://hive.apache.org/docs/latest/language/",
+            "source_type": "official_documentation",
+            "evidence": "Apache Hive 官方文档介绍 HiveQL、数据定义、查询、分区和表存储。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-041",
+      "skill": "Kafka",
+      "description": {
+        "brief": "面向高吞吐事件发布、订阅、持久化和流式处理的分布式事件平台",
+        "target_roles": [
+          "消息平台工程师",
+          "大数据工程师",
+          "后端架构师"
+        ],
+        "value_proposition": "在生产者和消费者之间提供可扩展、可回放的事件传输和解耦能力",
+        "use_cases": [
+          "业务事件总线",
+          "日志和埋点采集",
+          "实时数据管道"
+        ],
+        "core_topics": [
+          "Topic、Partition、Offset 和 Consumer Group",
+          "副本、ISR 和消息投递语义",
+          "生产消费调优、Schema 与集群运维"
+        ],
+        "evidence": [
+          {
+            "title": "Apache Kafka Documentation",
+            "url": "https://kafka.apache.org/documentation/",
+            "source_type": "official_documentation",
+            "evidence": "Apache Kafka 官方文档覆盖生产者、消费者、主题分区、复制和流处理。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-042",
+      "skill": "TensorFlow",
+      "description": {
+        "brief": "提供张量计算、自动微分、神经网络训练和部署工具的机器学习平台",
+        "target_roles": [
+          "深度学习工程师",
+          "机器学习工程师",
+          "模型部署工程师"
+        ],
+        "value_proposition": "覆盖数据输入、模型训练、评估和多平台推理，适合将模型交付到生产系统",
+        "use_cases": [
+          "图像分类和检测",
+          "文本模型训练",
+          "TensorFlow Serving/ Lite 推理"
+        ],
+        "core_topics": [
+          "Tensor、GradientTape 和 Keras",
+          "tf.data、损失函数和训练循环",
+          "SavedModel、TensorFlow Serving 与 TensorFlow Lite"
+        ],
+        "evidence": [
+          {
+            "title": "TensorFlow Tutorials",
+            "url": "https://www.tensorflow.org/tutorials",
+            "source_type": "official_documentation",
+            "evidence": "TensorFlow 官方教程覆盖快速入门、数据管道、模型训练、保存和部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-043",
+      "skill": "PyTorch",
+      "description": {
+        "brief": "提供张量计算、自动微分、神经网络模块和训练工具的 Python 深度学习框架",
+        "target_roles": [
+          "深度学习工程师",
+          "计算机视觉工程师",
+          "自然语言处理工程师"
+        ],
+        "value_proposition": "以灵活的动态图和 Python 生态支持模型研究、训练和生产推理",
+        "use_cases": [
+          "视觉和语音模型",
+          "Transformer 模型训练",
+          "模型微调与推理服务"
+        ],
+        "core_topics": [
+          "Tensor、Dataset 和 DataLoader",
+          "Module、损失、优化器和训练循环",
+          "保存加载、分布式训练与部署"
+        ],
+        "evidence": [
+          {
+            "title": "PyTorch Learn the Basics",
+            "url": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html",
+            "source_type": "official_documentation",
+            "evidence": "PyTorch 官方入门路线覆盖张量、数据、模型、自动微分、优化和保存。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-044",
+      "skill": "LangChain",
+      "description": {
+        "brief": "用于组合大模型、提示、检索器、结构化输出和工具的应用开发框架",
+        "target_roles": [
+          "LLM 应用工程师",
+          "RAG 工程师",
+          "AI Agent 工程师"
+        ],
+        "value_proposition": "把模型调用与数据、工具和流程连接起来，缩短生成式应用原型到服务的路径",
+        "use_cases": [
+          "文档问答",
+          "结构化信息抽取",
+          "工具调用式智能助手"
+        ],
+        "core_topics": [
+          "模型、Prompt 和输出解析",
+          "Retriever、Chain 和 Runnable",
+          "工具、记忆、评测与可观测性"
+        ],
+        "evidence": [
+          {
+            "title": "LangChain Python Docs",
+            "url": "https://python.langchain.com/docs/introduction/",
+            "source_type": "official_documentation",
+            "evidence": "LangChain 官方文档介绍模型、提示、工具、检索和可组合运行链。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-045",
+      "skill": "LangGraph",
+      "description": {
+        "brief": "以状态图和节点边编排有状态、可恢复 LLM 工作流与智能体的框架",
+        "target_roles": [
+          "AI Agent 工程师",
+          "LLM 应用架构师",
+          "流程自动化工程师"
+        ],
+        "value_proposition": "将多步推理、人工介入、循环和失败恢复建模为可观测的执行图",
+        "use_cases": [
+          "多智能体协作",
+          "带审批的自动化流程",
+          "可恢复的检索和工具调用"
+        ],
+        "core_topics": [
+          "State、Node 和 Edge",
+          "条件路由、循环和持久化",
+          "检查点、人工介入和图执行观测"
+        ],
+        "evidence": [
+          {
+            "title": "LangGraph Documentation",
+            "url": "https://langchain-ai.github.io/langgraph/",
+            "source_type": "official_documentation",
+            "evidence": "LangGraph 官方文档围绕状态图、节点、边、持久化和人机协作构建智能体。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-046",
+      "skill": "RAG",
+      "description": {
+        "brief": "先从外部知识库检索相关内容，再将证据提供给生成模型回答问题的应用架构",
+        "target_roles": [
+          "RAG 工程师",
+          "知识库应用工程师",
+          "LLM 应用工程师"
+        ],
+        "value_proposition": "降低模型脱离私有知识和实时资料的风险，并让回答能够附带可追溯依据",
+        "use_cases": [
+          "企业知识库问答",
+          "技术文档助手",
+          "法规、客服和运营检索"
+        ],
+        "core_topics": [
+          "文档解析、切分和元数据",
+          "Embedding、召回和重排",
+          "提示组装、引用、评测与权限隔离"
+        ],
+        "evidence": [
+          {
+            "title": "LlamaIndex Retrieval Augmented Generation",
+            "url": "https://docs.llamaindex.ai/en/stable/understanding/rag/",
+            "source_type": "official_documentation",
+            "evidence": "LlamaIndex 官方文档将加载、索引、检索和生成组织为 RAG 工作流。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-047",
+      "skill": "LLM",
+      "description": {
+        "brief": "在大规模文本等数据上预训练、能够理解和生成自然语言的大型语言模型",
+        "target_roles": [
+          "大模型工程师",
+          "NLP 工程师",
+          "生成式 AI 产品工程师"
+        ],
+        "value_proposition": "以通用语言表示和生成能力支撑问答、总结、抽取、编程和智能体应用",
+        "use_cases": [
+          "对话问答",
+          "文本总结和信息抽取",
+          "代码生成和工具调用"
+        ],
+        "core_topics": [
+          "Token、Embedding 和 Transformer",
+          "预训练、指令微调和对齐",
+          "上下文、推理、评测与安全"
+        ],
+        "evidence": [
+          {
+            "title": "Hugging Face LLM Course",
+            "url": "https://huggingface.co/learn/llm-course/chapter1/1",
+            "source_type": "official_learning_resource",
+            "evidence": "Hugging Face 官方课程介绍 Transformer、数据集、微调和模型使用，是 LLM 工程学习入口。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-048",
+      "skill": "NLP",
+      "description": {
+        "brief": "研究计算机如何表示、理解、生成和交互处理人类语言的人工智能领域",
+        "target_roles": [
+          "NLP 工程师",
+          "搜索算法工程师",
+          "文本算法工程师"
+        ],
+        "value_proposition": "把文本和语音语言转化为可检索、可分类、可抽取和可生成的结构化能力",
+        "use_cases": [
+          "文本分类和情感分析",
+          "实体关系抽取",
+          "搜索、问答和机器翻译"
+        ],
+        "core_topics": [
+          "分词、语言表示和语料",
+          "序列标注、分类和信息抽取",
+          "Transformer、评测指标和数据偏差"
+        ],
+        "evidence": [
+          {
+            "title": "Stanford NLP Group",
+            "url": "https://nlp.stanford.edu/",
+            "source_type": "academic_reference",
+            "evidence": "斯坦福 NLP 研究与教学资料覆盖语言表示、句法、语义、信息抽取和生成任务。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-049",
+      "skill": "CNN",
+      "description": {
+        "brief": "利用局部感受野、卷积核和权重共享提取空间局部特征的神经网络架构",
+        "target_roles": [
+          "计算机视觉工程师",
+          "深度学习工程师",
+          "边缘 AI 工程师"
+        ],
+        "value_proposition": "以较少参数有效学习图像的局部纹理、形状和层次化空间特征",
+        "use_cases": [
+          "图像分类",
+          "目标检测和语义分割",
+          "视觉质量检测"
+        ],
+        "core_topics": [
+          "卷积、步幅、填充和感受野",
+          "池化、归一化和残差结构",
+          "数据增强、迁移学习和检测评估"
+        ],
+        "evidence": [
+          {
+            "title": "CS231n Convolutional Networks",
+            "url": "https://cs231n.github.io/convolutional-networks/",
+            "source_type": "academic_course",
+            "evidence": "Stanford CS231n 课程系统说明卷积网络的结构、感受野、参数和视觉任务应用。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-050",
+      "skill": "Transformer",
+      "description": {
+        "brief": "以自注意力和位置编码建模序列中长距离依赖关系的神经网络架构",
+        "target_roles": [
+          "NLP 工程师",
+          "大模型工程师",
+          "多模态算法工程师"
+        ],
+        "value_proposition": "通过并行注意力计算和可扩展堆叠结构处理长上下文及多种序列任务",
+        "use_cases": [
+          "机器翻译和文本生成",
+          "LLM 预训练与微调",
+          "视觉 Transformer 和多模态模型"
+        ],
+        "core_topics": [
+          "Self-Attention、Multi-Head Attention",
+          "位置编码、Encoder/Decoder 和 Mask",
+          "预训练、微调、上下文长度与推理效率"
+        ],
+        "evidence": [
+          {
+            "title": "Attention Is All You Need",
+            "url": "https://arxiv.org/abs/1706.03762",
+            "source_type": "primary_paper",
+            "evidence": "Transformer 原始论文定义基于注意力的编码器/解码器架构及其序列建模方法。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-051",
+      "skill": "Docker",
+      "description": {
+        "brief": "用于构建、运行和交付应用程序的容器化平台",
+        "target_roles": [
+          "DevOps 工程师",
+          "云计算工程师",
+          "后端开发工程师"
+        ],
+        "value_proposition": "以隔离、可复制的运行环境减少开发与生产环境差异，并简化应用交付",
+        "use_cases": [
+          "微服务独立部署",
+          "本地开发环境搭建",
+          "CI/CD 构建和发布"
+        ],
+        "core_topics": [
+          "镜像层、Dockerfile 和 Registry",
+          "容器网络、存储和资源限制",
+          "Docker Compose、日志与安全"
+        ],
+        "evidence": [
+          {
+            "title": "Docker Get Started",
+            "url": "https://docs.docker.com/get-started/",
+            "source_type": "official_documentation",
+            "evidence": "Docker 官方入门覆盖镜像、容器、网络、存储和 Compose 基础。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-052",
+      "skill": "Kubernetes",
+      "description": {
+        "brief": "用于部署、编排、扩缩容和自愈容器工作负载的开源集群平台",
+        "target_roles": [
+          "云原生工程师",
+          "平台工程师",
+          "DevOps 工程师"
+        ],
+        "value_proposition": "通过声明式资源和控制器管理多主机容器服务的可用性与发布过程",
+        "use_cases": [
+          "微服务集群部署",
+          "滚动升级和弹性扩缩",
+          "多租户平台运维"
+        ],
+        "core_topics": [
+          "Pod、Deployment、Service 和 Ingress",
+          "调度、ConfigMap、Secret 和持久卷",
+          "控制器、探针、网络与安全策略"
+        ],
+        "evidence": [
+          {
+            "title": "Kubernetes Documentation",
+            "url": "https://kubernetes.io/docs/home/",
+            "source_type": "official_documentation",
+            "evidence": "Kubernetes 官方文档按概念和任务介绍工作负载、服务、配置、存储和集群管理。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-053",
+      "skill": "Jenkins",
+      "description": {
+        "brief": "通过流水线自动执行代码构建、测试、制品生成和部署的持续集成服务器",
+        "target_roles": [
+          "DevOps 工程师",
+          "持续交付工程师",
+          "质量工程师"
+        ],
+        "value_proposition": "把重复的交付步骤固化为可审计流水线，缩短反馈和发布周期",
+        "use_cases": [
+          "提交触发自动测试",
+          "容器镜像构建",
+          "多环境发布审批"
+        ],
+        "core_topics": [
+          "Pipeline 和 Jenkinsfile",
+          "Agent、凭据和插件",
+          "并行任务、制品、Webhook 与权限"
+        ],
+        "evidence": [
+          {
+            "title": "Jenkins User Documentation",
+            "url": "https://www.jenkins.io/doc/",
+            "source_type": "official_documentation",
+            "evidence": "Jenkins 官方文档覆盖 Pipeline、节点、插件、安全和持续交付实践。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-054",
+      "skill": "Git",
+      "description": {
+        "brief": "记录提交、分支和合并历史的分布式版本控制系统",
+        "target_roles": [
+          "软件开发工程师",
+          "DevOps 工程师",
+          "研发项目负责人"
+        ],
+        "value_proposition": "让团队能够并行开发、审查变更、回溯版本并安全协作交付代码",
+        "use_cases": [
+          "功能分支开发",
+          "代码评审和合并",
+          "版本发布和问题回滚"
+        ],
+        "core_topics": [
+          "工作区、暂存区和提交",
+          "分支、合并、变基和冲突",
+          "远程仓库、标签、钩子与签名"
+        ],
+        "evidence": [
+          {
+            "title": "Git Documentation",
+            "url": "https://git-scm.com/doc",
+            "source_type": "official_documentation",
+            "evidence": "Git 官方文档提供参考手册、用户手册以及分支、提交和远程协作说明。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-055",
+      "skill": "Linux",
+      "description": {
+        "brief": "提供进程、文件、网络、用户权限和设备管理能力的开源 Unix-like 操作系统生态",
+        "target_roles": [
+          "Linux 运维工程师",
+          "后端开发工程师",
+          "云平台工程师"
+        ],
+        "value_proposition": "为服务器、容器、嵌入式设备和开发工具提供可控、自动化的运行基础",
+        "use_cases": [
+          "服务器部署",
+          "容器宿主机",
+          "日志、进程和网络故障排查"
+        ],
+        "core_topics": [
+          "文件系统、权限和进程",
+          "Shell、网络和服务管理",
+          "日志、包管理、资源监控与安全"
+        ],
+        "evidence": [
+          {
+            "title": "The Linux Kernel Documentation",
+            "url": "https://docs.kernel.org/",
+            "source_type": "official_documentation",
+            "evidence": "Linux 内核官方文档提供内核、驱动、文件系统、网络和管理相关资料入口。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-056",
+      "skill": "Nginx",
+      "description": {
+        "brief": "提供静态文件服务、反向代理、负载均衡和 HTTP 网关能力的服务器软件",
+        "target_roles": [
+          "Web 运维工程师",
+          "DevOps 工程师",
+          "后端架构师"
+        ],
+        "value_proposition": "在应用服务前提供高性能连接处理、路由、缓存和 TLS 终止",
+        "use_cases": [
+          "反向代理 API",
+          "静态资源分发",
+          "HTTPS、负载均衡和限流"
+        ],
+        "core_topics": [
+          "配置层级、Location 和 upstream",
+          "代理、缓存、压缩和日志",
+          "TLS、限流、健康检查与故障排查"
+        ],
+        "evidence": [
+          {
+            "title": "NGINX Documentation",
+            "url": "https://docs.nginx.com/",
+            "source_type": "official_documentation",
+            "evidence": "NGINX 官方文档覆盖 HTTP 服务、反向代理、负载均衡、缓存和安全配置。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-057",
+      "skill": "RabbitMQ",
+      "description": {
+        "brief": "实现 AMQP 消息队列和发布/订阅模式的消息代理",
+        "target_roles": [
+          "后端开发工程师",
+          "消息中间件工程师",
+          "分布式系统工程师"
+        ],
+        "value_proposition": "通过消息确认、路由和持久化解耦生产者与消费者并提高系统弹性",
+        "use_cases": [
+          "异步任务",
+          "订单和事件通知",
+          "跨服务工作队列"
+        ],
+        "core_topics": [
+          "Exchange、Queue、Binding 和 Routing Key",
+          "确认、重试、死信和持久化",
+          "集群、权限、监控与流控"
+        ],
+        "evidence": [
+          {
+            "title": "RabbitMQ Tutorials",
+            "url": "https://www.rabbitmq.com/tutorials",
+            "source_type": "official_documentation",
+            "evidence": "RabbitMQ 官方教程以 AMQP 客户端示例讲解队列、发布订阅、路由和确认。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-058",
+      "skill": "Jira",
+      "description": {
+        "brief": "用于需求、缺陷、任务、迭代和项目进度管理的协作平台",
+        "target_roles": [
+          "项目经理",
+          "产品经理",
+          "研发团队负责人"
+        ],
+        "value_proposition": "把工作项、责任人、状态和交付节奏集中记录，减少协作信息丢失",
+        "use_cases": [
+          "Scrum/Kanban 看板",
+          "缺陷跟踪",
+          "版本和迭代规划"
+        ],
+        "core_topics": [
+          "Issue 类型、字段和工作流",
+          "看板、Sprint 和版本",
+          "权限、自动化、报表与集成"
+        ],
+        "evidence": [
+          {
+            "title": "Jira Software Documentation",
+            "url": "https://support.atlassian.com/jira-software-cloud/",
+            "source_type": "official_documentation",
+            "evidence": "Atlassian 官方文档介绍 Jira 项目、工作项、看板、Sprint、版本和自动化。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-059",
+      "skill": "Prometheus",
+      "description": {
+        "brief": "以时间序列指标、标签和 PromQL 为核心的开源监控与告警系统",
+        "target_roles": [
+          "SRE",
+          "云原生工程师",
+          "运维开发工程师"
+        ],
+        "value_proposition": "用可查询的指标和告警规则观察服务健康、资源使用和业务信号",
+        "use_cases": [
+          "主机和容器监控",
+          "服务 SLA 告警",
+          "Kubernetes 指标采集"
+        ],
+        "core_topics": [
+          "指标类型、标签和抓取",
+          "PromQL 查询和记录规则",
+          "Alertmanager、Exporter 与高可用"
+        ],
+        "evidence": [
+          {
+            "title": "Prometheus Documentation",
+            "url": "https://prometheus.io/docs/introduction/overview/",
+            "source_type": "official_documentation",
+            "evidence": "Prometheus 官方文档介绍指标模型、PromQL、抓取、告警和 Exporter。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-060",
+      "skill": "Grafana",
+      "description": {
+        "brief": "连接多种数据源制作交互式仪表盘、探索视图和告警的可观测性平台",
+        "target_roles": [
+          "SRE",
+          "数据可视化工程师",
+          "运维工程师"
+        ],
+        "value_proposition": "把指标、日志和链路数据组织成适合诊断和决策的可视化界面",
+        "use_cases": [
+          "Prometheus 监控大盘",
+          "日志检索",
+          "业务指标和告警展示"
+        ],
+        "core_topics": [
+          "数据源和查询",
+          "Panel、变量和仪表盘",
+          "告警、权限、Provisioning 与分享"
+        ],
+        "evidence": [
+          {
+            "title": "Grafana Documentation",
+            "url": "https://grafana.com/docs/grafana/latest/",
+            "source_type": "official_documentation",
+            "evidence": "Grafana 官方文档覆盖数据源、查询、仪表盘、告警、权限和配置管理。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-061",
+      "skill": "JUnit",
+      "description": {
+        "brief": "Java 生态中用于编写、组织和运行单元测试的测试框架",
+        "target_roles": [
+          "Java 开发工程师",
+          "自动化测试工程师",
+          "质量工程师"
+        ],
+        "value_proposition": "让代码行为可以被自动验证，并在重构和持续集成中快速发现回归",
+        "use_cases": [
+          "服务单元测试",
+          "参数化测试",
+          "CI 测试报告"
+        ],
+        "core_topics": [
+          "测试类、断言和生命周期",
+          "参数化、嵌套和标签",
+          "Mock、覆盖率、并行与构建集成"
+        ],
+        "evidence": [
+          {
+            "title": "JUnit 5 User Guide",
+            "url": "https://junit.org/junit5/docs/current/user-guide/",
+            "source_type": "official_documentation",
+            "evidence": "JUnit 官方用户指南覆盖 Jupiter 编程模型、断言、参数化、扩展和运行器。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-062",
+      "skill": "Selenium",
+      "description": {
+        "brief": "通过 WebDriver 自动控制真实浏览器进行 Web UI 和端到端测试的工具生态",
+        "target_roles": [
+          "自动化测试工程师",
+          "质量工程师",
+          "Web 开发工程师"
+        ],
+        "value_proposition": "用可重复的浏览器操作验证跨页面、表单和用户流程，降低手工回归成本",
+        "use_cases": [
+          "登录和下单流程",
+          "跨浏览器回归",
+          "端到端验收测试"
+        ],
+        "core_topics": [
+          "WebDriver、定位器和等待",
+          "页面对象与测试数据",
+          "浏览器驱动、并行执行和稳定性"
+        ],
+        "evidence": [
+          {
+            "title": "Selenium Documentation",
+            "url": "https://www.selenium.dev/documentation/",
+            "source_type": "official_documentation",
+            "evidence": "Selenium 官方文档介绍 WebDriver、元素交互、等待、Grid 和浏览器自动化。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-063",
+      "skill": "JMeter",
+      "description": {
+        "brief": "用于 Web、API 和其他协议负载测试、性能测试及结果分析的 Apache 工具",
+        "target_roles": [
+          "性能测试工程师",
+          "质量工程师",
+          "SRE"
+        ],
+        "value_proposition": "以可配置的并发负载测量吞吐、延迟、错误率和资源瓶颈",
+        "use_cases": [
+          "接口压力测试",
+          "并发容量评估",
+          "回归性能基线"
+        ],
+        "core_topics": [
+          "测试计划、线程组和采样器",
+          "参数化、关联和断言",
+          "监听器、非 GUI 运行和结果分析"
+        ],
+        "evidence": [
+          {
+            "title": "Apache JMeter User Manual",
+            "url": "https://jmeter.apache.org/usermanual/",
+            "source_type": "official_documentation",
+            "evidence": "Apache JMeter 官方手册覆盖测试计划、线程、采样器、断言和命令行执行。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-064",
+      "skill": "unittest",
+      "description": {
+        "brief": "Python 标准库内置的单元测试框架，提供 TestCase、断言、Fixture 和测试发现",
+        "target_roles": [
+          "Python 开发工程师",
+          "自动化测试工程师",
+          "质量工程师"
+        ],
+        "value_proposition": "无需额外依赖即可为 Python 模块建立可重复的自动化回归测试",
+        "use_cases": [
+          "函数和类测试",
+          "Mock 外部依赖",
+          "持续集成中的测试发现"
+        ],
+        "core_topics": [
+          "TestCase、断言和生命周期",
+          "setUp/tearDown 与子测试",
+          "unittest.mock、发现和命令行运行"
+        ],
+        "evidence": [
+          {
+            "title": "Python unittest Documentation",
+            "url": "https://docs.python.org/3/library/unittest.html",
+            "source_type": "official_documentation",
+            "evidence": "Python 官方标准库文档定义 unittest 的测试用例、断言、Fixture、Mock 和发现机制。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-065",
+      "skill": "pytest",
+      "description": {
+        "brief": "Python 生态中以函数式测试、Fixture、参数化和插件为特色的测试框架",
+        "target_roles": [
+          "Python 开发工程师",
+          "自动化测试工程师",
+          "数据工程师"
+        ],
+        "value_proposition": "用简洁语法组织单元、接口和集成测试，并方便扩展测试能力",
+        "use_cases": [
+          "Python 单元测试",
+          "参数化接口测试",
+          "覆盖率和 CI 测试"
+        ],
+        "core_topics": [
+          "断言、Fixture 和作用域",
+          "参数化、标记和插件",
+          "Mock、覆盖率、并行与 CI"
+        ],
+        "evidence": [
+          {
+            "title": "pytest Documentation",
+            "url": "https://docs.pytest.org/en/stable/",
+            "source_type": "official_documentation",
+            "evidence": "pytest 官方文档覆盖测试发现、Fixture、参数化、标记和插件机制。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-066",
+      "skill": "ERP",
+      "description": {
+        "brief": "把财务、采购、库存、生产和人力等企业资源流程集成到统一系统中的管理软件范式",
+        "target_roles": [
+          "ERP 实施顾问",
+          "企业应用产品经理",
+          "业务系统开发工程师"
+        ],
+        "value_proposition": "打通跨部门主数据和业务流程，为经营管理提供统一记录和控制依据",
+        "use_cases": [
+          "采购到付款",
+          "订单到收款",
+          "库存、生产和财务协同"
+        ],
+        "core_topics": [
+          "组织、主数据和权限",
+          "财务、采购、库存和生产模块",
+          "流程配置、集成、报表与实施治理"
+        ],
+        "evidence": [
+          {
+            "title": "SAP ERP",
+            "url": "https://www.sap.com/products/erp.html",
+            "source_type": "official_product_page",
+            "evidence": "SAP 官方 ERP 页面介绍财务、供应链、人力和业务流程集成能力。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-067",
+      "skill": "UI",
+      "description": {
+        "brief": "用户界面设计与实现的综合能力，关注信息呈现、交互操作和视觉反馈",
+        "target_roles": [
+          "UI 设计师",
+          "前端开发工程师",
+          "交互设计师"
+        ],
+        "value_proposition": "降低用户理解和操作成本，使产品功能以清晰、一致、可访问的方式呈现",
+        "use_cases": [
+          "Web 和移动界面",
+          "后台和数据看板",
+          "设计系统和组件规范"
+        ],
+        "core_topics": [
+          "布局、层级、颜色和排版",
+          "交互状态、反馈和可用性",
+          "响应式、无障碍与设计交付"
+        ],
+        "evidence": [
+          {
+            "title": "W3C WAI Introduction to Web Accessibility",
+            "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/",
+            "source_type": "standard_documentation",
+            "evidence": "W3C WAI 资料说明界面可访问性、用户需求和可访问 Web 设计原则。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-068",
+      "skill": "TCP/IP",
+      "description": {
+        "brief": "由互联网协议族组成的分层网络通信基础，规定寻址、传输和应用数据交付方式",
+        "target_roles": [
+          "网络工程师",
+          "后端开发工程师",
+          "网络安全工程师"
+        ],
+        "value_proposition": "提供跨主机、跨网络传输数据的共同语义，是 Web 和分布式系统通信基础",
+        "use_cases": [
+          "HTTP 服务通信",
+          "局域网和路由配置",
+          "网络故障定位与安全分析"
+        ],
+        "core_topics": [
+          "IP 寻址、子网和路由",
+          "TCP 连接、可靠性和拥塞",
+          "UDP、DNS、HTTP 与抓包分析"
+        ],
+        "evidence": [
+          {
+            "title": "RFC 1122 Requirements for Internet Hosts",
+            "url": "https://www.rfc-editor.org/rfc/rfc1122",
+            "source_type": "internet_standard",
+            "evidence": "IETF RFC 1122 规定互联网主机的通信层和传输层实现要求。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-069",
+      "skill": "PLC",
+      "description": {
+        "brief": "用于工业设备顺序控制、逻辑控制和现场 I/O 管理的可编程控制器技术",
+        "target_roles": [
+          "自动化工程师",
+          "电气工程师",
+          "工业控制工程师"
+        ],
+        "value_proposition": "以确定性和易维护的方式控制生产线设备和现场执行器",
+        "use_cases": [
+          "生产线控制",
+          "设备联锁",
+          "现场传感器和执行器控制"
+        ],
+        "core_topics": [
+          "梯形图或结构化文本",
+          "I/O、定时器和计数器",
+          "通信、诊断与安全停机"
+        ],
+        "evidence": [
+          {
+            "title": "Siemens SIMATIC PLC",
+            "url": "https://www.siemens.com/global/en/products/automation/topic-areas/industrial-plants/automation-systems/simatic-plc.html",
+            "source_type": "official_product_page",
+            "evidence": "西门子官方资料说明 SIMATIC PLC 用于工业自动化控制、通信和诊断。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-070",
+      "skill": "Agent",
+      "description": {
+        "brief": "能够根据目标规划步骤、调用工具并根据结果继续执行任务的 AI 智能体应用模式",
+        "target_roles": [
+          "AI Agent 工程师",
+          "LLM 应用工程师",
+          "智能自动化工程师"
+        ],
+        "value_proposition": "把单轮模型生成扩展为可观察、可执行的多步任务流程",
+        "use_cases": [
+          "工具调用助手",
+          "多步骤业务自动化",
+          "研究和数据分析代理"
+        ],
+        "core_topics": [
+          "任务分解、状态和记忆",
+          "工具定义、权限和结果校验",
+          "规划、反思、评测与安全边界"
+        ],
+        "evidence": [
+          {
+            "title": "OpenAI Agents SDK",
+            "url": "https://openai.github.io/openai-agents-python/",
+            "source_type": "official_documentation",
+            "evidence": "OpenAI Agents SDK 文档介绍智能体、工具、交接、运行状态和追踪。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-071",
+      "skill": "AIGC",
+      "description": {
+        "brief": "利用生成模型自动生成文本、图像、音频、视频或代码等内容的技术与应用领域",
+        "target_roles": [
+          "生成式 AI 工程师",
+          "AI 产品经理",
+          "内容算法工程师"
+        ],
+        "value_proposition": "降低内容创作和个性化生成成本，并支持人机协同的新型生产流程",
+        "use_cases": [
+          "文案和代码生成",
+          "图像与视频创作",
+          "个性化内容和营销素材"
+        ],
+        "core_topics": [
+          "生成模型类型和数据",
+          "提示设计、采样和可控生成",
+          "质量评测、版权、隐私与安全"
+        ],
+        "evidence": [
+          {
+            "title": "NIST Generative AI Profile",
+            "url": "https://www.nist.gov/itl/ai-risk-management-framework/ generative-ai-profile",
+            "source_type": "public_framework",
+            "evidence": "NIST 生成式 AI 风险管理资料讨论生成模型能力、评测和可信使用风险。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-072",
+      "skill": "ROS",
+      "description": {
+        "brief": "为机器人节点、消息、参数、工具和设备驱动提供通信基础的软件平台",
+        "target_roles": [
+          "机器人软件工程师",
+          "机器人算法工程师",
+          "自动驾驶工程师"
+        ],
+        "value_proposition": "将传感器、算法和执行器模块化连接，减少机器人系统集成中的重复通信代码",
+        "use_cases": [
+          "移动机器人导航",
+          "机械臂控制",
+          "传感器数据融合和仿真"
+        ],
+        "core_topics": [
+          "Node、Topic、Service 和 Action",
+          "消息、TF 坐标和参数",
+          "Launch、仿真、导航与设备驱动"
+        ],
+        "evidence": [
+          {
+            "title": "ROS 2 Documentation",
+            "url": "https://docs.ros.org/en/rolling/",
+            "source_type": "official_documentation",
+            "evidence": "ROS 2 官方文档覆盖节点、话题、服务、Action、参数、工具和通信。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-073",
+      "skill": "AWS",
+      "description": {
+        "brief": "提供计算、存储、网络、数据库和 AI 等按需云服务的公共云平台",
+        "target_roles": [
+          "AWS 云工程师",
+          "云架构师",
+          "DevOps 工程师"
+        ],
+        "value_proposition": "通过按需资源和托管服务快速交付可扩展系统，减少自建基础设施维护",
+        "use_cases": [
+          "EC2/ECS 应用部署",
+          "S3 数据存储",
+          "VPC、RDS 和 Lambda 云上架构"
+        ],
+        "core_topics": [
+          "IAM、区域和账户治理",
+          "VPC、计算、存储和数据库",
+          "CloudFormation、监控、成本和安全"
+        ],
+        "evidence": [
+          {
+            "title": "AWS Documentation",
+            "url": "https://docs.aws.amazon.com/",
+            "source_type": "official_documentation",
+            "evidence": "AWS 官方文档按服务介绍计算、存储、网络、安全、数据库和管理能力。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-074",
+      "skill": "Matlab",
+      "description": {
+        "brief": "面向数值计算、矩阵运算、工程建模和科学可视化的编程环境",
+        "target_roles": [
+          "控制算法工程师",
+          "信号处理工程师",
+          "科研工程师"
+        ],
+        "value_proposition": "用矩阵语言和工具箱快速完成算法原型、仿真和工程数据分析",
+        "use_cases": [
+          "控制系统仿真",
+          "信号和图像处理",
+          "数值优化与实验分析"
+        ],
+        "core_topics": [
+          "数组、矩阵和脚本",
+          "函数、工具箱和可视化",
+          "Simulink、数值方法与代码生成"
+        ],
+        "evidence": [
+          {
+            "title": "MATLAB Documentation",
+            "url": "https://www.mathworks.com/help/matlab/",
+            "source_type": "official_documentation",
+            "evidence": "MathWorks 官方文档覆盖 MATLAB 语言、矩阵运算、绘图、工具箱和代码生成。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-075",
+      "skill": "SaaS",
+      "description": {
+        "brief": "通过网络按订阅或使用量向用户提供完整软件能力的交付模式",
+        "target_roles": [
+          "SaaS 产品经理",
+          "云应用架构师",
+          "企业软件工程师"
+        ],
+        "value_proposition": "由服务提供方统一维护版本、可用性和基础设施，降低客户部署与升级成本",
+        "use_cases": [
+          "在线协同办公",
+          "订阅制企业软件",
+          "多租户业务平台"
+        ],
+        "core_topics": [
+          "多租户和租户隔离",
+          "订阅、计费和权限",
+          "SLA、可观测性、升级与数据迁移"
+        ],
+        "evidence": [
+          {
+            "title": "NIST Cloud Computing Definition",
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+            "source_type": "standard_reference",
+            "evidence": "NIST 对云计算服务模型的定义将 SaaS 描述为向消费者提供运行在云基础设施上的应用。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-076",
+      "skill": "ARM",
+      "description": {
+        "brief": "以精简指令集架构和授权生态为核心的处理器架构，广泛用于移动、嵌入式和服务器",
+        "target_roles": [
+          "嵌入式工程师",
+          "芯片设计工程师",
+          "系统软件工程师"
+        ],
+        "value_proposition": "在功耗、性能和生态之间取得平衡，支撑从微控制器到应用处理器的产品",
+        "use_cases": [
+          "ARM MCU 固件",
+          "移动 SoC",
+          "边缘计算设备"
+        ],
+        "core_topics": [
+          "指令集、寄存器和异常",
+          "内存系统、缓存和启动",
+          "编译工具链、调试和功耗"
+        ],
+        "evidence": [
+          {
+            "title": "Arm Architecture Documentation",
+            "url": "https://developer.arm.com/documentation",
+            "source_type": "official_documentation",
+            "evidence": "Arm 官方开发者文档提供架构、指令集、处理器和软件开发资料。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-077",
+      "skill": "Scala",
+      "description": {
+        "brief": "运行在 JVM 上、融合面向对象和函数式编程特性的静态类型语言",
+        "target_roles": [
+          "Scala 大数据工程师",
+          "后端开发工程师",
+          "数据平台工程师"
+        ],
+        "value_proposition": "以表达力和不可变数据结构支持复杂数据处理和并发服务开发",
+        "use_cases": [
+          "Apache Spark 应用",
+          "JVM 后端服务",
+          "流式和函数式数据处理"
+        ],
+        "core_topics": [
+          "类、trait、对象和类型推导",
+          "集合、模式匹配和高阶函数",
+          "隐式、并发、构建与 JVM 集成"
+        ],
+        "evidence": [
+          {
+            "title": "Scala Documentation",
+            "url": "https://docs.scala-lang.org/",
+            "source_type": "official_documentation",
+            "evidence": "Scala 官方文档覆盖语言基础、集合、函数式特性、构建和工具。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-078",
+      "skill": "IoT",
+      "description": {
+        "brief": "将传感器、设备、网络、平台和应用连接起来进行感知、控制和数据服务的物联网技术体系",
+        "target_roles": [
+          "物联网工程师",
+          "嵌入式工程师",
+          "IoT 平台工程师"
+        ],
+        "value_proposition": "把物理世界状态转化为可传输、可分析和可远程控制的数据闭环",
+        "use_cases": [
+          "设备遥测",
+          "智能家居",
+          "工业设备监控"
+        ],
+        "core_topics": [
+          "设备身份、传感器和边缘计算",
+          "MQTT/HTTP 等通信",
+          "设备管理、数据安全和平台集成"
+        ],
+        "evidence": [
+          {
+            "title": "NIST IoT Cybersecurity",
+            "url": "https://www.nist.gov/itl/applied-cybersecurity/nist-cybersecurity-iot-program",
+            "source_type": "public_framework",
+            "evidence": "NIST 物联网安全项目从设备、网络、数据和生命周期角度讨论 IoT 系统。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-079",
+      "skill": "Photoshop",
+      "description": {
+        "brief": "用于位图编辑、图像合成、修图、绘制和视觉素材输出的图像处理软件",
+        "target_roles": [
+          "视觉设计师",
+          "UI 设计师",
+          "数字内容设计师"
+        ],
+        "value_proposition": "提供精细的图层、蒙版和色彩工具，支持从素材处理到视觉交付",
+        "use_cases": [
+          "界面视觉稿",
+          "宣传和营销素材",
+          "照片修饰与图像合成"
+        ],
+        "core_topics": [
+          "图层、蒙版和选区",
+          "色彩、滤镜和非破坏编辑",
+          "切图、导出和设计协作"
+        ],
+        "evidence": [
+          {
+            "title": "Adobe Photoshop User Guide",
+            "url": "https://helpx.adobe.com/photoshop/user-guide.html",
+            "source_type": "official_documentation",
+            "evidence": "Adobe 官方用户指南覆盖图层、选区、蒙版、调整、滤镜和导出。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-080",
+      "skill": "Visio",
+      "description": {
+        "brief": "用于绘制流程图、网络图、组织结构图和工程示意图的图表工具",
+        "target_roles": [
+          "产品经理",
+          "系统分析师",
+          "项目和流程管理人员"
+        ],
+        "value_proposition": "把复杂流程、系统关系和责任结构转化为团队易理解的标准图示",
+        "use_cases": [
+          "业务流程图",
+          "网络拓扑图",
+          "系统架构和组织结构图"
+        ],
+        "core_topics": [
+          "形状、连接线和图层",
+          "模板、数据绑定和自动布局",
+          "版本协作、导出与图表规范"
+        ],
+        "evidence": [
+          {
+            "title": "Microsoft Visio Documentation",
+            "url": "https://support.microsoft.com/en-us/visio",
+            "source_type": "official_documentation",
+            "evidence": "Microsoft 官方支持文档覆盖 Visio 图表创建、模板、连接线和数据可视化。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-081",
+      "skill": "SLAM",
+      "description": {
+        "brief": "在运动过程中同时估计设备位姿并构建环境地图的定位与建图方法",
+        "target_roles": [
+          "机器人算法工程师",
+          "计算机视觉工程师",
+          "自动驾驶算法工程师"
+        ],
+        "value_proposition": "让移动设备在未知或变化环境中获得可用的空间定位能力",
+        "use_cases": [
+          "移动机器人导航",
+          "无人机定位",
+          "AR 空间跟踪"
+        ],
+        "core_topics": [
+          "传感器建模与坐标变换",
+          "前端里程计与回环检测",
+          "后端优化和地图表示"
+        ],
+        "evidence": [
+          {
+            "title": "ORB-SLAM3 Project",
+            "url": "https://github.com/UZ-SLAMLab/ORB_SLAM3",
+            "source_type": "official_project_repository",
+            "evidence": "ORB-SLAM3 项目展示视觉、视觉惯性和多地图 SLAM 的典型系统组成。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-082",
+      "skill": "OCR",
+      "description": {
+        "brief": "将扫描图像、照片或视频帧中的文字区域检测并识别为机器可处理文本的技术",
+        "target_roles": [
+          "计算机视觉工程师",
+          "文档智能工程师",
+          "算法工程师"
+        ],
+        "value_proposition": "把纸质和图像文档转成可搜索、可抽取和可审核的数据",
+        "use_cases": [
+          "发票和证件识别",
+          "扫描文档检索",
+          "车牌和场景文字识别"
+        ],
+        "core_topics": [
+          "文本检测和识别",
+          "版面分析、方向和预处理",
+          "字符集、置信度、后处理与评测"
+        ],
+        "evidence": [
+          {
+            "title": "Tesseract OCR Documentation",
+            "url": "https://tesseract-ocr.github.io/tessdoc/",
+            "source_type": "official_project_documentation",
+            "evidence": "Tesseract 官方文档介绍 OCR 引擎、语言数据、图像输入和识别配置。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-083",
+      "skill": "Halcon",
+      "description": {
+        "brief": "面向工业机器视觉的商业软件库，提供图像处理、测量、匹配和识别算子",
+        "target_roles": [
+          "机器视觉工程师",
+          "工业算法工程师",
+          "自动化工程师"
+        ],
+        "value_proposition": "用成熟算子和工具链快速实现工业检测、定位和质量控制方案",
+        "use_cases": [
+          "尺寸和缺陷检测",
+          "模板匹配和定位",
+          "相机标定与三维测量"
+        ],
+        "core_topics": [
+          "图像采集和区域操作",
+          "阈值、形态学、匹配和测量",
+          "标定、HDevelop、性能与部署许可"
+        ],
+        "evidence": [
+          {
+            "title": "MVTec HALCON Documentation",
+            "url": "https://www.mvtec.com/doc/halcon/",
+            "source_type": "official_documentation",
+            "evidence": "MVTec 官方文档提供 HALCON 算子、HDevelop、图像处理和机器视觉示例。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-084",
+      "skill": "OpenCV",
+      "description": {
+        "brief": "提供图像处理、特征分析、视频处理和传统计算机视觉算法的开源库",
+        "target_roles": [
+          "计算机视觉工程师",
+          "机器人算法工程师",
+          "图像处理工程师"
+        ],
+        "value_proposition": "以跨平台 API 快速完成视觉预处理、几何分析和原型验证",
+        "use_cases": [
+          "摄像头视频处理",
+          "目标和特征检测",
+          "标定、测量与视觉预处理"
+        ],
+        "core_topics": [
+          "Mat、颜色空间和滤波",
+          "特征、轮廓、几何和相机标定",
+          "视频 I/O、DNN 模块与性能"
+        ],
+        "evidence": [
+          {
+            "title": "OpenCV Documentation",
+            "url": "https://docs.opencv.org/4.x/",
+            "source_type": "official_documentation",
+            "evidence": "OpenCV 官方文档覆盖核心 API、图像处理、视频、标定、特征和 DNN 模块。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-085",
+      "skill": "Azure",
+      "description": {
+        "brief": "Microsoft 提供计算、存储、数据库、数据和 AI 服务的公共云平台",
+        "target_roles": [
+          "Azure 云工程师",
+          "云架构师",
+          "DevOps 工程师"
+        ],
+        "value_proposition": "通过托管云服务和 Microsoft 生态集成快速构建企业级系统",
+        "use_cases": [
+          "Azure App Service 应用",
+          "虚拟网络和数据库",
+          "Azure Functions 与 AI 服务"
+        ],
+        "core_topics": [
+          "订阅、资源组和 Entra ID",
+          "计算、存储、网络和数据库",
+          "ARM/Bicep、监控、成本和安全"
+        ],
+        "evidence": [
+          {
+            "title": "Microsoft Azure Documentation",
+            "url": "https://learn.microsoft.com/en-us/azure/",
+            "source_type": "official_documentation",
+            "evidence": "Microsoft 官方 Azure 文档覆盖云服务、身份、网络、计算、存储和治理。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-086",
+      "skill": "SVM",
+      "description": {
+        "brief": "通过最大间隔超平面和核函数进行分类、回归或异常检测的监督学习方法",
+        "target_roles": [
+          "机器学习工程师",
+          "数据科学家",
+          "算法工程师"
+        ],
+        "value_proposition": "在中小规模、特征维度较高的数据上提供稳健的分类和回归基线",
+        "use_cases": [
+          "文本分类",
+          "小样本图像分类",
+          "异常检测和回归"
+        ],
+        "core_topics": [
+          "间隔、支持向量和软间隔",
+          "核函数和特征缩放",
+          "C、Gamma、类别不平衡与评估"
+        ],
+        "evidence": [
+          {
+            "title": "scikit-learn SVM User Guide",
+            "url": "https://scikit-learn.org/stable/modules/svm.html",
+            "source_type": "official_documentation",
+            "evidence": "scikit-learn 官方文档说明 SVC、SVR、核函数、参数和复杂度。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-087",
+      "skill": "SDK",
+      "description": {
+        "brief": "由库、工具、示例和接口封装组成、用于在特定平台或服务上开发应用的软件开发工具包",
+        "target_roles": [
+          "平台开发工程师",
+          "集成开发工程师",
+          "后端开发工程师"
+        ],
+        "value_proposition": "隐藏底层协议和认证细节，缩短接入平台、设备或云服务的开发时间",
+        "use_cases": [
+          "云服务接入",
+          "支付和地图集成",
+          "硬件或移动平台开发"
+        ],
+        "core_topics": [
+          "API/ABI、版本和依赖",
+          "认证、错误处理和资源生命周期",
+          "示例、兼容性、测试与发布"
+        ],
+        "evidence": [
+          {
+            "title": "AWS SDKs and Toolkits",
+            "url": "https://aws.amazon.com/developer/tools/",
+            "source_type": "official_product_page",
+            "evidence": "AWS 官方开发者工具页面展示 SDK 如何封装云服务 API 和开发语言集成。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-088",
+      "skill": "OpenStack",
+      "description": {
+        "brief": "用于构建和管理私有云计算资源的开源 IaaS 平台，涵盖计算、网络、存储和身份",
+        "target_roles": [
+          "私有云工程师",
+          "云平台运维工程师",
+          "基础设施架构师"
+        ],
+        "value_proposition": "在自有数据中心提供类似公有云的资源池化、租户隔离和自助服务能力",
+        "use_cases": [
+          "虚拟机云平台",
+          "企业私有云",
+          "研发和测试资源池"
+        ],
+        "core_topics": [
+          "Nova、Neutron、Cinder 和 Swift",
+          "Keystone 身份和租户",
+          "部署、网络、存储、高可用与运维"
+        ],
+        "evidence": [
+          {
+            "title": "OpenStack Documentation",
+            "url": "https://docs.openstack.org/",
+            "source_type": "official_documentation",
+            "evidence": "OpenStack 官方文档按组件介绍计算、网络、存储、身份和部署管理。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-089",
+      "skill": "LSTM",
+      "description": {
+        "brief": "通过门控和记忆单元处理序列依赖关系的循环神经网络架构",
+        "target_roles": [
+          "深度学习工程师",
+          "时序算法工程师",
+          "NLP 工程师"
+        ],
+        "value_proposition": "在传统 RNN 基础上缓解长序列梯度问题，适合部分时序和序列预测任务",
+        "use_cases": [
+          "时间序列预测",
+          "语音和文本序列",
+          "传感器信号建模"
+        ],
+        "core_topics": [
+          "输入、遗忘和输出门",
+          "隐藏状态、反向传播与序列批处理",
+          "双向 LSTM、注意力和基线评估"
+        ],
+        "evidence": [
+          {
+            "title": "Understanding LSTM Networks",
+            "url": "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+            "source_type": "technical_reference",
+            "evidence": "该经典技术说明清晰解释 LSTM 的记忆单元、门控结构和长依赖问题。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-090",
+      "skill": "DSP",
+      "description": {
+        "brief": "对离散采样信号进行分析、滤波、变换和重构的数字信号处理技术",
+        "target_roles": [
+          "信号处理工程师",
+          "通信算法工程师",
+          "嵌入式算法工程师"
+        ],
+        "value_proposition": "从含噪时域数据中提取频率、特征和事件，为感知与控制提供可计算信号",
+        "use_cases": [
+          "音频处理",
+          "雷达和通信信号",
+          "传感器滤波与特征提取"
+        ],
+        "core_topics": [
+          "采样、量化和离散系统",
+          "卷积、FFT 和数字滤波器",
+          "频谱分析、定点实现与实时性能"
+        ],
+        "evidence": [
+          {
+            "title": "DSP Guide",
+            "url": "https://www.dspguide.com/",
+            "source_type": "technical_reference",
+            "evidence": "DSP Guide 系统介绍采样、卷积、滤波、傅里叶变换和数字信号分析。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-091",
+      "skill": "VR",
+      "description": {
+        "brief": "通过头戴显示、跟踪和交互设备让用户沉浸于实时生成三维环境的虚拟现实技术",
+        "target_roles": [
+          "VR 应用开发工程师",
+          "Unity/UE 开发工程师",
+          "交互设计师"
+        ],
+        "value_proposition": "把三维内容和空间交互结合，提供传统屏幕难以实现的沉浸式体验",
+        "use_cases": [
+          "VR 游戏和培训",
+          "工业仿真",
+          "虚拟展览和远程协作"
+        ],
+        "core_topics": [
+          "头显、追踪和坐标系",
+          "渲染、交互和空间音频",
+          "舒适性、性能与 OpenXR"
+        ],
+        "evidence": [
+          {
+            "title": "Khronos OpenXR Specification",
+            "url": "https://www.khronos.org/openxr/",
+            "source_type": "industry_standard",
+            "evidence": "Khronos OpenXR 为 VR/AR 设备、会话、空间和输入提供跨平台标准接口。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-092",
+      "skill": "ChatGPT",
+      "description": {
+        "brief": "基于 OpenAI 大语言模型的对话式 AI 产品，可进行问答、写作、分析和工具协作",
+        "target_roles": [
+          "AI 产品经理",
+          "LLM 应用工程师",
+          "知识工作者"
+        ],
+        "value_proposition": "通过自然语言交互降低信息处理、内容生成和原型验证的门槛",
+        "use_cases": [
+          "问答和总结",
+          "代码辅助",
+          "自定义 GPT/工具辅助工作流"
+        ],
+        "core_topics": [
+          "任务描述和上下文提供",
+          "文件、数据和工具使用",
+          "事实核验、隐私、安全与结果评估"
+        ],
+        "evidence": [
+          {
+            "title": "OpenAI ChatGPT Overview",
+            "url": "https://openai.com/chatgpt/overview/",
+            "source_type": "official_product_page",
+            "evidence": "OpenAI 官方页面介绍 ChatGPT 的对话、分析、文件和工具协作能力。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-093",
+      "skill": "PaaS",
+      "description": {
+        "brief": "由云服务商管理运行时、平台和基础设施、开发者只需部署应用的云服务模型",
+        "target_roles": [
+          "云应用开发工程师",
+          "云架构师",
+          "DevOps 工程师"
+        ],
+        "value_proposition": "减少操作系统、中间件和服务器维护，让团队聚焦应用代码和业务交付",
+        "use_cases": [
+          "托管 Web 应用",
+          "自动扩缩容服务",
+          "开发测试环境快速发布"
+        ],
+        "core_topics": [
+          "运行时和构建包",
+          "配置、环境和部署策略",
+          "扩缩容、日志、网络、权限与成本"
+        ],
+        "evidence": [
+          {
+            "title": "NIST Cloud Computing Definition",
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+            "source_type": "standard_reference",
+            "evidence": "NIST 云计算定义将 PaaS 描述为提供应用部署平台而隐藏底层基础设施管理。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-094",
+      "skill": "MCU",
+      "description": {
+        "brief": "集成处理器、存储器和外设接口、用于控制嵌入式设备的微控制器",
+        "target_roles": [
+          "嵌入式工程师",
+          "固件工程师",
+          "硬件工程师"
+        ],
+        "value_proposition": "以低功耗和低成本完成设备感知、控制和通信任务",
+        "use_cases": [
+          "传感器节点",
+          "家电和消费电子",
+          "工业控制终端"
+        ],
+        "core_topics": [
+          "启动、内存和时钟",
+          "GPIO、定时器、中断和 DMA",
+          "外设驱动、低功耗和调试"
+        ],
+        "evidence": [
+          {
+            "title": "Arm Cortex-M Developer Resources",
+            "url": "https://developer.arm.com/Processors/Cortex-M",
+            "source_type": "official_documentation",
+            "evidence": "Arm 官方 Cortex-M 资料覆盖微控制器内核、中断、调试和嵌入式软件开发。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-095",
+      "skill": "ADAS",
+      "description": {
+        "brief": "利用摄像头、雷达和控制算法辅助驾驶员感知、决策或控制车辆的高级驾驶辅助系统",
+        "target_roles": [
+          "自动驾驶工程师",
+          "汽车电子工程师",
+          "嵌入式算法工程师"
+        ],
+        "value_proposition": "在限定场景下提升驾驶安全性、舒适性和环境感知能力",
+        "use_cases": [
+          "车道保持",
+          "前向碰撞预警",
+          "自适应巡航"
+        ],
+        "core_topics": [
+          "环境感知和多传感器融合",
+          "功能安全、场景和需求",
+          "实时决策、控制与系统验证"
+        ],
+        "evidence": [
+          {
+            "title": "NHTSA ADAS",
+            "url": "https://www.nhtsa.gov/vehicle-safety/automated-vehicles-safety",
+            "source_type": "public_authority_reference",
+            "evidence": "NHTSA 资料介绍驾驶辅助和自动化系统的功能边界与安全关注点。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-096",
+      "skill": "Tomcat",
+      "description": {
+        "brief": "Apache 提供的 Java Servlet/JSP Web 容器和 HTTP 服务器",
+        "target_roles": [
+          "Java Web 运维工程师",
+          "后端开发工程师",
+          "应用服务器管理员"
+        ],
+        "value_proposition": "为传统 Java Web 应用提供标准 Servlet 运行环境和可配置的连接管理",
+        "use_cases": [
+          "部署 WAR 应用",
+          "Java 企业 Web 服务",
+          "反向代理后的应用容器"
+        ],
+        "core_topics": [
+          "Servlet 容器和应用部署",
+          "Connector、线程池和会话",
+          "日志、JVM 参数、集群与安全"
+        ],
+        "evidence": [
+          {
+            "title": "Apache Tomcat Documentation",
+            "url": "https://tomcat.apache.org/tomcat-11.0-doc/",
+            "source_type": "official_documentation",
+            "evidence": "Apache Tomcat 官方文档覆盖 Servlet 容器、配置、部署、连接器和管理。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-097",
+      "skill": "GAN",
+      "description": {
+        "brief": "由生成器和判别器对抗训练、用于学习数据分布并生成样本的生成模型架构",
+        "target_roles": [
+          "生成模型工程师",
+          "计算机视觉工程师",
+          "深度学习研究员"
+        ],
+        "value_proposition": "在图像等数据域生成具有逼真分布的样本，并可用于增强或转换数据",
+        "use_cases": [
+          "图像生成",
+          "数据增强",
+          "图像到图像转换和超分辨率"
+        ],
+        "core_topics": [
+          "生成器、判别器和对抗目标",
+          "训练稳定性、模式崩溃和损失",
+          "条件 GAN、评估和应用边界"
+        ],
+        "evidence": [
+          {
+            "title": "Generative Adversarial Nets",
+            "url": "https://arxiv.org/abs/1406.2661",
+            "source_type": "primary_paper",
+            "evidence": "GAN 原始论文定义生成器与判别器的对抗训练和生成分布学习方法。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-098",
+      "skill": "RESTful",
+      "description": {
+        "brief": "以资源、统一接口、无状态请求和标准 HTTP 语义组织 Web 服务的架构风格",
+        "target_roles": [
+          "后端开发工程师",
+          "API 架构师",
+          "全栈开发工程师"
+        ],
+        "value_proposition": "用可理解、可缓存和可组合的接口约定降低服务集成成本",
+        "use_cases": [
+          "Web CRUD API",
+          "微服务间接口",
+          "开放平台和第三方集成"
+        ],
+        "core_topics": [
+          "资源建模和 URI",
+          "HTTP 方法、状态码和幂等性",
+          "认证、版本、分页、缓存与错误格式"
+        ],
+        "evidence": [
+          {
+            "title": "RFC 9110 HTTP Semantics",
+            "url": "https://www.rfc-editor.org/rfc/rfc9110",
+            "source_type": "internet_standard",
+            "evidence": "IETF HTTP 语义标准定义方法、状态码、请求响应和缓存等 REST API 基础语义。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-099",
+      "skill": "YOLO",
+      "description": {
+        "brief": "以单阶段检测方式直接预测目标边界框和类别的实时目标检测模型系列",
+        "target_roles": [
+          "计算机视觉工程师",
+          "边缘 AI 工程师",
+          "视频算法工程师"
+        ],
+        "value_proposition": "在较低推理延迟下完成多目标检测，适合实时视频和边缘设备",
+        "use_cases": [
+          "视频目标检测",
+          "工业缺陷和安全帽检测",
+          "无人机和机器人视觉"
+        ],
+        "core_topics": [
+          "检测头、边界框和置信度",
+          "数据标注、增强和损失",
+          "mAP、NMS、迁移学习与部署"
+        ],
+        "evidence": [
+          {
+            "title": "Ultralytics YOLO Docs",
+            "url": "https://docs.ultralytics.com/",
+            "source_type": "official_project_documentation",
+            "evidence": "Ultralytics 官方文档提供 YOLO 训练、验证、预测、数据集和部署指南。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-100",
+      "skill": "Socket",
+      "description": {
+        "brief": "操作系统提供的网络通信端点抽象，用于在 TCP、UDP 等协议上收发数据",
+        "target_roles": [
+          "网络程序开发工程师",
+          "后端开发工程师",
+          "嵌入式通信工程师"
+        ],
+        "value_proposition": "让应用直接控制连接、地址、端口和字节流，实现定制网络协议",
+        "use_cases": [
+          "TCP 长连接",
+          "UDP 实时数据",
+          "设备协议和自定义服务"
+        ],
+        "core_topics": [
+          "地址、端口和连接生命周期",
+          "阻塞/非阻塞和 I/O 多路复用",
+          "粘包、超时、并发与安全"
+        ],
+        "evidence": [
+          {
+            "title": "Python Socket Documentation",
+            "url": "https://docs.python.org/3/library/socket.html",
+            "source_type": "official_documentation",
+            "evidence": "Python 官方 socket 文档说明套接字创建、地址、连接、收发和超时接口。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-101",
+      "skill": "VisionPro",
+      "description": {
+        "brief": "康耐视提供的工业机器视觉软件平台，包含视觉工具、图像处理和应用配置能力",
+        "target_roles": [
+          "机器视觉工程师",
+          "工业自动化工程师",
+          "视觉应用工程师"
+        ],
+        "value_proposition": "用可配置视觉工具和相机集成能力快速落地工业检测与定位方案",
+        "use_cases": [
+          "尺寸和缺陷检测",
+          "定位和引导",
+          "生产线视觉质量控制"
+        ],
+        "core_topics": [
+          "图像采集和工具链",
+          "Blob、PatMax、测量和 OCR",
+          "相机标定、脚本、通信与部署"
+        ],
+        "evidence": [
+          {
+            "title": "Cognex VisionPro",
+            "url": "https://www.cognex.com/products/machine-vision/vision-software/visionpro",
+            "source_type": "official_product_page",
+            "evidence": "Cognex 官方产品页介绍 VisionPro 的视觉工具、图像处理和工业应用能力。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-102",
+      "skill": "KVM",
+      "description": {
+        "brief": "Linux 内核中的硬件辅助虚拟化基础设施，为虚拟机提供 CPU 和设备虚拟化能力",
+        "target_roles": [
+          "虚拟化工程师",
+          "云平台工程师",
+          "Linux 运维工程师"
+        ],
+        "value_proposition": "利用硬件虚拟化在 Linux 上高效运行隔离的虚拟机工作负载",
+        "use_cases": [
+          "OpenStack 计算节点",
+          "开发测试虚拟机",
+          "服务器整合"
+        ],
+        "core_topics": [
+          "CPU、内存和设备虚拟化",
+          "QEMU/libvirt 管理",
+          "网络、存储、性能和安全隔离"
+        ],
+        "evidence": [
+          {
+            "title": "Linux KVM Documentation",
+            "url": "https://www.kernel.org/doc/html/latest/virt/kvm/index.html",
+            "source_type": "official_documentation",
+            "evidence": "Linux 内核官方文档介绍 KVM 虚拟化接口和内核支持。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-103",
+      "skill": "RPA",
+      "description": {
+        "brief": "用软件机器人模拟规则化、重复性人机操作的流程自动化技术",
+        "target_roles": [
+          "RPA 开发工程师",
+          "流程自动化顾问",
+          "业务流程分析师"
+        ],
+        "value_proposition": "在不改造所有遗留系统的情况下自动执行重复流程并减少人工录入错误",
+        "use_cases": [
+          "财务对账和报表",
+          "跨系统数据录入",
+          "邮件和审批流程"
+        ],
+        "core_topics": [
+          "流程拆解和异常分支",
+          "UI/API 自动化、凭据和队列",
+          "日志、监控、版本与权限治理"
+        ],
+        "evidence": [
+          {
+            "title": "UiPath Automation Platform",
+            "url": "https://www.uipath.com/product",
+            "source_type": "official_product_page",
+            "evidence": "UiPath 官方产品资料展示 RPA 的流程设计、机器人执行、集成和治理能力。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-104",
+      "skill": "Qt",
+      "description": {
+        "brief": "跨平台 C++ 应用和图形界面开发框架，提供控件、信号槽、网络和多媒体模块",
+        "target_roles": [
+          "C++ 桌面开发工程师",
+          "嵌入式 UI 工程师",
+          "工业软件工程师"
+        ],
+        "value_proposition": "用一套组件和抽象接口构建 Windows、Linux、macOS 及嵌入式应用",
+        "use_cases": [
+          "桌面工具",
+          "工业控制界面",
+          "嵌入式触摸屏应用"
+        ],
+        "core_topics": [
+          "QObject、信号槽和事件循环",
+          "Widgets/QML 与布局",
+          "网络、线程、构建和跨平台发布"
+        ],
+        "evidence": [
+          {
+            "title": "Qt Documentation",
+            "url": "https://doc.qt.io/",
+            "source_type": "official_documentation",
+            "evidence": "Qt 官方文档覆盖 C++ API、信号槽、Widgets、QML、网络和跨平台部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-105",
+      "skill": "PID",
+      "description": {
+        "brief": "根据误差的比例、积分和微分项调节控制量的经典反馈控制方法",
+        "target_roles": [
+          "控制算法工程师",
+          "自动化工程师",
+          "机器人算法工程师"
+        ],
+        "value_proposition": "在模型不完备时以较低实现成本改善系统的跟踪性能和稳定性",
+        "use_cases": [
+          "电机转速控制",
+          "温度和压力控制",
+          "机器人姿态控制"
+        ],
+        "core_topics": [
+          "误差、采样和离散化",
+          "参数整定和抗积分饱和",
+          "响应、稳定性、噪声与限幅"
+        ],
+        "evidence": [
+          {
+            "title": "Control Tutorials for MATLAB and Simulink - PID",
+            "url": "https://ctms.engin.umich.edu/CTMS/index.php?example=Introduction&section=ControlPID",
+            "source_type": "academic_tutorial",
+            "evidence": "密歇根大学控制教程推导 PID 控制器、参数作用和闭环响应。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-106",
+      "skill": "IMU",
+      "description": {
+        "brief": "由加速度计和陀螺仪等组成、用于测量运动状态的惯性测量单元",
+        "target_roles": [
+          "机器人算法工程师",
+          "嵌入式工程师",
+          "导航算法工程师"
+        ],
+        "value_proposition": "在无外部定位或视觉受限时提供高频运动观测",
+        "use_cases": [
+          "姿态估计",
+          "惯性导航",
+          "机器人和车辆传感器融合"
+        ],
+        "core_topics": [
+          "坐标系、偏置和标定",
+          "积分漂移与噪声模型",
+          "滤波、时间同步和多传感器融合"
+        ],
+        "evidence": [
+          {
+            "title": "ROS IMU Message Documentation",
+            "url": "https://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/Imu.html",
+            "source_type": "official_documentation",
+            "evidence": "ROS 官方消息定义说明 IMU 角速度、线加速度、协方差和坐标约定。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-107",
+      "skill": "Figma",
+      "description": {
+        "brief": "支持多人协作进行界面设计、交互原型、组件库和设计交付的云端工具",
+        "target_roles": [
+          "UI 设计师",
+          "交互设计师",
+          "产品经理"
+        ],
+        "value_proposition": "让设计、评审、开发标注和设计系统维护在同一协作环境中完成",
+        "use_cases": [
+          "页面和组件设计",
+          "交互原型评审",
+          "设计系统和开发交付"
+        ],
+        "core_topics": [
+          "Frame、Auto Layout 和组件",
+          "Variants、样式和变量",
+          "原型、评论、权限与 Dev Mode"
+        ],
+        "evidence": [
+          {
+            "title": "Figma Learn",
+            "url": "https://help.figma.com/hc/en-us/categories/360002051613",
+            "source_type": "official_documentation",
+            "evidence": "Figma 官方帮助中心覆盖设计、组件、原型、协作和开发交付功能。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-108",
+      "skill": "TensorRT",
+      "description": {
+        "brief": "NVIDIA 面向深度学习推理的优化和运行时 SDK，支持图优化、精度转换和 GPU 执行",
+        "target_roles": [
+          "模型部署工程师",
+          "CUDA/AI 加速工程师",
+          "深度学习工程师"
+        ],
+        "value_proposition": "通过图优化、层融合和低精度推理降低模型延迟和显存占用",
+        "use_cases": [
+          "GPU 在线推理",
+          "边缘视觉部署",
+          "高吞吐模型服务"
+        ],
+        "core_topics": [
+          "Network、Builder 和 Engine",
+          "FP16/INT8 校准与插件",
+          "动态形状、CUDA Stream、性能分析与服务化"
+        ],
+        "evidence": [
+          {
+            "title": "NVIDIA TensorRT Documentation",
+            "url": "https://docs.nvidia.com/deeplearning/tensorrt/latest/",
+            "source_type": "official_documentation",
+            "evidence": "NVIDIA 官方文档介绍 TensorRT 网络构建、优化、精度和运行时执行。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-109",
+      "skill": "HMI",
+      "description": {
+        "brief": "操作人员与机器、设备或工业控制系统交互的人机界面设计与实现能力",
+        "target_roles": [
+          "工业软件工程师",
+          "自动化工程师",
+          "HMI 设计工程师"
+        ],
+        "value_proposition": "将设备状态、报警和控制操作清晰呈现，减少误操作并提升现场维护效率",
+        "use_cases": [
+          "PLC 监控画面",
+          "设备操作面板",
+          "生产线报警和趋势看板"
+        ],
+        "core_topics": [
+          "状态、报警和权限",
+          "控件、趋势和操作反馈",
+          "通信、可用性、日志与安全"
+        ],
+        "evidence": [
+          {
+            "title": "Siemens SIMATIC HMI",
+            "url": "https://www.siemens.com/global/en/products/automation/topic-areas/industrial-plants/hmi.html",
+            "source_type": "official_product_page",
+            "evidence": "西门子官方资料说明工业 HMI 用于设备操作、监控、报警和数据可视化。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-110",
+      "skill": "OLAP",
+      "description": {
+        "brief": "面向多维聚合、切片和分析查询的在线分析处理方法与系统能力",
+        "target_roles": [
+          "数据仓库工程师",
+          "商业智能工程师",
+          "数据分析师"
+        ],
+        "value_proposition": "让业务人员和分析程序快速从多维数据中发现趋势、对比和异常",
+        "use_cases": [
+          "经营分析",
+          "多维报表",
+          "指标和数据看板"
+        ],
+        "core_topics": [
+          "事实表、维度和星型模型",
+          "聚合、切片、钻取和时间维",
+          "列存储、预聚合、并发与权限"
+        ],
+        "evidence": [
+          {
+            "title": "Microsoft OLAP Overview",
+            "url": "https://learn.microsoft.com/en-us/analysis-services/ssas-overview",
+            "source_type": "official_documentation",
+            "evidence": "Microsoft Analysis Services 官方文档介绍 OLAP 模型、维度、度量和分析查询。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-111",
+      "skill": "Unity",
+      "description": {
+        "brief": "面向实时 2D/3D 内容、游戏、仿真和交互应用的跨平台开发引擎",
+        "target_roles": [
+          "Unity 游戏开发工程师",
+          "实时三维开发工程师",
+          "VR/AR 开发工程师"
+        ],
+        "value_proposition": "用统一编辑器、组件和资源管线快速构建并发布多平台实时交互内容",
+        "use_cases": [
+          "游戏开发",
+          "VR/AR 体验",
+          "数字孪生和交互式仿真"
+        ],
+        "core_topics": [
+          "GameObject、Component 和场景",
+          "C# 脚本、物理和输入",
+          "渲染、资源管理、性能与多平台发布"
+        ],
+        "evidence": [
+          {
+            "title": "Unity Learn",
+            "url": "https://learn.unity.com/",
+            "source_type": "official_learning_resource",
+            "evidence": "Unity 官方学习平台覆盖编辑器、场景、脚本、物理、渲染和项目发布。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-112",
+      "skill": "DeepSeek",
+      "description": {
+        "brief": "由 DeepSeek 团队训练和发布的大语言模型系列，覆盖通用对话、推理和代码能力",
+        "target_roles": [
+          "大模型应用工程师",
+          "AI 产品工程师",
+          "模型评测工程师"
+        ],
+        "value_proposition": "为中文和代码场景提供可部署、可评测的生成式模型选择",
+        "use_cases": [
+          "中文问答和总结",
+          "代码辅助",
+          "本地或云端模型服务"
+        ],
+        "core_topics": [
+          "模型与上下文接口",
+          "提示、工具调用和结构化输出",
+          "量化部署、评测与安全"
+        ],
+        "evidence": [
+          {
+            "title": "DeepSeek Official",
+            "url": "https://www.deepseek.com/",
+            "source_type": "official_product_page",
+            "evidence": "DeepSeek 官方网站提供模型、产品和 API 入口。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-113",
+      "skill": "SDN",
+      "description": {
+        "brief": "将网络控制逻辑集中或软件化，并通过开放接口控制转发设备的软件定义网络架构",
+        "target_roles": [
+          "网络架构师",
+          "云网络工程师",
+          "网络自动化工程师"
+        ],
+        "value_proposition": "把网络策略与设备转发解耦，支持集中编排、自动化变更和虚拟网络",
+        "use_cases": [
+          "数据中心网络",
+          "软件定义广域网",
+          "网络策略和流量工程"
+        ],
+        "core_topics": [
+          "控制平面与数据平面",
+          "OpenFlow/控制器和北向接口",
+          "拓扑、策略、隔离与高可用"
+        ],
+        "evidence": [
+          {
+            "title": "Open Networking Foundation SDN",
+            "url": "https://opennetworking.org/sdn-definition/",
+            "source_type": "industry_reference",
+            "evidence": "ONF 资料说明 SDN 的控制与转发解耦、可编程控制和开放接口特征。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-114",
+      "skill": "Stable Diffusion",
+      "description": {
+        "brief": "基于潜空间扩散模型从文本或其他条件生成图像的生成式视觉模型系列",
+        "target_roles": [
+          "生成式 AI 工程师",
+          "AIGC 算法工程师",
+          "数字内容开发者"
+        ],
+        "value_proposition": "以文本条件控制图像生成，并支持微调、风格控制和本地推理",
+        "use_cases": [
+          "概念图和素材生成",
+          "图像编辑与局部重绘",
+          "风格和角色定制"
+        ],
+        "core_topics": [
+          "扩散、噪声调度和 U-Net",
+          "文本编码、采样器和条件控制",
+          "LoRA、ControlNet、评测与版权"
+        ],
+        "evidence": [
+          {
+            "title": "Hugging Face Diffusers Documentation",
+            "url": "https://huggingface.co/docs/diffusers/index",
+            "source_type": "official_documentation",
+            "evidence": "Diffusers 官方文档介绍 Stable Diffusion 管线、调度器、条件控制和微调。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-115",
+      "skill": "Optimization",
+      "description": {
+        "brief": "在约束条件下寻找目标函数最优或近似最优解的数学建模与算法方法",
+        "target_roles": [
+          "优化算法工程师",
+          "运筹工程师",
+          "机器学习工程师"
+        ],
+        "value_proposition": "把资源分配、参数选择和调度问题转化为可计算的决策方案",
+        "use_cases": [
+          "排产和路径规划",
+          "模型训练参数优化",
+          "成本、收益和资源配置"
+        ],
+        "core_topics": [
+          "目标函数、约束和可行域",
+          "梯度、凸优化和数值稳定性",
+          "线性/整数规划、启发式与结果验证"
+        ],
+        "evidence": [
+          {
+            "title": "SciPy Optimize Documentation",
+            "url": "https://docs.scipy.org/doc/scipy/reference/optimize.html",
+            "source_type": "official_documentation",
+            "evidence": "SciPy 官方文档提供最小化、约束优化、根求解和线性规划接口。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-116",
+      "skill": "AOI",
+      "description": {
+        "brief": "利用机器视觉自动检查印刷电路板或产品外观和装配缺陷的自动光学检测技术",
+        "target_roles": [
+          "机器视觉工程师",
+          "电子制造工艺工程师",
+          "质量工程师"
+        ],
+        "value_proposition": "以稳定、可重复的视觉规则替代部分人工目检，提高生产检测速度和一致性",
+        "use_cases": [
+          "PCB 焊点检测",
+          "元件缺失和偏移检测",
+          "外观缺陷筛查"
+        ],
+        "core_topics": [
+          "光源、相机和标定",
+          "模板、几何和缺陷特征",
+          "误报漏报、阈值、SPC 与产线集成"
+        ],
+        "evidence": [
+          {
+            "title": "Cognex Automated Optical Inspection",
+            "url": "https://www.cognex.com/what-is-machine-vision/applications/inspection",
+            "source_type": "official_product_page",
+            "evidence": "Cognex 官方资料介绍机器视觉在装配和缺陷检测中的工业应用。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-117",
+      "skill": "CDN",
+      "description": {
+        "brief": "将静态或可缓存内容分发到靠近用户的边缘节点的内容分发网络",
+        "target_roles": [
+          "云网络工程师",
+          "Web 运维工程师",
+          "平台架构师"
+        ],
+        "value_proposition": "减少跨地域网络距离和源站压力，改善静态资源与媒体访问延迟",
+        "use_cases": [
+          "网站静态资源",
+          "视频和大文件分发",
+          "API 边缘缓存与防护"
+        ],
+        "core_topics": [
+          "缓存键、TTL 和回源",
+          "域名、HTTPS 和边缘规则",
+          "刷新、日志、流量计费与安全"
+        ],
+        "evidence": [
+          {
+            "title": "Cloudflare CDN Learning Center",
+            "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/",
+            "source_type": "official_reference",
+            "evidence": "Cloudflare 官方资料解释 CDN 的边缘节点、缓存、回源和性能作用。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-118",
+      "skill": "ETL",
+      "description": {
+        "brief": "从源系统抽取数据、转换清洗并加载到目标数据仓库或数据平台的数据集成流程",
+        "target_roles": [
+          "数据工程师",
+          "数仓开发工程师",
+          "数据治理工程师"
+        ],
+        "value_proposition": "将异构源数据变成结构一致、可追踪和可消费的数据集",
+        "use_cases": [
+          "业务库到数仓",
+          "日志和文件汇聚",
+          "主数据同步"
+        ],
+        "core_topics": [
+          "连接器、增量抽取和 CDC",
+          "清洗、映射、去重和质量规则",
+          "调度、幂等、监控与失败重跑"
+        ],
+        "evidence": [
+          {
+            "title": "AWS Prescriptive Guidance - ETL",
+            "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/modern-data-centric-use-case/etl.html",
+            "source_type": "official_documentation",
+            "evidence": "AWS 官方指导资料按抽取、转换、加载和数据管道组织 ETL 实践。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-119",
+      "skill": "GPU",
+      "description": {
+        "brief": "以大量并行计算核心处理图形、矩阵和通用数据并行任务的图形处理器",
+        "target_roles": [
+          "GPU/加速工程师",
+          "深度学习工程师",
+          "高性能计算工程师"
+        ],
+        "value_proposition": "将适合并行化的计算从 CPU 转移到高吞吐硬件，缩短训练、渲染和推理时间",
+        "use_cases": [
+          "深度学习训练",
+          "科学计算和仿真",
+          "实时渲染与视频处理"
+        ],
+        "core_topics": [
+          "线程层次、内存层次和并行模型",
+          "CUDA/图形 API 与 Kernel",
+          "显存、带宽、性能分析和资源隔离"
+        ],
+        "evidence": [
+          {
+            "title": "NVIDIA CUDA Programming Guide",
+            "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+            "source_type": "official_documentation",
+            "evidence": "NVIDIA 官方 CUDA 指南说明 GPU 线程、内存、Kernel 和并行执行模型。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-120",
+      "skill": "SPI",
+      "description": {
+        "brief": "用于处理器与外设之间高速短距离同步串行通信的总线协议",
+        "target_roles": [
+          "嵌入式工程师",
+          "固件工程师",
+          "硬件工程师"
+        ],
+        "value_proposition": "以简单的全双工接口连接传感器、存储器和转换器等外设",
+        "use_cases": [
+          "传感器读写",
+          "Flash 和显示屏连接",
+          "ADC/DAC 外设通信"
+        ],
+        "core_topics": [
+          "时钟极性和相位",
+          "片选与数据帧",
+          "驱动时序、速率和信号完整性"
+        ],
+        "evidence": [
+          {
+            "title": "Linux SPI Documentation",
+            "url": "https://www.kernel.org/doc/html/latest/spi/index.html",
+            "source_type": "official_documentation",
+            "evidence": "Linux 内核官方文档介绍 SPI 控制器、设备、协议驱动和用户空间接口。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-121",
+      "skill": "SAS",
+      "description": {
+        "brief": "面向统计分析、数据管理、建模和行业报表的商业分析软件平台",
+        "target_roles": [
+          "统计分析师",
+          "数据科学家",
+          "风险分析师"
+        ],
+        "value_proposition": "以成熟的统计过程、数据治理和审计能力支持可复现的分析工作",
+        "use_cases": [
+          "临床和生命科学分析",
+          "金融风险建模",
+          "企业统计报表"
+        ],
+        "core_topics": [
+          "DATA/PROC 语言",
+          "回归、分类和时间序列",
+          "数据质量、宏、报表与模型验证"
+        ],
+        "evidence": [
+          {
+            "title": "SAS Documentation",
+            "url": "https://documentation.sas.com/",
+            "source_type": "official_documentation",
+            "evidence": "SAS 官方文档覆盖数据管理、统计过程、建模、宏和报表能力。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-122",
+      "skill": "JVM",
+      "description": {
+        "brief": "执行 Java 字节码并提供内存管理、垃圾回收、线程和运行时服务的虚拟机",
+        "target_roles": [
+          "Java 性能工程师",
+          "Java 后端工程师",
+          "平台运维工程师"
+        ],
+        "value_proposition": "通过运行时优化和自动内存管理支撑跨平台 Java 应用的稳定运行",
+        "use_cases": [
+          "Java 服务运行",
+          "JVM 性能调优",
+          "高并发应用诊断"
+        ],
+        "core_topics": [
+          "类加载和字节码",
+          "堆、栈、元空间和垃圾回收",
+          "JIT、线程、监控与故障分析"
+        ],
+        "evidence": [
+          {
+            "title": "Java Virtual Machine Specification",
+            "url": "https://docs.oracle.com/javase/specs/",
+            "source_type": "official_specification",
+            "evidence": "Oracle Java 规范页面提供 JVM 规范、类文件格式和 Java 平台规范。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-123",
+      "skill": "USB",
+      "description": {
+        "brief": "用于主机、设备和外设之间连接、供电和数据传输的通用串行总线标准",
+        "target_roles": [
+          "嵌入式工程师",
+          "驱动开发工程师",
+          "硬件工程师"
+        ],
+        "value_proposition": "用标准化接口降低设备连接、枚举和驱动集成成本",
+        "use_cases": [
+          "外设连接",
+          "固件升级",
+          "数据采集设备"
+        ],
+        "core_topics": [
+          "设备枚举、配置和端点",
+          "控制、批量、中断和等时传输",
+          "供电、兼容性、驱动与调试"
+        ],
+        "evidence": [
+          {
+            "title": "USB-IF Specifications",
+            "url": "https://www.usb.org/documents",
+            "source_type": "industry_standard",
+            "evidence": "USB Implementers Forum 发布 USB 总线、设备类和连接器相关规范。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-124",
+      "skill": "GIS",
+      "description": {
+        "brief": "用于采集、管理、分析和可视化地理空间数据的信息技术体系",
+        "target_roles": [
+          "GIS 工程师",
+          "测绘工程师",
+          "空间数据分析师"
+        ],
+        "value_proposition": "把位置、属性和空间关系结合起来支持规划、运营和资源决策",
+        "use_cases": [
+          "专题地图",
+          "空间查询和分析",
+          "城市、交通和自然资源管理"
+        ],
+        "core_topics": [
+          "坐标系、投影和空间数据模型",
+          "空间查询、叠加和网络分析",
+          "制图、服务发布和数据质量"
+        ],
+        "evidence": [
+          {
+            "title": "OGC Standards",
+            "url": "https://www.ogc.org/standards/",
+            "source_type": "industry_standard",
+            "evidence": "开放地理空间联盟维护地理数据、服务、坐标和空间互操作标准。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-125",
+      "skill": "SEO",
+      "description": {
+        "brief": "通过内容、结构和外部信号提升网页在搜索引擎自然结果中可见性的实践",
+        "target_roles": [
+          "SEO 专员",
+          "数字营销经理",
+          "增长产品经理"
+        ],
+        "value_proposition": "以长期自然流量获取潜在用户并降低对付费投放的依赖",
+        "use_cases": [
+          "关键词和内容规划",
+          "站点技术优化",
+          "搜索流量分析"
+        ],
+        "core_topics": [
+          "搜索意图和关键词",
+          "页面结构、抓取和索引",
+          "内容质量、链接和效果度量"
+        ],
+        "evidence": [
+          {
+            "title": "Google SEO Starter Guide",
+            "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+            "source_type": "official_guidance",
+            "evidence": "Google 官方指南介绍可抓取内容、页面结构、标题、链接和搜索表现基础。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-126",
+      "skill": "AGV",
+      "description": {
+        "brief": "按照规划路线或现场引导自动运输物料的无人搬运车系统",
+        "target_roles": [
+          "移动机器人工程师",
+          "物流自动化工程师",
+          "工业控制工程师"
+        ],
+        "value_proposition": "减少厂内重复搬运并提升物料流转的可预测性和安全性",
+        "use_cases": [
+          "仓储搬运",
+          "生产线送料",
+          "工厂无人运输"
+        ],
+        "core_topics": [
+          "导航、定位和路径规划",
+          "车辆控制、避障和调度",
+          "任务管理、地图、充电与安全"
+        ],
+        "evidence": [
+          {
+            "title": "MiR Autonomous Mobile Robots",
+            "url": "https://mobile-industrial-robots.com/solutions/",
+            "source_type": "official_product_reference",
+            "evidence": "工业移动机器人资料展示自主搬运、导航、任务调度和安全应用。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-127",
+      "skill": "STM32",
+      "description": {
+        "brief": "STMicroelectronics 基于 Arm Cortex-M 的微控制器产品和开发生态",
+        "target_roles": [
+          "嵌入式工程师",
+          "固件工程师",
+          "硬件工程师"
+        ],
+        "value_proposition": "提供丰富外设、低功耗型号和工具链，适合从原型到量产的嵌入式产品",
+        "use_cases": [
+          "传感器和控制终端",
+          "电机与电源控制",
+          "IoT 设备固件"
+        ],
+        "core_topics": [
+          "芯片选型、时钟和启动",
+          "HAL/LL、GPIO、定时器和通信",
+          "CubeMX、调试、低功耗与 OTA"
+        ],
+        "evidence": [
+          {
+            "title": "STM32 Documentation",
+            "url": "https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html",
+            "source_type": "official_product_page",
+            "evidence": "ST 官方 STM32 页面提供系列、数据手册、参考手册和开发工具入口。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-128",
+      "skill": "MapReduce",
+      "description": {
+        "brief": "将大规模数据处理拆分为 Map 并行映射和 Reduce 汇总阶段的分布式计算模型",
+        "target_roles": [
+          "大数据开发工程师",
+          "Hadoop 工程师",
+          "数据工程师"
+        ],
+        "value_proposition": "用数据分片和容错任务处理海量离线数据，并隐藏部分分布式执行细节",
+        "use_cases": [
+          "日志统计",
+          "倒排索引",
+          "批量聚合和数据转换"
+        ],
+        "core_topics": [
+          "Map、Shuffle 和 Reduce",
+          "键值模型、分区和排序",
+          "容错、数据倾斜、Combiner 与性能"
+        ],
+        "evidence": [
+          {
+            "title": "Hadoop MapReduce Tutorial",
+            "url": "https://hadoop.apache.org/docs/current/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html",
+            "source_type": "official_documentation",
+            "evidence": "Hadoop 官方教程说明 MapReduce 编程模型、输入输出、Shuffle 和任务执行。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-129",
+      "skill": "SOC",
+      "description": {
+        "brief": "安全运营中心，通过人员、流程和技术持续监测、分析并响应网络安全事件",
+        "target_roles": [
+          "安全运营工程师",
+          "SOC 分析师",
+          "网络安全工程师"
+        ],
+        "value_proposition": "集中发现异常、关联告警并缩短安全事件的响应和恢复时间",
+        "use_cases": [
+          "SIEM 告警分析",
+          "威胁狩猎",
+          "入侵事件响应"
+        ],
+        "core_topics": [
+          "日志采集和事件规范化",
+          "检测规则、关联分析和威胁情报",
+          "分级响应、取证、演练与度量"
+        ],
+        "evidence": [
+          {
+            "title": "NIST Computer Security Incident Handling Guide",
+            "url": "https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final",
+            "source_type": "public_framework",
+            "evidence": "NIST 指南定义事件响应团队、准备、检测分析、遏制根除和恢复流程。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-130",
+      "skill": "GBDT",
+      "description": {
+        "brief": "通过逐轮拟合前序残差、累加决策树来构建强预测器的梯度提升树方法",
+        "target_roles": [
+          "机器学习工程师",
+          "数据科学家",
+          "风控算法工程师"
+        ],
+        "value_proposition": "在表格数据上以较强的非线性建模和特征交互能力获得稳健基线",
+        "use_cases": [
+          "风控评分",
+          "用户转化预测",
+          "排序和回归"
+        ],
+        "core_topics": [
+          "损失、残差和树模型",
+          "学习率、树深和正则化",
+          "缺失值、类别特征、解释与验证"
+        ],
+        "evidence": [
+          {
+            "title": "scikit-learn Gradient Boosting",
+            "url": "https://scikit-learn.org/stable/modules/ensemble.html#gradient-boosting",
+            "source_type": "official_documentation",
+            "evidence": "scikit-learn 官方文档介绍梯度提升树、损失函数、参数和集成方法。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-131",
+      "skill": "Perl",
+      "description": {
+        "brief": "擅长文本处理、系统管理和脚本自动化的动态编程语言",
+        "target_roles": [
+          "系统运维工程师",
+          "构建工具开发工程师",
+          "遗留系统维护工程师"
+        ],
+        "value_proposition": "用强大的字符串、正则和文件处理能力快速完成系统级自动化",
+        "use_cases": [
+          "日志和文本批处理",
+          "系统管理脚本",
+          "遗留工具链维护"
+        ],
+        "core_topics": [
+          "标量、数组、哈希和正则表达式",
+          "文件、进程和模块",
+          "错误处理、测试与脚本安全"
+        ],
+        "evidence": [
+          {
+            "title": "Perl Documentation",
+            "url": "https://perldoc.perl.org/",
+            "source_type": "official_documentation",
+            "evidence": "Perl 官方文档提供语言、正则、模块、命令行和标准库资料。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-132",
+      "skill": "SoC",
+      "description": {
+        "brief": "将处理器核心、存储器、接口和专用加速单元集成到单一芯片的系统级芯片设计",
+        "target_roles": [
+          "芯片设计工程师",
+          "嵌入式系统工程师",
+          "硬件架构师"
+        ],
+        "value_proposition": "在有限功耗和面积内集成完整计算系统，降低设备体积和部件通信成本",
+        "use_cases": [
+          "手机和边缘设备",
+          "智能摄像头",
+          "汽车和工业控制芯片"
+        ],
+        "core_topics": [
+          "处理器、总线和存储层次",
+          "外设、加速器和片上互连",
+          "功耗、启动、安全和验证"
+        ],
+        "evidence": [
+          {
+            "title": "Arm SystemReady",
+            "url": "https://www.arm.com/architecture/system-architectures/systemready",
+            "source_type": "official_architecture_reference",
+            "evidence": "Arm 官方资料说明 SoC 系统架构、硬件接口和软件可启动性生态。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-133",
+      "skill": "Flume",
+      "description": {
+        "brief": "Apache Hadoop 生态中用于可靠采集、聚合并传输日志和事件数据的分布式服务",
+        "target_roles": [
+          "大数据开发工程师",
+          "日志平台工程师",
+          "数据采集工程师"
+        ],
+        "value_proposition": "以可配置的 Source-Channel-Sink 管道把分散日志送入 HDFS 或消息系统",
+        "use_cases": [
+          "服务器日志采集",
+          "数据流汇聚",
+          "HDFS/Kafka 数据入口"
+        ],
+        "core_topics": [
+          "Source、Channel 和 Sink",
+          "事务、可靠性和容量",
+          "拦截器、配置、监控与故障恢复"
+        ],
+        "evidence": [
+          {
+            "title": "Apache Flume User Guide",
+            "url": "https://flume.apache.org/FlumeUserGuide.html",
+            "source_type": "official_documentation",
+            "evidence": "Apache Flume 官方指南介绍事件模型、Source、Channel、Sink 和配置。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-134",
+      "skill": "AE",
+      "description": {
+        "brief": "Adobe After Effects，用于动态图形、视觉特效、合成和视频动画制作的软件",
+        "target_roles": [
+          "动态图形设计师",
+          "影视后期工程师",
+          "视觉特效设计师"
+        ],
+        "value_proposition": "通过图层、关键帧和合成工具制作可控的动画与视觉效果",
+        "use_cases": [
+          "片头和宣传动画",
+          "视频特效合成",
+          "UI 动效和品牌视觉"
+        ],
+        "core_topics": [
+          "合成、图层和关键帧",
+          "遮罩、跟踪、表达式和特效",
+          "渲染、编码和素材管理"
+        ],
+        "evidence": [
+          {
+            "title": "Adobe After Effects User Guide",
+            "url": "https://helpx.adobe.com/after-effects/user-guide.html",
+            "source_type": "official_documentation",
+            "evidence": "Adobe 官方指南覆盖合成、动画、跟踪、特效、渲染和导出。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-135",
+      "skill": "GPS",
+      "description": {
+        "brief": "利用卫星导航信号确定设备位置、速度和时间的全球定位技术",
+        "target_roles": [
+          "导航算法工程师",
+          "GIS 工程师",
+          "车载系统工程师"
+        ],
+        "value_proposition": "为户外设备和空间应用提供统一的绝对位置参考",
+        "use_cases": [
+          "车辆导航",
+          "轨迹采集",
+          "测绘和位置服务"
+        ],
+        "core_topics": [
+          "坐标和时间基准",
+          "定位误差、DOP 和差分",
+          "轨迹处理、地图匹配和传感器融合"
+        ],
+        "evidence": [
+          {
+            "title": "GPS.gov",
+            "url": "https://www.gps.gov/systems/gps/",
+            "source_type": "public_authority_reference",
+            "evidence": "美国政府 GPS 官方资料介绍空间段、控制段、用户设备和定位服务。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-136",
+      "skill": "BIM",
+      "description": {
+        "brief": "以数字化建筑信息模型贯穿设计、施工和运维生命周期的建筑信息管理方法",
+        "target_roles": [
+          "BIM 工程师",
+          "建筑设计师",
+          "工程项目经理"
+        ],
+        "value_proposition": "把几何、材料、进度和成本信息关联起来，减少施工协作中的信息冲突",
+        "use_cases": [
+          "建筑和机电设计",
+          "碰撞检查",
+          "施工进度和设施运维"
+        ],
+        "core_topics": [
+          "模型、族和信息属性",
+          "协同、碰撞和版本",
+          "IFC 交换、4D/5D 和竣工运维"
+        ],
+        "evidence": [
+          {
+            "title": "buildingSMART IFC",
+            "url": "https://www.buildingsmart.org/standards/bsi-standards/industry-foundation-classes/",
+            "source_type": "industry_standard",
+            "evidence": "buildingSMART 官方标准介绍 IFC 建筑信息模型交换和协同基础。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-137",
+      "skill": "BMS",
+      "description": {
+        "brief": "建筑管理系统，集中监控和控制建筑中的暖通、照明、能源和安全设备",
+        "target_roles": [
+          "楼宇自动化工程师",
+          "建筑运维工程师",
+          "能源管理工程师"
+        ],
+        "value_proposition": "统一设备数据和控制策略，改善建筑舒适度、能耗和运行维护效率",
+        "use_cases": [
+          "楼宇能源监控",
+          "暖通空调控制",
+          "报警和设备运维"
+        ],
+        "core_topics": [
+          "点位、设备和控制回路",
+          "BACnet/Modbus 通信",
+          "趋势、报警、权限和能源分析"
+        ],
+        "evidence": [
+          {
+            "title": "ASHRAE Building Automation Systems",
+            "url": "https://www.ashrae.org/technical-resources/bookstore/standard-135",
+            "source_type": "industry_standard",
+            "evidence": "ASHRAE 标准资料涉及建筑自动化系统通信和设备互操作。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-138",
+      "skill": "DB2",
+      "description": {
+        "brief": "IBM 提供的企业级关系型数据库平台，支持事务、分析和多种部署形态",
+        "target_roles": [
+          "DB2 数据库管理员",
+          "企业应用开发工程师",
+          "数据平台工程师"
+        ],
+        "value_proposition": "为大型业务提供 SQL、事务、压缩、备份和高可用数据库能力",
+        "use_cases": [
+          "银行和保险核心系统",
+          "大型企业事务库",
+          "批处理和分析数据库"
+        ],
+        "core_topics": [
+          "SQL、表空间和索引",
+          "锁、事务和优化器",
+          "备份恢复、HADR、权限与监控"
+        ],
+        "evidence": [
+          {
+            "title": "IBM Db2 Documentation",
+            "url": "https://www.ibm.com/docs/en/db2",
+            "source_type": "official_documentation",
+            "evidence": "IBM 官方文档覆盖 Db2 SQL、管理、高可用、备份和性能主题。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-139",
+      "skill": "CANoe",
+      "description": {
+        "brief": "Vector 提供的汽车网络仿真、测试、诊断和 ECU 分析工具",
+        "target_roles": [
+          "汽车电子测试工程师",
+          "CAN 总线工程师",
+          "ADAS 验证工程师"
+        ],
+        "value_proposition": "在真实 ECU 或仿真环境中验证车载通信、诊断和控制逻辑",
+        "use_cases": [
+          "CAN/LIN/FlexRay 测试",
+          "ECU 仿真和诊断",
+          "自动化回归与 HIL 集成"
+        ],
+        "core_topics": [
+          "网络数据库和报文",
+          "CAPL、面板和测试模块",
+          "诊断、仿真、测量与报告"
+        ],
+        "evidence": [
+          {
+            "title": "Vector CANoe",
+            "url": "https://www.vector.com/int/en/products/products-a-z/software/canoe/",
+            "source_type": "official_product_page",
+            "evidence": "Vector 官方产品页介绍 CANoe 的网络仿真、分析、测试和诊断能力。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-140",
+      "skill": "SOA",
+      "description": {
+        "brief": "以可复用、松耦合服务组织企业应用能力的面向服务架构方法",
+        "target_roles": [
+          "企业架构师",
+          "集成架构师",
+          "后端架构师"
+        ],
+        "value_proposition": "通过服务边界和契约隔离系统变化，促进跨应用能力复用和集成",
+        "use_cases": [
+          "企业系统集成",
+          "共享业务服务",
+          "遗留系统能力封装"
+        ],
+        "core_topics": [
+          "服务契约、边界和治理",
+          "消息、编排和集成模式",
+          "版本、监控、安全与事务"
+        ],
+        "evidence": [
+          {
+            "title": "OASIS SOA Reference Model",
+            "url": "https://www.oasis-open.org/standards/soa/",
+            "source_type": "industry_standard",
+            "evidence": "OASIS SOA 资料定义服务、可见性、交互和服务导向的基本概念。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-141",
+      "skill": "NPU",
+      "description": {
+        "brief": "针对神经网络张量和算子进行专门加速的神经网络处理器或加速单元",
+        "target_roles": [
+          "AI 芯片工程师",
+          "边缘 AI 工程师",
+          "模型部署工程师"
+        ],
+        "value_proposition": "以较低功耗在端侧或专用设备上执行神经网络推理",
+        "use_cases": [
+          "手机 AI",
+          "摄像头边缘推理",
+          "智能终端和车载感知"
+        ],
+        "core_topics": [
+          "算子、张量和数据流",
+          "量化、编译器和内存带宽",
+          "模型转换、运行时与性能评估"
+        ],
+        "evidence": [
+          {
+            "title": "Arm Ethos-N NPU Documentation",
+            "url": "https://developer.arm.com/Processors/Machine-Learning/Arm-Ethos-N",
+            "source_type": "official_architecture_reference",
+            "evidence": "Arm 官方资料展示 NPU 的神经网络算子、量化和边缘推理定位。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-142",
+      "skill": "ISP",
+      "description": {
+        "brief": "对摄像头原始图像进行去噪、曝光、颜色和细节处理的图像信号处理流水线",
+        "target_roles": [
+          "相机算法工程师",
+          "图像处理工程师",
+          "ISP 调优工程师"
+        ],
+        "value_proposition": "将传感器 Bayer 数据转换为视觉质量稳定的可用图像",
+        "use_cases": [
+          "手机相机",
+          "车载摄像头",
+          "工业相机图像质量调优"
+        ],
+        "core_topics": [
+          "黑电平、坏点和去噪",
+          "白平衡、曝光、色彩和 HDR",
+          "锐化、Gamma、调参与图像质量评估"
+        ],
+        "evidence": [
+          {
+            "title": "libcamera Documentation",
+            "url": "https://libcamera.org/docs.html",
+            "source_type": "official_documentation",
+            "evidence": "libcamera 官方文档说明摄像头管线、传感器控制和图像处理集成。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-143",
+      "skill": "UE4",
+      "description": {
+        "brief": "Unreal Engine 4，提供实时渲染、物理、蓝图、动画和资源管线的三维引擎",
+        "target_roles": [
+          "UE 游戏开发工程师",
+          "实时三维开发工程师",
+          "虚拟仿真工程师"
+        ],
+        "value_proposition": "以高质量渲染和成熟编辑器快速构建游戏、仿真和交互式三维应用",
+        "use_cases": [
+          "3D 游戏",
+          "建筑和工业可视化",
+          "VR/仿真应用"
+        ],
+        "core_topics": [
+          "Actor、Component 和 Level",
+          "C++、Blueprint、物理和动画",
+          "材质、光照、资源管理与性能"
+        ],
+        "evidence": [
+          {
+            "title": "Unreal Engine Documentation",
+            "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine",
+            "source_type": "official_documentation",
+            "evidence": "Epic 官方文档覆盖 Unreal 编辑器、Blueprint、C++、渲染、动画和打包。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-144",
+      "skill": "Flutter",
+      "description": {
+        "brief": "使用 Dart 和统一渲染框架构建 Android、iOS、Web 与桌面界面的跨平台 UI SDK",
+        "target_roles": [
+          "Flutter 开发工程师",
+          "移动端开发工程师",
+          "跨平台应用工程师"
+        ],
+        "value_proposition": "以一套组件和代码基础覆盖多平台界面，同时保持较强的交互和渲染控制",
+        "use_cases": [
+          "移动 App",
+          "桌面和 Web 客户端",
+          "企业跨平台原型"
+        ],
+        "core_topics": [
+          "Widget、布局和状态",
+          "Dart 异步与包管理",
+          "导航、平台通道、测试与发布"
+        ],
+        "evidence": [
+          {
+            "title": "Flutter Documentation",
+            "url": "https://docs.flutter.dev/",
+            "source_type": "official_documentation",
+            "evidence": "Flutter 官方文档覆盖 Widget、布局、状态、平台集成、测试和发布。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-145",
+      "skill": "Axure",
+      "description": {
+        "brief": "用于绘制交互原型、页面流程和可点击产品演示的产品设计工具",
+        "target_roles": [
+          "产品经理",
+          "交互设计师",
+          "用户体验设计师"
+        ],
+        "value_proposition": "在开发前验证页面结构、交互逻辑和业务流程，降低需求沟通成本",
+        "use_cases": [
+          "Web/App 原型",
+          "复杂表单和流程演示",
+          "需求评审与验收"
+        ],
+        "core_topics": [
+          "组件、母版和布局",
+          "交互状态、条件和变量",
+          "自适应视图、注释、共享与交付"
+        ],
+        "evidence": [
+          {
+            "title": "Axure Documentation",
+            "url": "https://docs.axure.com/axure-cloud/",
+            "source_type": "official_documentation",
+            "evidence": "Axure 官方文档覆盖原型、交互、组件、团队协作和发布。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-146",
+      "skill": "AutoCAD",
+      "description": {
+        "brief": "用于二维制图、三维建模和工程图纸管理的计算机辅助设计软件",
+        "target_roles": [
+          "CAD 设计师",
+          "机械/建筑工程师",
+          "工程制图员"
+        ],
+        "value_proposition": "以精确的几何绘图、图层和标注能力提高工程设计与制图效率",
+        "use_cases": [
+          "机械零件图",
+          "建筑平面图",
+          "工程施工和制造图纸"
+        ],
+        "core_topics": [
+          "坐标、图层和精确绘图",
+          "块、标注、约束和布局",
+          "三维建模、格式交换与打印"
+        ],
+        "evidence": [
+          {
+            "title": "AutoCAD Help",
+            "url": "https://help.autodesk.com/view/ACD/2025/ENU/",
+            "source_type": "official_documentation",
+            "evidence": "Autodesk 官方帮助介绍 AutoCAD 绘图、图层、标注、块和图纸输出。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-147",
+      "skill": "FPGA",
+      "description": {
+        "brief": "通过可编程逻辑单元实现并行、低延迟硬件电路的器件和开发技术",
+        "target_roles": [
+          "FPGA 工程师",
+          "数字电路工程师",
+          "硬件加速工程师"
+        ],
+        "value_proposition": "在保持硬件级并行性能的同时提供可重配置能力",
+        "use_cases": [
+          "信号处理",
+          "视频和网络加速",
+          "原型验证"
+        ],
+        "core_topics": [
+          "RTL 建模和时序",
+          "综合、布局布线与约束",
+          "仿真、调试、接口和板级验证"
+        ],
+        "evidence": [
+          {
+            "title": "AMD Vivado Documentation",
+            "url": "https://docs.amd.com/r/en-US/ug910-vivado-getting-started",
+            "source_type": "official_documentation",
+            "evidence": "AMD 官方 Vivado 文档展示 FPGA 工程创建、综合、实现、约束和生成比特流流程。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-148",
+      "skill": "RTOS",
+      "description": {
+        "brief": "以确定性调度和实时响应为目标的嵌入式操作系统",
+        "target_roles": [
+          "嵌入式软件工程师",
+          "实时系统工程师",
+          "机器人软件工程师"
+        ],
+        "value_proposition": "让设备任务在可预测的时间约束内完成并协调并发资源",
+        "use_cases": [
+          "电机控制",
+          "车载 ECU",
+          "工业和机器人实时任务"
+        ],
+        "core_topics": [
+          "任务调度与优先级",
+          "同步、队列和中断",
+          "内存、时钟、低功耗与实时性分析"
+        ],
+        "evidence": [
+          {
+            "title": "FreeRTOS Kernel Book",
+            "url": "https://www.freertos.org/documentation/02-Kernel/05-RTOS-implementation-tutorial/index.html",
+            "source_type": "official_documentation",
+            "evidence": "FreeRTOS 官方资料介绍任务、队列、信号量、定时器和实时内核机制。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-149",
+      "skill": "BERT",
+      "description": {
+        "brief": "以双向 Transformer 编码器预训练语言表示、再针对下游任务微调的 NLP 模型",
+        "target_roles": [
+          "NLP 工程师",
+          "搜索算法工程师",
+          "文本理解算法工程师"
+        ],
+        "value_proposition": "用上下文相关的语言表示提升分类、序列标注和问答等理解任务效果",
+        "use_cases": [
+          "文本分类",
+          "命名实体识别",
+          "语义匹配和抽取式问答"
+        ],
+        "core_topics": [
+          "Masked Language Model 和预训练",
+          "Token、位置编码和注意力",
+          "微调、任务头、评测与蒸馏"
+        ],
+        "evidence": [
+          {
+            "title": "BERT Paper",
+            "url": "https://arxiv.org/abs/1810.04805",
+            "source_type": "primary_paper",
+            "evidence": "BERT 原始论文定义双向 Transformer 预训练和下游任务微调方法。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-150",
+      "skill": "SFT",
+      "description": {
+        "brief": "监督微调，通过带有期望输出的标注样本调整预训练模型行为的方法",
+        "target_roles": [
+          "大模型训练工程师",
+          "NLP 算法工程师",
+          "模型应用工程师"
+        ],
+        "value_proposition": "让通用预训练模型学习特定任务、格式、领域语言和回答风格",
+        "use_cases": [
+          "指令遵循训练",
+          "领域问答模型",
+          "结构化输出和代码模型适配"
+        ],
+        "core_topics": [
+          "指令数据格式和质量",
+          "损失、标签屏蔽和训练配置",
+          "验证集、过拟合、评测与安全"
+        ],
+        "evidence": [
+          {
+            "title": "Hugging Face TRL SFTTrainer",
+            "url": "https://huggingface.co/docs/trl/en/sft_trainer",
+            "source_type": "official_documentation",
+            "evidence": "Hugging Face TRL 官方文档介绍监督微调数据、训练器、损失和配置。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-151",
+      "skill": "RLHF",
+      "description": {
+        "brief": "利用人类偏好反馈训练奖励模型并优化语言模型行为的对齐方法",
+        "target_roles": [
+          "大模型对齐工程师",
+          "NLP 研究员",
+          "模型评测工程师"
+        ],
+        "value_proposition": "把人类对有用、诚实和安全的偏好转化为模型优化信号",
+        "use_cases": [
+          "对话助手对齐",
+          "安全拒答训练",
+          "偏好排序和回答质量优化"
+        ],
+        "core_topics": [
+          "偏好数据和标注一致性",
+          "奖励模型和比较损失",
+          "PPO/DPO 对比、评测、偏差与安全"
+        ],
+        "evidence": [
+          {
+            "title": "InstructGPT Paper",
+            "url": "https://arxiv.org/abs/2203.02155",
+            "source_type": "primary_paper",
+            "evidence": "InstructGPT 论文描述监督微调、奖励模型和人类反馈强化学习的对齐流程。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-152",
+      "skill": "CVPR",
+      "description": {
+        "brief": "计算机视觉与模式识别领域的重要学术会议及其论文、竞赛和研究社区资源",
+        "target_roles": [
+          "计算机视觉研究员",
+          "视觉算法工程师",
+          "研究型算法工程师"
+        ],
+        "value_proposition": "帮助从同行评审论文和公开基准中跟踪视觉算法进展与实验方法",
+        "use_cases": [
+          "论文调研",
+          "视觉模型复现",
+          "数据集和竞赛方法分析"
+        ],
+        "core_topics": [
+          "论文检索和复现",
+          "检测、分割、识别和三维视觉",
+          "数据集、指标、消融和实验规范"
+        ],
+        "evidence": [
+          {
+            "title": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+            "url": "https://cvpr.thecvf.com/",
+            "source_type": "official_conference_page",
+            "evidence": "CVPR 官方会议页面提供会议论文、专题、竞赛和视觉研究社区信息。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-153",
+      "skill": "POC",
+      "description": {
+        "brief": "Proof of Concept，针对关键技术或业务假设制作的可验证性原型",
+        "target_roles": [
+          "技术产品经理",
+          "解决方案架构师",
+          "研发负责人"
+        ],
+        "value_proposition": "在大规模投入前验证可行性、关键风险和用户价值，减少错误决策成本",
+        "use_cases": [
+          "新技术选型",
+          "客户方案验证",
+          "AI/数据项目可行性演示"
+        ],
+        "core_topics": [
+          "假设、成功标准和范围",
+          "最小实验、数据和指标",
+          "风险记录、结论和转量产计划"
+        ],
+        "evidence": [
+          {
+            "title": "NIST Technology Readiness Levels",
+            "url": "https://www.nasa.gov/directorates/stmd/space-tech-research-grants/technology-readiness-levels/",
+            "source_type": "public_framework",
+            "evidence": "技术成熟度资料将概念验证视为从原理到工程化成熟过程中的验证步骤。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-154",
+      "skill": "ZooKeeper",
+      "description": {
+        "brief": "提供分布式协调、命名、配置管理和选主服务的一致性协调系统",
+        "target_roles": [
+          "分布式系统工程师",
+          "大数据平台工程师",
+          "中间件工程师"
+        ],
+        "value_proposition": "为分布式服务提供可靠的元数据、临时节点、监听和领导者选举机制",
+        "use_cases": [
+          "服务发现",
+          "分布式锁和选主",
+          "Kafka/HBase 集群协调"
+        ],
+        "core_topics": [
+          "ZNode、Session 和 Watch",
+          "ZAB、一致性和选举",
+          "权限、ACL、集群部署与故障恢复"
+        ],
+        "evidence": [
+          {
+            "title": "Apache ZooKeeper Documentation",
+            "url": "https://zookeeper.apache.org/doc/current/",
+            "source_type": "official_documentation",
+            "evidence": "Apache ZooKeeper 官方文档介绍数据模型、客户端、Watcher、一致性和运维。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-155",
+      "skill": "UML",
+      "description": {
+        "brief": "用于可视化、描述和记录软件系统结构及行为的统一建模语言",
+        "target_roles": [
+          "系统分析师",
+          "软件架构师",
+          "产品和研发负责人"
+        ],
+        "value_proposition": "在编码前用共同符号沟通需求、结构、交互和边界，降低设计误解",
+        "use_cases": [
+          "用例分析",
+          "类和组件设计",
+          "时序、状态和部署说明"
+        ],
+        "core_topics": [
+          "用例、类和对象图",
+          "时序、活动和状态图",
+          "组件、部署、抽象层次与建模边界"
+        ],
+        "evidence": [
+          {
+            "title": "Object Management Group UML",
+            "url": "https://www.omg.org/spec/UML/",
+            "source_type": "industry_standard",
+            "evidence": "OMG 官方 UML 规范定义建模元素、图类型和语义。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-156",
+      "skill": "DNS",
+      "description": {
+        "brief": "将域名解析为 IP 地址或其他资源记录的分布式命名系统",
+        "target_roles": [
+          "网络工程师",
+          "Web 运维工程师",
+          "云平台工程师"
+        ],
+        "value_proposition": "以稳定、可缓存的名称服务解耦应用地址与具体服务器位置",
+        "use_cases": [
+          "网站域名解析",
+          "服务发现",
+          "邮件、CDN 和流量切换"
+        ],
+        "core_topics": [
+          "区域、记录和递归查询",
+          "缓存、TTL 和权威服务器",
+          "DNSSEC、故障排查与流量策略"
+        ],
+        "evidence": [
+          {
+            "title": "RFC 1034 Domain Names",
+            "url": "https://www.rfc-editor.org/rfc/rfc1034",
+            "source_type": "internet_standard",
+            "evidence": "DNS 基础 RFC 定义域名空间、解析器、名称服务器和查询模型。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-157",
+      "skill": "ICCV",
+      "description": {
+        "brief": "计算机视觉领域的重要国际学术会议及其论文、竞赛和研究资源",
+        "target_roles": [
+          "计算机视觉研究员",
+          "视觉算法工程师",
+          "研究型算法工程师"
+        ],
+        "value_proposition": "帮助跟踪视觉理解、生成、三维和机器人方向的前沿研究与实验基准",
+        "use_cases": [
+          "论文阅读和复现",
+          "模型方法调研",
+          "数据集和竞赛分析"
+        ],
+        "core_topics": [
+          "视觉论文检索和复现",
+          "检测、识别、三维和视频",
+          "实验设计、指标和开放数据"
+        ],
+        "evidence": [
+          {
+            "title": "IEEE/CVF International Conference on Computer Vision",
+            "url": "https://iccv.thecvf.com/",
+            "source_type": "official_conference_page",
+            "evidence": "ICCV 官方会议页面提供计算机视觉论文、专题和研究社区信息。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-158",
+      "skill": "Impala",
+      "description": {
+        "brief": "Cloudera 提供的面向 Hadoop 数据的分布式 SQL 查询引擎",
+        "target_roles": [
+          "大数据开发工程师",
+          "数仓开发工程师",
+          "数据分析工程师"
+        ],
+        "value_proposition": "通过 MPP 架构对 HDFS、Hive 表等数据进行低延迟交互式查询",
+        "use_cases": [
+          "数据湖交互分析",
+          "临时查询和报表",
+          "Hive 数据探索"
+        ],
+        "core_topics": [
+          "Impala SQL 和元数据",
+          "分布式执行、分区和文件格式",
+          "统计信息、资源池和查询调优"
+        ],
+        "evidence": [
+          {
+            "title": "Cloudera Impala Documentation",
+            "url": "https://docs.cloudera.com/runtime/latest/impala.html",
+            "source_type": "official_documentation",
+            "evidence": "Cloudera 官方文档介绍 Impala SQL、架构、表、资源管理和性能调优。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-159",
+      "skill": "XGBoost",
+      "description": {
+        "brief": "实现梯度提升树的高性能开源库，支持正则化、并行训练和多种表格数据任务",
+        "target_roles": [
+          "机器学习工程师",
+          "数据科学家",
+          "风控算法工程师"
+        ],
+        "value_proposition": "在结构化数据上提供强预测效果、较好的工程性能和特征重要性分析能力",
+        "use_cases": [
+          "信用风险评分",
+          "点击率和转化预测",
+          "排序、分类和回归"
+        ],
+        "core_topics": [
+          "树提升、目标函数和正则化",
+          "缺失值、特征和参数",
+          "交叉验证、早停、解释与部署"
+        ],
+        "evidence": [
+          {
+            "title": "XGBoost Documentation",
+            "url": "https://xgboost.readthedocs.io/en/stable/",
+            "source_type": "official_documentation",
+            "evidence": "XGBoost 官方文档覆盖树模型、训练参数、评估、分布式和模型保存。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-160",
+      "skill": "LoRA",
+      "description": {
+        "brief": "通过训练低秩适配矩阵而冻结大部分基座参数的参数高效微调方法",
+        "target_roles": [
+          "大模型训练工程师",
+          "NLP 算法工程师",
+          "生成式 AI 工程师"
+        ],
+        "value_proposition": "以较少显存和训练参数完成领域或任务适配，并方便保存多个轻量适配器",
+        "use_cases": [
+          "领域指令微调",
+          "风格和角色适配",
+          "多租户模型适配"
+        ],
+        "core_topics": [
+          "低秩分解和注入位置",
+          "Rank、Alpha、Dropout 和数据",
+          "合并权重、量化微调与评测"
+        ],
+        "evidence": [
+          {
+            "title": "LoRA Paper",
+            "url": "https://arxiv.org/abs/2106.09685",
+            "source_type": "primary_paper",
+            "evidence": "LoRA 原始论文提出冻结预训练权重并训练低秩矩阵的参数高效微调方法。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-161",
+      "skill": "NGS",
+      "description": {
+        "brief": "通常指新一代测序技术，用于大规模并行读取 DNA 或 RNA 序列",
+        "target_roles": [
+          "生物信息工程师",
+          "基因组学分析师",
+          "计算生物学研究员"
+        ],
+        "value_proposition": "以高通量测序数据支持基因变异、表达和群体研究",
+        "use_cases": [
+          "变异检测",
+          "RNA-seq 表达分析",
+          "宏基因组分析"
+        ],
+        "core_topics": [
+          "测序数据质量控制",
+          "比对、组装和定量",
+          "变异注释与结果解释"
+        ],
+        "evidence": [
+          {
+            "title": "NIH National Human Genome Research Institute",
+            "url": "https://www.genome.gov/about-genomics/fact-sheets/DNA-Sequencing-Technologies",
+            "source_type": "public_authority_reference",
+            "evidence": "NHGRI 资料介绍 DNA 测序技术的发展和新一代测序的高通量特点。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-162",
+      "skill": "WPF",
+      "description": {
+        "brief": "Microsoft .NET 桌面 UI 框架，使用 XAML、数据绑定和控件构建 Windows 应用",
+        "target_roles": [
+          ".NET 桌面开发工程师",
+          "工业软件工程师",
+          "Windows 客户端工程师"
+        ],
+        "value_proposition": "以声明式界面、绑定和模板支持复杂桌面业务应用的开发和维护",
+        "use_cases": [
+          "企业桌面软件",
+          "工业监控客户端",
+          "数据录入和可视化工具"
+        ],
+        "core_topics": [
+          "XAML、控件和布局",
+          "数据绑定、命令和 MVVM",
+          "样式、模板、线程与部署"
+        ],
+        "evidence": [
+          {
+            "title": "WPF Documentation",
+            "url": "https://learn.microsoft.com/en-us/dotnet/desktop/wpf/",
+            "source_type": "official_documentation",
+            "evidence": "Microsoft 官方文档覆盖 WPF XAML、控件、布局、绑定、输入和应用开发。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-163",
+      "skill": "Sqoop",
+      "description": {
+        "brief": "Hadoop 生态中用于关系型数据库与 HDFS/Hive/HBase 之间批量导入导出的工具",
+        "target_roles": [
+          "大数据开发工程师",
+          "数据迁移工程师",
+          "数仓开发工程师"
+        ],
+        "value_proposition": "减少数据库与 Hadoop 数据平台之间批量搬运数据的开发工作",
+        "use_cases": [
+          "MySQL 到 Hive 导入",
+          "数仓结果回写数据库",
+          "历史数据迁移"
+        ],
+        "core_topics": [
+          "import/export 参数",
+          "并行 Mapper、分片和增量",
+          "字段类型、事务、权限与失败重试"
+        ],
+        "evidence": [
+          {
+            "title": "Apache Sqoop User Guide",
+            "url": "https://sqoop.apache.org/docs/1.4.7/SqoopUserGuide.html",
+            "source_type": "official_documentation",
+            "evidence": "Apache Sqoop 官方指南介绍关系数据库与 Hadoop 之间的导入导出和增量任务。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-164",
+      "skill": "OSPF",
+      "description": {
+        "brief": "基于链路状态和最短路径优先算法的内部网关路由协议",
+        "target_roles": [
+          "网络工程师",
+          "网络架构师",
+          "网络运维工程师"
+        ],
+        "value_proposition": "在企业网络内动态计算可达路径并在链路变化后快速收敛",
+        "use_cases": [
+          "园区和数据中心路由",
+          "多区域网络",
+          "链路冗余和故障切换"
+        ],
+        "core_topics": [
+          "邻居、LSA 和链路状态数据库",
+          "区域、DR/BDR 和 SPF",
+          "路由汇总、认证、度量和排障"
+        ],
+        "evidence": [
+          {
+            "title": "RFC 2328 OSPF Version 2",
+            "url": "https://www.rfc-editor.org/rfc/rfc2328",
+            "source_type": "internet_standard",
+            "evidence": "IETF RFC 2328 定义 OSPF 邻接、LSA、区域和最短路径计算。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-165",
+      "skill": "Doris",
+      "description": {
+        "brief": "面向实时分析和报表的 MPP 分析型数据库，支持明细、聚合和多种数据导入",
+        "target_roles": [
+          "数据仓库工程师",
+          "大数据开发工程师",
+          "BI 工程师"
+        ],
+        "value_proposition": "以简单架构和高效列式执行支撑近实时数仓和交互式分析",
+        "use_cases": [
+          "实时数仓",
+          "经营和监控报表",
+          "明细与聚合查询"
+        ],
+        "core_topics": [
+          "表模型、分区和分桶",
+          "MPP 执行、物化视图和索引",
+          "Routine Load、权限、资源与集群运维"
+        ],
+        "evidence": [
+          {
+            "title": "Apache Doris Documentation",
+            "url": "https://doris.apache.org/docs/",
+            "source_type": "official_documentation",
+            "evidence": "Apache Doris 官方文档介绍数据模型、查询、导入、物化视图和集群管理。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-166",
+      "skill": "ITIL",
+      "description": {
+        "brief": "围绕 IT 服务价值、服务管理流程、持续改进和治理的一套实践体系",
+        "target_roles": [
+          "IT 服务经理",
+          "运维经理",
+          "服务台和流程管理人员"
+        ],
+        "value_proposition": "把技术运维活动与业务价值、服务水平和持续改进联系起来",
+        "use_cases": [
+          "事件和问题管理",
+          "变更与发布管理",
+          "服务目录、SLA 和持续改进"
+        ],
+        "core_topics": [
+          "服务价值体系和治理",
+          "事件、问题、变更和配置",
+          "服务水平、度量、风险与改进"
+        ],
+        "evidence": [
+          {
+            "title": "PeopleCert ITIL",
+            "url": "https://www.peoplecert.org/ways-to-get-certified/itil",
+            "source_type": "official_certification_reference",
+            "evidence": "ITIL 官方认证资料介绍服务管理实践、价值体系和持续改进方向。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-167",
+      "skill": "Milvus",
+      "description": {
+        "brief": "面向向量相似度检索和 AI 数据管理的开源向量数据库",
+        "target_roles": [
+          "RAG 工程师",
+          "向量检索工程师",
+          "数据平台工程师"
+        ],
+        "value_proposition": "为 Embedding 数据提供可扩展的近似最近邻检索、过滤和集合管理能力",
+        "use_cases": [
+          "RAG 知识库",
+          "语义搜索",
+          "推荐和多模态相似检索"
+        ],
+        "core_topics": [
+          "Collection、Schema 和向量字段",
+          "索引、距离度量和 ANN 搜索",
+          "分区、标量过滤、备份与运维"
+        ],
+        "evidence": [
+          {
+            "title": "Milvus Documentation",
+            "url": "https://milvus.io/docs",
+            "source_type": "official_documentation",
+            "evidence": "Milvus 官方文档覆盖集合、向量索引、相似搜索、过滤和部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-168",
+      "skill": "PCB Layout",
+      "description": {
+        "brief": "将电路原理图转换为印制电路板器件布局、布线和制造文件的设计能力",
+        "target_roles": [
+          "PCB 设计工程师",
+          "硬件工程师",
+          "电子产品工程师"
+        ],
+        "value_proposition": "在电气、机械、热和制造约束下实现可生产、可调试的电路板",
+        "use_cases": [
+          "嵌入式主板",
+          "高速接口板",
+          "传感器和电源板设计"
+        ],
+        "core_topics": [
+          "封装、层叠和规则",
+          "差分、阻抗、回流路径和电源完整性",
+          "DRC、Gerber、EMC 与可制造性"
+        ],
+        "evidence": [
+          {
+            "title": "KiCad PCB Editor Documentation",
+            "url": "https://docs.kicad.org/pcbnew/en/",
+            "source_type": "official_documentation",
+            "evidence": "KiCad 官方文档展示 PCB 布局、布线、规则检查和制造文件输出流程。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-169",
+      "skill": "Qwen",
+      "description": {
+        "brief": "由阿里云通义实验室发布的大语言模型系列，覆盖文本、代码和多模态任务",
+        "target_roles": [
+          "大模型应用工程师",
+          "NLP 工程师",
+          "模型部署工程师"
+        ],
+        "value_proposition": "提供中文、代码和多模态场景的模型能力，并支持开源权重和本地部署生态",
+        "use_cases": [
+          "中文问答和总结",
+          "代码生成",
+          "企业知识库和模型服务"
+        ],
+        "core_topics": [
+          "模型接口、上下文和提示",
+          "微调、量化和评测",
+          "vLLM/Transformers 部署与安全"
+        ],
+        "evidence": [
+          {
+            "title": "Qwen Documentation",
+            "url": "https://qwen.readthedocs.io/",
+            "source_type": "official_documentation",
+            "evidence": "Qwen 官方文档介绍模型使用、推理、微调、量化和部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-170",
+      "skill": "RFID",
+      "description": {
+        "brief": "通过无线射频读写标签身份和数据的自动识别技术",
+        "target_roles": [
+          "物联网工程师",
+          "物流系统工程师",
+          "嵌入式工程师"
+        ],
+        "value_proposition": "支持无需直接视线接触的批量物品识别和追踪",
+        "use_cases": [
+          "仓储盘点",
+          "门禁和身份识别",
+          "供应链追踪"
+        ],
+        "core_topics": [
+          "标签、读写器和频段",
+          "防碰撞和读写流程",
+          "数据安全、抗干扰与系统集成"
+        ],
+        "evidence": [
+          {
+            "title": "GS1 RFID Standards",
+            "url": "https://www.gs1.org/standards/rfid",
+            "source_type": "industry_standard",
+            "evidence": "GS1 官方资料介绍 RFID 在物品识别、编码和供应链追踪中的标准化应用。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-171",
+      "skill": "VBA",
+      "description": {
+        "brief": "嵌入 Microsoft Office 的 Visual Basic for Applications 自动化语言",
+        "target_roles": [
+          "业务分析师",
+          "办公自动化开发人员",
+          "财务数据人员"
+        ],
+        "value_proposition": "在熟悉的 Office 环境中自动处理表格、报表和重复操作",
+        "use_cases": [
+          "Excel 报表自动化",
+          "批量数据清洗",
+          "Office 文档协同处理"
+        ],
+        "core_topics": [
+          "过程、变量和对象模型",
+          "工作表、单元格和文件操作",
+          "错误处理、事件和宏安全"
+        ],
+        "evidence": [
+          {
+            "title": "Microsoft VBA Documentation",
+            "url": "https://learn.microsoft.com/en-us/office/vba/api/overview/",
+            "source_type": "official_documentation",
+            "evidence": "Microsoft 官方文档介绍 Office VBA 对象模型、过程、事件和自动化接口。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-172",
+      "skill": "CAE",
+      "description": {
+        "brief": "利用计算机进行工程建模、仿真、分析和优化的计算机辅助工程方法",
+        "target_roles": [
+          "仿真工程师",
+          "机械工程师",
+          "结构/流体分析工程师"
+        ],
+        "value_proposition": "在制造样机前预测结构、热、流体或多物理场行为，减少试验成本",
+        "use_cases": [
+          "结构强度分析",
+          "流体和热仿真",
+          "参数优化和可靠性评估"
+        ],
+        "core_topics": [
+          "几何、网格和边界条件",
+          "有限元/有限体积求解",
+          "收敛、验证、后处理与结果解释"
+        ],
+        "evidence": [
+          {
+            "title": "NASA Engineering Analysis",
+            "url": "https://www.nasa.gov/centers-and-facilities/ames/engineering/",
+            "source_type": "public_engineering_reference",
+            "evidence": "NASA 工程资料展示计算仿真在结构、流体和工程验证中的作用。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-173",
+      "skill": "HIL",
+      "description": {
+        "brief": "Hardware-in-the-Loop，将真实控制器连接到实时仿真设备进行闭环测试的方法",
+        "target_roles": [
+          "汽车测试工程师",
+          "控制系统验证工程师",
+          "嵌入式测试工程师"
+        ],
+        "value_proposition": "在不依赖完整实车或设备的情况下安全复现故障、边界和动态场景",
+        "use_cases": [
+          "ECU 验证",
+          "ADAS 场景测试",
+          "工业控制器闭环测试"
+        ],
+        "core_topics": [
+          "实时模型和 I/O 接口",
+          "时序、延迟和故障注入",
+          "测试用例、自动化和结果追踪"
+        ],
+        "evidence": [
+          {
+            "title": "dSPACE Hardware-in-the-Loop",
+            "url": "https://www.dspace.com/en/ltd/home/applicationfields/ind/hil-testing.cfm",
+            "source_type": "official_product_reference",
+            "evidence": "dSPACE 官方资料介绍 HIL 实时仿真、控制器连接和自动化测试。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-174",
+      "skill": "APS",
+      "description": {
+        "brief": "Advanced Planning and Scheduling，用约束和资源模型进行高级生产计划与排程的方法",
+        "target_roles": [
+          "生产计划工程师",
+          "供应链计划工程师",
+          "制造系统顾问"
+        ],
+        "value_proposition": "在产能、物料、交期和工艺约束下优化生产顺序与资源利用",
+        "use_cases": [
+          "车间排程",
+          "物料和产能协调",
+          "订单交期承诺"
+        ],
+        "core_topics": [
+          "订单、工艺和资源模型",
+          "约束、优先级和优化目标",
+          "计划滚动、异常调整与 ERP/MES 集成"
+        ],
+        "evidence": [
+          {
+            "title": "SAP Advanced Planning",
+            "url": "https://www.sap.com/products/scm/integrated-business-planning.html",
+            "source_type": "official_product_reference",
+            "evidence": "SAP 官方资料介绍供应链计划、需求、供应和产能协同。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-175",
+      "skill": "MLOps",
+      "description": {
+        "brief": "将机器学习模型开发、数据、训练、部署、监控和治理连接起来的工程实践",
+        "target_roles": [
+          "MLOps 工程师",
+          "机器学习平台工程师",
+          "模型部署工程师"
+        ],
+        "value_proposition": "让模型从实验可重复地进入生产，并持续监控数据和效果变化",
+        "use_cases": [
+          "训练流水线",
+          "模型注册和发布",
+          "线上推理监控与回滚"
+        ],
+        "core_topics": [
+          "数据/模型版本和实验追踪",
+          "CI/CD、特征和模型注册",
+          "漂移、服务指标、权限与审计"
+        ],
+        "evidence": [
+          {
+            "title": "Google MLOps Guide",
+            "url": "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
+            "source_type": "official_guidance",
+            "evidence": "Google Cloud 官方指南将自动化流水线、部署、监控和持续训练作为 MLOps 核心。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-176",
+      "skill": "NFV",
+      "description": {
+        "brief": "Network Functions Virtualization，在通用计算基础设施上以软件运行网络功能的架构",
+        "target_roles": [
+          "电信云工程师",
+          "网络架构师",
+          "云平台工程师"
+        ],
+        "value_proposition": "用软件和虚拟化替代专用网络设备，提高网络功能部署和扩缩的灵活性",
+        "use_cases": [
+          "虚拟防火墙",
+          "电信核心网功能",
+          "边缘网络服务"
+        ],
+        "core_topics": [
+          "VNF/CNF 和虚拟化基础设施",
+          "编排、服务链和生命周期",
+          "性能、可靠性、网络隔离与运营"
+        ],
+        "evidence": [
+          {
+            "title": "ETSI NFV",
+            "url": "https://www.etsi.org/technologies/nfv",
+            "source_type": "industry_standard",
+            "evidence": "ETSI 官方 NFV 资料定义虚拟网络功能、基础设施和管理编排架构。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-177",
+      "skill": "AUTOSAR",
+      "description": {
+        "brief": "用于规范汽车电子软件组件、基础软件和接口的开放式汽车软件架构",
+        "target_roles": [
+          "汽车软件工程师",
+          "嵌入式工程师",
+          "AUTOSAR 开发工程师"
+        ],
+        "value_proposition": "提高车载软件组件复用性、供应商协作效率和系统可维护性",
+        "use_cases": [
+          "ECU 软件开发",
+          "车载通信栈",
+          "应用与基础软件集成"
+        ],
+        "core_topics": [
+          "Classic/Adaptive 分层",
+          "RTE 与基础软件",
+          "诊断、通信、配置和代码生成"
+        ],
+        "evidence": [
+          {
+            "title": "AUTOSAR Official",
+            "url": "https://www.autosar.org/standards",
+            "source_type": "industry_standard",
+            "evidence": "AUTOSAR 官方标准定义汽车软件架构、接口、基础软件和方法论。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-178",
+      "skill": "Machine Learning",
+      "description": {
+        "brief": "让算法从数据中学习规律并用于预测、分类、排序或决策的人工智能方法",
+        "target_roles": [
+          "机器学习工程师",
+          "算法工程师",
+          "数据科学家"
+        ],
+        "value_proposition": "把历史数据转化为可评估的预测和决策能力，减少纯手工规则维护",
+        "use_cases": [
+          "分类和回归",
+          "推荐和排序",
+          "异常检测和预测维护"
+        ],
+        "core_topics": [
+          "数据划分、特征和标签",
+          "监督/无监督学习算法",
+          "泛化、交叉验证、指标和部署"
+        ],
+        "evidence": [
+          {
+            "title": "Google Machine Learning Crash Course",
+            "url": "https://developers.google.com/machine-learning/crash-course",
+            "source_type": "official_learning_resource",
+            "evidence": "Google 官方课程覆盖线性模型、分类、数据、泛化、神经网络和生产指标。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-179",
+      "skill": "Deep Learning",
+      "description": {
+        "brief": "使用多层神经网络从数据学习层次化表示的机器学习分支",
+        "target_roles": [
+          "深度学习工程师",
+          "算法工程师",
+          "研究型 AI 工程师"
+        ],
+        "value_proposition": "在图像、语音、文本和多模态任务中自动学习复杂特征表示",
+        "use_cases": [
+          "视觉识别",
+          "语音和 NLP",
+          "生成模型和推荐模型"
+        ],
+        "core_topics": [
+          "前馈、卷积、循环和注意力网络",
+          "反向传播、优化和正则化",
+          "数据、迁移学习、评估与部署"
+        ],
+        "evidence": [
+          {
+            "title": "Deep Learning Book",
+            "url": "https://www.deeplearningbook.org/",
+            "source_type": "academic_reference",
+            "evidence": "经典深度学习教材系统介绍神经网络、优化、卷积、序列和生成模型。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-180",
+      "skill": "Reinforcement Learning",
+      "description": {
+        "brief": "智能体通过与环境交互并依据奖励学习策略的机器学习范式",
+        "target_roles": [
+          "强化学习工程师",
+          "机器人算法工程师",
+          "决策算法研究员"
+        ],
+        "value_proposition": "处理连续决策和长期收益问题，学习规则难以穷举的行动策略",
+        "use_cases": [
+          "机器人控制",
+          "游戏智能体",
+          "资源调度和推荐策略"
+        ],
+        "core_topics": [
+          "状态、动作、奖励和 MDP",
+          "价值函数、策略和探索",
+          "Q-learning、Policy Gradient、稳定性与评测"
+        ],
+        "evidence": [
+          {
+            "title": "Spinning Up in Deep RL",
+            "url": "https://spinningup.openai.com/en/latest/",
+            "source_type": "official_learning_resource",
+            "evidence": "OpenAI Spinning Up 资料介绍强化学习概念、算法、实现和实验实践。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-181",
+      "skill": "Computer Vision",
+      "description": {
+        "brief": "从图像、视频和三维感知数据中提取目标、语义、运动和空间信息的人工智能领域",
+        "target_roles": [
+          "计算机视觉工程师",
+          "视觉算法工程师",
+          "机器人感知工程师"
+        ],
+        "value_proposition": "把视觉传感器数据转化为机器可使用的检测、识别、测量和理解结果",
+        "use_cases": [
+          "目标检测和分割",
+          "OCR 和工业检测",
+          "三维感知和机器人导航"
+        ],
+        "core_topics": [
+          "图像表示、预处理和标注",
+          "特征、深度模型和视觉任务",
+          "数据、指标、部署与误差分析"
+        ],
+        "evidence": [
+          {
+            "title": "Stanford CS231n",
+            "url": "https://cs231n.github.io/",
+            "source_type": "academic_course",
+            "evidence": "Stanford CS231n 课程覆盖图像分类、卷积网络、训练、检测和视觉应用。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-182",
+      "skill": "Knowledge Graph",
+      "description": {
+        "brief": "以实体、关系和属性构成的图结构组织领域知识并支持关联查询和推理",
+        "target_roles": [
+          "知识图谱工程师",
+          "搜索工程师",
+          "知识库应用工程师"
+        ],
+        "value_proposition": "显式表达实体关系和语义约束，改善检索、问答、推荐和数据治理",
+        "use_cases": [
+          "企业知识库",
+          "实体关系查询",
+          "智能问答和推荐解释"
+        ],
+        "core_topics": [
+          "实体、关系、属性和本体",
+          "抽取、对齐、融合和质量",
+          "图数据库、SPARQL、推理与应用"
+        ],
+        "evidence": [
+          {
+            "title": "W3C RDF 1.1 Concepts",
+            "url": "https://www.w3.org/TR/rdf11-concepts/",
+            "source_type": "standard_documentation",
+            "evidence": "W3C RDF 标准定义以主语、谓词、宾语表达知识图谱事实的基础模型。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-183",
+      "skill": "Prompt Engineering",
+      "description": {
+        "brief": "通过设计指令、上下文、示例和输出约束来提高生成模型任务效果的实践",
+        "target_roles": [
+          "LLM 应用工程师",
+          "AI 产品经理",
+          "智能体工程师"
+        ],
+        "value_proposition": "在不改变模型参数的情况下改善任务可控性、格式稳定性和结果可评估性",
+        "use_cases": [
+          "结构化信息抽取",
+          "问答和总结",
+          "工具调用和多步工作流"
+        ],
+        "core_topics": [
+          "任务指令、角色和上下文",
+          "少样本、分解和自检",
+          "输出 schema、注入防护和效果评测"
+        ],
+        "evidence": [
+          {
+            "title": "OpenAI Prompt Engineering Guide",
+            "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+            "source_type": "official_documentation",
+            "evidence": "OpenAI 官方指南介绍清晰指令、上下文、示例、输出格式和评测方法。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-184",
+      "skill": "Feature Engineering",
+      "description": {
+        "brief": "从原始数据构造、选择和变换可供机器学习模型使用的输入特征的过程",
+        "target_roles": [
+          "机器学习工程师",
+          "数据科学家",
+          "特征平台工程师"
+        ],
+        "value_proposition": "把业务信号转化为稳定、可泛化且与模型目标相关的数值或类别表示",
+        "use_cases": [
+          "用户行为建模",
+          "风控特征",
+          "时间和文本特征构造"
+        ],
+        "core_topics": [
+          "编码、缩放和缺失处理",
+          "聚合、窗口、交叉和时序特征",
+          "泄漏、稳定性、选择与线上线下一致"
+        ],
+        "evidence": [
+          {
+            "title": "scikit-learn Preprocessing",
+            "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+            "source_type": "official_documentation",
+            "evidence": "scikit-learn 官方文档介绍缩放、编码、缺失值和特征变换工具。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-185",
+      "skill": "Model Fine-tuning",
+      "description": {
+        "brief": "在预训练模型基础上使用任务或领域数据继续训练以改变模型行为的方法",
+        "target_roles": [
+          "模型训练工程师",
+          "NLP/视觉算法工程师",
+          "生成式 AI 工程师"
+        ],
+        "value_proposition": "用较少数据和计算成本使通用模型适应特定领域、任务或输出风格",
+        "use_cases": [
+          "领域分类模型",
+          "指令和对话模型",
+          "视觉模型迁移学习"
+        ],
+        "core_topics": [
+          "数据格式和训练目标",
+          "冻结层、学习率和灾难性遗忘",
+          "验证、参数高效方法、评测与部署"
+        ],
+        "evidence": [
+          {
+            "title": "Hugging Face Transformers Training",
+            "url": "https://huggingface.co/docs/transformers/training",
+            "source_type": "official_documentation",
+            "evidence": "Transformers 官方文档介绍使用 Trainer 和数据集对预训练模型进行训练和微调。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-186",
+      "skill": "Inference Optimization",
+      "description": {
+        "brief": "针对模型推理延迟、吞吐、显存和成本进行系统优化的工程方法",
+        "target_roles": [
+          "模型部署工程师",
+          "推理系统工程师",
+          "AI 平台工程师"
+        ],
+        "value_proposition": "在目标硬件和服务负载下提高模型响应速度与资源利用率",
+        "use_cases": [
+          "在线推理服务",
+          "批量预测",
+          "边缘设备模型部署"
+        ],
+        "core_topics": [
+          "算子融合、图优化和编译",
+          "量化、剪枝和蒸馏",
+          "批处理、缓存、并发和性能基准"
+        ],
+        "evidence": [
+          {
+            "title": "NVIDIA TensorRT Best Practices",
+            "url": "https://docs.nvidia.com/deeplearning/tensorrt/latest/performance/best-practices.html",
+            "source_type": "official_documentation",
+            "evidence": "TensorRT 官方性能指南讨论图优化、精度、构建、并发和性能分析。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-187",
+      "skill": "Tool Calling",
+      "description": {
+        "brief": "让语言模型按照工具 schema 生成调用参数并由应用执行外部函数的交互机制",
+        "target_roles": [
+          "AI Agent 工程师",
+          "LLM 应用工程师",
+          "后端集成工程师"
+        ],
+        "value_proposition": "把自然语言推理连接到检索、数据库、业务 API 和自动化动作",
+        "use_cases": [
+          "查询业务数据",
+          "调用搜索和计算工具",
+          "执行审批或工作流动作"
+        ],
+        "core_topics": [
+          "工具 schema、参数和返回值",
+          "调用判定、校验和错误处理",
+          "权限、幂等、审计与提示注入防护"
+        ],
+        "evidence": [
+          {
+            "title": "OpenAI Function Calling Guide",
+            "url": "https://platform.openai.com/docs/guides/function-calling",
+            "source_type": "official_documentation",
+            "evidence": "OpenAI 官方指南介绍工具定义、参数 schema、模型调用和结果回传。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-188",
+      "skill": "Workflow Orchestration",
+      "description": {
+        "brief": "以任务依赖、状态、重试和调度规则组织多步骤数据或业务流程的编排能力",
+        "target_roles": [
+          "数据平台工程师",
+          "工作流开发工程师",
+          "平台架构师"
+        ],
+        "value_proposition": "让复杂任务按依赖可靠执行，并具备重试、补数、监控和审计能力",
+        "use_cases": [
+          "ETL DAG",
+          "模型训练流水线",
+          "业务审批和定时任务"
+        ],
+        "core_topics": [
+          "DAG、任务依赖和调度",
+          "重试、幂等、补数和回填",
+          "日志、告警、权限与资源队列"
+        ],
+        "evidence": [
+          {
+            "title": "Apache Airflow Documentation",
+            "url": "https://airflow.apache.org/docs/",
+            "source_type": "official_documentation",
+            "evidence": "Airflow 官方文档以 DAG、任务、调度、依赖和运维为核心介绍工作流编排。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-189",
+      "skill": "Data Governance",
+      "description": {
+        "brief": "通过制度、角色、标准、流程和工具管理数据质量、安全、生命周期和责任的体系",
+        "target_roles": [
+          "数据治理工程师",
+          "数据架构师",
+          "数据管理负责人"
+        ],
+        "value_proposition": "让数据可发现、可理解、可信和合规地被共享与使用",
+        "use_cases": [
+          "数据目录",
+          "主数据管理",
+          "质量、权限和合规审计"
+        ],
+        "core_topics": [
+          "数据域、责任和标准",
+          "目录、血缘、质量和元数据",
+          "权限、生命周期、隐私和审计"
+        ],
+        "evidence": [
+          {
+            "title": "DAMA Data Management Body of Knowledge",
+            "url": "https://www.dama.org/cpages/body-of-knowledge",
+            "source_type": "industry_reference",
+            "evidence": "DAMA 数据管理知识体系涵盖治理、质量、元数据、架构和安全等领域。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-190",
+      "skill": "Data Modeling",
+      "description": {
+        "brief": "以实体、属性、关系和事实维度设计数据结构与存储组织的方法",
+        "target_roles": [
+          "数据建模工程师",
+          "数据架构师",
+          "数仓开发工程师"
+        ],
+        "value_proposition": "让数据结构清晰、一致、可扩展，并支持可靠事务和高效分析",
+        "use_cases": [
+          "业务库表设计",
+          "维度建模数仓",
+          "数据湖和指标模型"
+        ],
+        "core_topics": [
+          "概念、逻辑和物理模型",
+          "范式、主外键和约束",
+          "事实/维度、粒度、分区与演进"
+        ],
+        "evidence": [
+          {
+            "title": "Microsoft Data Modeling",
+            "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+            "source_type": "official_guidance",
+            "evidence": "Microsoft 官方指导说明分析模型中的事实表、维度表、粒度和星型模式。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-191",
+      "skill": "Data Annotation",
+      "description": {
+        "brief": "按明确规范为图像、文本、音频或视频样本添加机器学习标签和元数据的过程",
+        "target_roles": [
+          "数据标注工程师",
+          "机器学习数据工程师",
+          "算法工程师"
+        ],
+        "value_proposition": "把原始样本转化为可训练、可评估且标签质量可追踪的数据集",
+        "use_cases": [
+          "目标框和分割标注",
+          "文本分类和实体标注",
+          "语音转写与审核"
+        ],
+        "core_topics": [
+          "标签体系、指南和一致性",
+          "抽样、质检和标注员管理",
+          "格式、版本、隐私和数据集拆分"
+        ],
+        "evidence": [
+          {
+            "title": "CVAT Documentation",
+            "url": "https://docs.cvat.ai/",
+            "source_type": "official_documentation",
+            "evidence": "CVAT 官方文档覆盖视觉标注任务、标签、质量控制和数据导出。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-192",
+      "skill": "Recommendation System",
+      "description": {
+        "brief": "根据用户、物品、上下文和行为数据预测偏好并进行个性化排序的系统",
+        "target_roles": [
+          "推荐算法工程师",
+          "搜索/排序工程师",
+          "数据科学家"
+        ],
+        "value_proposition": "在海量候选中提高内容、商品或服务与用户当前需求的匹配度",
+        "use_cases": [
+          "商品推荐",
+          "新闻和视频推荐",
+          "广告和内容排序"
+        ],
+        "core_topics": [
+          "召回、粗排和精排",
+          "协同过滤、内容和深度模型",
+          "离线指标、在线实验、冷启动与反馈环"
+        ],
+        "evidence": [
+          {
+            "title": "TensorFlow Recommenders",
+            "url": "https://www.tensorflow.org/recommenders",
+            "source_type": "official_documentation",
+            "evidence": "TensorFlow 官方推荐系统资料介绍检索、排序、特征和端到端推荐模型。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-193",
+      "skill": "Search Algorithm",
+      "description": {
+        "brief": "从文档或候选集合中检索相关结果并按相关性排序的算法与系统能力",
+        "target_roles": [
+          "搜索算法工程师",
+          "信息检索工程师",
+          "推荐算法工程师"
+        ],
+        "value_proposition": "让用户以较少查询成本找到最相关、最有用和可解释的结果",
+        "use_cases": [
+          "站内全文搜索",
+          "企业知识库检索",
+          "电商和内容排序"
+        ],
+        "core_topics": [
+          "倒排索引、分词和召回",
+          "相关性、BM25、向量和重排",
+          "纠错、过滤、评测与在线实验"
+        ],
+        "evidence": [
+          {
+            "title": "Apache Lucene Introduction",
+            "url": "https://lucene.apache.org/core/",
+            "source_type": "official_project_page",
+            "evidence": "Lucene 官方项目页介绍倒排索引、查询和文本搜索基础。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-194",
+      "skill": "Speech Recognition",
+      "description": {
+        "brief": "将人类语音信号转换为文字或结构化语言信息的自动语音识别技术",
+        "target_roles": [
+          "语音算法工程师",
+          "音频 AI 工程师",
+          "NLP 工程师"
+        ],
+        "value_proposition": "把语音输入转化为可搜索、可理解和可执行的文本信息",
+        "use_cases": [
+          "语音转写",
+          "会议纪要",
+          "语音助手和车载语音"
+        ],
+        "core_topics": [
+          "采样、声学特征和端点检测",
+          "声学/语言模型和 CTC/Transducer",
+          "解码、WER、噪声和多语种"
+        ],
+        "evidence": [
+          {
+            "title": "Hugging Face Automatic Speech Recognition",
+            "url": "https://huggingface.co/tasks/automatic-speech-recognition",
+            "source_type": "official_learning_resource",
+            "evidence": "Hugging Face 官方任务资料介绍 ASR 模型、输入音频和转写输出。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-195",
+      "skill": "Time Series Forecasting",
+      "description": {
+        "brief": "利用按时间顺序观测的数据预测未来值、区间或趋势的建模任务",
+        "target_roles": [
+          "时间序列算法工程师",
+          "数据科学家",
+          "供应链分析师"
+        ],
+        "value_proposition": "帮助企业提前规划库存、产能、需求和资源，降低不确定性成本",
+        "use_cases": [
+          "销量和需求预测",
+          "能源负荷预测",
+          "设备和指标异常预警"
+        ],
+        "core_topics": [
+          "趋势、季节性和自相关",
+          "ARIMA、状态空间和机器学习模型",
+          "时间切分、滚动验证、区间预测和漂移"
+        ],
+        "evidence": [
+          {
+            "title": "Statsmodels Time Series",
+            "url": "https://www.statsmodels.org/stable/tsa.html",
+            "source_type": "official_documentation",
+            "evidence": "Statsmodels 官方文档提供 ARIMA、状态空间、季节性和时间序列诊断工具。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-196",
+      "skill": "Operations Research",
+      "description": {
+        "brief": "用数学模型、优化和仿真支持复杂资源分配与运营决策的运筹学方法",
+        "target_roles": [
+          "运筹优化工程师",
+          "供应链算法工程师",
+          "决策科学家"
+        ],
+        "value_proposition": "在多个约束和目标冲突时提供可解释、可比较的资源配置方案",
+        "use_cases": [
+          "排产和调度",
+          "物流路径规划",
+          "库存和网络设计"
+        ],
+        "core_topics": [
+          "线性/整数/非线性规划",
+          "图、网络流和排队模型",
+          "启发式、仿真、敏感性与方案评估"
+        ],
+        "evidence": [
+          {
+            "title": "INFORMS Operations Research",
+            "url": "https://www.informs.org/Explore/Operations-Research-Analytics",
+            "source_type": "professional_reference",
+            "evidence": "INFORMS 资料介绍运筹学和分析在优化、决策和资源配置中的应用。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-197",
+      "skill": "Keras",
+      "description": {
+        "brief": "以 Python API 提供模型构建、训练、评估和部署接口的深度学习框架",
+        "target_roles": [
+          "深度学习工程师",
+          "机器学习工程师",
+          "AI 原型开发工程师"
+        ],
+        "value_proposition": "通过高层组件和统一训练接口快速试验神经网络并连接多个后端",
+        "use_cases": [
+          "分类和回归模型",
+          "计算机视觉原型",
+          "模型训练和导出"
+        ],
+        "core_topics": [
+          "Layer、Model 和 Functional API",
+          "编译、训练、回调和指标",
+          "数据管道、保存、部署与自定义训练"
+        ],
+        "evidence": [
+          {
+            "title": "Keras Documentation",
+            "url": "https://keras.io/",
+            "source_type": "official_documentation",
+            "evidence": "Keras 官方文档覆盖模型、层、训练、回调、数据和部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-198",
+      "skill": "Caffe",
+      "description": {
+        "brief": "面向深度学习模型定义、训练和推理的开源框架，早期广泛用于计算机视觉",
+        "target_roles": [
+          "计算机视觉工程师",
+          "深度学习工程师",
+          "模型迁移工程师"
+        ],
+        "value_proposition": "以配置化网络和成熟的视觉模型生态支持快速实验和遗留模型维护",
+        "use_cases": [
+          "图像分类",
+          "检测和特征提取",
+          "已有 Caffe 模型推理"
+        ],
+        "core_topics": [
+          "Net、Layer 和 Blob",
+          "Solver、损失和训练配置",
+          "数据转换、模型导出与 GPU 推理"
+        ],
+        "evidence": [
+          {
+            "title": "BVLC Caffe Documentation",
+            "url": "https://caffe.berkeleyvision.org/",
+            "source_type": "official_project_page",
+            "evidence": "Caffe 官方项目页介绍网络定义、训练、数据层和模型示例。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-199",
+      "skill": "Apache Hudi",
+      "description": {
+        "brief": "面向数据湖的开源存储框架，提供增量处理、更新、删除和表级事务能力",
+        "target_roles": [
+          "数据湖工程师",
+          "大数据开发工程师",
+          "数据平台工程师"
+        ],
+        "value_proposition": "让数据湖表同时支持高效写入、变更捕获、近实时查询和历史版本管理",
+        "use_cases": [
+          "CDC 入湖",
+          "增量 ETL",
+          "数据湖表更新和时间旅行"
+        ],
+        "core_topics": [
+          "Copy-on-Write/Merge-on-Read",
+          "索引、Timeline 和提交",
+          "增量查询、Compaction、Clustering 与治理"
+        ],
+        "evidence": [
+          {
+            "title": "Apache Hudi Documentation",
+            "url": "https://hudi.apache.org/docs/overview",
+            "source_type": "official_documentation",
+            "evidence": "Apache Hudi 官方文档介绍数据湖表、写入、增量查询、更新和事务元数据。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-200",
+      "skill": "3DGS",
+      "description": {
+        "brief": "3D Gaussian Splatting，以三维高斯基元表示场景并进行实时新视角合成的方法",
+        "target_roles": [
+          "三维视觉工程师",
+          "计算机图形学工程师",
+          "数字孪生工程师"
+        ],
+        "value_proposition": "在保持较快渲染速度的同时从多视角图像重建可视化三维场景",
+        "use_cases": [
+          "新视角渲染",
+          "三维扫描和数字孪生",
+          "VR/AR 场景重建"
+        ],
+        "core_topics": [
+          "高斯基元、位置和协方差",
+          "可微渲染和优化",
+          "相机标定、数据采集和实时显示"
+        ],
+        "evidence": [
+          {
+            "title": "3D Gaussian Splatting Paper",
+            "url": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/",
+            "source_type": "primary_project_page",
+            "evidence": "原始项目页介绍 3D Gaussian Splatting 的场景表示、优化和实时渲染方法。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-201",
+      "skill": "BMC",
+      "description": {
+        "brief": "Baseboard Management Controller，用于独立监控和管理服务器硬件的管理控制器",
+        "target_roles": [
+          "服务器硬件工程师",
+          "数据中心运维工程师",
+          "固件工程师"
+        ],
+        "value_proposition": "即使操作系统不可用，也能远程监控、诊断和控制服务器硬件",
+        "use_cases": [
+          "远程开关机",
+          "温度和风扇监控",
+          "远程 KVM、固件升级和故障诊断"
+        ],
+        "core_topics": [
+          "传感器、事件和日志",
+          "IPMI/Redfish 管理接口",
+          "权限、固件、网络与安全"
+        ],
+        "evidence": [
+          {
+            "title": "DMTF Redfish Standard",
+            "url": "https://www.dmtf.org/standards/redfish",
+            "source_type": "industry_standard",
+            "evidence": "DMTF Redfish 标准定义服务器硬件管理的资源模型、API 和安全机制。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-202",
+      "skill": "BIOS",
+      "description": {
+        "brief": "计算机启动时初始化硬件并选择启动设备的传统固件接口",
+        "target_roles": [
+          "固件工程师",
+          "系统运维工程师",
+          "服务器硬件工程师"
+        ],
+        "value_proposition": "在操作系统加载前完成硬件自检、配置和引导，提供基础启动路径",
+        "use_cases": [
+          "PC 启动配置",
+          "硬件诊断",
+          "启动顺序和设备兼容设置"
+        ],
+        "core_topics": [
+          "POST 和硬件初始化",
+          "启动扇区、选项和中断",
+          "固件配置、更新与安全风险"
+        ],
+        "evidence": [
+          {
+            "title": "UEFI Specification",
+            "url": "https://uefi.org/specifications",
+            "source_type": "industry_standard",
+            "evidence": "UEFI 规范是现代固件启动接口的标准资料，也说明其对传统 BIOS 的替代关系。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-203",
+      "skill": "CPLD",
+      "description": {
+        "brief": "复杂可编程逻辑器件，用可配置逻辑实现规模较小、时序可预测的数字电路",
+        "target_roles": [
+          "数字电路工程师",
+          "FPGA/逻辑设计工程师",
+          "硬件工程师"
+        ],
+        "value_proposition": "以较快启动和确定性逻辑实现接口控制、时序 glue logic 和小型状态机",
+        "use_cases": [
+          "总线桥接",
+          "电源和启动时序",
+          "板级接口控制"
+        ],
+        "core_topics": [
+          "逻辑宏单元和 I/O",
+          "HDL、综合和时序约束",
+          "编程、验证、功耗与器件选型"
+        ],
+        "evidence": [
+          {
+            "title": "Intel CPLD Documentation",
+            "url": "https://www.intel.com/content/www/us/en/products/details/fpga/cpld.html",
+            "source_type": "official_product_page",
+            "evidence": "Intel 官方资料介绍 CPLD 的可编程逻辑、启动和接口应用。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-204",
+      "skill": "UEFI",
+      "description": {
+        "brief": "定义固件、硬件初始化和操作系统引导服务的现代统一可扩展固件接口",
+        "target_roles": [
+          "固件工程师",
+          "操作系统工程师",
+          "服务器运维工程师"
+        ],
+        "value_proposition": "提供比传统 BIOS 更丰富的启动服务、驱动模型、分区和安全启动能力",
+        "use_cases": [
+          "现代 PC/服务器启动",
+          "Secure Boot",
+          "固件应用和启动管理"
+        ],
+        "core_topics": [
+          "启动服务和运行时服务",
+          "GPT、EFI System Partition 和启动项",
+          "驱动、Secure Boot、变量和调试"
+        ],
+        "evidence": [
+          {
+            "title": "UEFI Specifications",
+            "url": "https://uefi.org/specifications",
+            "source_type": "industry_standard",
+            "evidence": "UEFI Forum 官方规范定义固件接口、启动服务、运行时服务和安全启动。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-205",
+      "skill": "CVAT",
+      "description": {
+        "brief": "开源计算机视觉数据标注平台，支持图像、视频、3D 和多种标注格式",
+        "target_roles": [
+          "数据标注工程师",
+          "视觉数据工程师",
+          "机器学习工程师"
+        ],
+        "value_proposition": "集中管理标注任务、人员、质量和导出数据，提升视觉数据生产效率",
+        "use_cases": [
+          "检测框和分割标注",
+          "视频跟踪",
+          "3D 点云和模型评审"
+        ],
+        "core_topics": [
+          "任务、项目、标签和形状",
+          "质量控制、审查和自动标注",
+          "API、格式导入导出与部署"
+        ],
+        "evidence": [
+          {
+            "title": "CVAT Documentation",
+            "url": "https://docs.cvat.ai/",
+            "source_type": "official_documentation",
+            "evidence": "CVAT 官方文档覆盖标注任务、质量、自动标注、API 和数据格式。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-206",
+      "skill": "Label Studio",
+      "description": {
+        "brief": "支持文本、图像、音频、视频和时间序列等多类型数据标注的开源平台",
+        "target_roles": [
+          "数据标注工程师",
+          "数据科学家",
+          "机器学习数据工程师"
+        ],
+        "value_proposition": "通过可配置界面和项目管理流程统一生产多模态训练数据",
+        "use_cases": [
+          "文本分类和实体标注",
+          "图像和音频标注",
+          "模型辅助标注"
+        ],
+        "core_topics": [
+          "标注配置和标签设计",
+          "任务导入、分配和审核",
+          "API、ML Backend、导出和质量指标"
+        ],
+        "evidence": [
+          {
+            "title": "Label Studio Documentation",
+            "url": "https://labelstud.io/guide/",
+            "source_type": "official_documentation",
+            "evidence": "Label Studio 官方指南介绍项目、标签配置、任务、审核和机器学习后端。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-207",
+      "skill": "LabelMe",
+      "description": {
+        "brief": "面向计算机视觉图像多边形、矩形和语义区域标注的工具",
+        "target_roles": [
+          "视觉数据标注员",
+          "计算机视觉工程师",
+          "数据集工程师"
+        ],
+        "value_proposition": "以轻量方式快速生成目标检测、分割和关键点等视觉标注数据",
+        "use_cases": [
+          "多边形分割",
+          "目标框和关键点",
+          "小规模视觉数据集制作"
+        ],
+        "core_topics": [
+          "标签类别和形状",
+          "JSON 标注格式",
+          "质量检查、批处理和数据转换"
+        ],
+        "evidence": [
+          {
+            "title": "LabelMe GitHub Repository",
+            "url": "https://github.com/wkentaro/labelme",
+            "source_type": "official_project_repository",
+            "evidence": "LabelMe 项目仓库提供图像标注工具、JSON 格式和安装使用说明。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-208",
+      "skill": "MANO",
+      "description": {
+        "brief": "用于表示和估计三维人手姿态与形状的参数化手部模型",
+        "target_roles": [
+          "计算机视觉工程师",
+          "三维人体算法工程师",
+          "AR/VR 算法工程师"
+        ],
+        "value_proposition": "以低维参数表达手部关节、形状和姿态，支持从图像恢复三维手部",
+        "use_cases": [
+          "手部姿态估计",
+          "手势交互",
+          "虚拟人和动作捕捉"
+        ],
+        "core_topics": [
+          "关节、姿态和形状参数",
+          "网格、骨骼和可微模型",
+          "拟合、数据集、误差指标与渲染"
+        ],
+        "evidence": [
+          {
+            "title": "MANO Project",
+            "url": "https://mano.is.tue.mpg.de/",
+            "source_type": "research_project_page",
+            "evidence": "MANO 官方项目页介绍基于手部扫描数据的参数化三维手部模型。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-209",
+      "skill": "SMPL",
+      "description": {
+        "brief": "用于表示三维人体形状和姿态的参数化人体网格模型",
+        "target_roles": [
+          "三维人体算法工程师",
+          "计算机视觉工程师",
+          "数字人开发工程师"
+        ],
+        "value_proposition": "以可控参数生成符合人体结构的三维网格，连接图像姿态估计和动画",
+        "use_cases": [
+          "人体姿态重建",
+          "动作捕捉和动画",
+          "虚拟人和服装仿真"
+        ],
+        "core_topics": [
+          "骨架、姿态和形状参数",
+          "蒙皮、网格和关节回归",
+          "拟合、数据集、渲染与隐私"
+        ],
+        "evidence": [
+          {
+            "title": "SMPL Project",
+            "url": "https://smpl.is.tue.mpg.de/",
+            "source_type": "research_project_page",
+            "evidence": "SMPL 官方项目页介绍参数化人体模型、姿态和形状建模。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-210",
+      "skill": "CI/CD",
+      "description": {
+        "brief": "持续集成和持续交付/部署，通过自动化流水线频繁验证并发布软件变更",
+        "target_roles": [
+          "DevOps 工程师",
+          "发布工程师",
+          "质量工程师"
+        ],
+        "value_proposition": "缩短从提交到上线的反馈链路，并降低人工发布和回归错误",
+        "use_cases": [
+          "提交自动构建测试",
+          "容器镜像发布",
+          "多环境审批部署"
+        ],
+        "core_topics": [
+          "版本触发、构建和测试",
+          "制品、环境和发布策略",
+          "回滚、质量门禁、密钥与审计"
+        ],
+        "evidence": [
+          {
+            "title": "GitHub Actions Documentation",
+            "url": "https://docs.github.com/en/actions",
+            "source_type": "official_documentation",
+            "evidence": "GitHub Actions 官方文档展示工作流、构建、测试、制品和部署自动化。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-211",
+      "skill": "MES",
+      "description": {
+        "brief": "Manufacturing Execution System，连接计划、设备、人员和质量的制造执行系统",
+        "target_roles": [
+          "制造系统工程师",
+          "MES 实施顾问",
+          "生产数字化工程师"
+        ],
+        "value_proposition": "把生产现场执行、追溯、质量和设备状态连接到企业计划系统",
+        "use_cases": [
+          "工单执行",
+          "批次和质量追溯",
+          "设备状态与生产报工"
+        ],
+        "core_topics": [
+          "工艺、工单和物料",
+          "设备集成、条码和追溯",
+          "质量、OEE、权限与 ERP 集成"
+        ],
+        "evidence": [
+          {
+            "title": "MESA International MES",
+            "url": "https://mesa.org/topics/mes/",
+            "source_type": "industry_reference",
+            "evidence": "MESA 资料介绍 MES 在生产执行、质量、追溯和企业系统集成中的作用。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-212",
+      "skill": "MCP",
+      "description": {
+        "brief": "Model Context Protocol，为模型应用以统一方式连接工具、资源和提示的开放协议",
+        "target_roles": [
+          "AI Agent 工程师",
+          "LLM 平台工程师",
+          "工具集成开发工程师"
+        ],
+        "value_proposition": "用标准化上下文和工具接口降低模型应用连接外部系统的重复集成成本",
+        "use_cases": [
+          "文件和数据库工具",
+          "IDE/开发工具接入",
+          "企业服务和知识库连接"
+        ],
+        "core_topics": [
+          "Server、Client、Tools 和 Resources",
+          "协议消息、能力协商和生命周期",
+          "权限、隔离、审计与错误处理"
+        ],
+        "evidence": [
+          {
+            "title": "Model Context Protocol Specification",
+            "url": "https://modelcontextprotocol.io/specification/2025-06-18",
+            "source_type": "official_specification",
+            "evidence": "MCP 官方规范定义客户端、服务器、工具、资源、提示和协议生命周期。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-213",
+      "skill": "PRD",
+      "description": {
+        "brief": "Product Requirements Document，描述产品目标、用户需求、范围、规则和验收标准的文档",
+        "target_roles": [
+          "产品经理",
+          "项目经理",
+          "业务分析师"
+        ],
+        "value_proposition": "在设计和开发前统一为什么做、做什么以及如何判断完成",
+        "use_cases": [
+          "新功能立项",
+          "需求评审",
+          "研发验收和版本规划"
+        ],
+        "core_topics": [
+          "用户、场景和问题定义",
+          "功能范围、流程和非功能要求",
+          "优先级、指标、风险和验收标准"
+        ],
+        "evidence": [
+          {
+            "title": "Atlassian Product Requirements",
+            "url": "https://www.atlassian.com/software/confluence/templates/product-requirements-document",
+            "source_type": "official_guidance",
+            "evidence": "Atlassian 模板将目标、用户、范围、功能、指标和验收作为需求文档核心内容。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-214",
+      "skill": "DevOps",
+      "description": {
+        "brief": "将开发、测试、安全和运维协作及自动化贯穿软件交付生命周期的工程文化与实践",
+        "target_roles": [
+          "DevOps 工程师",
+          "SRE",
+          "平台工程师"
+        ],
+        "value_proposition": "缩短交付周期并通过自动化、反馈和共同责任提升系统可靠性",
+        "use_cases": [
+          "CI/CD 流水线",
+          "基础设施即代码",
+          "监控、发布和事故复盘"
+        ],
+        "core_topics": [
+          "版本、构建和自动化测试",
+          "容器、云和基础设施即代码",
+          "可观测性、SRE、变更与安全"
+        ],
+        "evidence": [
+          {
+            "title": "Google Cloud DevOps Research",
+            "url": "https://cloud.google.com/devops",
+            "source_type": "official_guidance",
+            "evidence": "Google Cloud DevOps 资料讨论交付自动化、可靠性、可观测性和持续改进。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-215",
+      "skill": "Tableau",
+      "description": {
+        "brief": "用于连接数据、构建交互式图表、仪表盘和商业分析故事的可视化平台",
+        "target_roles": [
+          "数据分析师",
+          "商业智能工程师",
+          "数据可视化工程师"
+        ],
+        "value_proposition": "让非开发用户快速探索数据、发现趋势并共享可解释的经营视图",
+        "use_cases": [
+          "经营仪表盘",
+          "销售和客户分析",
+          "自助式数据探索"
+        ],
+        "core_topics": [
+          "连接器、维度和度量",
+          "计算字段、筛选和参数",
+          "仪表盘、权限、发布与性能"
+        ],
+        "evidence": [
+          {
+            "title": "Tableau Help",
+            "url": "https://help.tableau.com/current/pro/desktop/en-us/default.htm",
+            "source_type": "official_documentation",
+            "evidence": "Tableau 官方帮助覆盖数据连接、可视化、计算字段、仪表盘和发布。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-216",
+      "skill": "ArcGIS",
+      "description": {
+        "brief": "Esri 提供的 GIS 平台，支持空间数据管理、制图、分析和 Web 地图服务",
+        "target_roles": [
+          "GIS 工程师",
+          "空间数据分析师",
+          "测绘和规划工程师"
+        ],
+        "value_proposition": "用完整的桌面、服务和云平台工具链交付空间分析和地图应用",
+        "use_cases": [
+          "专题制图",
+          "空间规划分析",
+          "ArcGIS Web 地图和服务"
+        ],
+        "core_topics": [
+          "图层、地理数据库和坐标",
+          "空间分析、编辑和地理处理",
+          "地图服务、门户、权限与发布"
+        ],
+        "evidence": [
+          {
+            "title": "ArcGIS Documentation",
+            "url": "https://doc.arcgis.com/",
+            "source_type": "official_documentation",
+            "evidence": "Esri 官方文档覆盖 ArcGIS Pro、Online、地理处理、地图和服务发布。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-217",
+      "skill": "MNN",
+      "description": {
+        "brief": "面向移动和边缘设备的轻量级深度学习推理框架",
+        "target_roles": [
+          "移动 AI 工程师",
+          "边缘推理工程师",
+          "模型部署工程师"
+        ],
+        "value_proposition": "在资源受限设备上以较小运行时完成模型转换和高效推理",
+        "use_cases": [
+          "移动端视觉",
+          "端侧 NLP",
+          "嵌入式和 IoT 模型推理"
+        ],
+        "core_topics": [
+          "模型格式转换和算子支持",
+          "CPU/GPU/NPU 后端",
+          "量化、内存、线程和端侧性能"
+        ],
+        "evidence": [
+          {
+            "title": "Alibaba MNN GitHub",
+            "url": "https://github.com/alibaba/MNN",
+            "source_type": "official_project_repository",
+            "evidence": "MNN 项目仓库介绍移动端推理、模型转换、后端和示例。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-218",
+      "skill": "MQTT",
+      "description": {
+        "brief": "面向受限设备和不稳定网络的轻量级发布/订阅消息协议",
+        "target_roles": [
+          "物联网工程师",
+          "嵌入式工程师",
+          "后端开发工程师"
+        ],
+        "value_proposition": "以较低通信开销连接大量设备并实现双向消息传输",
+        "use_cases": [
+          "设备遥测",
+          "远程控制",
+          "物联网事件上报"
+        ],
+        "core_topics": [
+          "主题、QoS 和保留消息",
+          "保活、遗嘱和会话",
+          "认证、授权、TLS 与消息桥接"
+        ],
+        "evidence": [
+          {
+            "title": "MQTT Specification",
+            "url": "https://mqtt.org/mqtt-specification/",
+            "source_type": "industry_standard",
+            "evidence": "MQTT 官方规范入口定义发布订阅、QoS、会话和消息语义。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-219",
+      "skill": "vLLM",
+      "description": {
+        "brief": "面向大语言模型高吞吐、低延迟服务的推理和服务框架",
+        "target_roles": [
+          "大模型部署工程师",
+          "推理系统工程师",
+          "AI 平台工程师"
+        ],
+        "value_proposition": "通过连续批处理、PagedAttention 等机制提高 GPU 推理资源利用率",
+        "use_cases": [
+          "OpenAI 兼容 API",
+          "多用户 LLM 服务",
+          "量化模型和私有化部署"
+        ],
+        "core_topics": [
+          "模型加载和 OpenAI Server",
+          "KV Cache、批处理和并发",
+          "量化、分布式、监控与资源隔离"
+        ],
+        "evidence": [
+          {
+            "title": "vLLM Documentation",
+            "url": "https://docs.vllm.ai/",
+            "source_type": "official_documentation",
+            "evidence": "vLLM 官方文档覆盖服务启动、模型、批处理、量化和分布式推理。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-220",
+      "skill": "Pandas",
+      "description": {
+        "brief": "提供表格数据结构、清洗、连接、聚合和时间序列处理能力的 Python 数据分析库",
+        "target_roles": [
+          "数据分析师",
+          "数据科学家",
+          "数据工程师"
+        ],
+        "value_proposition": "缩短从原始表格数据到可分析数据集和机器学习特征的处理时间",
+        "use_cases": [
+          "CSV/Excel 数据清洗",
+          "探索性分析",
+          "特征准备和时间序列处理"
+        ],
+        "core_topics": [
+          "Series 与 DataFrame",
+          "缺失值、连接、分组和聚合",
+          "时间索引、窗口和性能"
+        ],
+        "evidence": [
+          {
+            "title": "pandas User Guide",
+            "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
+            "source_type": "official_documentation",
+            "evidence": "pandas 官方入门资料覆盖 Series、DataFrame、索引、缺失值和数据处理。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-221",
+      "skill": "Eigen",
+      "description": {
+        "brief": "提供矩阵、向量、线性代数和数值分解能力的 C++ 模板库",
+        "target_roles": [
+          "C++ 算法工程师",
+          "机器人/视觉工程师",
+          "科学计算工程师"
+        ],
+        "value_proposition": "以高性能表达式模板支撑几何、优化、滤波和科学计算代码",
+        "use_cases": [
+          "矩阵和向量运算",
+          "机器人位姿计算",
+          "最小二乘和特征分解"
+        ],
+        "core_topics": [
+          "Matrix/Array、表达式和块操作",
+          "分解、稀疏矩阵和数值稳定性",
+          "对齐、性能和 Eigen 与 C++ 项目集成"
+        ],
+        "evidence": [
+          {
+            "title": "Eigen Documentation",
+            "url": "https://eigen.tuxfamily.org/dox/",
+            "source_type": "official_documentation",
+            "evidence": "Eigen 官方文档覆盖矩阵、分解、稀疏计算、几何和 C++ API。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-222",
+      "skill": "PostGIS",
+      "description": {
+        "brief": "PostgreSQL 的空间数据库扩展，提供几何、地理、空间索引和分析函数",
+        "target_roles": [
+          "GIS 数据库工程师",
+          "空间数据工程师",
+          "后端开发工程师"
+        ],
+        "value_proposition": "在可靠关系数据库中统一存储、查询和分析空间数据",
+        "use_cases": [
+          "地图服务后端",
+          "空间检索和围栏",
+          "城市、交通和位置分析"
+        ],
+        "core_topics": [
+          "Geometry/Geography 和坐标系",
+          "空间关系、距离和叠加",
+          "GiST 索引、数据导入、性能与服务发布"
+        ],
+        "evidence": [
+          {
+            "title": "PostGIS Documentation",
+            "url": "https://postgis.net/documentation/",
+            "source_type": "official_documentation",
+            "evidence": "PostGIS 官方文档覆盖空间类型、函数、索引、坐标和空间分析。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-223",
+      "skill": "QGIS",
+      "description": {
+        "brief": "支持多源空间数据编辑、制图、空间分析和插件扩展的开源 GIS 软件",
+        "target_roles": [
+          "GIS 工程师",
+          "测绘工程师",
+          "空间数据分析师"
+        ],
+        "value_proposition": "以开放格式和丰富插件低成本完成地图制作、数据检查和空间分析",
+        "use_cases": [
+          "专题地图",
+          "空间数据编辑",
+          "地理处理和结果制图"
+        ],
+        "core_topics": [
+          "图层、样式和坐标系",
+          "属性、空间分析和地理处理",
+          "插件、模型构建、布局和数据发布"
+        ],
+        "evidence": [
+          {
+            "title": "QGIS Documentation",
+            "url": "https://docs.qgis.org/latest/en/docs/",
+            "source_type": "official_documentation",
+            "evidence": "QGIS 官方文档覆盖项目、图层、制图、处理工具、插件和数据管理。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-224",
+      "skill": "NumPy",
+      "description": {
+        "brief": "提供多维数组、向量化运算和基础数值计算能力的 Python 科学计算库",
+        "target_roles": [
+          "数据科学家",
+          "机器学习工程师",
+          "科学计算工程师"
+        ],
+        "value_proposition": "以高效数组运算支撑数据处理、线性代数和模型计算",
+        "use_cases": [
+          "数值预处理",
+          "矩阵和向量运算",
+          "科学计算原型"
+        ],
+        "core_topics": [
+          "ndarray、广播和索引",
+          "数据类型、形状和内存布局",
+          "线性代数、随机数和性能"
+        ],
+        "evidence": [
+          {
+            "title": "NumPy User Guide",
+            "url": "https://numpy.org/doc/stable/user/quickstart.html",
+            "source_type": "official_documentation",
+            "evidence": "NumPy 官方 Quickstart 介绍数组、索引、形状、广播和通用函数。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-225",
+      "skill": "Leaflet",
+      "description": {
+        "brief": "面向移动端友好的开源 JavaScript 交互式地图开发库",
+        "target_roles": [
+          "Web GIS 工程师",
+          "前端开发工程师",
+          "地图应用开发工程师"
+        ],
+        "value_proposition": "以轻量 API 快速在网页中展示地图、图层、标记和用户空间交互",
+        "use_cases": [
+          "位置服务地图",
+          "轨迹和点位展示",
+          "专题图层和地图标注"
+        ],
+        "core_topics": [
+          "Map、TileLayer 和坐标",
+          "Marker、Popup、LayerGroup",
+          "GeoJSON、事件、插件与性能"
+        ],
+        "evidence": [
+          {
+            "title": "Leaflet Documentation",
+            "url": "https://leafletjs.com/reference.html",
+            "source_type": "official_documentation",
+            "evidence": "Leaflet 官方参考文档覆盖地图、图层、标记、事件、GeoJSON 和插件 API。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-226",
+      "skill": "PCL",
+      "description": {
+        "brief": "提供点云读取、滤波、配准、分割和三维特征处理能力的开源 C++ 库",
+        "target_roles": [
+          "三维视觉工程师",
+          "机器人感知工程师",
+          "激光雷达算法工程师"
+        ],
+        "value_proposition": "为点云感知和三维几何算法提供可复用的工程实现",
+        "use_cases": [
+          "点云滤波和下采样",
+          "目标分割和识别",
+          "配准、地图和三维测量"
+        ],
+        "core_topics": [
+          "点云数据结构和 I/O",
+          "滤波、法向量和特征",
+          "ICP 配准、分割、可视化与性能"
+        ],
+        "evidence": [
+          {
+            "title": "Point Cloud Library Documentation",
+            "url": "https://pointclouds.org/documentation/",
+            "source_type": "official_documentation",
+            "evidence": "PCL 官方文档覆盖点云结构、滤波、特征、配准、分割和可视化模块。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-227",
+      "skill": "Power BI",
+      "description": {
+        "brief": "Microsoft 提供的数据连接、模型、指标、报表和交互式商业智能平台",
+        "target_roles": [
+          "商业智能工程师",
+          "数据分析师",
+          "经营分析师"
+        ],
+        "value_proposition": "把多源数据转换为可共享、可交互和可追踪的经营分析视图",
+        "use_cases": [
+          "经营和销售看板",
+          "财务分析",
+          "自助式数据建模和报表"
+        ],
+        "core_topics": [
+          "Power Query 数据准备",
+          "模型关系、DAX 和星型模式",
+          "报表、工作区、权限与刷新"
+        ],
+        "evidence": [
+          {
+            "title": "Microsoft Power BI Documentation",
+            "url": "https://learn.microsoft.com/en-us/power-bi/",
+            "source_type": "official_documentation",
+            "evidence": "Microsoft 官方文档覆盖 Power BI 数据连接、Power Query、DAX、模型和报表。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desc-228",
+      "skill": "激光雷达",
+      "description": {
+        "brief": "通过发射和接收激光脉冲测量目标距离并生成空间点云的主动传感技术",
+        "target_roles": [
+          "激光雷达算法工程师",
+          "自动驾驶感知工程师",
+          "三维测绘工程师"
+        ],
+        "value_proposition": "在光照变化条件下提供较精确的深度、距离和三维结构信息",
+        "use_cases": [
+          "自动驾驶环境感知",
+          "机器人建图和避障",
+          "测绘、林业和工业测量"
+        ],
+        "core_topics": [
+          "测距、扫描和坐标系",
+          "点云滤波、聚类和目标检测",
+          "标定、融合、反射率与安全"
+        ],
+        "evidence": [
+          {
+            "title": "NOAA Lidar Overview",
+            "url": "https://oceanservice.noaa.gov/facts/lidar.html",
+            "source_type": "public_authority_reference",
+            "evidence": "NOAA 官方资料说明 LiDAR 通过激光脉冲测量距离并生成地表和目标信息。"
+          }
+        ]
+      }
+    }
+  ]
+}

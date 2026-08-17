@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+import json
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 from src.matching.service import MatchResult, normalize_skill
+from src.recommendation.skill_clusterer import ConstrainedSkillClusterer
+from src.recommendation.skill_dependency import SkillDependencyResolver
 
 
 PREREQUISITES: dict[str, tuple[str, ...]] = {
@@ -49,6 +53,10 @@ class LearningPath:
     steps: list[LearningStep]
     evidence_ids: list[str]
     note: str
+    groups: list[dict[str, Any]] = field(default_factory=list)
+    dependency_edges: list[dict[str, str]] = field(default_factory=list)
+    features: dict[str, dict[str, Any]] = field(default_factory=dict)
+    resources: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         value = asdict(self)
@@ -68,6 +76,128 @@ def _phase(skill: str) -> str:
 
 
 class LearningPathService:
+    def __init__(
+        self,
+        *,
+        dependency_path: Path | str | None = None,
+        descriptions_path: Path | str | None = None,
+        resources_path: Path | str | None = None,
+        embedding_path: Path | str | None = None,
+        max_groups: int = 8,
+    ) -> None:
+        root = Path(__file__).resolve().parents[2]
+        catalog_root = root / "data" / "learn_path_analysis"
+        uses_default_dependencies = dependency_path is None
+        dependency_file = Path(dependency_path) if dependency_path else (
+            catalog_root / "skill_dependencies_evidence.json"
+        )
+        relations = self._load_list(dependency_file, "relations")
+        if uses_default_dependencies:
+            relations = [*relations, *self._legacy_relations(relations)]
+        self._dependencies = SkillDependencyResolver.from_relations(relations)
+        self._features = self._load_features(
+            Path(descriptions_path) if descriptions_path else (
+                catalog_root / "skill_description_evidence.json"
+            )
+        )
+        self._resources = self._load_resources(
+            Path(resources_path) if resources_path else (
+                catalog_root / "learning_resources_evidence.json"
+            )
+        )
+        self._clusterer = ConstrainedSkillClusterer(
+            Path(embedding_path) if embedding_path else (
+                catalog_root / "skill_embeddings.json"
+            ),
+            self._dependencies.prerequisites,
+            max_groups=max_groups,
+        )
+
+    @staticmethod
+    def _load_json(path: Path) -> dict[str, Any]:
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (FileNotFoundError, OSError, json.JSONDecodeError):
+            return {}
+        return payload if isinstance(payload, dict) else {}
+
+    @classmethod
+    def _load_list(cls, path: Path, field_name: str) -> list[dict[str, Any]]:
+        values = cls._load_json(path).get(field_name)
+        if not isinstance(values, list):
+            return []
+        return [dict(item) for item in values if isinstance(item, Mapping)]
+
+    @staticmethod
+    def _legacy_relations(
+        catalog_relations: Iterable[Mapping[str, Any]],
+    ) -> list[dict[str, str]]:
+        existing = {
+            (
+                normalize_skill(str(item.get("prerequisite") or "")),
+                normalize_skill(str(item.get("dependent") or "")),
+            )
+            for item in catalog_relations
+        }
+        relations: list[dict[str, str]] = []
+        for dependent, prerequisites in PREREQUISITES.items():
+            for prerequisite in prerequisites:
+                key = (normalize_skill(prerequisite), normalize_skill(dependent))
+                if key not in existing:
+                    relations.append(
+                        {"prerequisite": prerequisite, "dependent": dependent}
+                    )
+        return relations
+
+    @classmethod
+    def _load_features(cls, path: Path) -> dict[str, dict[str, Any]]:
+        result: dict[str, dict[str, Any]] = {}
+        for item in cls._load_list(path, "descriptions"):
+            skill = item.get("skill")
+            raw = item.get("description")
+            if not isinstance(skill, str) or not isinstance(raw, Mapping):
+                continue
+            result[skill] = {
+                "brief": str(raw.get("brief") or ""),
+                "value_proposition": str(raw.get("value_proposition") or ""),
+                "use_cases": [
+                    str(value)
+                    for value in raw.get("use_cases", [])
+                    if str(value).strip()
+                ],
+                "core_topics": [
+                    str(value)
+                    for value in raw.get("core_topics", [])
+                    if str(value).strip()
+                ],
+            }
+        return result
+
+    @classmethod
+    def _load_resources(cls, path: Path) -> dict[str, list[dict[str, Any]]]:
+        skills = cls._load_json(path).get("skills")
+        if not isinstance(skills, Mapping):
+            return {}
+        result: dict[str, list[dict[str, Any]]] = {}
+        for skill, entry in skills.items():
+            if not isinstance(entry, Mapping):
+                continue
+            resources = entry.get("resources")
+            if isinstance(resources, list):
+                values = [dict(item) for item in resources if isinstance(item, Mapping)]
+                if values:
+                    result[str(skill)] = values
+        return result
+
+    @staticmethod
+    def _catalog_value(
+        catalog: Mapping[str, Any], skill: str
+    ) -> Any | None:
+        if skill in catalog:
+            return catalog[skill]
+        matches = [value for name, value in catalog.items() if name.casefold() == skill.casefold()]
+        return matches[0] if len(matches) == 1 else None
+
     def build(
         self,
         match: MatchResult | Mapping[str, Any],
@@ -81,27 +211,11 @@ class LearningPathService:
             skill = str(gap.get("skill") or "")
             if skill and skill not in missing:
                 missing.append(skill)
-        known = {normalize_skill(skill) for skill in known_skills}
-        ordered: list[str] = []
-        visiting: set[str] = set()
-
-        def visit(skill: str) -> None:
-            key = normalize_skill(skill)
-            if key in known or key in {normalize_skill(item) for item in ordered} or key in visiting:
-                return
-            visiting.add(key)
-            for prerequisite in PREREQUISITES.get(key, ()):
-                visit(prerequisite)
-            visiting.remove(key)
-            ordered.append(skill)
-
-        for skill in missing:
-            visit(skill)
-        ordered = ordered[:max_steps]
+        ordered = self._dependencies.topological_route(missing, known_skills)[:max_steps]
         missing_keys = {normalize_skill(skill) for skill in missing}
         steps: list[LearningStep] = []
         for index, skill in enumerate(ordered, start=1):
-            prerequisites = list(PREREQUISITES.get(normalize_skill(skill), ()))
+            prerequisites = self._dependencies.direct_prerequisites(skill)
             is_direct_gap = normalize_skill(skill) in missing_keys
             reason = "岗位必备能力缺口" if is_direct_gap else "必备能力的前置基础"
             steps.append(
@@ -118,6 +232,31 @@ class LearningPathService:
                     reason=reason,
                 )
             )
+        groups = [
+            {
+                "order": index,
+                "phase": _phase(skills[0]),
+                "skills": skills,
+            }
+            for index, skills in enumerate(self._clusterer.cluster(ordered), start=1)
+        ]
+        ordered_keys = {normalize_skill(skill) for skill in ordered}
+        dependency_edges = [
+            {"prerequisite": prerequisite, "dependent": dependent}
+            for dependent in ordered
+            for prerequisite in self._dependencies.direct_prerequisites(dependent)
+            if normalize_skill(prerequisite) in ordered_keys
+        ]
+        features = {
+            skill: feature
+            for skill in ordered
+            if (feature := self._catalog_value(self._features, skill)) is not None
+        }
+        resources = {
+            skill: entries
+            for skill in ordered
+            if (entries := self._catalog_value(self._resources, skill)) is not None
+        }
         return LearningPath(
             schema_version="1.0",
             role_name=str(value.get("role_name") or "目标岗位"),
@@ -128,4 +267,8 @@ class LearningPathService:
                 "路径由已验证岗位能力缺口和显式先修关系生成；待审核能力不进入必修路径，"
                 "学习资源需由用户或导师结合实际情况选择。"
             ),
+            groups=groups,
+            dependency_edges=dependency_edges,
+            features=features,
+            resources=resources,
         )
