@@ -299,6 +299,43 @@ class PlatformApiTests(unittest.TestCase):
                 self.assertEqual(response.status_code, 422)
                 self.assertNotIn("Traceback", response.text)
 
+    def test_wrong_nested_types_and_oversized_numbers_return_422(self) -> None:
+        oversized = b"9" * 1000
+        payloads = (
+            b'{"skills":[{"name":"Python","level":[]}]}',
+            b'{"skills":[{"name":"Python","level":{}}]}',
+            b'{"skills":[{"name":"Python","confidence":' + oversized + b"}]}",
+            b'{"skills":[],"experience_years":' + oversized + b"}",
+            b'{"skills":[],"parse_confidence":' + oversized + b"}",
+        )
+        with TestClient(api.app, raise_server_exceptions=False) as safe_client:
+            for payload in payloads:
+                with self.subTest(payload=payload[:80]):
+                    response = safe_client.post(
+                        "/api/v1/resumes/upload",
+                        files={"file": ("resume.json", payload, "application/json")},
+                    )
+                    self.assertEqual(response.status_code, 422)
+                    self.assertNotIn("Traceback", response.text)
+
+    def test_invalid_and_extra_token_date_ranges_return_422(self) -> None:
+        for years in (
+            "2024-13 - 2025-01",
+            "2024-01 - 2023-01 - 2025-01",
+        ):
+            with self.subTest(years=years):
+                payload = json.dumps(
+                    {
+                        "skills": ["Python"],
+                        "work_experience": [{"company": "A", "years": years}],
+                    }
+                ).encode()
+                response = self.client.post(
+                    "/api/v1/resumes/upload",
+                    files={"file": ("resume.json", payload, "application/json")},
+                )
+                self.assertEqual(response.status_code, 422)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -85,6 +85,17 @@ MONTH_NUMBERS = {
     "dec": 12,
     "december": 12,
 }
+ISO_DATE_PATTERN = r"(?:19|20)\d{2}[-/.年](?:1[0-2]|0?[1-9])月?"
+NAMED_DATE_PATTERN = (
+    r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
+    r"Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|"
+    r"Dec(?:ember)?)\s+(?:19|20)\d{2}"
+)
+YEAR_DATE_PATTERN = r"(?:19|20)\d{2}"
+CURRENT_DATE_PATTERN = r"(?:Present|Current|至今|现在)"
+DATE_VALUE_PATTERN = (
+    rf"(?:{ISO_DATE_PATTERN}|{NAMED_DATE_PATTERN}|{YEAR_DATE_PATTERN})"
+)
 DATE_TOKEN_RE = re.compile(
     r"(?P<iso>(?P<iso_year>(?:19|20)\d{2})[-/.年](?P<iso_month>1[0-2]|0?[1-9])月?)"
     r"|(?P<named>(?P<named_month>Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|"
@@ -92,6 +103,12 @@ DATE_TOKEN_RE = re.compile(
     r"Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(?P<named_year>(?:19|20)\d{2}))"
     r"|(?P<present>Present|Current|至今|现在)"
     r"|(?P<year>(?:19|20)\d{2})",
+    flags=re.IGNORECASE,
+)
+DATE_RANGE_RE = re.compile(
+    rf"\s*(?P<start>{DATE_VALUE_PATTERN})\s*"
+    rf"(?:-|\u2013|\u2014|\bto\b|至)\s*"
+    rf"(?P<end>{DATE_VALUE_PATTERN}|{CURRENT_DATE_PATTERN})\s*",
     flags=re.IGNORECASE,
 )
 
@@ -350,16 +367,20 @@ class ResumeParser:
         definition = self.matcher.definitions[canonical]
 
         level = item.get("level", "unknown")
-        if level not in {"unknown", "basic", "familiar", "proficient", "expert"}:
+        if not isinstance(level, str) or level not in {
+            "unknown",
+            "basic",
+            "familiar",
+            "proficient",
+            "expert",
+        }:
             raise ResumeParseError(f"JSON 简历技能 {name} 的 level 无效")
-        confidence = item.get("confidence", 0.82)
-        if (
-            isinstance(confidence, bool)
-            or not isinstance(confidence, (int, float))
-            or not math.isfinite(float(confidence))
-            or not 0.0 <= float(confidence) <= 1.0
-        ):
-            raise ResumeParseError(f"JSON 简历技能 {name} 的 confidence 无效")
+        confidence = self._bounded_json_number(
+            item.get("confidence", 0.82),
+            field=f"技能 {name} 的 confidence",
+            minimum=0.0,
+            maximum=1.0,
+        )
         evidence = item.get("evidence", name)
         if not isinstance(evidence, str) or not evidence.strip():
             raise ResumeParseError(f"JSON 简历技能 {name} 的 evidence 必须是非空字符串")
@@ -373,7 +394,7 @@ class ResumeParser:
             category=definition.get("category"),
             layer=definition.get("layer"),
             level=level,
-            confidence=round(float(confidence), 4),
+            confidence=round(confidence, 4),
             evidence=_redact_pii(evidence)[:240],
         )
 
@@ -515,27 +536,17 @@ class ResumeParser:
 
     @staticmethod
     def _date_points(value: str) -> list[tuple[int, int]]:
-        matches = list(DATE_TOKEN_RE.finditer(value.strip()))
-        points: list[tuple[int, int]] = []
-        for index, match in enumerate(matches):
-            if match.group("present"):
-                points.append((9999, 12))
-            elif match.group("iso"):
-                points.append(
-                    (int(match.group("iso_year")), int(match.group("iso_month")))
-                )
-            elif match.group("named"):
-                points.append(
-                    (
-                        int(match.group("named_year")),
-                        MONTH_NUMBERS[match.group("named_month").casefold()],
-                    )
-                )
-            else:
-                points.append(
-                    (int(match.group("year")), 12 if index == len(matches) - 1 else 1)
-                )
-        return points
+        normalized = value.strip()
+        single = DATE_TOKEN_RE.fullmatch(normalized)
+        if single and not single.group("present"):
+            return [ResumeParser._date_key(normalized, allow_present=False)]
+        date_range = DATE_RANGE_RE.fullmatch(normalized)
+        if date_range is None:
+            return []
+        return [
+            ResumeParser._date_key(date_range.group("start"), allow_present=False),
+            ResumeParser._date_key(date_range.group("end"), allow_present=True),
+        ]
 
     @staticmethod
     def _date_key(value: str, *, allow_present: bool) -> tuple[int, int]:
@@ -586,14 +597,30 @@ class ResumeParser:
         value = payload.get(field)
         if value is None:
             return None
-        if (
-            isinstance(value, bool)
-            or not isinstance(value, (int, float))
-            or not math.isfinite(float(value))
-            or not minimum <= float(value) <= maximum
-        ):
+        return ResumeParser._bounded_json_number(
+            value,
+            field=field,
+            minimum=minimum,
+            maximum=maximum,
+        )
+
+    @staticmethod
+    def _bounded_json_number(
+        value: Any,
+        *,
+        field: str,
+        minimum: float,
+        maximum: float,
+    ) -> float:
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise ResumeParseError(f"JSON 简历 {field} 数值无效")
-        return float(value)
+        try:
+            number = float(value)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ResumeParseError(f"JSON 简历 {field} 数值无效") from exc
+        if not math.isfinite(number) or not minimum <= number <= maximum:
+            raise ResumeParseError(f"JSON 简历 {field} 数值无效")
+        return number
 
     def _enhance_document_text(
         self,

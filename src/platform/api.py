@@ -114,7 +114,12 @@ def _parse_json_resume_upload(payload: bytes) -> dict[str, Any]:
         imported = parse_json_bytes(payload)
     except ValueError as exc:
         raise ResumeParseError(str(exc)) from exc
-    return SERVICE.resume_parser.parse_json(imported).to_dict()
+    try:
+        return SERVICE.resume_parser.parse_json(imported).to_dict()
+    except ResumeParseError:
+        raise
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ResumeParseError("JSON 简历字段格式无效") from exc
 
 
 def response(data: Any, *, message: str = "success", code: int = 200) -> dict[str, Any]:

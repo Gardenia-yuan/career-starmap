@@ -77,6 +77,41 @@ class TestBackendJsonResumeParser:
                 }
             )
 
+    @pytest.mark.parametrize(
+        "years",
+        [
+            "2024-13 - 2025-01",
+            "2024-01 - 2023-01 - 2025-01",
+        ],
+    )
+    def test_parse_json_rejects_invalid_or_extra_token_date_ranges(self, years):
+        with pytest.raises(ResumeParseError, match="日期"):
+            ResumeParser().parse_json(
+                {
+                    "skills": ["Python"],
+                    "work_experience": [{"company": "A", "years": years}],
+                }
+            )
+
+    @pytest.mark.parametrize(
+        "years",
+        [
+            "2020-2023",
+            "2020-01 - 2023-12",
+            "Jan 2022 - Present",
+            "2020年1月-至今",
+        ],
+    )
+    def test_parse_json_accepts_supported_complete_date_ranges(self, years):
+        profile = ResumeParser().parse_json(
+            {
+                "skills": ["Python"],
+                "work_experience": [{"company": "A", "years": years}],
+            }
+        )
+
+        assert profile.source_type == "json"
+
     def test_parse_json_rejects_malformed_nested_record_field(self):
         with pytest.raises(ResumeParseError, match="company"):
             ResumeParser().parse_json(
@@ -125,6 +160,20 @@ class TestBackendJsonResumeParser:
     )
     def test_parse_json_rejects_non_finite_or_unencodable_nested_values(self, payload):
         with pytest.raises(ResumeParseError, match="JSON|Unicode|UTF-8"):
+            ResumeParser().parse_json(payload)
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {"skills": [{"name": "Python", "level": []}]},
+            {"skills": [{"name": "Python", "level": {}}]},
+            {"skills": [{"name": "Python", "confidence": 10**1000}]},
+            {"skills": [], "experience_years": 10**1000},
+            {"skills": [], "parse_confidence": 10**1000},
+        ],
+    )
+    def test_parse_json_rejects_wrong_nested_types_and_oversized_numbers(self, payload):
+        with pytest.raises(ResumeParseError):
             ResumeParser().parse_json(payload)
 
     def test_parse_json_enforces_resume_profile_text_lengths(self):
