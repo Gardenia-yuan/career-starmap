@@ -1,11 +1,11 @@
 {
-  "schema_version": "career_starmap_current_main_chain_v1",
-  "updated_at": "2026-08-12",
-  "status": "P8_COMPETITION_DELIVERY_READY",
+  "schema_version": "career_starmap_current_main_chain_v2",
+  "updated_at": "2026-08-17",
+  "status": "JD_DISCOVERY_V3_2_FINAL_EXTERNAL_DELIVERY_READY",
   "documentation_entry": "docs/project_docs/current/README.md",
-  "documentation_file_count": 21,
-  "long_form_writing_package": "deliverables/Career_Starmap_项目总材料_供挑战杯总文档整合.md",
-  "fact_source": "competition_fact_sheet.json",
+  "documentation_file_count": 22,
+  "long_form_writing_package": "deliverables/Career_Starmap_v3.2_个人负责模块最终交付说明.md",
+  "fact_source": "competition_fact_sheet_v3_2.json",
   "repository_inventory": {
     "json": "repository_inventory.json",
     "csv": "repository_file_roles.csv",
@@ -23,7 +23,10 @@
     "scripts/run_phase7_existing_position_dual_channel.py",
     "scripts/run_p8_competition_evidence.py",
     "scripts/build_p8_competition_delivery.py",
-    "scripts/run_github_smoke.py"
+    "scripts/run_github_smoke.py",
+    "scripts/finalize_competition_v3_2_community_post_review.py",
+    "scripts/build_competition_v3_2_final_handoff.py",
+    "scripts/audit_competition_v3_2_final_handoff.py"
   ],
   "supporting_current_scripts": [
     "scripts/run_phase6_candidate_agent_governance.py",
@@ -62,16 +65,8 @@
   ],
   "current_dictionary_root": "data/dictionaries/versions/main_pipeline_candidate_v2",
   "current_outputs": [
-    "outputs/discovery_phase0_to4_v3",
-    "outputs/phase5_candidate_semantic_enrichment_v1",
-    "outputs/phase5_5_existing_role_semantic_baseline_v1",
-    "outputs/phase6_1_governance_rule_recalibration_v2",
-    "outputs/phase6_2_human_review_queue_v1",
-    "outputs/phase6_3_human_review_validation_v1",
-    "outputs/phase6_3_reviewed_governance_v1",
-    "outputs/phase7_existing_position_dual_channel_v1",
-    "outputs/p8_competition_evidence_v1",
-    "outputs/p8_competition_delivery_v1"
+    "outputs/full_2022_2026_v3_1",
+    "outputs/competition_v3_2"
   ],
   "historical_full_run": {
     "path": "outputs/historical_pre_p8/full_run_zero_llm_20220807",
@@ -82,5 +77,20 @@
     "position_dictionary": 0,
     "skill_dictionary": 0,
     "formal_graph": 0
+  },
+  "p8_base_status": "P8_COMPETITION_DELIVERY_READY",
+  "current_full_run": {
+    "path": "outputs/full_2022_2026_v3_1",
+    "duplicate_aware": true,
+    "target_cutoff": "2026-03-10",
+    "candidate_count": 164,
+    "frozen": true
+  },
+  "current_delivery": {
+    "handoff": "handoff/CURRENT_DELIVERY.md",
+    "presentation": "handoff/ppt/Career_Starmap_v3.2_核心展示页终稿.pptx",
+    "github_export": "github_export/Career-Starmap",
+    "external_package_root": "outputs/competition_v3_2/final_external_delivery",
+    "video_in_scope": false
   }
 }

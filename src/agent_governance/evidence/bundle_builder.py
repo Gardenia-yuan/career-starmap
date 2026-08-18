@@ -204,8 +204,12 @@ def build_new_job_bundles(
         target_year = int(target_year) if target_year not in (None, "") else support.latest_year
         risks = list(dict.fromkeys([
             *support.limitations,
+            *(str(value) for value in candidate.get("quality_flags") or [] if str(value)),
             *(("LOW_CONFIDENCE_WINDOW",) if candidate.get("low_confidence_due_to_window_size") else ()),
             *(("BASELINE_FALLBACK_USED",) if candidate.get("baseline_fallback_used") else ()),
+            *(("PARTIAL_YEAR_WINDOW",) if candidate.get("target_partial_year") else ()),
+            *(("LOW_COMMUNITY_STABILITY",) if candidate.get("community_stability_level") == "LOW" else ()),
+            *(("NO_CROSS_ALGORITHM_CONSENSUS",) if candidate.get("cross_algorithm_consensus_count") == 0 else ()),
         ]))
         payload = {
             "bundle_id": f"GOV_NEW_{subject_id}",
@@ -218,9 +222,15 @@ def build_new_job_bundles(
             "source_support": support,
             "baseline_candidates": list(candidate.get("baseline_candidates") or []),
             "allowed_evidence": records,
-            "time_window": TimeWindow(start_year=target_year, end_year=target_year),
+            "time_window": TimeWindow(
+                start_year=target_year,
+                end_year=target_year,
+                partial_year=bool(candidate.get("target_partial_year")),
+            ),
             "locked_fields": [
-                "candidate_gate_passed", "window_support", "sim_final", "decision_source"
+                "candidate_gate_passed", "window_support", "sim_final", "decision_source",
+                "competition_v3_2_support", "competition_v3_2_stability",
+                "competition_v3_2_consensus", "competition_v3_2_role_novelty",
             ],
             "risk_flags": risks,
             "input_hash": input_hash,

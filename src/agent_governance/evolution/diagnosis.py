@@ -11,6 +11,46 @@ from .schemas import EvolutionDiagnosis, ReviewedCase
 
 
 PATTERN_ROUTING = {
+    ReviewErrorType.OVER_CREATE_NEW: (
+        AgentRole.EXISTING_POSITION_FALSIFIER,
+        ["falsifier.mandatory_boundary_check", "falsifier.reviewed_case_top_k"],
+    ),
+    ReviewErrorType.MISS_NEW: (
+        AgentRole.NOVELTY_ADVOCATE,
+        ["router.pro_similarity_lower", "memory.top_k"],
+    ),
+    ReviewErrorType.UPDATE_AS_NEW: (
+        AgentRole.EXISTING_POSITION_FALSIFIER,
+        ["falsifier.mandatory_boundary_check", "falsifier.reviewed_case_top_k"],
+    ),
+    ReviewErrorType.DIRECTION_AS_NEW: (
+        AgentRole.EXISTING_POSITION_FALSIFIER,
+        ["falsifier.reviewed_case_top_k", "falsifier.mandatory_boundary_check"],
+    ),
+    ReviewErrorType.EVIDENCE_INSUFFICIENT: (
+        AgentRole.EVIDENCE_AUDITOR,
+        ["auditor.max_extra_evidence", "auditor.source_risk_trigger"],
+    ),
+    ReviewErrorType.SOURCE_CONCENTRATED: (
+        AgentRole.EVIDENCE_AUDITOR,
+        ["auditor.source_risk_trigger", "auditor.max_extra_evidence"],
+    ),
+    ReviewErrorType.BOUNDARY_CHECK_MISSING: (
+        AgentRole.EXISTING_POSITION_FALSIFIER,
+        ["falsifier.mandatory_boundary_check", "falsifier.search_top_k"],
+    ),
+    ReviewErrorType.TOOL_RETRIEVAL_INSUFFICIENT: (
+        AgentRole.EXISTING_POSITION_FALSIFIER,
+        ["falsifier.search_top_k", "falsifier.reviewed_case_top_k"],
+    ),
+    ReviewErrorType.MULTI_CAUSE: (
+        AgentRole.ARBITRATOR,
+        ["memory.top_k"],
+    ),
+    ReviewErrorType.UNKNOWN: (
+        AgentRole.ARBITRATOR,
+        ["memory.top_k"],
+    ),
     ReviewErrorType.OVER_CREATED_POSITION: (
         AgentRole.EXISTING_POSITION_FALSIFIER,
         ["falsifier.search_top_k", "falsifier.mandatory_boundary_check"],
@@ -78,4 +118,3 @@ def diagnose_error_patterns(cases: Sequence[ReviewedCase]) -> list[EvolutionDiag
             deterministic_statistics=True,
         ))
     return output
-

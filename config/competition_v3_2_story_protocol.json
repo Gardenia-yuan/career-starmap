@@ -1,0 +1,72 @@
+{
+  "schema_version": "career_starmap_competition_v3_2_story_protocol_v1",
+  "phase": "V32_STORY_ENHANCEMENT_T28_T33",
+  "objective": "Strengthen the competition narrative for the JD-governance, new-role discovery, community-algorithm, multi-agent governance and human-gated autonomous-evolution module only.",
+  "scope_in": [
+    "duplicate-aware 2022-2026 JD evidence",
+    "2026 candidate responsibility evidence",
+    "three-backend direct task review material",
+    "success/historical-replay/error-interception cases",
+    "competition narrative, metric funnel and demo route"
+  ],
+  "scope_out": [
+    "resume parsing",
+    "person-job matching",
+    "learning path",
+    "front-end implementation",
+    "deployment, video and whole-team integration"
+  ],
+  "frozen_parent_assets": [
+    "outputs/full_2022_2026_v3_1/discovery_current/候选新岗位发现结果表.json",
+    "outputs/full_2022_2026_v3_1/discovery_current/JD证据表.json",
+    "outputs/full_2022_2026_v3_1/duplicate_aware/structured_jds_t15_slim.jsonl",
+    "outputs/full_2022_2026_v3_1/structured/structured_jds.jsonl",
+    "outputs/full_2022_2026_v3_1/human_evaluation/final_review_ingestion.json",
+    "config/competition_v3_2_community_backend_decision.json"
+  ],
+  "hard_boundaries": {
+    "modify_frozen_candidates_or_scores": false,
+    "change_default_community_backend": false,
+    "fabricate_or_transfer_human_task_labels": false,
+    "auto_publish_role_conclusions": false,
+    "auto_promote_agent_strategy": false,
+    "represent_partial_2026_as_full_year": false,
+    "represent_raw_responsibility_snippets_as_normalized_ground_truth": false
+  },
+  "responsibility_evidence_contract": {
+    "allowed_source": "verbatim JD text from frozen structured records linked by frozen candidate JD evidence",
+    "output_role": "evidence-only supplement",
+    "minimum_trace_fields": [
+      "candidate_id",
+      "jd_id",
+      "company",
+      "publish_time",
+      "verbatim_snippet",
+      "source_content_hash"
+    ],
+    "formal_candidate_write": false,
+    "human_review_required_for_normalized_responsibility": true
+  },
+  "community_task_review_contract": {
+    "backends": [
+      "current_deterministic_louvain_first_phase",
+      "standard_multilevel_louvain",
+      "leiden"
+    ],
+    "top_k_per_backend": 20,
+    "same_graph_weight_resolution_seed_and_candidate_contract": true,
+    "allowed_labels": ["NEW", "UPDATE", "DIRECTION", "DEFER", "REJECT"],
+    "labels_initially_blank": true,
+    "no_metric_until_human_review_complete": true
+  },
+  "case_contract": {
+    "required_case_types": [
+      "SUCCESSFUL_DISCOVERY",
+      "HISTORICAL_AIDD_REPLAY",
+      "ERROR_INTERCEPTION"
+    ],
+    "machine_and_human_conclusions_must_be_separated": true,
+    "negative_evidence_and_limitations_must_be_visible": true
+  },
+  "task_sequence": ["V32-T28", "V32-T29", "V32-T30", "V32-T31", "V32-T32", "V32-T33"]
+}

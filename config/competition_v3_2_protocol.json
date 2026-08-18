@@ -1,0 +1,65 @@
+{
+  "schema_version": "career_starmap_competition_v3_2_protocol_v1",
+  "version": "competition_v3_2",
+  "module_scope": "JD data governance, new-position discovery, community algorithms, candidate stability, role-boundary governance, multi-agent collaboration, strategy-level autonomous evolution, evidence cards and module delivery",
+  "parent_version": "full_2022_2026_v3_1",
+  "parent_output_root": "outputs/full_2022_2026_v3_1",
+  "output_root": "outputs/competition_v3_2",
+  "business_cutoff": "2026-03-10",
+  "partial_year": true,
+  "dictionary_policy": "one current frozen dictionary for 2022-2026 competition measurement",
+  "evaluation_policy": "reuse current competition-internal human review results; do not create an additional dev/validation/blind split",
+  "restricted_asset_policy": "existing restricted blind/holdout/gold assets remain forbidden as business or tuning inputs",
+  "upstream_rerun_policy": "reuse frozen v3.1 upstream assets; do not rerun 277373-row extraction unless an upstream contract changes",
+  "community_backends": [
+    "current_deterministic_louvain_first_phase",
+    "standard_multilevel_louvain",
+    "leiden"
+  ],
+  "agent_variants": [
+    "A",
+    "B",
+    "C1_INITIAL",
+    "C1_FIXED_EXTENDED",
+    "C2",
+    "D"
+  ],
+  "autonomous_evolution_is_core_competition_innovation": true,
+  "automatic_position_publication_allowed": false,
+  "automatic_champion_promotion_allowed": false,
+  "formal_dictionary_writes_allowed": false,
+  "formal_graph_writes_allowed": false,
+  "default_external_api_allowed": false,
+  "protected_roots": [
+    "outputs/full_2022_2026_v3_1",
+    "outputs/p8_competition_evidence_v1",
+    "outputs/discovery_phase0_to4_v3",
+    "outputs/agent_governance_v1_3_acceptance",
+    "outputs/competition_showcase_v1"
+  ],
+  "key_parent_assets": [
+    "outputs/full_2022_2026_v3_1/full_run_manifest.json",
+    "outputs/full_2022_2026_v3_1/audits/T22_final_repository_audit.json",
+    "outputs/full_2022_2026_v3_1/discovery_current/目标窗口技能共现图.json",
+    "outputs/full_2022_2026_v3_1/discovery_current/候选新岗位发现结果表.json",
+    "outputs/full_2022_2026_v3_1/experiments/claims/T19_human_task_metrics.json",
+    "outputs/full_2022_2026_v3_1/experiments/community_algorithms/community_algorithm_comparison.json",
+    "outputs/full_2022_2026_v3_1/experiments/robustness/parameter_and_bootstrap_robustness.json",
+    "outputs/p8_competition_evidence_v1/p8_manifest.json",
+    "outputs/agent_governance_v1_3_acceptance/v1_3_release_candidate_manifest.json",
+    "outputs/competition_showcase_v1/aidd_agent_replay/aidd_agent_replay.json",
+    "outputs/competition_showcase_v1/aidd_c2d_controlled/aidd_c1_c2_d_comparison.json",
+    "config/experiments_2026_v3_protocol.json",
+    "config/agent_governance_v1.json"
+  ],
+  "required_parent_facts": {
+    "candidate_count": 164,
+    "louvain_candidate_count": 156,
+    "emerging_candidate_count": 8,
+    "graph_nodes": 3186,
+    "graph_edges": 21315,
+    "active_test_failures": 0,
+    "p8_frozen_assets": 63,
+    "p8_hash_mismatches": 0
+  }
+}

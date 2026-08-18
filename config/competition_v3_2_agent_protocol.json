@@ -1,0 +1,53 @@
+{
+  "schema_version": "career_starmap_competition_v3_2_agent_protocol_v1",
+  "task_id": "V32-T11",
+  "mode": "offline_replay_and_frozen_result_inheritance",
+  "current_candidate_scope": {
+    "bundle_manifest": "outputs/competition_v3_2/manifests/V32_T10_governance_bundle_manifest.json",
+    "candidate_count": 164,
+    "competition_internal_reviewed_count": 105,
+    "additional_dataset_split": false
+  },
+  "variants": [
+    "A",
+    "B",
+    "C1_INITIAL",
+    "C1_FIXED_EXTENDED",
+    "C2",
+    "D"
+  ],
+  "variant_meanings": {
+    "A": "no-agent or direct single decision baseline as defined by the frozen v1.3 artifact",
+    "B": "single-agent baseline as defined by the frozen v1.3 artifact",
+    "C1_INITIAL": "fixed multi-role initial-evidence workflow",
+    "C1_FIXED_EXTENDED": "fixed multi-role extended-evidence champion",
+    "C2": "bounded autonomous tool-use multi-agent challenger",
+    "D": "strategy-evolved bounded challenger"
+  },
+  "frozen_inherited_result": "outputs/agent_governance_v1_3_acceptance/actual_50_20260809/v1_3_actual_ablation_report.json",
+  "frozen_release_manifest": "outputs/agent_governance_v1_3_acceptance/v1_3_release_candidate_manifest.json",
+  "prompt_source": "src/agent_governance/graph/fixed_runners.py",
+  "governance_config": "config/agent_governance_v1.json",
+  "current_run_policy": {
+    "external_api_allowed": false,
+    "frozen_cache_write_allowed": false,
+    "automatic_publication_allowed": false,
+    "automatic_champion_promotion_allowed": false,
+    "formal_dictionary_write_allowed": false,
+    "formal_graph_write_allowed": false
+  },
+  "resource_caps": {
+    "max_candidates_per_live_run": 3,
+    "max_shadow_model_calls_per_candidate": 6,
+    "tool_timeout_ms": 1000,
+    "offline_replay_model_calls": 0,
+    "offline_replay_cost_cny": 0.0
+  },
+  "evaluation_contract": {
+    "reuse_competition_internal_human_labels": true,
+    "create_new_dev_validation_blind_split": false,
+    "report_inherited_50_case_results_separately_from_current_2026_bundle_compatibility": true,
+    "no_effect_superiority_claim_without_new_actual_execution": true,
+    "innovation_mechanism_and_effect_champion_are_separate": true
+  }
+}

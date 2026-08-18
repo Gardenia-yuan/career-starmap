@@ -6,8 +6,9 @@
 
 1. `README.md`
 2. `docs/project_docs/current/README.md`
-3. `docs/project_docs/current/02_当前主链代码与运行入口.md`
-4. `competition_assets/cases/aidd_case.md`
+3. `docs/project_docs/current/20_v3.2最终审计展示与对外交付.md`
+4. `docs/project_docs/current/02_当前主链代码与运行入口.md`
+5. `competition_assets/cases/aidd_case.md`
 
 需要完整理解项目时，不要停在快速指南；按 current README 的 30 分钟、技术、工程和写作四条阅读路径继续。
 
@@ -44,10 +45,20 @@ python -m venv .venv
   tests\test_repository_governance.py -q
 ```
 
-## 5. 重建P8比赛交付
+## 5. 重建当前v3.2最终交付层
+
+```powershell
+.\.venv\Scripts\python.exe scripts\finalize_competition_v3_2_community_post_review.py
+.\.venv\Scripts\python.exe scripts\build_competition_v3_2_final_handoff.py
+.\.venv\Scripts\python.exe scripts\audit_competition_v3_2_final_handoff.py
+```
+
+这三步只重建聚合事实、展示材料、handoff、GitHub安全副本和对外上传包；不会重跑或覆盖冻结的2022—2026全量主数据。
+
+## 6. 历史P8基线交付
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\build_p8_competition_delivery.py
 ```
 
-该命令不会调用外部API/LLM，也不会写正式字典或正式图谱。完整P0—P7重放依赖合法本地JD、冻结证据和人工审核文件；禁止用受限评测数据作为业务输入。
+P8生成器用于复现历史基线，不是当前v3.2最终交付入口。所有命令均不得调用外部API/LLM、写正式字典或正式图谱；禁止用受限评测数据作为业务输入。

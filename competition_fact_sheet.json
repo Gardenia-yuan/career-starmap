@@ -6,7 +6,8 @@
     "p7": "P7_CLOSED",
     "experiments": "EXPERIMENTS_A_TO_F_CLOSED",
     "p8_input": "P8_INPUT_READY",
-    "delivery_target": "P8_COMPETITION_DELIVERY_READY"
+    "delivery_target": "JD_DISCOVERY_V3_2_FINAL_EXTERNAL_DELIVERY_READY",
+    "p8_base": "P8_COMPETITION_DELIVERY_READY"
   },
   "architecture_modules": [
     "多来源招聘 JD",
@@ -166,5 +167,13 @@
     "output_tokens": 0,
     "cost_cny": 0.0
   },
-  "legacy_id_policy": "CAND_AUTO_xxx is lineage-only and never the current primary candidate ID"
+  "legacy_id_policy": "CAND_AUTO_xxx is lineage-only and never the current primary candidate ID",
+  "latest_competition_overlay": {
+    "fact_source": "competition_fact_sheet_v3_2.json",
+    "readiness_label": "JD_DISCOVERY_V3_2_FINAL_EXTERNAL_DELIVERY_READY",
+    "candidate_count": 164,
+    "community_decision": "NO_CLEAR_WINNER_KEEP_BASELINE",
+    "human_review_complete": true,
+    "video_in_current_scope": false
+  }
 }

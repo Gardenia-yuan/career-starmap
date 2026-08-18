@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "career_starmap_competition_v3_2_evidence_card_v1",
+  "title": "Career Starmap Competition v3.2 Evidence Card",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "card_type",
+    "card_id",
+    "subject_id",
+    "title",
+    "time_scope",
+    "discovery",
+    "support",
+    "scores",
+    "boundary",
+    "evidence",
+    "quality_flags",
+    "human_review",
+    "agent_governance",
+    "stability",
+    "evolution",
+    "source_lineage"
+  ],
+  "properties": {
+    "schema_version": {"const": "career_starmap_competition_v3_2_evidence_card_v1"},
+    "card_type": {
+      "enum": [
+        "CURRENT_2026_CANDIDATE",
+        "HISTORICAL_AIDD_CASE",
+        "EXISTING_POSITION_EVOLUTION_CASE"
+      ]
+    },
+    "card_id": {"type": "string", "minLength": 1},
+    "subject_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "time_scope": {
+      "type": "object",
+      "required": ["target_year", "business_cutoff", "partial_year", "dictionary_policy"],
+      "properties": {
+        "target_year": {"type": "integer"},
+        "business_cutoff": {"type": ["string", "null"]},
+        "partial_year": {"type": "boolean"},
+        "dictionary_policy": {"type": "string"}
+      }
+    },
+    "discovery": {"type": "object"},
+    "support": {
+      "type": "object",
+      "required": [
+        "raw_record_support",
+        "independent_text_support",
+        "independent_enterprise_support",
+        "duplicate_adjusted_support"
+      ],
+      "properties": {
+        "raw_record_support": {"type": ["number", "null"]},
+        "independent_text_support": {"type": ["number", "null"]},
+        "independent_enterprise_support": {"type": ["number", "null"]},
+        "duplicate_adjusted_support": {"type": ["number", "null"]}
+      }
+    },
+    "scores": {"type": "object"},
+    "boundary": {"type": "object"},
+    "evidence": {"type": "object"},
+    "quality_flags": {"type": "array", "items": {"type": "string"}},
+    "human_review": {"type": "object"},
+    "agent_governance": {"type": "object"},
+    "stability": {"type": "object"},
+    "evolution": {"type": "object"},
+    "source_lineage": {"type": "object"}
+  }
+}

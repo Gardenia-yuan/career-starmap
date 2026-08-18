@@ -57,6 +57,15 @@ def mutate_genome(
         elif path == "auditor.source_risk_trigger" and auditor.source_risk_trigger is SupportLevel.MEDIUM:
             auditor = auditor.model_copy(update={"source_risk_trigger": SupportLevel.LOW})
             diffs.append(GenomeDiff(path=path, before="MEDIUM", after="LOW"))
+        elif path == "router.pro_similarity_lower" and router.pro_similarity_lower > 0.5:
+            before = router.pro_similarity_lower
+            after = max(0.5, round(before - 0.02, 2))
+            router = router.model_copy(update={"pro_similarity_lower": after})
+            diffs.append(GenomeDiff(path=path, before=before, after=after))
+        elif path == "memory.top_k" and memory.top_k < 3:
+            before = memory.top_k
+            memory = memory.model_copy(update={"top_k": before + 1})
+            diffs.append(GenomeDiff(path=path, before=before, after=before + 1))
     if not diffs:
         raise ValueError("NO_LEGAL_GENOME_MUTATION_AVAILABLE")
     version_payload = {

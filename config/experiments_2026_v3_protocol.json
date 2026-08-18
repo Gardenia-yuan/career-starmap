@@ -1,0 +1,149 @@
+{
+  "version": "experiments_2026_v3_protocol_v1",
+  "frozen_at": "2026-08-16",
+  "status": "frozen_before_full_discovery_and_experiments",
+  "scope": "2022-2026 harmonized full discovery and community/ablation experiments",
+  "input_freeze": {
+    "audit": "outputs/full_2022_2026_v3_1/audits/T01_input_freeze.json",
+    "dependency_audit": "outputs/full_2022_2026_v3_1/audits/T02_dependency_freeze.json",
+    "t15_join_audit": "outputs/full_2022_2026_v3_1/audits/T03_t15_join_contract.json",
+    "years": [2022, 2023, 2024, 2025, 2026],
+    "target_year": 2026,
+    "business_cutoff": "2026-03-10",
+    "partial_years": [2026],
+    "dictionary_policy": "one_current_frozen_position_skill_scenario_dictionary_for_all_years",
+    "dictionary_interpretation": "harmonized retrospective measurement, not proof that every dictionary item existed operationally in the historical year"
+  },
+  "analysis_layers": {
+    "current_full_discovery": {
+      "purpose": "current market structure through the frozen 2026 partial-year cutoff",
+      "headline": true
+    },
+    "harmonized_historical_replay": {
+      "purpose": "re-observe historical windows with today's one frozen measurement system",
+      "headline": false,
+      "allowed_claim": "historical replay under a harmonized current dictionary"
+    },
+    "strict_prospective_backtest": {
+      "purpose": "time-safe enhanced validation with no future JD or future governance tuning",
+      "priority": "P2",
+      "requires_year_specific_dictionaries": false
+    }
+  },
+  "duplicate_support_contract": {
+    "raw_record_support": "all valid raw rows before within-year exact dedup",
+    "exact_dedup_support": "within-year unique year+title+description rows",
+    "independent_text_support": "one contribution per T15 duplicate cluster per year",
+    "independent_enterprise_support": "unique enterprises represented by supporting text units before copy-risk fractional adjustment",
+    "duplicate_adjusted_support": "sum of copy-aware enterprise weights; an n-enterprise copied text unit contributes 1/n to each member enterprise with per-enterprise cap 1",
+    "cross_year_rule": "the same T15 cluster may contribute at most once in each year so persistent market presence is not erased",
+    "shared_template_rule": "review-only shared-template pairs are retained unless T15 verification placed them in an auto-collapse duplicate cluster",
+    "scoring": "Demand uses independent text support; MarketDiffusion uses duplicate-adjusted enterprise support; raw and unadjusted enterprise support remain diagnostics"
+  },
+  "graph": {
+    "node": "normalized skill_id",
+    "document_frequency_unit": "duplicate-aware independent text unit",
+    "idf": "log((N+1)/(df+1))+1 over as-of records only",
+    "edge_weight": "log(1+cooccurrence)*sqrt(IDF_i*IDF_j)*(0.5+0.5*Jaccard)*(1+max(PMI,0))*generic_skill_penalty",
+    "generic_skill_factor_per_generic_endpoint": 0.55,
+    "edge_drop_rule": "drop when PMI<=0 and Jaccard<0.15",
+    "max_edges_per_node": 10,
+    "future_records_used": false
+  },
+  "candidate_rules": {
+    "min_skill_df": 2,
+    "min_edge_cooccurrence": 2,
+    "min_cluster_support": 2,
+    "min_candidate_support": 3,
+    "min_duplicate_adjusted_enterprise_support": 2.0,
+    "enforce_effective_company_gate_for_full_v3_1": true,
+    "min_cluster_skills": 3,
+    "max_cluster_skills": 30,
+    "emerging_seed_min_support": 20,
+    "emerging_seed_min_lift": 2.0,
+    "emerging_seed_neighbors": 5,
+    "max_emerging_seed_clusters": 8,
+    "candidate_id": "target_year + source_channel + sorted skill IDs; independent of current rank"
+  },
+  "five_dimensions": {
+    "dimensions": ["Demand", "Emergence", "Cohesion", "SkillNovelty", "MarketDiffusion"],
+    "weights": "equal mean when all five dimensions are available",
+    "quality_flags_outside_score": true
+  },
+  "community_core_methods": [
+    "current_deterministic_louvain_first_phase",
+    "standard_multilevel_louvain",
+    "leiden",
+    "greedy_modularity"
+  ],
+  "community_required_baseline": "no_community_top_k_skill_neighborhood",
+  "community_optional_methods": ["label_propagation", "infomap"],
+  "community_fairness": {
+    "same_graph": true,
+    "same_edge_weights": true,
+    "same_candidate_size_limits": true,
+    "same_emerging_channel": true,
+    "same_downstream_score_and_governance": true,
+    "comparisons": ["reasonable_predeclared_parameters", "approximately_matched_granularity"],
+    "modularity_alone_is_insufficient": true
+  },
+  "parameter_ranges": {
+    "min_edge_cooccurrence": [2, 3, 5],
+    "jaccard_filter": [0.05, 0.1, 0.15, 0.2],
+    "max_edges_per_node": [5, 10, 15, 20],
+    "resolution": [0.75, 1.0, 1.25, 1.5, 2.0],
+    "min_cluster_skills": [3, 4, 5]
+  },
+  "random_seeds": [7, 19, 31, 43, 59, 71, 83, 97, 109, 127, 139, 151, 163, 179, 191, 211, 223, 239, 251, 269],
+  "evaluation": {
+    "level_1_data": ["mapping_rate", "raw_vs_exact_vs_independent", "copy_inflation", "source_risk"],
+    "level_2_structure": ["modularity", "conductance", "density", "connectivity", "size_distribution", "ARI", "NMI", "runtime", "memory"],
+    "level_2_semantic": ["highly_coherent", "mostly_coherent", "partly_mixed", "severely_mixed", "uninterpretable"],
+    "level_3_task": ["Precision@20", "Precision@50", "NDCG@20", "valid_candidate_yield", "existing_role_false_positive_rate", "valid_results_per_20_reviews"],
+    "human_sample_size": "60-100",
+    "reviewers": 2,
+    "algorithm_source_blinded": true,
+    "cross_algorithm_candidate_entity_dedup_before_review": true,
+    "labels": ["NEW", "UPDATE", "DIRECTION", "DEFER", "REJECT"],
+    "inter_rater_metric": "Cohen_kappa"
+  },
+  "claim_rules": {
+    "no_labels": "only structural, ranking, stability or sensitivity claims",
+    "partial_2026": "always say through 2026-03-10; never claim full-year decline or disappearance",
+    "n9_governance": "88.89% is sample-level over-creation reduction, never accuracy/precision/recall/F1",
+    "no_cherry_picking": true
+  },
+  "execution_priority": {
+    "P0": [
+      "T15_support_audit",
+      "full_v3_data_base",
+      "current_vs_standard_louvain_vs_leiden_vs_greedy",
+      "no_community_baseline",
+      "five_dimension_ablation",
+      "governance_progressive_ablation",
+      "blinded_human_evaluation"
+    ],
+    "P1": [
+      "edge_formula_ablation",
+      "louvain_emerging_union",
+      "parameter_sensitivity",
+      "multi_seed_stability",
+      "harmonized_historical_replay",
+      "community_semantic_coherence"
+    ],
+    "P2": [
+      "strict_prospective_backtest",
+      "label_propagation",
+      "infomap",
+      "bootstrap",
+      "leave_source_out",
+      "leave_enterprise_out",
+      "runtime_resource_benchmark"
+    ]
+  },
+  "change_control": {
+    "no_threshold_changes_after_2026_results": true,
+    "protocol_amendments_require_reason_and_impact": true,
+    "frozen_p8_outputs_must_not_change": true
+  }
+}

@@ -240,17 +240,27 @@ def render_figures(f: dict[str, Any]) -> list[dict[str, str]]:
         catalog.append({"figure_id": stem.split("_")[0].upper(), "filename": stem, "title": title, "proof": proof, "risk": risk})
 
     fig, ax = setup("六模块技术主链", "从招聘市场证据到统一岗位治理")
-    xs = [0.04, 0.20, 0.36, 0.52, 0.68, 0.84]
-    for i, (x, label) in enumerate(zip(xs, f["architecture_modules"])):
-        box(ax, x, 0.38, 0.12, 0.22, f"{i+1}\n{label}", color="#E6F2FF" if i < 4 else "#EAF6EE")
-        if i < 5: arrow(ax, x + 0.12, 0.49, xs[i+1] - 0.01, 0.49)
+    # Long Chinese labels need explicit line breaks; otherwise modules 4--6
+    # overlap at 16:9 even though the source data are correct.
+    labels = [
+        "多来源\n招聘 JD",
+        "可信数据\n治理",
+        "技能\n共现图",
+        "双通道\n能力簇发现",
+        "职责证据\n+ 多智能体反证",
+        "新岗位 / 已有岗位\n能力演化",
+    ]
+    xs = [0.02, 0.185, 0.35, 0.515, 0.68, 0.845]
+    for i, (x, label) in enumerate(zip(xs, labels)):
+        box(ax, x, 0.38, 0.135, 0.22, f"{i+1}\n{label}", color="#E6F2FF" if i < 4 else "#EAF6EE", size=10.5)
+        if i < 5: arrow(ax, x + 0.135, 0.49, xs[i+1] - 0.006, 0.49)
     save(fig, "01_six_module_architecture"); record("01_six_module_architecture", "六模块技术主链", "能力发现与岗位治理是一条闭环", "高层材料不要先讲 Phase 编号")
 
     fig, ax = setup("AIDD Strict Replay", "2022 baseline → 2023 target；未来年份完全后置")
     labels = ["2022\nBaseline", "2023\nTarget", "Candidate", "5D Score\n0.8079", "职责闭环", "Existing\nFalsifier", "Human\nReview", "候选资产\nNOT_PUBLISHED"]
     xs = [0.035 + i * 0.12 for i in range(8)]
     for i, (x, label) in enumerate(zip(xs, labels)):
-        box(ax, x, 0.39, 0.095, 0.20, label, color="#FFF3D9" if i < 2 else "#E5F1FB", size=13)
+        box(ax, x, 0.39, 0.095, 0.20, label, color="#FFF3D9" if i < 2 else "#E5F1FB", size=11.5 if i == 7 else 13)
         if i < 7: arrow(ax, x + 0.095, 0.49, xs[i+1] - 0.006, 0.49)
     ax.text(0.5, 0.26, "2024–2026 不参与 Candidate Generation / Ranking / IDF / Existing Role Decision", ha="center", fontsize=13, color="#A33A2B", fontweight="bold")
     save(fig, "02_aidd_strict_replay"); record("02_aidd_strict_replay", "AIDD Strict Replay", "历史发现没有未来泄漏", "候选资产不是正式岗位")
@@ -748,6 +758,13 @@ def project_material(f: dict[str, Any]) -> None:
 """
     for chapter in chapters:
         text = (current / chapter).read_text(encoding="utf-8").strip()
+        # The assembled document lives one directory above the current
+        # knowledge base, so chapter-to-chapter relative links must be rebased.
+        text = re.sub(
+            r"\]\((\d{2}_[^)]+\.md)(#[^)]+)?\)",
+            lambda match: f"](../docs/project_docs/current/{match.group(1)}{match.group(2) or ''})",
+            text,
+        )
         body += text + "\n\n---\n\n"
     write_text(
         ROOT / "deliverables/Career_Starmap_项目总材料_供挑战杯总文档整合.md",
@@ -757,7 +774,7 @@ def project_material(f: dict[str, Any]) -> None:
 
 def doc_audit() -> list[dict[str, str]]:
     roots = [ROOT / "README.md", ROOT / "QUICKSTART.md", ROOT / "HANDOFF.md", ROOT / "docs", ROOT / "deliverables", ROOT / "competition_assets", ROOT / "handoff"]
-    current = {str(path.resolve()).casefold() for path in [ROOT/"README.md", ROOT/"QUICKSTART.md", ROOT/"HANDOFF.md", ROOT/"docs/README.md", ROOT/"docs/project_docs/README.md"]}
+    current = {str(path.resolve()).casefold() for path in [ROOT/"README.md", ROOT/"QUICKSTART.md", ROOT/"HANDOFF.md", ROOT/"docs/README.md", ROOT/"docs/project_docs/README.md", ROOT/"config/README.md", ROOT/"tests/README.md", ROOT/"deliverables/README.md"]}
     current.update(str(path.resolve()).casefold() for path in (ROOT/"docs/project_docs/current").glob("*.md"))
     paths=[]
     for entry in roots:
@@ -809,21 +826,93 @@ def github_export(f: dict[str, Any]) -> dict[str, Any]:
     for name in configs:
         path=ROOT/"config"/name
         if path.exists(): copy_file(path)
-    tests=["test_new_job_discovery.py","test_phase5_semantic_enrichment.py","test_phase5_5_existing_role_semantic_baseline.py","test_phase6_frozen_governance.py","test_phase6_1_governance_recalibration.py","test_phase6_2_human_review_queue.py","test_phase7_existing_position_dual_channel.py","test_p8_competition_evidence.py","test_p8_competition_delivery.py"]
+    copy_file(ROOT/"config/README.md")
+    # Only copy tests whose fixtures are actually present in the public package.
+    # Internal P6--P8 acceptance tests intentionally depend on frozen outputs that
+    # are not publishable and therefore must not masquerade as public tests.
+    tests=["test_new_job_discovery.py","test_phase5_semantic_enrichment.py","test_phase5_5_existing_role_semantic_baseline.py","test_phase6_frozen_governance.py"]
     for name in tests:
         path=ROOT/"tests"/name
         if path.exists(): copy_file(path)
+    write_text(target/"tests/README.md", """# Public Test Suite
+
+The public package contains the four self-contained offline suites plus
+`test_public_package.py`. They require no raw JD, frozen private output, API or
+parent-directory asset. Run all public tests with `python -m pytest -q`.
+
+The full repository's 184-test current regression is documented in the local
+project and is not claimed as reproducible from this data-minimized export.
+""")
+    write_text(target/"tests/test_public_package.py", """from __future__ import annotations
+
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_public_fact_sheet_is_canonical_and_unpublished():
+    facts = json.loads((ROOT / "competition_fact_sheet.json").read_text(encoding="utf-8"))
+    assert facts["aidd"]["stable_candidate_id"] == "CAND_2023_D7080B349414"
+    assert facts["aidd"]["publication_status"] == "NOT_PUBLISHED"
+
+
+def test_public_sample_is_synthetic_only():
+    sample = json.loads((ROOT / "sample_data/synthetic_jd_sample.json").read_text(encoding="utf-8"))
+    assert sample["records"][0]["jd_id"].startswith("SYNTHETIC_")
+
+
+def test_public_competition_figures_have_svg_png_pairs():
+    figures = ROOT / "competition_assets/figures"
+    assert len(list(figures.glob("*.svg"))) == 14
+    assert len(list(figures.glob("*.png"))) == 14
+
+
+def test_public_handoff_entrypoints_exist():
+    required = [
+        "handoff/ppt/ppt_storyline.md",
+        "handoff/video/video_demo_script.md",
+        "handoff/defense/technical_q_and_a.md",
+    ]
+    assert all((ROOT / path).is_file() for path in required)
+
+
+def test_public_core_imports():
+    import src.discovery.new_job_discovery  # noqa: F401
+    import src.agent_governance  # noqa: F401
+    import src.competition.p8_evidence  # noqa: F401
+
+
+def test_public_export_does_not_bundle_private_outputs():
+    assert not (ROOT / "outputs").exists()
+    assert not (ROOT / "data/raw").exists()
+""")
     copy_file(ROOT/"docs/README.md")
     copy_file(ROOT/"docs/project_docs/README.md")
+    public_docs_readme = (target/"docs/project_docs/README.md").read_text(encoding="utf-8")
+    public_docs_readme = public_docs_readme.replace(
+        "- [`archive/`](archive/)：历史阶段、旧 current 和被替代的交接材料。",
+        "- 历史 archive 仅保留在本地完整仓库，不随公开副本分发。",
+    )
+    write_text(target/"docs/project_docs/README.md", public_docs_readme)
     for path in (ROOT/"docs/project_docs/current").glob("*.md"):
         copy_file(path)
-    copy_file(ROOT/"current_main_chain_manifest.json")
+    public_manifest = json.loads((ROOT/"current_main_chain_manifest.json").read_text(encoding="utf-8"))
+    public_manifest["repository_inventory"] = {"included": False, "reason": "local governance artifact; excluded from public export"}
+    public_manifest["supporting_current_scripts"] = ["scripts/audit_current_repository.py"]
+    public_manifest["optional_service_roots"] = []
+    public_manifest["current_dictionary_root"] = None
+    public_manifest["current_outputs"] = []
+    public_manifest["public_export_boundary"] = "Full frozen outputs, dictionaries, raw JD and restricted evaluation data are not included."
+    write_json(target/"current_main_chain_manifest.json", public_manifest)
     copy_file(ROOT/"scripts/README.md")
     copy_file(ROOT/"src/README_CURRENT.md")
     for base in [ASSETS, ROOT/"handoff"]:
         for path in base.rglob("*"):
             if path.is_file(): copy_file(path)
     copy_file(ROOT/"deliverables/Career_Starmap_项目总材料_供挑战杯总文档整合.md")
+    copy_file(ROOT/"deliverables/README.md")
     for name in ["experiment_summary.json","experiment_matrix.csv","p8_chart_data.json","p8_case_data_aidd.json","p8_case_data_existing_position.json","v3_test_traceability_matrix.csv"]:
         copy_file(P8/name, f"competition_assets/data/{name}")
     write_text(target/"sample_data/README.md", "Synthetic schema-only sample. It is not raw recruitment data and cannot reproduce competition metrics.")
@@ -835,6 +924,47 @@ Raw recruitment JD, restricted evaluation sets, human gold labels, model weights
     write_text(target/"NOTICE", "No open-source license has been selected. This export is a team handoff package; no additional license grant is implied. Third-party data is not included.")
     write_text(target/"CONTRIBUTING.md", "Use stable candidate IDs, derive numbers from competition_fact_sheet.json, add tests, and never commit raw/restricted data or secrets.")
     write_text(target/"CHANGELOG.md", "# Changelog\n\n## P8 competition delivery\n\nDocumentation, frozen figures, GitHub handoff, and team integration package completed.")
+    export_readme = (target/"README.md").read_text(encoding="utf-8")
+    export_readme = export_readme.replace(
+        "- 全仓文件角色清单：`repository_inventory.json` / `repository_file_roles.csv`",
+        "- 公开副本文件清单：`github_friendly_manifest.json`",
+    ).replace(
+        "| `outputs/` | 本地运行证据，按README区分当前、旁路与历史 |",
+        "| `competition_assets/data/` | 从冻结证据中抽取的公开比赛数据；完整本地 outputs 不随副本发布 |",
+    ).replace(
+        "| `github_export/Career-Starmap/` | 安全精简的GitHub副本 |",
+        "| `sample_data/` | 仅用于结构理解的合成样本 |",
+    )
+    export_readme += "\n## 公开副本边界\n\n此目录可独立完成安装、编译、核心导入、smoke 与公开测试；不包含完整冻结 `outputs/`、原始 JD、正式字典或受限评测数据，因此不承诺从公开数据重建比赛数字。\n"
+    write_text(target/"README.md", export_readme)
+    write_text(target/"QUICKSTART.md", """# 五分钟运行指南（GitHub 公开副本）
+
+## 1. 环境
+
+```powershell
+python -m venv .venv
+.\\.venv\\Scripts\\python.exe -m pip install -r requirements-extraction.txt
+.\\.venv\\Scripts\\python.exe -m pip install -r requirements-test.txt
+```
+
+## 2. 无原始数据 smoke
+
+```powershell
+.\\.venv\\Scripts\\python.exe scripts\\run_github_smoke.py
+```
+
+## 3. 公开副本完整测试
+
+```powershell
+.\\.venv\\Scripts\\python.exe -m pytest -q
+```
+
+公开测试只使用合成样本与随包资产。完整本地 184 项当前回归依赖未公开的冻结证据，不属于此副本的可执行承诺。
+
+## 4. 阅读入口
+
+依次阅读 `README.md`、`docs/project_docs/current/README.md`、`competition_assets/cases/aidd_case.md` 与 `HANDOFF.md`。
+""")
     write_text(target/".gitignore", """.venv/
 __pycache__/
 .pytest_cache/

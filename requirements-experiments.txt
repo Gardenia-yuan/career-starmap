@@ -1,0 +1,4 @@
+# Isolated community-algorithm experiment dependencies (T11-T12).
+networkx==3.6.1
+python-igraph==1.0.0
+leidenalg==0.12.0

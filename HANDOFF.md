@@ -1,43 +1,38 @@
-# 团队交接说明
+# Career Starmap v3.2 最终团队交接
 
-Career Starmap负责把招聘JD中的能力结构变化转化为可审计的新岗位候选和已有岗位能力变化建议。它不负责简历解析、人岗匹配或正式岗位发布。
+Career Starmap负责招聘JD数据治理、新岗位发现、社区算法证据、职责边界、多智能体治理与策略级自主进化。它不负责简历解析、人岗匹配、学习路径、交互式前端、整体部署或视频录制。
 
 ## 接手顺序
 
-1. `docs/project_docs/current/README.md`
-2. `current_main_chain_manifest.json`
-3. `repository_inventory.json` / `repository_file_roles.csv`
-4. `competition_fact_sheet.json`
-5. `scripts/README.md`
-6. `outputs/README.md`
+1. `competition_fact_sheet_v3_2.json`
+2. `docs/project_docs/current/20_v3.2最终审计展示与对外交付.md`
+3. `handoff/CURRENT_DELIVERY.md`
+4. `handoff/ppt/Career_Starmap_v3.2_核心展示页终稿.pptx`
+5. `deliverables/Career_Starmap_v3.2_个人负责模块最终交付说明.md`
+6. `outputs/competition_v3_2/audits/V32_T40_final_external_delivery_audit.json`
 
-## 核心入口
+## 当前结论
 
-- 发现：`src/discovery/new_job_discovery.py`
-- 职责证据：`src/discovery/phase5_semantic_enrichment.py`
-- 已有岗位基线：`src/discovery/phase5_5_existing_role_semantic.py`
-- 治理与人工审核：`src/agent_governance/`
-- 比赛证据：`src/competition/p8_evidence.py`
-- P0—P8脚本白名单：`current_main_chain_manifest.json`
-- 逐文件与资产角色：current 文档 14—16 和机器清单
+- 2022—2026 v3.1冻结主资产已完成最新版重复转载治理；2026只截至2026-03-10。
+- 三算法统一Top20人审完成：58个唯一任务、60条排名映射，A—M冻结证据零漂移。
+- 默认后端保留`current_deterministic_louvain_first_phase`；标准Louvain/Leiden作为挑战者。
+- 三种算法的不同技能簇均人工收敛为“AI Agent工程师”NEW；Leiden另补“AI推理优化工程师”NEW。
+- 自主进化Challenger在105例回放中效果变差，系统生成`KEEP_CHAMPION`并保持人工晋升门。
 
-## 重要边界
+## 不可越界
 
-- AIDD稳定ID：`CAND_2023_D7080B349414`
-- AIDD发布状态：`NOT_PUBLISHED`
-- 算法工程师、运维工程师AbilityUpdateBundle：`HUMAN_PENDING`
-- 正式岗位、技能字典和正式图谱写入：0
-- 旧全量运行不是当前v3.0的2026全量结果
+- NEW候选不等于正式岗位发布；可治理率不等于新岗位准确率。
+- 2026部分年度不能表述为全年趋势。
+- 规则抽取职责片段是可追溯证据，不是自动生成的标准职责真值。
+- 策略级自主进化不等于训练或自动修改模型权重。
+- 默认后端、正式岗位字典、技能字典和正式图谱均未自动改写。
 
-## 集成输入
+## 对外材料
 
-前端、PPT、视频和项目总文档只应使用：
+- 最新事实：`competition_fact_sheet_v3_2.json`
+- 核心展示：`handoff/ppt/`
+- 答辩问答：`handoff/defense/v3_2_final_q_and_a.md`
+- GitHub安全副本：`github_export/Career-Starmap/`
+- 比赛上传包与GitHub上传包：`outputs/competition_v3_2/final_external_delivery/`
 
-- `competition_fact_sheet.json`
-- `competition_assets/`
-- `handoff/`
-- `outputs/p8_competition_evidence_v1/`
-
-## 当前剩余团队工作
-
-PPT版式、UI接入、视频录制、总文档合并和答辩演练。Career Starmap技术主链不再增加新的Phase、Agent或自动发布能力。
+`handoff/video/`只保留P8历史参考，不属于本次交付验收，也不要求本模块负责人录制或维护。
