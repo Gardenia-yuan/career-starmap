@@ -196,9 +196,10 @@ Hygiene:
 ```bash
 node --check src/platform/static/app.js
 git diff --check
+git diff --check 7f3d3b2..HEAD
 ```
 
-Both exited 0 with no output before commit. The required committed-range `git diff --check 7f3d3b2..HEAD` is recorded after the final commit.
+All exited 0 with no output. The committed-range check was run after the implementation and generated-bytecode cleanup commits; `git status --short` was also empty.
 
 ## Files changed
 
