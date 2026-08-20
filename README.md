@@ -19,23 +19,22 @@ V2 字典位于 `data/dictionaries/versions/main_pipeline_candidate_v2/`，包�
 [`config/main_pipeline_candidate_v2.json`](config/main_pipeline_candidate_v2.json) 和
 [`docs/project_docs/current/12_双通道端到端跑通指南.md`](docs/project_docs/current/12_双通道端到端跑通指南.md)。
 
-## 简历匹配与学习路径模块
+## 七层技术同步来源（2026-08-17）
 
-`feat/rag-module` 的 FastAPI 后端、Streamlit 页面、简历解析、人岗匹配、能力差距和学习路径
-代码已汇入 `app/` 与 `frontend/`，并复用 `services/rag-job-definition/` 的 JD 证据库。默认可
-使用规则解析与 ATS 降级路径；调用聊天模型、Embedding 或 MinerU 前，需要在本机 `.env`
-配置对应服务，真实密钥不得提交。
+本次同步把两个固定提交作为算法来源，而不是合并目标：
 
-```bash
-uv sync --extra test
-uv run uvicorn app.main:app --host 127.0.0.1 --port 8000
-# 另一个终端
-uv run streamlit run frontend/main.py --server.address 127.0.0.1 --server.port 8501
-```
+- `candidate-main-pipeline-v1@686350c`：证据范围、声明—证据链接、语义发现、治理编排、
+  影子评估、人工复核和既有岗位能力双通道更新；
+- `feat/rag-module@c1ac0c4`：JSON/Markdown 简历输入、来源一致性检查、技能依赖解析、
+  受约束聚类、技能说明和学习资源证据。
 
-后端文档位于 <http://127.0.0.1:8000/docs>，前端位于 <http://127.0.0.1:8501>。本地 Chroma
-索引、上传简历和 SQLite 状态位于 `data/chroma_db/`、`data/resume_uploads/`、
-`data/pjf_baseline.db`，均不会提交 Git。
+迁移后的唯一产品入口仍是 `src.platform.api:app` 与端口 `8080`。来源分支中的旧后端和
+Streamlit 页面不作为运行入口。简历原文只在当前请求中用于解析和来源对齐，不进入
+`resume_profile`、图谱、运行记录或审核存储。
+
+外部 LLM、Embedding 或 MinerU 未配置时，平台保持确定性本地路径：语义分析使用结构规则
+和无状态字符 n-gram 回退，学习路径缺少完整向量时按拓扑与阶段稳定分组，说明/资源缺失时
+返回空映射，文档解析在 MinerU 非必需时回退到内置解析器。
 
 > **当前定位**：七层已由统一编排器接成可重复闭环。统一页面可一键执行多源输入、清洗
 > 与可信度、岗位能力抽取、新岗位发现、既有岗位演化、证据约束 RAG、技能级图谱、简历
@@ -59,16 +58,15 @@ uv run streamlit run frontend/main.py --server.address 127.0.0.1 --server.port 8
 
 这里把“有代码”“通过组件测试”和“完成生产验收”分开描述：
 
-| 层 / 能力 | 实现状态 | 当前验证 | 明确边界 |
+| 层 | 实现状态 | 当前验证 | 明确边界 |
 |---|---|---|---|
-| 多源数据 | 已实现 | Source Hub 的 Adapter、Scrapling 合规抓取、15 类来源目录、5 个可选公开种子、版本、检查点、Outbox、Redis Streams、任务和死信；闭环另带 30 条离线双来源输入 | 公开种子数量仍小；受限商业平台仍需正式授权 |
-| 采集到清洗 | 自动链路已实现 | `cleaning-worker` 消费 `cleaning.requested`，调用原有四领域过滤与标准化，按事件/原始版本幂等落库，失败重试后进入本地死信 | 已通过离线集成测试和 Compose 静态检查；干净机器长时间运行与故障恢复仍待验收 |
-| 清洗与可信度 | 已实现 | 自动消费者复用生产词典；闭环聚合多源完整性、时效性、来源多样性、交叉印证和重复独立性 | 近重复、模板抄袭治理效果仍待独立量化 |
-| 岗位与能力抽取 | 已实现 | 岗位、技能、职责、场景抽取和 200 条开发回归集；离线 RAG 已接入根 API/Compose | 当前开发集不是独立盲测；技能 F1 尚未达到题面 90% |
-| 新岗位与能力演化 | 已实现 | 能力簇、三分类、证据约束完整定义、跨年画像、能力变化和历史遮罩均进入闭环 | 候选必须经人工复核，不能称为官方认定的新职业 |
-| 岗位能力知识图谱 | 已实现 | 技术栈/级别筛选的交互图、本地幂等发布、受控 Neo4j 导入 API、审核门禁 | Neo4j 同步需 `full` profile；大 CSV 可能仍是 Git LFS pointer |
-| 简历与人岗匹配 | 本地演示可用 | PDF、DOCX、TXT、Markdown、技能/学历/经验解析、多维匹配和回退逻辑有自动化测试 | 旧 `.doc` 不支持；MinerU 目前只有模拟 HTTP 测试；简历提取和匹配没有独立金标准 |
-| 可视化、推荐与审核 | 已实现 | 七层进度、指标、新旧岗位结果、交互全景图、诊断、学习路径、审核、审计和发布均接入统一页 | 共享 Token 只是本地保护，不是生产身份系统 |
+| 1. 多源数据层 | 已实现 | Source Hub Adapter、版本、Outbox、Redis Streams、任务/死信及 30 条离线双来源闭环输入 | 公开种子数量仍小；受限商业平台仍需正式授权 |
+| 2. 数据清洗与可信度评估层 | 已实现 | `cleaning-worker` 的幂等清洗边界，以及完整性、时效性、来源多样性、交叉印证和重复独立性评分 | 长时间外部运行、故障恢复和近重复治理效果仍待独立验收 |
+| 3. 岗位与能力抽取层 | 已实现 | 规则/词典抽取与证据约束 RAG 轻量路径接入根 API | 200 条已揭示集是开发回归，不是独立盲测 |
+| 4. 新岗位发现与既有岗位能力更新层 | 已实现 | 语义增强、证据治理、能力变化与发布门禁进入闭环 | 候选保持 `published: false`，必须经人工复核和发布校验 |
+| 5. 岗位能力知识图谱层 | 已实现 | 候选预览、本地幂等发布和受控 Neo4j 导入边界 | Neo4j 同步需 `full` profile；服务可启动不等于图中已有数据 |
+| 6. 简历解析与人岗匹配层 | 本地演示可用 | PDF、DOCX、TXT、Markdown、JSON、来源对齐和多维匹配均有自动化测试 | 原文请求内处理；旧 `.doc` 不支持，尚无独立金标准 |
+| 7. 可视化展示与学习路径推荐层 | 已实现 | 依赖 DAG、阶段分组、技能说明/资源和统一 `8080` 页面；已做桌面/移动浏览器 QA | 共享 Token 不是生产身份系统；外部课程链接可用性未做联网验收 |
 
 系统既支持“定时采集 → 自动清洗 → 持久化查询”，也支持通过统一 API/UI 显式触发后续
 七层分析。发布必须人工批准；实时采集不会擅自把候选写成正式图谱。
@@ -220,7 +218,7 @@ docker compose --profile full ps
    的跨年度变化、频率差异与代表性证据数量。
 3. **能力图谱**：按技术栈、能力等级和关键词筛选岗位技能图谱；点击节点可查看类别、
    稳定标识、关系数量和证据状态。虚线关系表示仍待核验。
-4. **职业诊断**：上传 PDF/DOCX/TXT/Markdown 或粘贴简历，选择目标岗位并维护必备、
+4. **职业诊断**：上传 PDF/DOCX/TXT/Markdown/JSON 或粘贴简历，选择目标岗位并维护必备、
    加分技能，一次生成结构化画像、多维匹配分、能力缺口和阶段化学习路径。
 
 页面会自动读取最近一次持久化分析；没有历史结果时可从“新岗位发现”启动离线演示分析。
@@ -252,7 +250,7 @@ approved → approved | pending
 | `GET /api/v1/system/runs` / `{run_id}` | 查询已持久化的闭环运行 | SQLite 持久化，默认最多列出 20 次 |
 | `GET /api/v1/graph/explore` | 读取最新预览图和已发布图 | 未批准候选只出现在预览图 |
 | `POST /api/v1/resumes/parse-text` | 解析简历文本 | 文本长度和内容受校验 |
-| `POST /api/v1/resumes/upload` | 解析 PDF/DOCX/TXT/Markdown | 限制大小、页数、并发与超时；不支持旧 `.doc` |
+| `POST /api/v1/resumes/upload` | 解析 PDF/DOCX/TXT/Markdown/JSON | 限制大小、页数、并发与超时；JSON 严格校验对象根和嵌套边界；不支持旧 `.doc` |
 | `POST /api/v1/matches/diagnose` | 多维匹配和能力差距 | 只有已验证能力进入正式分数 |
 | `POST /api/v1/learning-paths` | 根据缺口和显式先修关系生成路径 | 不虚构外部课程或认证 |
 | `POST /api/v1/sources/normalize` | 手工提交 Source Hub 候选并同步标准化 | 调试/批量导出兼容入口；常驻链路使用 Redis 消费者 |
@@ -311,18 +309,19 @@ MinerU 实例；应优先使用受控私有服务并配置其输出保留/清理
 根平台：
 
 ```bash
-make test
-make coverage
-make compose-check
-uv run python scripts/verify_artifacts.py
-uv run python scripts/build_submission_evidence.py
-uv run python scripts/export_competition_demo.py
+.venv/bin/pytest tests -q
+node --check src/platform/static/app.js
+git diff --check
 ```
 
-三个独立服务还有各自的环境、测试和静态检查。最终提交应在同一冻结版本上分别运行根
-平台、Source Hub、知识图谱和 RAG 的测试，并保存原始输出。当前 README 不写死正在变化的
-commit、测试总数或覆盖率；以最终验证命令输出和
-[`docs/verification/2026-07-25.md`](docs/verification/2026-07-25.md) 更新后的记录为准。
+根 `pyproject.toml` 把无参数 pytest 收集限定在 `tests/`，避免三个独立服务及历史镜像中
+同名顶层包污染导入。Source Hub 使用自己的 `.venv`；RAG 和知识图谱从各自服务目录、在
+独立 `PYTHONPATH=.` 上运行。最终提交应在同一冻结版本分别保存四套原始输出。
+
+本次本地浏览器验收以 `src.platform.api:app` 运行在 `127.0.0.1:8080`：桌面
+`1586×992` 完成 JSON 简历导入、诊断、阶段分组和 SVG 依赖图；移动端 `390×844` 使用
+同一响应渲染可读依赖列表。四个工作区导航均可达，两种尺寸均无横向溢出，控制台和页面
+异常均为零。这只证明本地产品路径，不代表 `full` 外部服务或互联网部署已就绪。
 
 根 `pyproject.toml` 的 coverage 范围只包括集成、简历、匹配、推荐和平台包；即使这个
 范围超过题目门槛，也不能外推成三个独立服务和全部旧算法的统一覆盖率。目前尚无覆盖全部
@@ -345,7 +344,7 @@ commit、测试总数或覆盖率；以最终验证命令输出和
   API 和 Shield AI Scrapling HTML；开启前仍应复核当前条款和 robots.txt。
 - 内置解析器具备大小、页数和 DOCX 解压边界；MinerU 适配器具备回退、超时、并发和网络门禁。
 - 已生成 200 条 JD、100 条简历解析和 300 条配对回归用例，以及一新一旧两个便携案例包。
-- 根项目 102 项、Source Hub 55 项、知识图谱 74 项、RAG 15 项测试通过，共 246 项；根配置范围覆盖率 82%。平台 Docker 镜像已实际构建并通过健康和闭环 API 验收。
+- 根项目与 Source Hub、知识图谱、RAG 已按隔离导入上下文分别验证；详细命令和当次计数见 Task 7 验证报告。
 
 ## 仍待实现或验收
 
@@ -357,7 +356,7 @@ commit、测试总数或覆盖率；以最终验证命令输出和
 - `full` profile 的 Neo4j 导入端点已接通，但仍需保存一次完整 Neo4j 往返截图与恢复演练证据。
 - 拉取或合规提供知识图谱大 CSV 与主跨年原始数据；当前 Git 检出可能只有 LFS pointer，
   且主原始数据不随普通 Git 分发。
-- 当前已实际验证默认平台镜像；`full` 多服务镜像构建、浏览器截图和关闭恢复仍需最终答辩机验收。
+- 本地 `8080` 桌面/移动浏览器路径已验收；`full` 多服务镜像、真实外部依赖和关闭恢复仍需最终答辩机验收。
 - 增加平台对外部服务的独立 readiness 展示；当前 `/health` 只代表平台自身。
 - 用真实 MinerU 服务验收扫描 PDF、复杂多栏、表格、失败回退率和资源消耗；旧 `.doc` 仍需转换或另建解析器。
 - 增加生产级 HTTPS、身份认证、角色权限、租户隔离、限流和安全审计。现有共享 Token 只保护审核接口且默认可不配置。
@@ -367,7 +366,7 @@ commit、测试总数或覆盖率；以最终验证命令输出和
 - 建立隔离的 JD、简历和人岗配对金标准；当前没有证据证明三项准确率均达到 90%。
 - 生成覆盖根平台和三个独立服务全部生产路径的统一 coverage 报告。
 - 完成 RAG 检索/生成消融、幻觉对抗、近重复与能力通胀治理效果对照。
-- 完成大数据/大图性能、并发、错误恢复、桌面与移动浏览器、无障碍和目标用户任务测试。
+- 完成大数据/大图性能、并发、错误恢复、更多浏览器、完整无障碍和目标用户任务测试。
 - 已有一个新岗位和一个既有岗位的可携带数据源与输入输出；仍需在最终答辩机补图谱截图。
 - 完成与最终代码和数字一致的总方案、PPT、10 分钟内演示视频及报名/云盘提交材料。
 

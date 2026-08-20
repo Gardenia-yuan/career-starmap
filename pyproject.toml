@@ -62,6 +62,14 @@ namespaces = true
 
 [tool.pytest.ini_options]
 addopts = "-m 'not integration'"
+testpaths = ["tests"]
+norecursedirs = [
+  ".git",
+  ".venv",
+  ".worktrees",
+  "career-starmap-agent-jd-data-acquisition",
+  "services",
+]
 markers = [
   "integration: requires external model credentials and sample resume files",
 ]

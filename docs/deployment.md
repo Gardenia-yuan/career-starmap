@@ -3,8 +3,9 @@
 根目录提供两种 Docker Compose 运行方式：默认只启动统一平台，`full` profile 额外启动采集
 基础设施和知识图谱。统一平台镜像包含七层闭环所需的轻量离线 RAG 路径；完整 RAG CLI 仍可独立运行。
 
-> 当前校验状态：两种 Compose 配置均通过静态解析；默认平台镜像已实际构建，容器健康，
-> `/health` 和七层闭环 API 已通过。`full` 外部服务仍应在最终机器执行本文健康检查。
+> 本轮模块同步校验状态：根平台与三个服务的测试已在隔离导入上下文通过；本地 FastAPI
+> 入口在 `127.0.0.1:8080` 完成桌面和移动浏览器 QA。该结果不覆盖 `full` 外部服务、真实
+> LLM/Embedding/MinerU、Neo4j 往返或公网部署；这些运行时仍须在目标机器执行本文健康检查。
 
 ## 1. 运行模式
 
@@ -66,6 +67,61 @@ uv run uvicorn src.platform.api:app --host 127.0.0.1 --port 8080
 - 健康端点：`http://localhost:8080/health`
 
 根 Python 应用不会自动读取根 `.env`；本地覆盖配置时应在启动进程的环境中显式设置变量。Docker Compose 则会自动读取根 `.env`。
+
+### 3.1 同步能力与本地回退
+
+当前 `8080` 入口承载从以下固定来源提交迁入的能力：
+
+- `candidate-main-pipeline-v1@686350c`：证据治理、语义发现和既有岗位能力更新；
+- `feat/rag-module@c1ac0c4`：JSON/Markdown 简历、来源对齐、技能依赖和阶段化学习路径。
+
+二者是源码溯源点，不是部署依赖或分支合并结果。旧 `app/` 后端和 Streamlit 页面不作为
+部署入口。
+
+| 可选能力缺失 | 已验证的本地行为 |
+|---|---|
+| 外部 LLM / 语义 Embedding | 候选语义使用结构规则和无状态字符 n-gram，保留请求内审计轨迹 |
+| 学习路径完整 Embedding | 对完整路径采用确定性的拓扑/阶段分组，不用部分向量产生混合阶段 |
+| 依赖、说明或资源目录 | 返回稳定的空边界或已有字段，不因可选资产缺失而中断诊断 |
+| MinerU（且 `CAREER_MINERU_REQUIRED=false`） | PDF/DOCX 回退内置解析器；必需模式仍返回明确错误 |
+
+JSON 简历可携带 `raw_text` 做来源一致性检查，但原文只存在于该次请求中，不进入
+`resume_profile`、图谱、运行记录或审核数据库。不要把请求日志、中间件抓包或外部代理
+配置成持久化简历正文。
+
+### 3.2 测试隔离与浏览器验收
+
+根 `pyproject.toml` 已把无参数 pytest 限定为根 `tests/`，并排除 `.git`、`.venv`、
+`.worktrees`、`career-starmap-agent-jd-data-acquisition` 与 `services`。不要删除同名模块来
+规避导入冲突；根平台和服务应分别运行：
+
+```bash
+.venv/bin/pytest tests -q
+```
+
+```bash
+cd services/jd-source-hub
+uv sync --locked --all-groups
+.venv/bin/pytest tests -q
+cd ../..
+```
+
+```bash
+cd services/rag-job-definition
+PYTHONPATH=. ../../.venv/bin/pytest tests -q
+cd ../..
+```
+
+```bash
+cd services/knowledge-graph
+PYTHONPATH=. ../../.venv/bin/pytest tests -q
+cd ../..
+```
+
+本轮浏览器验收在 `1586×992` 和 `390×844` 执行 JSON 简历导入、诊断、阶段分组、技能
+依赖和四个工作区导航。桌面使用 SVG 依赖图，移动端使用同一响应的可读 DOM 列表；两种
+尺寸均无横向溢出，控制台/页面异常为零。此项只验证本地 Chrome 路径，不等于多浏览器、
+外部服务或生产安全验收。
 
 ## 4. Docker Compose
 
