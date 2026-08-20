@@ -18,4 +18,3 @@ __all__ = [
     "diagnose_error_patterns",
     "mutate_genome",
 ]
-

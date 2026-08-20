@@ -78,4 +78,3 @@ class ShadowReadinessReport(StrictModel):
     execution_authorized: bool
     blockers: list[str]
     api_called: Literal[False] = False
-

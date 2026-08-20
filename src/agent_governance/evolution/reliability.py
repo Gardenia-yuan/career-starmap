@@ -29,4 +29,3 @@ def calculate_agent_reliability(
             ),
         ))
     return output
-

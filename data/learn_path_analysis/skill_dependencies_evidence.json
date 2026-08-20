@@ -3,13 +3,13 @@
   "generated_at": "2026-08-03",
   "source_config": "rag/config.py",
   "skill_count": 228,
-  "covered_skill_count": 223,
-  "uncovered_skills": ["AE", "ITIL", "SOC", "VBA", "爾高跡器"],
+  "covered_skill_count": 219,
+  "uncovered_skills": ["AE", "ITIL", "MNN", "NGS", "SAS", "SDK", "SOC", "VBA", "爾高跡器"],
   "relation_semantics": {
     "prerequisite": "prerequisite is the recommended skill to learn before dependent; this is a learning dependency, not necessarily a package/runtime dependency",
     "evidence_policy": "Each relation is supported by an official documentation, tutorial, or official project page. Relations are recommendations and should be reviewed before being promoted to hard prerequisites."
   },
-  "relation_count": 241,
+  "relation_count": 236,
   "relations": [
     {
       "id": "dep-001",
@@ -2399,17 +2399,6 @@
       "evidence": "MathWorks 官方 Optimization Toolbox 文档以 MATLAB 建模、约束、求解器和优化算法为核心。"
     },
     {
-      "id": "dep-218",
-      "prerequisite": "SAS",
-      "dependent": "Machine Learning",
-      "relation": "recommended_prerequisite",
-      "strength": "recommended",
-      "confidence": 0.76,
-      "evidence_title": "SAS - Machine learning",
-      "evidence_url": "https://www.sas.com/en_us/insights/analytics/machine-learning.html",
-      "evidence": "SAS 官方机器学习资料以 SAS 数据、统计建模、分类、回归和预测流程为例。"
-    },
-    {
       "id": "dep-219",
       "prerequisite": "Impala",
       "dependent": "Hadoop",
@@ -2542,17 +2531,6 @@
       "evidence": "ICCV 官方会议聚焦计算机视觉的识别、理解、几何、三维和视频分析。"
     },
     {
-      "id": "dep-231",
-      "prerequisite": "NGS",
-      "dependent": "Python",
-      "relation": "recommended_prerequisite",
-      "strength": "recommended",
-      "confidence": 0.68,
-      "evidence_title": "Biopython - Sequence analysis",
-      "evidence_url": "https://biopython.org/wiki/Documentation",
-      "evidence": "Biopython 官方文档使用 Python 处理 FASTA、测序结果和基因组分析数据。"
-    },
-    {
       "id": "dep-232",
       "prerequisite": "PRD",
       "dependent": "POC",
@@ -2573,39 +2551,6 @@
       "evidence_title": "Siemens - PID control",
       "evidence_url": "https://support.industry.siemens.com/cs/document/1137087/pid-control-with-simatic-s7?dti=0&lc=en-WW",
       "evidence": "Siemens 官方 PID 控制资料展示在 PLC 控制器中配置比例、积分和微分控制。"
-    },
-    {
-      "id": "dep-234",
-      "prerequisite": "MNN",
-      "dependent": "Deep Learning",
-      "relation": "recommended_prerequisite",
-      "strength": "recommended",
-      "confidence": 0.7,
-      "evidence_title": "MNN - Deep learning inference engine",
-      "evidence_url": "https://github.com/alibaba/MNN",
-      "evidence": "MNN 官方项目将其定位为深度学习推理框架，支持模型转换、部署和端侧推理。"
-    },
-    {
-      "id": "dep-235",
-      "prerequisite": "MNN",
-      "dependent": "C++",
-      "relation": "recommended_prerequisite",
-      "strength": "recommended",
-      "confidence": 0.72,
-      "evidence_title": "MNN - C++ API",
-      "evidence_url": "https://github.com/alibaba/MNN",
-      "evidence": "MNN 官方项目提供 C++ 运行时、Interpreter、Session 和 Tensor API。"
-    },
-    {
-      "id": "dep-236",
-      "prerequisite": "SDK",
-      "dependent": "Python",
-      "relation": "recommended_prerequisite",
-      "strength": "recommended",
-      "confidence": 0.62,
-      "evidence_title": "AWS SDK for Python",
-      "evidence_url": "https://boto3.amazonaws.com/v1/documentation/api/latest/guide/quickstart.html",
-      "evidence": "Boto3 官方 Quickstart 以 Python SDK 调用 AWS 服务、客户端和资源对象。"
     },
     {
       "id": "dep-237",

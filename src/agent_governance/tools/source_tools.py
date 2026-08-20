@@ -28,4 +28,3 @@ def get_source_metadata(
 
 def get_independent_support(bundle: GovernanceBundle) -> dict[str, Any]:
     return bundle.source_support.model_dump(mode="json")
-

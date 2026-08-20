@@ -33,7 +33,6 @@ def _cluster(row: Mapping[str, Any]) -> str:
         or row.get("jd_id")
     )
 
-
 def calculate_source_support(
     records: Iterable[Mapping[str, Any]],
     thresholds: Mapping[str, Any],
@@ -126,4 +125,3 @@ def calculate_source_support(
         effective_support_level=level,
         limitations=limitations,
     )
-

@@ -136,4 +136,3 @@ class DemoArtifactWriter:
             encoding="utf-8",
         )
         return manifest
-

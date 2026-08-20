@@ -37,7 +37,6 @@ def get_candidate_profile(
         "formal_publication_allowed": False,
     }
 
-
 def get_skill_structure(
     bundle: GovernanceBundle, scope: EvidenceScope, request: SubjectInput
 ) -> dict[str, Any]:
@@ -71,4 +70,3 @@ def get_time_distribution(
         "year_counts": dict(sorted(years.items())),
         "partial_year": scope.time_window.partial_year,
     }
-

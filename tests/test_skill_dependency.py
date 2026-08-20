@@ -53,3 +53,25 @@ def test_route_is_deterministic_for_independent_targets() -> None:
         "Python",
         "FastAPI",
     ]
+
+
+@pytest.mark.parametrize(
+    "target",
+    ["LangChain", "LangGraph", "Milvus", "Apache Hudi"],
+)
+def test_default_routes_exclude_unrelated_association_skills(target: str) -> None:
+    resolver = SkillDependencyResolver()
+
+    first_route = resolver.topological_route([target], [])
+    second_route = resolver.topological_route([target], [])
+
+    assert first_route == second_route
+    assert target in first_route
+    assert set(first_route).isdisjoint({"NGS", "SDK", "SAS", "MNN"})
+
+
+@pytest.mark.parametrize("target", ["NGS", "SDK", "SAS", "MNN"])
+def test_association_skills_remain_available_when_directly_requested(target: str) -> None:
+    resolver = SkillDependencyResolver()
+
+    assert resolver.topological_route([target], []) == [target]

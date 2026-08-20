@@ -68,4 +68,3 @@ class ToolCache:
         }
         with self.path.open("a", encoding="utf-8", newline="\n") as handle:
             handle.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
-

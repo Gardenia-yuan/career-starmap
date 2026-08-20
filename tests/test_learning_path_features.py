@@ -207,12 +207,8 @@ def test_incomplete_embeddings_use_phase_fallback_for_the_whole_route(tmp_path) 
         (
             "LangChain",
             [
-                "NGS",
-                "SDK",
                 "Python",
-                "SAS",
                 "Machine Learning",
-                "MNN",
                 "Deep Learning",
                 "Transformer",
                 "LLM",
@@ -225,12 +221,8 @@ def test_incomplete_embeddings_use_phase_fallback_for_the_whole_route(tmp_path) 
         (
             "LangGraph",
             [
-                "NGS",
-                "SDK",
                 "Python",
-                "SAS",
                 "Machine Learning",
-                "MNN",
                 "Deep Learning",
                 "Transformer",
                 "LLM",
@@ -247,15 +239,11 @@ def test_incomplete_embeddings_use_phase_fallback_for_the_whole_route(tmp_path) 
         (
             "Milvus",
             [
-                "SAS",
                 "Machine Learning",
-                "MNN",
                 "Deep Learning",
                 "Transformer",
                 "LLM",
                 "Knowledge Graph",
-                "NGS",
-                "SDK",
                 "Python",
                 "向量数据库",
                 "RAG",
@@ -265,8 +253,6 @@ def test_incomplete_embeddings_use_phase_fallback_for_the_whole_route(tmp_path) 
         (
             "Apache Hudi",
             [
-                "NGS",
-                "SDK",
                 "Python",
                 "Scala",
                 "UML",

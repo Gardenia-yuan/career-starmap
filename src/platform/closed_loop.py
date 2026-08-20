@@ -130,10 +130,14 @@ def _trust_record(candidate: Mapping[str, Any]) -> dict[str, Any]:
 
 def _discover_new_jobs(
     records: Sequence[dict[str, Any]],
-) -> tuple[list[dict[str, Any]], dict[str, list[str]]]:
+) -> tuple[
+    list[dict[str, Any]],
+    dict[str, list[str]],
+    dict[str, list[dict[str, Any]]],
+]:
     years = sorted({record_year(record) for record in records if record_year(record)})
     if not years:
-        return [], {}
+        return [], {}, {}
     selected_year = years[-1]
     target_records = [record for record in records if record_year(record) == selected_year]
     prior_records = [record for record in records if (record_year(record) or 9999) < selected_year]
@@ -158,8 +162,9 @@ def _discover_new_jobs(
     lookup = {str(record.get("jd_id")): record for record in records}
     candidates: list[dict[str, Any]] = []
     support: dict[str, list[str]] = {}
+    evidence_by_candidate: dict[str, list[dict[str, Any]]] = {}
     for index, cluster in enumerate(clusters, start=1):
-        candidate, _evidence = evaluate_cluster(
+        candidate, evidence = evaluate_cluster(
             cluster,
             records,
             lookup,
@@ -174,6 +179,7 @@ def _discover_new_jobs(
         )
         candidates.append(candidate)
         support[candidate["candidate_id"]] = list(cluster.get("support_jd_ids") or [])
+        evidence_by_candidate[candidate["candidate_id"]] = [dict(item) for item in evidence]
     candidates.sort(
         key=lambda item: (
             -int(item.get("candidate_gate_passed", False)),
@@ -182,7 +188,7 @@ def _discover_new_jobs(
             -float(item.get("overall_score") or 0),
         )
     )
-    return candidates, support
+    return candidates, support, evidence_by_candidate
 
 
 def _select_new_job_support(
@@ -239,14 +245,11 @@ class ClosedLoopService:
             raise ValueError("all source records were rejected during cleaning")
         trust = assess_evidence_group([_trust_record(record) for record in source_records]).to_dict()
 
-        new_job_candidates, support = _discover_new_jobs(normalized)
+        new_job_candidates, support, evidence_by_candidate = _discover_new_jobs(normalized)
         new_job_candidates = [
             self.candidate_pipeline.govern(
                 candidate,
-                [
-                    {"evidence_id": evidence_id}
-                    for evidence_id in candidate.get("evidence_ids") or []
-                ],
+                evidence_by_candidate.get(str(candidate.get("candidate_id")), []),
             )
             for candidate in new_job_candidates
         ]

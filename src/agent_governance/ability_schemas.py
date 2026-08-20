@@ -71,4 +71,3 @@ class AbilityGovernanceCandidate(StrictModel):
     requires_human_review: Literal[True] = True
     reasons: list[str] = Field(default_factory=list)
     formal_publication_allowed: Literal[False] = False
-

@@ -25,4 +25,3 @@ def build_challenger(
         diff=diff,
         automatic_promotion_allowed=False,
     )
-

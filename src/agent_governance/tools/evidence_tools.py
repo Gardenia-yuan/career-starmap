@@ -187,4 +187,3 @@ def get_duplicate_cluster(
 def get_time_distribution(catalog: Sequence[EvidenceRecord]) -> dict[str, Any]:
     counts = Counter(row.year for row in catalog if row.year is not None)
     return {"year_counts": dict(sorted(counts.items())), "evidence_count": len(catalog)}
-

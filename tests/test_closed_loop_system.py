@@ -2,10 +2,14 @@ from __future__ import annotations
 
 import os
 import tempfile
+import threading
+import time
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import patch
 
+import httpx
 from fastapi.testclient import TestClient
 
 from src.integration.knowledge_graph_adapter import ability_changes_to_graph_payload
@@ -18,6 +22,45 @@ from src.platform.review_store import ReviewStore
 
 
 class ClosedLoopServiceTests(unittest.TestCase):
+    @patch("src.platform.closed_loop._discover_new_jobs")
+    def test_discovery_governance_uses_actual_evidence_records(
+        self, discover_new_jobs_mock
+    ) -> None:
+        candidate = {
+            "candidate_id": "candidate_evidence_scope",
+            "tentative_name": "证据范围岗位（待审核命名）",
+            "aliases": ["证据范围岗位"],
+            "classification": "潜在独立岗位候选",
+            "classification_reason": "测试发现证据来源",
+            "overall_score": 0.8,
+            "required_skills": ["Python"],
+            "evidence_ids": ["fabricated_ev"],
+            "review_status": "待人工审核",
+        }
+        actual_evidence = [
+            {
+                "evidence_id": "real_ev",
+                "candidate_id": "candidate_evidence_scope",
+                "jd_id": "real_jd",
+                "evidence_text": "负责 Python 算法研发",
+            }
+        ]
+        discover_new_jobs_mock.return_value = (
+            [candidate],
+            {"candidate_evidence_scope": ["real_jd"]},
+            {"candidate_evidence_scope": actual_evidence},
+        )
+
+        result = ClosedLoopService().run()
+
+        governed = result["discovery"]["selected_candidate"]
+        self.assertEqual(governed["evidence_ids"], ["real_ev"])
+        self.assertNotIn("fabricated_ev", governed["evidence_ids"])
+        self.assertEqual(
+            governed["governance"]["semantic_decision_trace"]["evidence_ids"],
+            ["real_ev"],
+        )
+
     def test_approved_publication_advances_governed_ability_gate(self) -> None:
         result = ClosedLoopService().run()
         review_payload = result["review_payloads"]["ability_change"]
@@ -198,6 +241,144 @@ class ClosedLoopApiTests(unittest.TestCase):
         api.PIPELINE_RUN_STORE = self.previous_pipeline_store
         api.GRAPH_STORE = self.previous_graph_store
         self.temporary_directory.cleanup()
+
+    def _approved_publication_item(self) -> dict[str, object]:
+        item = api.REVIEW_STORE.create(
+            item_type="job_definition",
+            payload={
+                "role_name": "RAG工程师",
+                "required_skills": [
+                    {
+                        "skill": "Python",
+                        "status": "已验证",
+                        "evidence_ids": ["JD_A"],
+                    }
+                ],
+                "bonus_skills": [],
+            },
+        )
+        return api.REVIEW_STORE.revise(
+            item["item_id"],
+            expected_version=item["version"],
+            status="approved",
+            reviewer_note="已核对发布证据",
+        )
+
+    def test_configured_kg_success_is_not_imported_twice(self) -> None:
+        item = self._approved_publication_item()
+        calls = 0
+
+        def import_graph(request: httpx.Request) -> httpx.Response:
+            nonlocal calls
+            calls += 1
+            return httpx.Response(200, json={"status": "imported"}, request=request)
+
+        transport = httpx.MockTransport(import_graph)
+        real_async_client = httpx.AsyncClient
+        with (
+            patch.dict(os.environ, {"CAREER_KG_API_URL": "https://kg.test"}),
+            patch(
+                "src.platform.api.httpx.AsyncClient",
+                side_effect=lambda **kwargs: real_async_client(
+                    transport=transport, **kwargs
+                ),
+            ),
+        ):
+            first = self.client.post(f"/api/v1/reviews/{item['item_id']}/publish")
+            second = self.client.post(f"/api/v1/reviews/{item['item_id']}/publish")
+
+        self.assertEqual(first.status_code, 201, first.text)
+        self.assertEqual(second.status_code, 201, second.text)
+        self.assertEqual(calls, 1)
+        first_data = first.json()["data"]
+        second_data = second.json()["data"]
+        self.assertEqual(
+            first_data["local_publication"]["publication_id"],
+            second_data["local_publication"]["publication_id"],
+        )
+        self.assertEqual(second_data["local_publication"]["remote_status"], "imported")
+        self.assertEqual(second_data["local_publication"]["attempt_count"], 1)
+        self.assertFalse(second_data["writes_performed"])
+
+    def test_failed_remote_publication_retries_and_updates_same_audit(self) -> None:
+        item = self._approved_publication_item()
+        calls = 0
+
+        def import_graph(request: httpx.Request) -> httpx.Response:
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                return httpx.Response(503, json={"error": "down"}, request=request)
+            return httpx.Response(200, json={"status": "imported"}, request=request)
+
+        transport = httpx.MockTransport(import_graph)
+        real_async_client = httpx.AsyncClient
+        with (
+            patch.dict(os.environ, {"CAREER_KG_API_URL": "https://kg.test"}),
+            patch(
+                "src.platform.api.httpx.AsyncClient",
+                side_effect=lambda **kwargs: real_async_client(
+                    transport=transport, **kwargs
+                ),
+            ),
+        ):
+            failed = self.client.post(f"/api/v1/reviews/{item['item_id']}/publish")
+            retried = self.client.post(f"/api/v1/reviews/{item['item_id']}/publish")
+
+        self.assertEqual(failed.status_code, 201, failed.text)
+        self.assertEqual(retried.status_code, 201, retried.text)
+        self.assertEqual(calls, 2)
+        failed_publication = failed.json()["data"]["local_publication"]
+        retried_publication = retried.json()["data"]["local_publication"]
+        self.assertEqual(
+            failed_publication["publication_id"],
+            retried_publication["publication_id"],
+        )
+        self.assertEqual(retried_publication["remote_status"], "imported")
+        self.assertEqual(retried_publication["attempt_count"], 2)
+        self.assertTrue(retried.json()["data"]["writes_performed"])
+
+    def test_concurrent_publication_requests_share_one_remote_import(self) -> None:
+        item = self._approved_publication_item()
+        calls = 0
+        calls_lock = threading.Lock()
+        start_barrier = threading.Barrier(2)
+
+        def import_graph(request: httpx.Request) -> httpx.Response:
+            nonlocal calls
+            with calls_lock:
+                calls += 1
+            time.sleep(0.2)
+            return httpx.Response(200, json={"status": "imported"}, request=request)
+
+        def publish() -> httpx.Response:
+            start_barrier.wait(timeout=2)
+            return self.client.post(f"/api/v1/reviews/{item['item_id']}/publish")
+
+        transport = httpx.MockTransport(import_graph)
+        real_async_client = httpx.AsyncClient
+        with (
+            patch.dict(os.environ, {"CAREER_KG_API_URL": "https://kg.test"}),
+            patch(
+                "src.platform.api.httpx.AsyncClient",
+                side_effect=lambda **kwargs: real_async_client(
+                    transport=transport, **kwargs
+                ),
+            ),
+            ThreadPoolExecutor(max_workers=2) as executor,
+        ):
+            responses = list(executor.map(lambda _: publish(), range(2)))
+
+        self.assertTrue(all(result.status_code == 201 for result in responses))
+        self.assertEqual(calls, 1)
+        publications = [result.json()["data"]["local_publication"] for result in responses]
+        self.assertEqual(len({item["publication_id"] for item in publications}), 1)
+        self.assertTrue(all(item["remote_status"] == "imported" for item in publications))
+        self.assertTrue(all(item["attempt_count"] == 1 for item in publications))
+        self.assertEqual(
+            sum(bool(result.json()["data"]["writes_performed"]) for result in responses),
+            1,
+        )
 
     def test_run_review_publish_and_explore_flow(self) -> None:
         created = self.client.post(

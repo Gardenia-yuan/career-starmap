@@ -81,4 +81,3 @@ def validate_claim(claim: ClaimInput, bundle: GovernanceBundle) -> ClaimEvidence
         limitations=list(dict.fromkeys(limitations)),
         validation_errors=errors,
     )
-

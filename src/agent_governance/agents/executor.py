@@ -64,7 +64,6 @@ class AgentPolicyContext:
             schema_version=bundle.schema_version,
         )
 
-
 @dataclass(frozen=True)
 class StanceExecutionResult:
     opinion: StanceOpinion
@@ -307,4 +306,3 @@ class BoundedAuditAgent:
             semantic_audits=audits,
             trajectory=_trajectory(role, subject_id, actions, observations, stop_reason),
         )
-

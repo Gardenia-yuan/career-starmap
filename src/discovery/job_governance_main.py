@@ -14,6 +14,25 @@ from pathlib import Path
 from typing import Any
 
 
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def validate_output_dir(output_dir: Path, input_paths: list[Path]) -> None:
+    """Require an isolated empty directory before the governance CLI writes."""
+    resolved_output = output_dir.resolve()
+    if resolved_output == ROOT:
+        raise ValueError("output directory must not be the repository root")
+    for input_path in input_paths:
+        resolved_input = input_path.resolve()
+        if resolved_output == resolved_input or resolved_output in resolved_input.parents:
+            raise ValueError("output directory must not be an ancestor of an input")
+    if output_dir.exists():
+        if not output_dir.is_dir():
+            raise ValueError("output directory must be a dedicated directory")
+        if any(output_dir.iterdir()):
+            raise ValueError("output directory must be empty")
+
+
 def step(
     order: int,
     name: str,
@@ -136,6 +155,14 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     output_dir = Path(args.output_dir)
+    input_paths = [
+        Path(args.structured_input),
+        Path(args.discovery_dir),
+        Path(args.position_dictionary),
+        Path(args.flash_config),
+        Path(args.pro_config),
+    ]
+    validate_output_dir(output_dir, input_paths)
     output_dir.mkdir(parents=True, exist_ok=True)
     plan = build_plan(
         Path(args.structured_input), Path(args.discovery_dir), output_dir,

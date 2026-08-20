@@ -78,4 +78,3 @@ def audit_shadow_readiness(
         blockers=blockers,
         api_called=False,
     )
-

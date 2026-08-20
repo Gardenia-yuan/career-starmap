@@ -127,10 +127,28 @@ def test_candidate_evidence_ids_exclude_null_and_blank_values() -> None:
 
     result = adapter.govern(
         {"candidate_id": "candidate_a", "evidence_ids": [None, "", "ev_a"]},
-        [{"evidence_id": None}, {"evidence_id": ""}],
+        [{"evidence_id": None}, {"evidence_id": ""}, {"evidence_id": "ev_a"}],
     )
 
     assert result["evidence_ids"] == ["ev_a"]
+
+
+def test_candidate_evidence_ids_are_limited_to_discovery_records() -> None:
+    adapter = CandidatePipelineAdapter()
+
+    result = adapter.govern(
+        {
+            "candidate_id": "candidate_a",
+            "evidence_ids": ["fabricated_ev", "real_ev"],
+        },
+        [
+            {"evidence_id": "real_ev", "text": "真实发现证据"},
+            {"evidence_id": " another_real_ev ", "text": "另一条真实证据"},
+        ],
+    )
+
+    assert result["evidence_ids"] == ["another_real_ev", "real_ev"]
+    assert "fabricated_ev" not in result["evidence_ids"]
 
 
 def test_ability_evidence_ids_exclude_null_and_blank_values() -> None:
@@ -501,7 +519,11 @@ def test_whitespace_only_evidence_ids_are_rejected_everywhere() -> None:
     adapter = CandidatePipelineAdapter()
     candidate = adapter.govern(
         {"candidate_id": "candidate_a", "evidence_ids": ["  ", " ev_a "]},
-        [{"evidence_id": "\t"}, {"evidence_id": " ev_b "}],
+        [
+            {"evidence_id": "\t"},
+            {"evidence_id": " ev_a "},
+            {"evidence_id": " ev_b "},
+        ],
     )
     change = adapter.ability_updates([{
         "change_id": "change_a", "evidence_ids": ["\n", " ev_c "]

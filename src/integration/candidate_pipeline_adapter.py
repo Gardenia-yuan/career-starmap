@@ -20,7 +20,7 @@ class CandidatePipelineAdapter:
 
     @staticmethod
     def _evidence_ids(
-        candidate: Mapping[str, Any], evidence_records: Sequence[Mapping[str, Any]],
+        _candidate: Mapping[str, Any], evidence_records: Sequence[Mapping[str, Any]],
     ) -> list[str]:
         record_ids = {
             evidence_id
@@ -29,12 +29,7 @@ class CandidatePipelineAdapter:
                 item.get("evidence_id")
             ))
         }
-        candidate_ids = {
-            evidence_id
-            for item in candidate.get("evidence_ids") or []
-            if (evidence_id := CandidatePipelineAdapter._normalize_evidence_id(item))
-        }
-        return sorted(record_ids | candidate_ids)
+        return sorted(record_ids)
 
     def enrich_candidate(
         self, candidate: Mapping[str, Any], evidence_records: Sequence[Mapping[str, Any]],

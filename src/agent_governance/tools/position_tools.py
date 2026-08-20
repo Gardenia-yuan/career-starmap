@@ -145,7 +145,6 @@ def get_position_definition(
         "dictionary_hash": repository.dictionary_hash,
     }
 
-
 def get_position_aliases(
     repository: PositionRepository, request: PositionIdInput
 ) -> dict[str, Any] | None:
@@ -221,4 +220,3 @@ def compare_candidate_position(
             None,
         ),
     }
-

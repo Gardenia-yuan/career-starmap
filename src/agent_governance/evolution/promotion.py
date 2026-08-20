@@ -65,4 +65,3 @@ def build_promotion_proposal(
         automatic_promotion_allowed=False,
         requires_human_approval=True,
     )
-

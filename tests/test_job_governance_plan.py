@@ -1,10 +1,47 @@
 from pathlib import Path
+import tempfile
 import unittest
 
+from src.discovery import job_governance_main
 from src.discovery.job_governance_main import build_plan
 
 
 class JobGovernancePlanTests(unittest.TestCase):
+    def test_output_directory_rejects_repository_root(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            input_path = Path(directory) / "structured.jsonl"
+
+            with self.assertRaisesRegex(ValueError, "repository root"):
+                job_governance_main.validate_output_dir(
+                    job_governance_main.ROOT,
+                    [input_path],
+                )
+
+    def test_output_directory_rejects_an_input_ancestor(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            output_dir = Path(directory)
+            input_path = output_dir / "inputs" / "structured.jsonl"
+
+            with self.assertRaisesRegex(ValueError, "ancestor of an input"):
+                job_governance_main.validate_output_dir(output_dir, [input_path])
+
+    def test_output_directory_rejects_non_empty_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            output_dir = Path(directory) / "governance-output"
+            output_dir.mkdir()
+            (output_dir / "existing.txt").write_text("preserve me", encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "must be empty"):
+                job_governance_main.validate_output_dir(
+                    output_dir,
+                    [Path(directory) / "structured.jsonl"],
+                )
+
+            self.assertEqual(
+                (output_dir / "existing.txt").read_text(encoding="utf-8"),
+                "preserve me",
+            )
+
     def test_governance_plan_is_non_executing_and_review_gated(self) -> None:
         plan = build_plan(
             Path("structured.jsonl"),

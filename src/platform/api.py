@@ -73,6 +73,7 @@ CLOSED_LOOP_SERVICE = ClosedLoopService(
 )
 RESUME_UPLOAD_LIMITER = asyncio.Semaphore(4)
 RESUME_UPLOAD_QUEUE_TIMEOUT_SECONDS = 1.0
+PUBLICATION_SYNC_WAIT_SECONDS = 16.0
 RESUME_UPLOAD_TOTAL_TIMEOUT_SECONDS = max(
     40.0,
     float(
@@ -128,6 +129,23 @@ def response(data: Any, *, message: str = "success", code: int = 200) -> dict[st
         "data": data,
         "timestamp": datetime.now(UTC).isoformat(),
     }
+
+
+async def _wait_for_publication(
+    review_item_id: str,
+    review_version: int,
+) -> dict[str, Any] | None:
+    deadline = asyncio.get_running_loop().time() + PUBLICATION_SYNC_WAIT_SECONDS
+    while True:
+        publication = GRAPH_STORE.get(
+            review_item_id=review_item_id,
+            review_version=review_version,
+        )
+        if publication is None or publication["remote_status"] != "pending":
+            return publication
+        if asyncio.get_running_loop().time() >= deadline:
+            return publication
+        await asyncio.sleep(0.02)
 
 
 class ResumeTextRequest(BaseModel):
@@ -728,9 +746,16 @@ async def publish_review(item_id: str) -> dict[str, Any]:
 
     graph_payload = preview["graph_payload"]
     kg_api_url = os.getenv("CAREER_KG_API_URL", "").strip().rstrip("/")
-    remote_status = "not_configured"
-    remote_detail: dict[str, Any] = {}
-    if kg_api_url:
+    reservation = GRAPH_STORE.reserve(
+        review_item_id=item["item_id"],
+        review_version=item["version"],
+        graph_payload=graph_payload,
+        remote_enabled=bool(kg_api_url),
+    )
+    publication = reservation
+    if kg_api_url and reservation["remote_reserved"]:
+        remote_status = "failed"
+        remote_detail: dict[str, Any] = {}
         try:
             graph_import_token = os.getenv(
                 "CAREER_GRAPH_IMPORT_TOKEN", ""
@@ -752,21 +777,30 @@ async def publish_review(item_id: str) -> dict[str, Any]:
         except (httpx.HTTPError, ValueError) as exc:
             remote_status = "failed"
             remote_detail = {"error_type": type(exc).__name__}
-
-    publication = GRAPH_STORE.publish(
-        review_item_id=item["item_id"],
-        review_version=item["version"],
-        graph_payload=graph_payload,
-        remote_status=remote_status,
-        remote_detail=remote_detail,
+        publication = GRAPH_STORE.complete_remote(
+            publication_id=reservation["publication_id"],
+            remote_status=remote_status,
+            remote_detail=remote_detail,
+        )
+        publication["created"] = reservation["created"]
+        publication["remote_reserved"] = reservation["remote_reserved"]
+    elif kg_api_url and reservation["remote_status"] == "pending":
+        publication = await _wait_for_publication(item["item_id"], item["version"])
+        if publication is None:
+            raise HTTPException(
+                status_code=409,
+                detail="publication reservation disappeared during synchronization",
+            )
+    writes_performed = bool(
+        reservation["created"] or reservation["remote_reserved"]
     )
     return response(
         {
             **preview,
             "publication_status": "published",
-            "writes_performed": True,
+            "writes_performed": writes_performed,
             "local_publication": publication,
-            "neo4j_status": remote_status,
+            "neo4j_status": publication["remote_status"],
             "notice": (
                 "图谱已写入本地可审计存储；full profile 下同时尝试幂等写入 Neo4j。"
             ),

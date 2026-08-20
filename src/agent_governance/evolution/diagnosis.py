@@ -78,4 +78,3 @@ def diagnose_error_patterns(cases: Sequence[ReviewedCase]) -> list[EvolutionDiag
             deterministic_statistics=True,
         ))
     return output
-
