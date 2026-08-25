@@ -8,6 +8,9 @@
 - `agent_governance_v1.json`：可复用 Agent 治理框架；
 - `project_scope_20260803.json`：项目范围和数据边界；
 - `career_source_integration_v1.json`：可选多源离线输入合同。
+- `english_jd_compat_v1.json`：英文 JD 小样本兼容烟测的记录数、全文长度、预算和安全边界；
+- `english_jd_language_routing_selected_v1.json`：两种路由方法对比后冻结的自然语言句式策略；
+- `english_jd_translation_llm_v1.json`：英文 JD 翻译模型配置，不保存密钥。
 
 ## 比赛证据配置
 

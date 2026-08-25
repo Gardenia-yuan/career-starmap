@@ -10,6 +10,8 @@
 
 ## 辅助脚本
 
+- `evaluate_english_jd_language_routing.py`：小样本比较字符占比与自然语言句式两种英文 JD 路由方法，并冻结选型记录；
+- `run_english_jd_compat.py`：显式启用的英文 JD 全文翻译、原文保留和现有结构化主链烟测入口；
 - `run_phase6_candidate_agent_governance.py`：Phase 6 V1 治理基线；
 - `build_phase6_2_human_review_workbook.mjs`：生成审核工作簿；
 - `run_full_batch_zero_llm.py`：旧全量基础运行入口，输出为历史口径；

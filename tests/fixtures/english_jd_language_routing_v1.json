@@ -1,0 +1,104 @@
+{
+  "schema_version": "english_jd_language_routing_fixture_v1",
+  "purpose": "Small final-stage functional fixture; not an accuracy benchmark or blind set.",
+  "cases": [
+    {
+      "case_id": "ZH_TECH_COMMON",
+      "title": "算法工程师",
+      "description": "负责使用 Python、PyTorch 和 TensorFlow 完成模型训练、部署与性能优化。",
+      "expected_language": "zh",
+      "needs_translation": false
+    },
+    {
+      "case_id": "ZH_TECH_DENSE",
+      "title": "大模型平台工程师",
+      "description": "熟悉 Kubernetes Docker Elasticsearch Prometheus OpenTelemetry LangChain LangGraph，负责平台建设。",
+      "expected_language": "zh",
+      "needs_translation": false
+    },
+    {
+      "case_id": "ZH_MLOPS_TITLE",
+      "title": "MLOps Engineer",
+      "description": "负责机器学习平台的部署、监控和模型生命周期管理，熟悉 Git、Linux 与 Kubernetes。",
+      "expected_language": "zh",
+      "needs_translation": false
+    },
+    {
+      "case_id": "ZH_CODE_IDENTIFIERS",
+      "title": "数据开发工程师",
+      "description": "负责 data_pipeline_v2、feature_store_api 和 model_registry_service 的开发与维护。",
+      "expected_language": "zh",
+      "needs_translation": false
+    },
+    {
+      "case_id": "ZH_LONG_BRANDS",
+      "title": "AI应用开发工程师",
+      "description": "使用 HuggingFace Transformers Microsoft Azure OpenAI Service 和 Amazon Web Services 构建企业知识库。",
+      "expected_language": "zh",
+      "needs_translation": false
+    },
+    {
+      "case_id": "EN_STANDARD",
+      "title": "Machine Learning Engineer",
+      "description": "Design and deploy machine learning models for production systems. Collaborate with engineers to monitor performance and improve reliability.",
+      "expected_language": "en",
+      "needs_translation": true
+    },
+    {
+      "case_id": "EN_SCIENTIST",
+      "title": "Research Scientist",
+      "description": "Develop novel algorithms for molecular discovery. Work with experimental scientists to evaluate results and communicate research progress.",
+      "expected_language": "en",
+      "needs_translation": true
+    },
+    {
+      "case_id": "EN_DATA",
+      "title": "Data Scientist",
+      "description": "You will build predictive models using clinical data. You will design experiments and present findings to product teams.",
+      "expected_language": "en",
+      "needs_translation": true
+    },
+    {
+      "case_id": "MIXED_ZH_DOMINANT",
+      "title": "算法工程师 Machine Learning",
+      "description": "负责推荐模型训练、特征工程和线上部署，并与产品团队沟通需求。 Experience with Python and TensorFlow is preferred.",
+      "expected_language": "mixed",
+      "needs_translation": false
+    },
+    {
+      "case_id": "MIXED_EN_DOMINANT",
+      "title": "AI Scientist 人工智能科学家",
+      "description": "Design machine learning systems for drug discovery. Work with scientists to validate molecular predictions. Develop reliable research code. 中文沟通能力优先。",
+      "expected_language": "mixed",
+      "needs_translation": true
+    },
+    {
+      "case_id": "MIXED_SECTIONED",
+      "title": "Computer Vision Engineer 计算机视觉工程师",
+      "description": "Responsibilities: Develop vision models for industrial inspection. Deploy inference services and monitor model quality. 岗位要求：具备良好的中文沟通能力。",
+      "expected_language": "mixed",
+      "needs_translation": true
+    },
+    {
+      "case_id": "UNKNOWN_TOKENS_ONLY",
+      "title": "Python / C++ / CUDA",
+      "description": "PyTorch TensorRT OpenCV Linux Git",
+      "expected_language": "unknown",
+      "needs_translation": false
+    },
+    {
+      "case_id": "SHORT_ENGLISH_NOT_JD",
+      "title": "Python Developer",
+      "description": "Python and SQL required.",
+      "expected_language": "unknown",
+      "needs_translation": false
+    },
+    {
+      "case_id": "ZH_ENGLISH_PRODUCT_SENTENCE",
+      "title": "云平台工程师",
+      "description": "负责云平台研发和客户交付。产品名称为 Machine Learning Operations Platform，需熟悉 Python。",
+      "expected_language": "zh",
+      "needs_translation": false
+    }
+  ]
+}

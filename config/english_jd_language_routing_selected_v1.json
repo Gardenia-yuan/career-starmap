@@ -1,0 +1,23 @@
+{
+  "schema_version": "english_jd_language_routing_selected_v1",
+  "status": "selected_by_small_functional_evaluation",
+  "policy": {
+    "method": "semantic_clause",
+    "technical_terms": "built_in_v1"
+  },
+  "selection_metrics": {
+    "case_count": 20,
+    "correct": 20,
+    "accuracy": 1.0,
+    "translation_precision": 1.0,
+    "translation_recall": 1.0,
+    "translation_f1": 1.0,
+    "true_positive": 11,
+    "true_negative": 9,
+    "false_positive": 0,
+    "false_negative": 0,
+    "misclassified_case_ids": []
+  },
+  "evaluation_report": "docs/project_docs/current/evidence/english_jd_language_routing_evaluation_v1.json",
+  "full_corpus_rerun_required": false
+}

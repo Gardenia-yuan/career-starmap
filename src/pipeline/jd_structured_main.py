@@ -33,6 +33,7 @@ from preprocessing.skill_extraction_router import (  # noqa: E402
 from common.deepseek_client import DeepSeekConfig, DeepSeekJsonClient, JsonlCache  # noqa: E402
 from acquisition.career_source_adapter import adapt_file as adapt_career_source  # noqa: E402
 from pipeline.local_batch_semantic import LocalBatchSemanticEnhancer  # noqa: E402
+from preprocessing.multilingual_jd import restore_original_evidence  # noqa: E402
 
 
 DEFAULT_CONFIG = ROOT / "config" / "main_pipeline_candidate_v2.json"
@@ -1706,8 +1707,15 @@ class MainPipeline:
             )
 
     def transform(self, row: Mapping[str, Any], index: int) -> dict[str, Any]:
-        title = clean(first(row, ["招聘岗位", "岗位名称", "职位名称", "title", "raw_job_title", "job_title"]))
-        description = clean(first(row, ["职位描述", "岗位描述", "JD文本", "description", "jd_text", "job_description"]))
+        title_value = first(row, ["招聘岗位", "岗位名称", "职位名称", "title", "raw_job_title", "job_title"])
+        description_value = first(row, ["职位描述", "岗位描述", "JD文本", "description", "jd_text", "job_description"])
+        title = clean(title_value)
+        description = clean(description_value)
+        analysis_title = clean(first(row, ["analysis_title_zh", "analysis_title"])) or title
+        analysis_description = clean(first(row, ["analysis_jd_text_zh", "analysis_jd_text"])) or description
+        preserve_original_text = bool(row.get("analysis_jd_text_zh") or row.get("translation_segments"))
+        output_title = str(title_value) if preserve_original_text else title
+        output_description = str(description_value) if preserve_original_text else description
         company = clean(first(row, ["公司名称", "企业名称", "company", "company_name"]))
         city = clean(first(row, ["工作城市", "城市", "city", "work_city", "location"]))
         region = clean(first(row, ["工作区域", "区域", "region", "work_region"]))
@@ -1718,8 +1726,8 @@ class MainPipeline:
         except ValueError:
             year = 0
         jd_id = raw_id or "JD_" + hashlib.sha256(f"{year}\x1f{company}\x1f{title}\x1f{description}".encode()).hexdigest()[:16].upper()
-        position = self.position.extract(title, description, raw_id)
-        skills, skill_candidates = self.skill.extract(description)
+        position = self.position.extract(analysis_title, analysis_description, raw_id)
+        skills, skill_candidates = self.skill.extract(analysis_description)
         skill_open_entities: list[dict[str, Any]] = []
         if raw_id in self.skill_seed_by_id:
             skills = []
@@ -1756,19 +1764,33 @@ class MainPipeline:
         if not self.responsibility_enabled:
             responsibilities = []
         elif self.responsibility_semantic is not None:
-            responsibility_mentions, responsibilities = self.responsibility_semantic.extract(title, description, raw_id)
+            responsibility_mentions, responsibilities = self.responsibility_semantic.extract(analysis_title, analysis_description, raw_id)
         else:
-            responsibilities = self.responsibility.extract(description, "responsibility", 15)
+            responsibilities = self.responsibility.extract(analysis_description, "responsibility", 15)
         if self.scenario_semantic is not None:
-            scenarios = self.scenario_semantic.extract(title, description, raw_id)
+            scenarios = self.scenario_semantic.extract(analysis_title, analysis_description, raw_id)
         else:
-            scenarios = self.scenario.extract(f"{title}\n{description}", "scenario", 8)
+            scenarios = self.scenario.extract(f"{analysis_title}\n{analysis_description}", "scenario", 8)
         route = route_skill_extraction(
-            raw_title=title,
-            jd_text=description,
+            raw_title=analysis_title,
+            jd_text=analysis_description,
             keyword_count=len(skills),
             candidate_only_count=len(skill_candidates),
         )
+        translation_segments = row.get("translation_segments") or []
+        source_language = clean(row.get("source_language")) or "zh"
+        original_evidence_restored = 0
+        if translation_segments:
+            original_evidence_restored += restore_original_evidence(
+                skills, translation_segments, raw_keys=("raw_skill", "standard_name"), source_language=source_language,
+            )
+            original_evidence_restored += restore_original_evidence(
+                responsibilities, translation_segments,
+                raw_keys=("raw_responsibility", "standard_name"), source_language=source_language,
+            )
+            original_evidence_restored += restore_original_evidence(
+                scenarios, translation_segments, raw_keys=("raw_scenario", "standard_name"), source_language=source_language,
+            )
         return {
             "jd_id": jd_id,
             "source_row_number": index,
@@ -1782,8 +1804,16 @@ class MainPipeline:
             "salary_max": row.get("salary_max") or row.get("最高月薪"),
             "education_requirement": row.get("education_requirement") or row.get("学历要求"),
             "experience_requirement": row.get("experience_requirement") or row.get("要求经验"),
-            "raw_job_title": title,
-            "jd_text": description,
+            "raw_job_title": output_title,
+            "jd_text": output_description,
+            "analysis_title_zh": analysis_title if analysis_title != title else "",
+            "analysis_jd_text_zh": analysis_description if analysis_description != description else "",
+            "source_language": source_language,
+            "language_routing": row.get("language_routing") or {},
+            "translation_status": row.get("translation_status") or "not_needed",
+            "translation_truncated": bool(row.get("translation_truncated")),
+            "translation_segments": translation_segments,
+            "original_evidence_restored_count": original_evidence_restored,
             **position,
             "normalized_skills": skills,
             "unique_skill_ids": sorted({item["skill_id"] for item in skills}),
@@ -1835,7 +1865,18 @@ class MainPipeline:
             files.append(self.position_seed_path)
         if self.skill_seed_path:
             files.append(self.skill_seed_path)
-        return {str(path.relative_to(ROOT)).replace("\\", "/"): sha256(path) for path in files}
+        hashes: dict[str, str] = {}
+        for path in files:
+            try:
+                label = str(path.relative_to(ROOT)).replace("\\", "/")
+            except ValueError:
+                # The opt-in English smoke profile may reuse private local
+                # dictionaries from a separate runtime root.  Hash those
+                # assets without leaking an absolute workstation path.
+                identity = hashlib.sha256(str(path.resolve()).encode("utf-8")).hexdigest()[:12]
+                label = f"external_runtime_asset/{identity}/{path.name}"
+            hashes[label] = sha256(path)
+        return hashes
 
     def enhance_local_batch(self, rows: list[dict[str, Any]]) -> dict[str, Any]:
         if self.local_batch_semantic is None:
