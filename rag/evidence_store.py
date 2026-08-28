@@ -56,11 +56,24 @@ class EvidenceStore:
         self.records.append(record)
         return True
 
-    def retrieve_with_scores(self, query: str, k: int = 12) -> list[tuple[JobRecord, float]]:
+    def retrieve_with_scores(
+        self,
+        query: str,
+        k: int = 12,
+        candidate_k: Optional[int] = None,
+    ) -> list[tuple[JobRecord, float]]:
         """唯一的召回入口。生成阶段请把返回值传给 ``generate_from_records``。"""
         
+        result_k = max(1, k)
+        # Keep HybridRetriever's initial candidate depth aligned with the
+        # requested result depth unless the caller explicitly makes it wider.
+        retrieval_depth = max(result_k, candidate_k or result_k)
         seen, records = set(), []
-        for document, score in self.retriever.search_with_scores(query, k=k):
+        for document, score in self.retriever.search_with_scores(
+            query,
+            k=result_k,
+            candidate_k=retrieval_depth,
+        ):
             record = JobRecord.from_document(document.metadata, document.page_content)
             if record.evidence_id and record.evidence_id not in seen:
                 seen.add(record.evidence_id)

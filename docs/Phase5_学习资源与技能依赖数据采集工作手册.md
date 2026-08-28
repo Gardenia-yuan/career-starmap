@@ -19,10 +19,10 @@
 
 | 作用 | 正确路径 | 调度器读取内容 |
 |---|---|---|
-| 学习资源目录 | `data/learning_resources.toml` | `skills.<技能名>` 下的摘要、建议时长和资源列表 |
-| 技能依赖与分组 | `data/skills_dependency.toml` | `[prerequisites]` 与 `[clusters]` |
+| 学习资源目录 | `data/learn_path_analysis/learning_resources_evidence.json` | 技能摘要、建议时长和资源列表 |
+| 技能依赖 | `data/learn_path_analysis/skill_dependencies_evidence.json` | 技能前置关系与证据 |
 
-注意：当前代码配置的是 `skills_dependency.toml`，不是 `dependency.toml`。新建 `data/dependency.toml` 不会被学习路径功能自动使用。
+当前学习路径代码直接读取上述 JSON 文件，不再读取 TOML 文件。
 
 ### 2.2 可直接写入的字段
 
@@ -221,7 +221,7 @@ candidate_or_approved, reviewer, notes
 
 ### 第五步：分批写入与回归测试
 
-1. 先更新 `data/learning_resources.toml`，再更新 `data/skills_dependency.toml`。
+1. 先更新 `data/learn_path_analysis/learning_resources_evidence.json`，再更新 `data/learn_path_analysis/skill_dependencies_evidence.json`。
 2. 使用 `tomllib` 解析两个文件，确保 TOML 语法正确。
 3. 运行 `tests/test_learning_planner.py`，特别验证拓扑顺序、已掌握前置技能跳过、资源绑定和未知技能兜底。
 4. 对每个新增岗位族准备至少 1 个“缺少目标技能”的简历案例，人工检查推荐顺序和资源是否合理。

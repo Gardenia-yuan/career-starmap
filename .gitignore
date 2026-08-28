@@ -11,9 +11,16 @@ wheels/
 
 .env
 data/chroma_db
+data/chroma_db_old
 data/resume_uploads
 data/pjf_baseline.db
 data/skill_embedding
 data/evaluation
 data/resume_cache
 output/
+temp/
+tests/gap_analysis_results
+tests/job_match_accuracy_test
+tests/job_match_accuracy_test_new
+tests/learning_path_results
+tests/resume_parse_accuracy_test

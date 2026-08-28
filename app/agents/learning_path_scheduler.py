@@ -8,10 +8,14 @@ estimated hours produced by this module.
 from __future__ import annotations
 
 import json
+import logging
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote_plus
+from langchain_openai import OpenAIEmbeddings
+from preprocess.build_skill_embedding import build_embedding_text
 
 from app.config import settings
 from app.agents.skill_clusterer import ConstrainedSkillClusterer
@@ -37,6 +41,7 @@ _STAGE_META = {
     "supplementary": ("补充能力", "补充图谱外技能，并结合岗位要求验证。"),
 }
 _LEVEL_VALUE = {"unlearned": 0, "beginner": 1, "intermediate": 2, "advanced": 3}
+logger = logging.getLogger(__name__)
 
 
 class LearningPathScheduler:
@@ -47,14 +52,12 @@ class LearningPathScheduler:
         *,
         dependency_path: Path | None = None,
         resources_path: Path | None = None,
-        skill_groups_path: Path | None = None,
         skill_descriptions_path: Path | None = None,
         embedding_path: Path | None = None,
         agent: Any | None = None,
     ) -> None:
         self._dependency_path = dependency_path or settings.skill_dependency_path
         self._resources_path = resources_path or settings.learning_resources_path
-        self._skill_groups_path = skill_groups_path or settings.skill_groups_path
         self._skill_descriptions_path = skill_descriptions_path or settings.skill_descriptions_path
         self._embedding_path = embedding_path or settings.skill_embedding_path
         self._agent = agent
@@ -63,14 +66,13 @@ class LearningPathScheduler:
             strict=True,
         )
         self._prerequisites = self._dependency_resolver.prerequisites
-        self._clusters = self._load_skill_groups(self._skill_groups_path)
         self._resources = self._load_resources(self._resources_path)
         self._skill_features = self._load_skill_features(self._skill_descriptions_path)
+        self._skill_embedding_texts = self._load_skill_embedding_texts(self._skill_descriptions_path)
         self._canonical_names = self._build_canonical_names()
-        self._skill_clusterer = ConstrainedSkillClusterer(
-            self._embedding_path,
-            self._prerequisites,
-        )
+        # Embeddings are generated for the current route at runtime. The path
+        # is retained only for backwards-compatible constructor injection.
+        self._skill_clusterer = ConstrainedSkillClusterer(None, self._prerequisites)
 
     @staticmethod
     def _load_json(path: Path) -> dict[str, Any]:
@@ -88,22 +90,6 @@ class LearningPathScheduler:
     def _load_dependencies(cls, path: Path) -> dict[str, list[str]]:
         """Compatibility wrapper for callers that used the old loader."""
         return SkillDependencyResolver(path, strict=True).prerequisites
-
-    @classmethod
-    def _load_skill_groups(cls, path: Path) -> dict[str, list[str]]:
-        data = cls._load_json(path)
-        groups = data.get("groups")
-        if not isinstance(groups, list):
-            raise ValueError(f"Invalid skill groups in: {path}")
-        result: dict[str, list[str]] = {}
-        for group in groups:
-            if not isinstance(group, dict):
-                continue
-            name = group.get("name")
-            skills = group.get("skills")
-            if isinstance(name, str) and isinstance(skills, list):
-                result[name] = [str(skill) for skill in skills if str(skill).strip()]
-        return result
 
     @classmethod
     def _load_resources(cls, path: Path) -> dict[str, dict[str, Any]]:
@@ -134,6 +120,18 @@ class LearningPathScheduler:
                 use_cases=[str(value) for value in raw.get("use_cases", []) if str(value).strip()],
                 core_topics=[str(value) for value in raw.get("core_topics", []) if str(value).strip()],
             )
+        return result
+
+    @classmethod
+    def _load_skill_embedding_texts(cls, path: Path) -> dict[str, str]:
+        data = cls._load_json(path)
+        rows = data.get("descriptions", [])
+        result: dict[str, str] = {}
+        for item in rows:
+            if not isinstance(item, dict) or not isinstance(item.get("skill"), str):
+                continue
+            if isinstance(item.get("description"), dict):
+                result[item["skill"]] = build_embedding_text(item)
         return result
 
     def _features_for(self, skill: str) -> SkillFeatures | None:
@@ -214,7 +212,8 @@ class LearningPathScheduler:
     def build_path(self, profile: LearnerProfile) -> LearningPath:
         """Build a deterministic path: expand prerequisites, cluster, bind resources."""
         ordered_skills = self._topological_route(profile.missing_skills, set(profile.current_skills))
-        skill_groups = self._skill_clusterer.cluster(ordered_skills)
+        runtime_embeddings = self._embed_route_skills(ordered_skills)
+        skill_groups = self._skill_clusterer.cluster(ordered_skills, runtime_embeddings)
 
         sessions: list[LearningSession] = []
         for skills in skill_groups:
@@ -275,6 +274,56 @@ class LearningPathScheduler:
             canonicalize=self.canonicalize,
         )
 
+    def _embedding_text_for(self, skill: str) -> str:
+        if skill in self._skill_embedding_texts:
+            return self._skill_embedding_texts[skill]
+        features = self._features_for(skill)
+        if features is None:
+            return f"技能名称：{skill}\n简介：{skill} 技能及其相关工程实践。\n核心知识点：{skill}"
+        return "\n".join(
+            (
+                f"技能名称：{skill}",
+                f"简介：{features.brief}",
+                f"价值定位：{features.value_proposition}",
+                f"典型应用：{'、'.join(features.use_cases)}",
+                f"核心知识点：{'、'.join(features.core_topics)}",
+            )
+        )
+
+    def _embed_route_skills(self, skills: Iterable[str]) -> dict[str, list[float]]:
+        """Embed all route skills in batches of 50, concurrently up to five batches."""
+        names = list(dict.fromkeys(str(skill).strip() for skill in skills if str(skill).strip()))
+        if not names:
+            return {}
+        if not settings.openai_api_key or not settings.openai_base_url:
+            logger.warning("Embedding credentials are unavailable; clustering will use dependency order.")
+            return {}
+        try:
+            def embed_batch(batch: list[str]) -> list[list[float]]:
+                client = OpenAIEmbeddings(
+                    model=settings.embedding_model,
+                    api_key=settings.openai_embedding_api_key,
+                    base_url=settings.openai_embedding_base_url,
+                    chunk_size=50,
+                    max_retries=3,
+                )
+                return client.embed_documents([self._embedding_text_for(name) for name in batch])
+
+            batches = [names[i : i + 50] for i in range(0, len(names), 50)]
+            vectors: list[list[float] | None] = [None] * len(names)
+            offsets = {id(batch): sum(len(x) for x in batches[:index]) for index, batch in enumerate(batches)}
+            with ThreadPoolExecutor(max_workers=min(5, len(batches))) as pool:
+                futures = {pool.submit(embed_batch, batch): batch for batch in batches}
+                for future in as_completed(futures):
+                    batch = futures[future]
+                    start = offsets[id(batch)]
+                    result = future.result()
+                    vectors[start : start + len(result)] = result
+            return {name: vector for name, vector in zip(names, vectors) if vector}
+        except Exception as exc:
+            logger.warning("Runtime skill embedding failed; clustering will use dependency order: %s", exc)
+            return {}
+
     def _expand_known_skills(self, current_skills: Iterable[str]) -> set[str]:
         """Treat prerequisites of mastered skills as mastered transitively."""
         return self._dependency_resolver.expand_known_skills(
@@ -298,15 +347,6 @@ class LearningPathScheduler:
             canonicalize=self.canonicalize,
             stack=stack,
         )
-
-    def _cluster_title(self, skills: list[str], fallback: str) -> str:
-        skill_set = set(skills)
-        candidates = [
-            (len(skill_set.intersection(cluster_skills)), cluster_name)
-            for cluster_name, cluster_skills in self._clusters.items()
-        ]
-        score, title = max(candidates, default=(0, fallback))
-        return title if score else fallback
 
     def _topic_for(self, skill: str) -> TopicItem:
         entry = self._resources.get(skill, {})

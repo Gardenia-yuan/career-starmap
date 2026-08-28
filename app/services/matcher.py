@@ -19,6 +19,7 @@ from app.agents import BaseAgent, LLMFactory
 from app.models import JDMatchResult, MatchResponse, MatchScore, ResumeData
 from app.prompts.job_rerank import JOB_RERANK_SYSTEM_PROMPT, JOB_RERANK_TASK_PROMPT
 from app.services.ats_scorer import compute_ats_score, get_resume_text
+from app.services.job_preference_filter import matches_job_preferences
 from rag.evidence_store import EvidenceStore
 from rag.models import JobRecord
 
@@ -29,6 +30,21 @@ ATS_WEIGHT = 0.58
 HYBRID_WEIGHT = 0.42
 DEFAULT_RERANK_BATCH_SIZE = 5
 DEFAULT_MAX_CONCURRENCY = 3
+DEFAULT_FIELD_CANDIDATE_K = 20
+DEFAULT_FUSED_CANDIDATE_K = 50
+# Retrieval weights are applied only to the cross-field weighted RRF stage.
+# Work/project context carries role responsibilities and delivered outcomes,
+# so it should outweigh a bare list of technologies. The values are normalized
+# again after empty fields are removed.
+RETRIEVAL_FIELD_WEIGHTS: dict[str, float] = {
+    "target_role": 0.15,
+    "technical_skills": 0.25,
+    "work_experience": 0.25,
+    "projects": 0.25,
+    "summary": 0.05,
+    "education": 0.03,
+    "certifications": 0.02,
+}
 
 
 def _normalise_retrieval_scores(raw_scores: Sequence[Any]) -> list[float]:
@@ -86,6 +102,8 @@ class JobMatcher:
         use_llm: bool = True,
         rerank_batch_size: int = DEFAULT_RERANK_BATCH_SIZE,
         max_concurrency: int = DEFAULT_MAX_CONCURRENCY,
+        field_candidate_k: int = DEFAULT_FIELD_CANDIDATE_K,
+        fused_candidate_k: int = DEFAULT_FUSED_CANDIDATE_K,
     ) -> None:
         self.evidence_store = evidence_store
         self._no_llm = not use_llm
@@ -93,6 +111,8 @@ class JobMatcher:
         self._agent: Optional[BaseAgent] = None
         self.rerank_batch_size = max(1, rerank_batch_size)
         self.max_concurrency = max(1, max_concurrency)
+        self.field_candidate_k = max(1, field_candidate_k)
+        self.fused_candidate_k = max(1, fused_candidate_k)
 
     def _get_rerank_agent(self) -> Optional[BaseAgent]:
         """Create the agent lazily so local ATS-only use does not need an API key."""
@@ -197,12 +217,28 @@ class JobMatcher:
         if not queries:
             return resume_text, []
 
-        candidate_k = max(top_k * 2, 10)
+        # Each field recalls deeply before cross-field RRF fusion. A JD that
+        # is weak in one field can still become relevant through evidence from
+        # other resume dimensions, while the final scoring pool stays bounded.
+        fused_candidate_k = max(top_k * 5, self.fused_candidate_k)
+        field_candidate_k = self.field_candidate_k
         results_by_dimension = {
-            dimension: self.evidence_store.retrieve_with_scores(query, k=candidate_k)
+            dimension: [
+                (record, score)
+                for record, score in self.evidence_store.retrieve_with_scores(
+                    query,
+                    k=field_candidate_k,
+                    candidate_k=field_candidate_k,
+                )
+                if matches_job_preferences(record, resume.job_preferences)
+            ]
             for dimension, (query, _weight) in queries.items()
         }
-        fused = self._fuse_retrieval_results(results_by_dimension, queries, candidate_k)
+        fused = self._fuse_retrieval_results(
+            results_by_dimension,
+            queries,
+            fused_candidate_k,
+        )
         return resume_text, fused
 
     @staticmethod
@@ -229,11 +265,14 @@ class JobMatcher:
         queries: dict[str, tuple[str, float]] = {}
         role = clean(target_role)
         if role:
-            queries["target_role"] = (role, 0.15)
+            queries["target_role"] = (role, RETRIEVAL_FIELD_WEIGHTS["target_role"])
 
         skills = unique(getattr(resume, "technical_skills", []) or [])
         if skills:
-            queries["technical_skills"] = (" ".join(skills), 0.30)
+            queries["technical_skills"] = (
+                " ".join(skills),
+                RETRIEVAL_FIELD_WEIGHTS["technical_skills"],
+            )
 
         experiences: list[str] = []
         for experience in getattr(resume, "work_experience", []) or []:
@@ -250,7 +289,10 @@ class JobMatcher:
             if text:
                 experiences.append(text)
         if experiences:
-            queries["work_experience"] = (" ".join(unique(experiences)), 0.25)
+            queries["work_experience"] = (
+                " ".join(unique(experiences)),
+                RETRIEVAL_FIELD_WEIGHTS["work_experience"],
+            )
 
         projects: list[str] = []
         for project in getattr(resume, "projects", []) or []:
@@ -270,11 +312,14 @@ class JobMatcher:
             if text:
                 projects.append(text)
         if projects:
-            queries["projects"] = (" ".join(unique(projects)), 0.20)
+            queries["projects"] = (
+                " ".join(unique(projects)),
+                RETRIEVAL_FIELD_WEIGHTS["projects"],
+            )
 
         summary = clean(getattr(resume, "summary", ""))
         if summary:
-            queries["summary"] = (summary, 0.05)
+            queries["summary"] = (summary, RETRIEVAL_FIELD_WEIGHTS["summary"])
 
         education: list[str] = []
         for item in getattr(resume, "education", []) or []:
@@ -287,11 +332,17 @@ class JobMatcher:
             if text:
                 education.append(text)
         if education:
-            queries["education"] = (" ".join(unique(education)), 0.03)
+            queries["education"] = (
+                " ".join(unique(education)),
+                RETRIEVAL_FIELD_WEIGHTS["education"],
+            )
 
         certifications = unique(getattr(resume, "certifications", []) or [])
         if certifications:
-            queries["certifications"] = (" ".join(certifications), 0.02)
+            queries["certifications"] = (
+                " ".join(certifications),
+                RETRIEVAL_FIELD_WEIGHTS["certifications"],
+            )
 
         # Keep the original text as a last-resort query for partially parsed
         # resumes; structured dimensions remain the normal retrieval path.
@@ -412,6 +463,9 @@ __all__ = [
     "JobMatcher",
     "DEFAULT_MAX_CONCURRENCY",
     "DEFAULT_RERANK_BATCH_SIZE",
+    "DEFAULT_FIELD_CANDIDATE_K",
+    "DEFAULT_FUSED_CANDIDATE_K",
+    "RETRIEVAL_FIELD_WEIGHTS",
     "LLM_WEIGHT",
     "ATS_WEIGHT",
     "HYBRID_WEIGHT",

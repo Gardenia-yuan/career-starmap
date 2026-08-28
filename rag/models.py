@@ -17,6 +17,10 @@ class JobRecord:
     source_file: str = ""
     source_row: int = 0
     source_type: str = "JD"
+    min_salary: str = ""
+    max_salary: str = ""
+    education_requirement: str = ""
+    experience_requirement: str = ""
 
     @property
     def text(self) -> str:
@@ -43,6 +47,10 @@ class JobRecord:
             "source_file": self.source_file,
             "source_row": self.source_row,
             "source_type": self.source_type,
+            "min_salary": self.min_salary,
+            "max_salary": self.max_salary,
+            "education_requirement": self.education_requirement,
+            "experience_requirement": self.experience_requirement,
         }
 
     def to_document_metadata(self) -> dict[str, Any]:
@@ -59,6 +67,10 @@ class JobRecord:
             "provider": self.provider,
             "source_type": self.source_type,
             "published_at": self.published_at,
+            "min_salary": self.min_salary,
+            "max_salary": self.max_salary,
+            "education_requirement": self.education_requirement,
+            "experience_requirement": self.experience_requirement,
         }
 
     @classmethod
@@ -78,7 +90,11 @@ class JobRecord:
             provider=metadata.get("provider", ""),
             source_file=metadata.get("filename", ""),
             source_row=metadata.get("source_row", 0),
-            source_type=metadata.get("source_type", "JD")
+            source_type=metadata.get("source_type", "JD"),
+            min_salary=metadata.get("min_salary", ""),
+            max_salary=metadata.get("max_salary", ""),
+            education_requirement=metadata.get("education_requirement", ""),
+            experience_requirement=metadata.get("experience_requirement", ""),
         )
 
     def to_document(self) -> "Document":

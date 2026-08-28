@@ -30,14 +30,14 @@ class StubRetriever:
 
     def __init__(self) -> None:
         self.documents = []
-        self.queries: list[tuple[str, int]] = []
+        self.queries: list[tuple[str, int, int | None]] = []
         self.scores = [0.8, 0.4, 0.2]
 
     def add_documents(self, documents):
         self.documents.extend(documents)
 
-    def search_with_scores(self, query: str, k: int = 12):
-        self.queries.append((query, k))
+    def search_with_scores(self, query: str, k: int = 12, candidate_k: int | None = None):
+        self.queries.append((query, k, candidate_k))
         return list(zip(self.documents, self.scores, strict=False))[:k]
 
 
@@ -120,7 +120,7 @@ class TestThreeStageMatcher:
             )
             assert item.match_score.overall == expected
 
-    def test_match_uses_retrieval_scores_instead_of_rank(
+    def test_match_uses_fused_retrieval_scores(
         self, resume: ResumeData, store: EvidenceStore
     ) -> None:
         store.retriever.scores = [0.8, 0.79, 0.2]
@@ -132,9 +132,30 @@ class TestThreeStageMatcher:
         }
         assert hybrid_by_id == {
             "jd_python": 100.0,
-            "jd_java": 98.8,
-            "jd_data": 25.0,
+            "jd_java": 98.4,
+            "jd_data": 96.8,
         }
+
+    def test_matcher_requests_the_configured_depth_for_each_field(
+        self, resume: ResumeData, store: EvidenceStore
+    ) -> None:
+        JobMatcher(store, use_llm=False, field_candidate_k=100).match(resume, top_k=3)
+
+        assert store.retriever.queries
+        assert all(query[1:] == (100, 100) for query in store.retriever.queries)
+
+    def test_field_depth_is_independent_from_the_fused_pool_size(
+        self, resume: ResumeData, store: EvidenceStore
+    ) -> None:
+        JobMatcher(
+            store,
+            use_llm=False,
+            field_candidate_k=10,
+            fused_candidate_k=50,
+        ).match(resume, top_k=3)
+
+        assert store.retriever.queries
+        assert all(query[1:] == (10, 10) for query in store.retriever.queries)
 
     def test_llm_batch_scores_all_candidates(self, resume: ResumeData, store: EvidenceStore) -> None:
         matcher = JobMatcher(store, rerank_batch_size=2, max_concurrency=2)

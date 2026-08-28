@@ -11,7 +11,7 @@
 | 简历解析 | 接收 PDF、DOCX、DOC、Markdown，Markdown 直接读取，其他格式使用 MinerU 云解析并在失败时回退到 MarkItDown；再由 LLM 生成结构化 `ResumeData`。 |
 | 岗位匹配 | 用 Chroma 向量检索、BM25 和 RRF 召回 JD；以紧凑的技能、技术栈和经历摘要作为简历检索文本；再结合 ATS 规则评分排序。 |
 | 人岗差距分析 | 根据目标岗位检索 JD 证据，提取岗位技能要求，并比较简历中的当前技能等级，输出差距和总体匹配率。 |
-| 学习路径规划 | 根据差距分析结果、`skills_dependency.toml` 和 `learning_resources.toml` 展开前置技能、排序并绑定学习资源。 |
+| 学习路径规划 | 根据差距分析结果、JSON 证据目录和运行时技能嵌入向量展开前置技能、排序并绑定学习资源。 |
 | Web 服务与前端 | FastAPI 提供 REST API、OpenAPI 文档；Streamlit 提供岗位匹配、差距分析和学习路径页面。 |
 
 ## 系统流程
@@ -245,7 +245,7 @@ curl.exe -X POST http://127.0.0.1:8000/api/v1/plan/learning-path `
 - `learner_profile`：已有技能、缺失技能、待补前置技能等；
 - `learning_path`：分阶段技能、阶段目标、预计时长和学习资源链接。
 
-学习顺序完全由 `data/skills_dependency.toml` 的 `[prerequisites]` 决定；`[clusters]` 只用于为学习阶段选择可读的主题标题。资源来自 `data/learning_resources.toml`。
+学习顺序由 `data/learn_path_analysis/skill_dependencies_evidence.json` 的依赖关系决定，资源来自 `data/learn_path_analysis/learning_resources_evidence.json`，技能特征来自 `skill_description_evidence.json`。
 
 ## Streamlit 使用方式
 
@@ -269,7 +269,7 @@ curl.exe -X POST http://127.0.0.1:8000/api/v1/plan/learning-path `
 
 - `data/chroma_db` 是 JD 向量库的持久化位置；删除或移动它会导致无法召回既有 JD。
 - BM25 索引由 Chroma 中的文档在启动时重建，服务启动时间与索引规模相关。
-- `data/skills_dependency.toml` 和 `data/learning_resources.toml` 是学习路径的运行时数据源。
+- `data/learn_path_analysis/skill_dependencies_evidence.json`、`learning_resources_evidence.json` 和 `skill_description_evidence.json` 是学习路径的证据数据源。
 - SQLite 数据库会在启动时初始化，但当前 API 主要返回即时结果，不提供历史任务查询接口。
 - 上传至 `/api/v1/resume/parse` 的文件会写入 `data/resume_uploads` 以便追溯；其余上传接口使用临时文件完成转换。
 

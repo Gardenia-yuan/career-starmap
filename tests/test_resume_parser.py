@@ -123,6 +123,10 @@ class TestResumeDataModel:
         assert len(data.work_experience) == 1
         assert len(data.education) == 1
 
+    def test_skill_levels_and_job_preferences_defaults(self):
+        data = ResumeData()
+        assert data.technical_skill_levels == {}
+        assert data.job_preferences.expected_work_city == ""
 
 # ---------------------------------------------------------------------------
 # Integration tests (require LLM, skipped by default)

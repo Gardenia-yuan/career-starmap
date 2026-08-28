@@ -24,10 +24,10 @@ STRUCTURE_WEIGHT = 0.20
 
 def get_resume_text(resume: ResumeData) -> str:
     """Flatten structured resume fields into text for retrieval and scoring."""
-    parts = [resume.raw_text, resume.summary, *resume.technical_skills, *resume.certifications]
+    parts = [*resume.technical_skills, *resume.technical_skill_levels, resume.raw_text, resume.summary, *resume.certifications]
     for experience in resume.work_experience:
         parts.extend((experience.company, experience.role, experience.years, *experience.description))
-    for education in resume.education:
+    for education in resume.education: 
         parts.extend((education.institution, education.degree, education.field, education.years))
     for project in resume.projects:
         parts.extend((project.name, project.description, *project.technologies))

@@ -23,7 +23,7 @@ class ChromaRetriever:
         collection_name: str = "text_memory",
         model_name: str = "BAAI/bge-m3", 
         api_base: str = "https://api.siliconflow.cn/v1/",
-        api_key: str = os.getenv("OPENAI_API_KEY", ""),
+        api_key: str = os.getenv("OPENAI_EMBEDDING_API_KEY", ""),
     ):
         self.persist_directory = persist_directory
         self.collection_name = collection_name

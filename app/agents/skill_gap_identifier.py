@@ -19,7 +19,6 @@ from app.prompts.skill_gap import (
     SKILL_GAP_IDENTIFIER_SYSTEM_PROMPT,
     SKILL_GAP_IDENTIFIER_TASK_PROMPT,
 )
-from app.services.ats_scorer import get_resume_text
 from app.services.skill_dependency import SkillDependencyResolver
 
 _LEVEL_ORDER = {
@@ -70,7 +69,26 @@ class SkillGapIdentifier:
         """Compare a resume with requirements and reconcile LLM output safely."""
         raw = self._agent.invoke(
             {
-                "resume_skills": get_resume_text(resume),
+                "technical_skills_json": json.dumps(resume.technical_skills, ensure_ascii=False),
+                "technical_skill_levels_json": json.dumps(
+                    {name: level.value for name, level in resume.technical_skill_levels.items()},
+                    ensure_ascii=False,
+                ),
+                "resume_raw_text": resume.raw_text,
+                "resume_summary": resume.summary,
+                "resume_certifications_json": json.dumps(resume.certifications, ensure_ascii=False),
+                "resume_experience_json": json.dumps(
+                    [item.model_dump(mode="json") for item in resume.work_experience],
+                    ensure_ascii=False,
+                ),
+                "resume_education_json": json.dumps(
+                    [item.model_dump(mode="json") for item in resume.education],
+                    ensure_ascii=False,
+                ),
+                "resume_projects_json": json.dumps(
+                    [item.model_dump(mode="json") for item in resume.projects],
+                    ensure_ascii=False,
+                ),
                 "skill_requirements_json": skill_requirements.model_dump_json(),
             },
             task_prompt=SKILL_GAP_IDENTIFIER_TASK_PROMPT,

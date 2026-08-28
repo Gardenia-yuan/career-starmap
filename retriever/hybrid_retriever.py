@@ -67,6 +67,8 @@ class HybridRetriever:
         """
         
         # 1. 获取候选文档
+        k = max(1, k)
+        candidate_k = max(k, candidate_k)
         vector_matches = self.vector_retriever.get_relevant_documents(query, k=candidate_k)
         vector_documents = [document for document, _ in vector_matches]
         lexical_documents = self.bm25_retriever.retrieve(query, k=candidate_k)

@@ -1,11 +1,11 @@
 {
   "catalog": {
     "version": "1.0",
-    "description": "面向 rag/config.py 全部技能的学习资源证据目录；skills 字段可直接映射到 data/learning_resources.toml。",
+    "description": "面向 rag/config.py 全部技能的学习资源证据目录；skills 字段供学习路径模块直接读取。",
     "source_config": "rag/config.py",
-    "skill_count": 228,
-    "resource_count": 228,
-    "generated_at": "2026-08-04",
+    "skill_count": 566,
+    "resource_count": 568,
+    "generated_at": "2026-08-25",
     "fields_compatible_with_toml": [
       "recommended_hours",
       "summary",
@@ -3891,6 +3891,5918 @@
           "source_type": "official_or_authoritative",
           "accessed_at": "2026-08-04",
           "evidence": "ROS 官方 PointCloud2 文档适合作为激光雷达/点云技能的资源入口。"
+        }
+      ]
+    },
+    "P-Tuning": {
+      "recommended_hours": 10,
+      "summary": "通过连续提示向量学习预训练语言模型的参数高效适配方法。",
+      "resources": [
+        {
+          "title": "P-Tuning: GPT Understands, Too",
+          "type": "论文",
+          "url": "https://arxiv.org/abs/2103.10385",
+          "provider": "arXiv/THUDM",
+          "difficulty": "进阶",
+          "estimated_hours": 6,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "论文介绍连续提示向量和 P-Tuning 方法。"
+        },
+        {
+          "title": "P-Tuning Research Code",
+          "type": "代码与教程",
+          "url": "https://github.com/THUDM/P-tuning",
+          "provider": "THUDM",
+          "difficulty": "进阶",
+          "estimated_hours": 4,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "研究团队仓库提供 P-Tuning 和 P-Tuning v2 实现与运行说明。"
+        }
+      ]
+    },
+    "DeepSpeed": {
+      "recommended_hours": 14,
+      "summary": "学习大模型分布式训练、ZeRO 显存优化和推理部署。",
+      "resources": [
+        {
+          "title": "DeepSpeed Documentation",
+          "type": "官方文档",
+          "url": "https://www.deepspeed.ai/docs/",
+          "provider": "Microsoft DeepSpeed",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "官方文档覆盖 ZeRO、训练、推理、并行和配置。"
+        },
+        {
+          "title": "DeepSpeed GitHub",
+          "type": "代码与示例",
+          "url": "https://github.com/microsoft/DeepSpeed",
+          "provider": "Microsoft",
+          "difficulty": "进阶",
+          "estimated_hours": 4,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "官方仓库提供训练、推理和示例代码。"
+        }
+      ]
+    },
+    "Megatron-LM": {
+      "recommended_hours": 16,
+      "summary": "学习 Transformer 大模型的张量并行、流水线并行和分布式训练。",
+      "resources": [
+        {
+          "title": "Megatron-LM GitHub",
+          "type": "代码与文档",
+          "url": "https://github.com/NVIDIA/Megatron-LM",
+          "provider": "NVIDIA",
+          "difficulty": "高级",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NVIDIA 官方仓库提供大规模 Transformer 训练代码和并行配置。"
+        },
+        {
+          "title": "Megatron-LM Paper",
+          "type": "论文",
+          "url": "https://arxiv.org/abs/1909.08053",
+          "provider": "arXiv",
+          "difficulty": "高级",
+          "estimated_hours": 4,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "论文解释大规模 Transformer 的模型并行训练方法。"
+        }
+      ]
+    },
+    "Unreal Engine": {
+      "recommended_hours": 24,
+      "summary": "学习 Unreal Engine 的编辑器、蓝图、C++、渲染、物理和项目发布。",
+      "resources": [
+        {
+          "title": "Unreal Engine Documentation",
+          "type": "官方文档",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine",
+          "provider": "Epic Games",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Epic Games 官方文档覆盖编辑器、蓝图、C++、渲染、动画、物理和发布。"
+        },
+        {
+          "title": "Blueprints Visual Scripting",
+          "type": "教程",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprints-visual-scripting-in-unreal-engine",
+          "provider": "Epic Games",
+          "difficulty": "入门",
+          "estimated_hours": 6,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "官方教程介绍蓝图节点、事件、变量和函数。"
+        }
+      ]
+    },
+    "WebXR": {
+      "recommended_hours": 14,
+      "summary": "学习浏览器 XR 会话、空间、输入和 WebGL/WebGPU 渲染。",
+      "resources": [
+        {
+          "title": "MDN WebXR Device API",
+          "type": "文档",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API",
+          "provider": "MDN",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "MDN 介绍 XR 设备、会话、空间和渲染 API。"
+        },
+        {
+          "title": "W3C WebXR Device API",
+          "type": "标准",
+          "url": "https://www.w3.org/TR/webxr/",
+          "provider": "W3C",
+          "difficulty": "高级",
+          "estimated_hours": 6,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "W3C 规范定义 WebXR 会话、空间、输入和设备接口。"
+        }
+      ]
+    },
+    "MRTK": {
+      "recommended_hours": 16,
+      "summary": "学习混合现实输入、手势、空间映射和 Unity 交互组件。",
+      "resources": [
+        {
+          "title": "MRTK3 Overview",
+          "type": "官方文档",
+          "url": "https://learn.microsoft.com/en-us/windows/mixed-reality/mrtk-unity/mrtk3-overview/",
+          "provider": "Microsoft",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Microsoft 文档介绍 MRTK3 架构、Unity 集成和混合现实交互。"
+        },
+        {
+          "title": "MRTK Unity Repository",
+          "type": "代码与示例",
+          "url": "https://github.com/MixedRealityToolkit/MixedRealityToolkit-Unity",
+          "provider": "Microsoft",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "官方仓库提供 MRTK 组件、示例和版本资料。"
+        }
+      ]
+    },
+    "EasyAR": {
+      "recommended_hours": 14,
+      "summary": "学习 EasyAR 的相机、图像目标、平面检测和跨平台 AR 集成。",
+      "resources": [
+        {
+          "title": "EasyAR Official Website",
+          "type": "产品资料",
+          "url": "https://www.easyar.com/",
+          "provider": "EasyAR",
+          "difficulty": "入门",
+          "estimated_hours": 4,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "EasyAR 官方网站介绍增强现实 SDK 和平台能力。"
+        },
+        {
+          "title": "EasyAR Developer Help",
+          "type": "官方文档",
+          "url": "https://help.easyar.com/",
+          "provider": "EasyAR",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "官方帮助中心提供 SDK 集成、相机和跟踪开发资料。"
+        }
+      ]
+    },
+    "ARToolKit": {
+      "recommended_hours": 12,
+      "summary": "学习视觉标记检测、相机姿态估计和 OpenGL 增强现实渲染。",
+      "resources": [
+        {
+          "title": "ARToolKit5 Repository",
+          "type": "代码与文档",
+          "url": "https://github.com/artoolkit/ARToolKit5",
+          "provider": "ARToolKit",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "官方仓库提供标记检测、姿态估计、示例和平台代码。"
+        }
+      ]
+    },
+    "SteamVR": {
+      "recommended_hours": 16,
+      "summary": "学习 SteamVR 运行时、头显控制器、输入绑定和 VR 应用调试。",
+      "resources": [
+        {
+          "title": "Steamworks SteamVR Documentation",
+          "type": "官方文档",
+          "url": "https://partner.steamgames.com/doc/steamvr",
+          "provider": "Valve",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Valve 文档介绍 SteamVR 应用接入、运行时、输入和发行。"
+        },
+        {
+          "title": "OpenVR SDK",
+          "type": "代码与文档",
+          "url": "https://github.com/ValveSoftware/openvr",
+          "provider": "Valve",
+          "difficulty": "高级",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Valve 官方仓库提供头显、控制器和设备访问接口。"
+        }
+      ]
+    },
+    "VRTK": {
+      "recommended_hours": 12,
+      "summary": "学习 Unity VR 抓取、传送、指针和控制器交互组件。",
+      "resources": [
+        {
+          "title": "VRTK Documentation",
+          "type": "官方文档",
+          "url": "https://www.vrtk.io/",
+          "provider": "VRTK",
+          "difficulty": "进阶",
+          "estimated_hours": 6,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "项目文档介绍 VRTK 的 VR 输入、交互和 Unity 集成。"
+        },
+        {
+          "title": "VRTK Repository",
+          "type": "代码与示例",
+          "url": "https://github.com/ExtendRealityLtd/VRTK",
+          "provider": "ExtendReality",
+          "difficulty": "进阶",
+          "estimated_hours": 6,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "官方组织仓库提供 VR 交互工具包和示例。"
+        }
+      ]
+    },
+    "华为5G无线设备": {
+      "recommended_hours": 18,
+      "summary": "结合 5G NR 基础学习华为无线设备的基站、射频、网管和优化工作。",
+      "resources": [
+        {
+          "title": "Huawei Wireless Network Products",
+          "type": "产品资料",
+          "url": "https://carrier.huawei.com/en/products/wireless-network",
+          "provider": "Huawei",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "华为运营商官网介绍无线网络和 5G RAN 产品能力。"
+        },
+        {
+          "title": "3GPP 5G System Overview",
+          "type": "标准资料",
+          "url": "https://www.3gpp.org/technologies/5g-system-overview",
+          "provider": "3GPP",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "3GPP 官方资料提供 5G NR、核心网和无线系统标准背景。"
+        }
+      ]
+    },
+    "BGP": {
+      "recommended_hours": 14,
+      "summary": "学习自治系统间路由、路径属性、策略和收敛。",
+      "resources": [
+        {
+          "title": "RFC 4271 BGP-4",
+          "type": "标准文档",
+          "url": "https://www.rfc-editor.org/rfc/rfc4271",
+          "provider": "IETF",
+          "difficulty": "高级",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "IETF RFC 4271 定义 BGP 邻居、路径属性和路由选择。"
+        }
+      ]
+    },
+    "STP": {
+      "recommended_hours": 8,
+      "summary": "学习二层环路避免、根桥选举、BPDU 和 RSTP/MSTP。",
+      "resources": [
+        {
+          "title": "Cisco Spanning Tree Protocol",
+          "type": "技术文档",
+          "url": "https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/10556-16.html",
+          "provider": "Cisco",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Cisco 官方资料介绍 STP 根桥、端口角色和环路处理。"
+        }
+      ]
+    },
+    "Android": {
+      "recommended_hours": 24,
+      "summary": "学习 Android 组件、生命周期、权限、存储、网络和发布。",
+      "resources": [
+        {
+          "title": "Android Developers Training",
+          "type": "官方课程",
+          "url": "https://developer.android.com/courses",
+          "provider": "Google Android",
+          "difficulty": "进阶",
+          "estimated_hours": 24,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Android 官方课程覆盖 Kotlin、应用架构、Compose、测试和发布。"
+        }
+      ]
+    },
+    "Kotlin": {
+      "recommended_hours": 18,
+      "summary": "学习 Kotlin 语法、空安全、集合、协程和 Java 互操作。",
+      "resources": [
+        {
+          "title": "Kotlin Documentation",
+          "type": "官方教程",
+          "url": "https://kotlinlang.org/docs/home.html",
+          "provider": "JetBrains/Kotlin",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Kotlin 官方文档覆盖语言、协程、泛型、Java 互操作和多平台。"
+        }
+      ]
+    },
+    "Android Studio": {
+      "recommended_hours": 12,
+      "summary": "学习 Android Studio 项目、Gradle、模拟器、调试、测试和发布。",
+      "resources": [
+        {
+          "title": "Android Studio User Guide",
+          "type": "官方文档",
+          "url": "https://developer.android.com/studio/intro",
+          "provider": "Google Android",
+          "difficulty": "入门",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Android 官方文档介绍 IDE、构建、调试、测试和性能工具。"
+        }
+      ]
+    },
+    "SVN": {
+      "recommended_hours": 8,
+      "summary": "学习集中式版本控制、提交、分支、合并和冲突处理。",
+      "resources": [
+        {
+          "title": "Version Control with Subversion",
+          "type": "官方书籍",
+          "url": "https://svnbook.red-bean.com/",
+          "provider": "Apache Subversion",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Apache Subversion 官方书籍覆盖工作副本、版本库、分支和合并。"
+        }
+      ]
+    },
+    "AIDL": {
+      "recommended_hours": 8,
+      "summary": "学习 Android Binder 跨进程接口、Parcelable、服务绑定和线程模型。",
+      "resources": [
+        {
+          "title": "Android AIDL Guide",
+          "type": "官方文档",
+          "url": "https://developer.android.com/develop/background-work/services/aidl",
+          "provider": "Google Android",
+          "difficulty": "高级",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Android 官方文档介绍 AIDL 接口、服务绑定和跨进程通信。"
+        }
+      ]
+    },
+    "HTTP": {
+      "recommended_hours": 10,
+      "summary": "学习 HTTP 方法、状态码、头字段、缓存、认证和 API 设计。",
+      "resources": [
+        {
+          "title": "RFC 9110 HTTP Semantics",
+          "type": "标准文档",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "provider": "IETF",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "IETF RFC 9110 定义 HTTP 方法、状态码、头字段和缓存语义。"
+        }
+      ]
+    },
+    "SmartBI": {
+      "recommended_hours": 12,
+      "summary": "学习 SmartBI 数据连接、建模、指标、报表和可视化分析。",
+      "resources": [
+        {
+          "title": "Smartbi Official Website",
+          "type": "产品资料",
+          "url": "https://www.smartbi.com.cn/",
+          "provider": "Smartbi",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Smartbi 官方资料介绍企业 BI、数据连接、报表和自助分析能力。"
+        }
+      ]
+    },
+    "WinForms": {
+      "recommended_hours": 14,
+      "summary": "学习 Windows Forms 控件、事件、布局、数据绑定和部署。",
+      "resources": [
+        {
+          "title": "Windows Forms Documentation",
+          "type": "官方文档",
+          "url": "https://learn.microsoft.com/en-us/dotnet/desktop/winforms/",
+          "provider": "Microsoft",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Microsoft 文档覆盖 WinForms 窗体、控件、事件、布局和数据绑定。"
+        }
+      ]
+    },
+    ".NET Core": {
+      "recommended_hours": 18,
+      "summary": "学习 .NET Core/.NET 运行时、SDK、CLI、依赖注入和 ASP.NET Core 基础。",
+      "resources": [
+        {
+          "title": ".NET Core Documentation",
+          "type": "官方文档",
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/",
+          "provider": "Microsoft",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Microsoft 官方文档介绍 .NET 运行时、SDK、CLI、跨平台开发和版本演进。"
+        }
+      ]
+    },
+    "EF Core": {
+      "recommended_hours": 14,
+      "summary": "学习 DbContext、实体映射、LINQ、迁移、事务和性能优化。",
+      "resources": [
+        {
+          "title": "Entity Framework Core Documentation",
+          "type": "官方文档",
+          "url": "https://learn.microsoft.com/en-us/ef/core/",
+          "provider": "Microsoft",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "EF Core 官方文档覆盖模型、查询、保存、迁移、关系和并发。"
+        }
+      ]
+    },
+    "RTP/RTCP": {
+      "recommended_hours": 10,
+      "summary": "学习实时媒体 RTP 头部、时间戳、RTCP 报告和质量反馈。",
+      "resources": [
+        {
+          "title": "RFC 3550 RTP/RTCP",
+          "type": "标准文档",
+          "url": "https://www.rfc-editor.org/rfc/rfc3550",
+          "provider": "IETF",
+          "difficulty": "高级",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "IETF RFC 3550 定义 RTP 传输和 RTCP 同步、统计与反馈。"
+        }
+      ]
+    },
+    "SIP": {
+      "recommended_hours": 12,
+      "summary": "学习注册、呼叫建立、会话修改、释放和 SDP 协商。",
+      "resources": [
+        {
+          "title": "RFC 3261 SIP",
+          "type": "标准文档",
+          "url": "https://www.rfc-editor.org/rfc/rfc3261",
+          "provider": "IETF",
+          "difficulty": "高级",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "IETF RFC 3261 定义 SIP 请求、响应、事务、对话、注册和会话控制。"
+        }
+      ]
+    },
+    "RTSP": {
+      "recommended_hours": 10,
+      "summary": "学习 RTSP 会话、媒体传输协商、播放控制和 RTP 配合。",
+      "resources": [
+        {
+          "title": "RFC 7826 RTSP 2.0",
+          "type": "标准文档",
+          "url": "https://www.rfc-editor.org/rfc/rfc7826",
+          "provider": "IETF",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "IETF RFC 7826 定义 RTSP 会话、控制方法和媒体传输协商。"
+        }
+      ]
+    },
+    "FFmpeg": {
+      "recommended_hours": 18,
+      "summary": "学习 FFmpeg 命令行、编解码、封装、滤镜、转码和实时流处理。",
+      "resources": [
+        {
+          "title": "FFmpeg Documentation",
+          "type": "官方文档",
+          "url": "https://ffmpeg.org/documentation.html",
+          "provider": "FFmpeg",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "FFmpeg 官方文档和手册覆盖工具、库、编解码、封装、滤镜和设备。"
+        }
+      ]
+    },
+    "Visual Studio": {
+      "recommended_hours": 16,
+      "summary": "学习 Visual Studio 项目、MSBuild、调试、测试、性能分析和发布。",
+      "resources": [
+        {
+          "title": "Visual Studio Documentation",
+          "type": "官方文档",
+          "url": "https://learn.microsoft.com/en-us/visualstudio/",
+          "provider": "Microsoft",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Microsoft 官方文档覆盖语言工具、调试、测试、性能和版本控制。"
+        }
+      ]
+    },
+    "MFC": {
+      "recommended_hours": 16,
+      "summary": "学习 MFC 窗口消息、控件、文档视图、资源和原生 Windows 集成。",
+      "resources": [
+        {
+          "title": "MFC Desktop Applications",
+          "type": "官方文档",
+          "url": "https://learn.microsoft.com/en-us/cpp/mfc/mfc-desktop-applications",
+          "provider": "Microsoft",
+          "difficulty": "高级",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Microsoft 文档介绍 MFC 窗口、消息、控件、文档视图和资源。"
+        }
+      ]
+    },
+    "OpenVINO": {
+      "recommended_hours": 16,
+      "summary": "学习模型转换、OpenVINO Runtime、设备插件、量化和推理部署。",
+      "resources": [
+        {
+          "title": "OpenVINO Documentation",
+          "type": "官方文档",
+          "url": "https://docs.openvino.ai/",
+          "provider": "Intel",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Intel 官方文档覆盖模型转换、运行时、设备支持、性能和部署。"
+        }
+      ]
+    },
+    "ORB-SLAM": {
+      "recommended_hours": 20,
+      "summary": "学习 ORB 特征、跟踪、局部建图、回环和 Bundle Adjustment。",
+      "resources": [
+        {
+          "title": "ORB-SLAM2 Paper",
+          "type": "论文",
+          "url": "https://arxiv.org/abs/1610.06475",
+          "provider": "arXiv",
+          "difficulty": "高级",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "论文介绍单目、双目和 RGB-D 视觉 SLAM 系统。"
+        },
+        {
+          "title": "ORB-SLAM3 Repository",
+          "type": "代码与文档",
+          "url": "https://github.com/UZ-SLAMLab/ORB_SLAM3",
+          "provider": "UZ-SLAMLab",
+          "difficulty": "高级",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "研究团队仓库提供视觉、视觉惯性和多传感器模式实现。"
+        }
+      ]
+    },
+    "Kettle": {
+      "recommended_hours": 14,
+      "summary": "学习 Pentaho Data Integration 的转换、作业、连接器和 ETL 调度。",
+      "resources": [
+        {
+          "title": "Pentaho Data Integration",
+          "type": "产品文档",
+          "url": "https://pentaho.com/products/data-integration/",
+          "provider": "Pentaho",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Pentaho 官方资料介绍可视化 ETL、数据连接和作业编排。"
+        }
+      ]
+    },
+    "Informatica": {
+      "recommended_hours": 16,
+      "summary": "学习 Informatica 数据集成、质量、元数据和云数据管理。",
+      "resources": [
+        {
+          "title": "Informatica Data Integration",
+          "type": "产品文档",
+          "url": "https://www.informatica.com/products/data-integration.html",
+          "provider": "Informatica",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Informatica 官方资料介绍批处理、实时集成和多源数据管理。"
+        }
+      ]
+    },
+    "Airflow": {
+      "recommended_hours": 14,
+      "summary": "学习 DAG、Operator、调度器、执行器、连接、重试和监控。",
+      "resources": [
+        {
+          "title": "Apache Airflow Documentation",
+          "type": "官方文档",
+          "url": "https://airflow.apache.org/docs/",
+          "provider": "Apache Airflow",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Apache 官方文档覆盖 DAG、任务、调度、执行器、连接和部署。"
+        }
+      ]
+    },
+    "Xilinx SDK": {
+      "recommended_hours": 16,
+      "summary": "学习 Xilinx 嵌入式平台、BSP、驱动、交叉编译和调试；了解 Vitis 的后续工具链。",
+      "resources": [
+        {
+          "title": "Vitis Embedded Software Documentation",
+          "type": "官方文档",
+          "url": "https://docs.amd.com/r/en-US/ug1400-vitis-embedded",
+          "provider": "AMD/Xilinx",
+          "difficulty": "高级",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "AMD 官方文档介绍 Xilinx 嵌入式平台、软件组件、驱动和调试；Vitis 是 Xilinx SDK 的后续体系。"
+        }
+      ]
+    },
+    "VHDL": {
+      "recommended_hours": 18,
+      "summary": "学习 VHDL 实体、架构、进程、时序逻辑、仿真和综合。",
+      "resources": [
+        {
+          "title": "IEEE 1076 VHDL Standard",
+          "type": "标准文档",
+          "url": "https://standards.ieee.org/ieee/1076/",
+          "provider": "IEEE",
+          "difficulty": "高级",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "IEEE 1076 定义 VHDL 语法、语义和数字系统建模。"
+        }
+      ]
+    },
+    "Verilog": {
+      "recommended_hours": 18,
+      "summary": "学习 Verilog 模块、时序逻辑、RTL、Testbench、仿真和综合。",
+      "resources": [
+        {
+          "title": "IEEE 1364 Verilog Standard",
+          "type": "标准文档",
+          "url": "https://standards.ieee.org/ieee/1364/",
+          "provider": "IEEE",
+          "difficulty": "高级",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "IEEE 1364 定义 Verilog 硬件描述语言语法和仿真语义。"
+        }
+      ]
+    },
+    "SOPC": {
+      "recommended_hours": 16,
+      "summary": "学习 FPGA 片上系统中的处理器、IP、总线、地址映射和软件协同。",
+      "resources": [
+        {
+          "title": "Intel Platform Designer Documentation",
+          "type": "官方文档",
+          "url": "https://www.intel.com/content/www/us/en/docs/programmable/683609/current/overview.html",
+          "provider": "Intel",
+          "difficulty": "高级",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Intel 官方文档介绍 Platform Designer 对处理器、IP、互连和片上系统的集成。"
+        }
+      ]
+    },
+    "Ethernet": {
+      "recommended_hours": 12,
+      "summary": "学习 Ethernet MAC、帧、VLAN、物理层、速率和链路诊断。",
+      "resources": [
+        {
+          "title": "IEEE 802.3 Ethernet",
+          "type": "标准资料",
+          "url": "https://standards.ieee.org/ieee/802.3/",
+          "provider": "IEEE",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "IEEE 802.3 定义 Ethernet MAC、物理层、介质和速率规范。"
+        }
+      ]
+    },
+    "TCL": {
+      "recommended_hours": 10,
+      "summary": "学习 Tcl 变量、列表、过程、文件和 EDA 工具自动化脚本。",
+      "resources": [
+        {
+          "title": "Tcl Manual",
+          "type": "官方参考",
+          "url": "https://www.tcl-lang.org/man/",
+          "provider": "Tcl/Tk",
+          "difficulty": "入门",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Tcl 官方手册介绍语法、命令、过程、文件和脚本。"
+        }
+      ]
+    },
+    "ASIC": {
+      "recommended_hours": 24,
+      "summary": "学习 ASIC 从 RTL、验证、综合、DFT 到布局布线和签核的流程。",
+      "resources": [
+        {
+          "title": "What Is an ASIC",
+          "type": "行业技术资料",
+          "url": "https://www.synopsys.com/glossary/what-is-asic.html",
+          "provider": "Synopsys",
+          "difficulty": "高级",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Synopsys 资料解释 ASIC 特征及从设计到制造的主要流程。"
+        },
+        {
+          "title": "ASIC Design Flow Resources",
+          "type": "课程资料",
+          "url": "https://www.cadence.com/en_US/home/training/all-courses/asic-design.html",
+          "provider": "Cadence",
+          "difficulty": "高级",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Cadence 官方课程资料覆盖 ASIC 设计、验证和实现流程。"
+        }
+      ]
+    },
+    "Vivado": {
+      "recommended_hours": 18,
+      "summary": "学习 FPGA 工程、综合、实现、约束、时序和调试。",
+      "resources": [
+        {
+          "title": "Xilinx/AMD Vivado 文档中心",
+          "type": "官方文档",
+          "url": "https://china.xilinx.com/support/documentation.html",
+          "provider": "AMD Xilinx",
+          "difficulty": "高级",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Xilinx 中国官方支持中心提供 Vivado 设计、约束、实现和调试文档。"
+        }
+      ]
+    },
+    "AXI/AHB": {
+      "recommended_hours": 12,
+      "summary": "学习 AMBA AXI/AHB 的通道、握手、突发和片上互连。",
+      "resources": [
+        {
+          "title": "Arm AMBA Architecture",
+          "type": "官方规范",
+          "url": "https://developer.arm.com/Architectures/AMBA",
+          "provider": "Arm",
+          "difficulty": "高级",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Arm 官方资料介绍 AMBA AXI、AHB 等片上总线协议。"
+        }
+      ]
+    },
+    "DDR": {
+      "recommended_hours": 12,
+      "summary": "学习 DDR 存储器时序、控制器、信号完整性和测试。",
+      "resources": [
+        {
+          "title": "Micron DDR SDRAM Resources",
+          "type": "技术资料",
+          "url": "https://www.micron.com/products/dram/ddr5-sdram",
+          "provider": "Micron",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Micron 官方资料介绍 DDR 器件架构、接口和应用。"
+        }
+      ]
+    },
+    "Gin": {
+      "recommended_hours": 10,
+      "summary": "学习 Go Web 路由、中间件、参数绑定和 API 开发。",
+      "resources": [
+        {
+          "title": "Gin 中文文档",
+          "type": "官方文档",
+          "url": "https://gin-gonic.com/zh-cn/docs/",
+          "provider": "Gin",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Gin 官方文档介绍路由、中间件、绑定和 JSON 响应。"
+        }
+      ]
+    },
+    "gRPC": {
+      "recommended_hours": 12,
+      "summary": "学习 Protocol Buffers、RPC、流式调用、拦截器和服务治理。",
+      "resources": [
+        {
+          "title": "gRPC 中文文档",
+          "type": "官方镜像文档",
+          "url": "https://grpc.org.cn/docs/",
+          "provider": "gRPC",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "gRPC 中文站提供官方文档的中文访问入口，覆盖协议、代码生成和多语言 API。"
+        }
+      ]
+    },
+    "GORM": {
+      "recommended_hours": 10,
+      "summary": "学习 Go ORM 模型、查询、关联、事务和迁移。",
+      "resources": [
+        {
+          "title": "GORM 中文文档",
+          "type": "官方文档",
+          "url": "https://gorm.cn/docs/",
+          "provider": "GORM",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "GORM 官方中文文档介绍模型、查询、事务、关联和迁移。"
+        }
+      ]
+    },
+    "SSM": {
+      "recommended_hours": 16,
+      "summary": "学习 Spring、Spring MVC 与 MyBatis 的分层整合。",
+      "resources": [
+        {
+          "title": "Spring 中文文档",
+          "type": "中文文档",
+          "url": "https://springdoc.cn/spring-framework/",
+          "provider": "Spring 中文社区",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "该中文镜像整理 Spring Framework 官方参考内容，可配合 MyBatis-Spring 学习整合。"
+        }
+      ]
+    },
+    "Spring": {
+      "recommended_hours": 16,
+      "summary": "学习 IoC、依赖注入、AOP、事务、Web MVC 和测试。",
+      "resources": [
+        {
+          "title": "Spring Framework 中文参考",
+          "type": "中文文档",
+          "url": "https://springdoc.cn/spring-framework/",
+          "provider": "Spring 中文社区",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "中文参考资料对应 Spring 官方核心容器、AOP、事务和 Web 文档。"
+        }
+      ]
+    },
+    "Maven": {
+      "recommended_hours": 8,
+      "summary": "学习 POM、依赖、生命周期、插件、多模块和发布。",
+      "resources": [
+        {
+          "title": "Apache Maven 指南",
+          "type": "官方文档",
+          "url": "https://maven.apache.org/guides/",
+          "provider": "Apache",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Apache 官方指南覆盖 POM、生命周期、依赖、插件和多模块。"
+        }
+      ]
+    },
+    "iOS": {
+      "recommended_hours": 20,
+      "summary": "学习 iOS 应用生命周期、UIKit/SwiftUI、权限、测试和发布。",
+      "resources": [
+        {
+          "title": "Apple iOS 开发",
+          "type": "官方文档",
+          "url": "https://developer.apple.com/cn/ios/",
+          "provider": "Apple",
+          "difficulty": "进阶",
+          "estimated_hours": 20,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Apple 中国开发者站介绍 iOS SDK、框架、工具和发布流程。"
+        }
+      ]
+    },
+    "Objective-C": {
+      "recommended_hours": 14,
+      "summary": "学习 Objective-C 对象、消息、Runtime、ARC 和 Cocoa。",
+      "resources": [
+        {
+          "title": "Programming with Objective-C",
+          "type": "官方文档",
+          "url": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/",
+          "provider": "Apple",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Apple 官方文档介绍 Objective-C 类、协议、属性、Block 和内存管理。"
+        }
+      ]
+    },
+    "Swift": {
+      "recommended_hours": 18,
+      "summary": "学习 Swift 类型、协议、泛型、并发、SwiftUI 和包管理。",
+      "resources": [
+        {
+          "title": "Swift 中文学习资源",
+          "type": "官方文档",
+          "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/",
+          "provider": "Swift.org",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Swift 官方语言书籍覆盖语法、类型、协议、并发和错误处理。"
+        }
+      ]
+    },
+    "C": {
+      "recommended_hours": 20,
+      "summary": "学习 C 指针、内存、结构体、编译链接和系统编程。",
+      "resources": [
+        {
+          "title": "GNU C Language Manual",
+          "type": "官方手册",
+          "url": "https://www.gnu.org/software/gnu-c-manual/",
+          "provider": "GNU",
+          "difficulty": "进阶",
+          "estimated_hours": 20,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "GNU 官方手册介绍 C 语法、指针、函数、结构体和内存。"
+        }
+      ]
+    },
+    "Xcode": {
+      "recommended_hours": 12,
+      "summary": "学习 Xcode 工程、Scheme、调试、测试、签名和发布。",
+      "resources": [
+        {
+          "title": "Xcode Documentation",
+          "type": "官方文档",
+          "url": "https://developer.apple.com/documentation/xcode",
+          "provider": "Apple",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Apple 官方文档介绍 Xcode 构建、调试、测试、性能和发布。"
+        }
+      ]
+    },
+    "TCP/UDP": {
+      "recommended_hours": 12,
+      "summary": "学习 TCP 可靠传输、UDP 数据报、Socket、拥塞和抓包。",
+      "resources": [
+        {
+          "title": "RFC 9293 TCP 与 RFC 768 UDP",
+          "type": "标准文档",
+          "url": "https://www.rfc-editor.org/rfc/rfc9293",
+          "provider": "IETF",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "IETF 标准分别定义 TCP 可靠字节流和 UDP 数据报。"
+        }
+      ]
+    },
+    "蓝牙": {
+      "recommended_hours": 14,
+      "summary": "学习蓝牙广播、连接、GATT、配对、安全和低功耗。",
+      "resources": [
+        {
+          "title": "Bluetooth Core Specification",
+          "type": "标准文档",
+          "url": "https://www.bluetooth.com/specifications/specs/core-specification/",
+          "provider": "Bluetooth SIG",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Bluetooth SIG 官方规范定义 GAP、GATT、链路和安全。"
+        }
+      ]
+    },
+    "React Native": {
+      "recommended_hours": 18,
+      "summary": "学习 React Native 组件、导航、原生模块、调试和发布。",
+      "resources": [
+        {
+          "title": "React Native 中文文档",
+          "type": "官方文档",
+          "url": "https://reactnative.cn/docs/getting-started",
+          "provider": "React Native 中文社区",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "React Native 中文站提供官方文档的中文访问入口，涵盖组件和原生集成。"
+        }
+      ]
+    },
+    "Scrapy": {
+      "recommended_hours": 14,
+      "summary": "学习 Spider、Selector、Pipeline、中间件、并发和部署。",
+      "resources": [
+        {
+          "title": "Scrapy 中文文档",
+          "type": "官方文档",
+          "url": "https://scrapy.org/",
+          "provider": "Scrapy",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Scrapy 官方站点提供框架文档和教程入口，覆盖爬虫、选择器和 Pipeline。"
+        }
+      ]
+    },
+    "Scrapy-Redis": {
+      "recommended_hours": 8,
+      "summary": "学习 Redis 调度队列、共享去重和分布式 Scrapy。",
+      "resources": [
+        {
+          "title": "Scrapy-Redis Repository",
+          "type": "代码与文档",
+          "url": "https://gitee.com/mirrors/scrapy-redis",
+          "provider": "开源项目镜像",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Gitee 镜像提供 Scrapy-Redis 调度器、去重过滤器和管道实现。"
+        }
+      ]
+    },
+    "Requests": {
+      "recommended_hours": 6,
+      "summary": "学习 Python HTTP 请求、Session、认证、超时和异常。",
+      "resources": [
+        {
+          "title": "Requests 中文文档",
+          "type": "文档",
+          "url": "https://requests.readthedocs.io/projects/cn/zh-cn/latest/",
+          "provider": "Requests 社区",
+          "difficulty": "入门",
+          "estimated_hours": 6,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Requests 中文文档介绍请求、会话、认证、超时和异常。"
+        }
+      ]
+    },
+    "Puppeteer": {
+      "recommended_hours": 10,
+      "summary": "学习浏览器页面、选择器、网络拦截、截图和端到端测试。",
+      "resources": [
+        {
+          "title": "Puppeteer Documentation",
+          "type": "官方文档",
+          "url": "https://pptr.dev/",
+          "provider": "Chrome Developers",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Puppeteer 官方文档介绍浏览器自动化、页面、网络和测试 API。"
+        }
+      ]
+    },
+    "ThinkPHP": {
+      "recommended_hours": 14,
+      "summary": "学习 ThinkPHP 路由、控制器、模型、数据库和中间件。",
+      "resources": [
+        {
+          "title": "ThinkPHP 官方网站",
+          "type": "官方文档入口",
+          "url": "https://www.thinkphp.cn/",
+          "provider": "ThinkPHP",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "ThinkPHP 官方站点提供框架版本、文档和生态入口。"
+        }
+      ]
+    },
+    "Laravel": {
+      "recommended_hours": 16,
+      "summary": "学习 Laravel 路由、Eloquent、队列、缓存、认证和测试。",
+      "resources": [
+        {
+          "title": "Laravel 中文文档",
+          "type": "中文文档",
+          "url": "https://learnku.com/docs/laravel/",
+          "provider": "Laravel 中文社区",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Laravel 中文社区提供官方文档的中文访问和版本资料。"
+        }
+      ]
+    },
+    "Yii": {
+      "recommended_hours": 14,
+      "summary": "学习 Yii MVC、Active Record、REST、缓存和安全。",
+      "resources": [
+        {
+          "title": "Yii Framework Guide",
+          "type": "官方文档",
+          "url": "https://www.yiiframework.com/doc/guide/2.0/en",
+          "provider": "Yii",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Yii 官方指南介绍应用结构、MVC、数据库、REST 和安全。"
+        }
+      ]
+    },
+    "Composer": {
+      "recommended_hours": 6,
+      "summary": "学习 composer.json、依赖解析、自动加载、脚本和版本锁定。",
+      "resources": [
+        {
+          "title": "Composer 中文文档",
+          "type": "文档",
+          "url": "https://getcomposer.org/doc/",
+          "provider": "Composer",
+          "difficulty": "入门",
+          "estimated_hours": 6,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Composer 官方文档介绍依赖、安装、自动加载、脚本和仓库。"
+        }
+      ]
+    },
+    ".NET": {
+      "recommended_hours": 18,
+      "summary": "学习 .NET 运行时、SDK、C#、NuGet、Web 和跨平台部署。",
+      "resources": [
+        {
+          "title": ".NET 中文文档",
+          "type": "官方文档",
+          "url": "https://learn.microsoft.com/zh-cn/dotnet/",
+          "provider": "Microsoft",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Microsoft 中文文档覆盖 .NET 运行时、SDK、库、测试和部署。"
+        }
+      ]
+    },
+    "ASP.NET": {
+      "recommended_hours": 16,
+      "summary": "学习 ASP.NET 请求管道、路由、认证、数据访问和部署。",
+      "resources": [
+        {
+          "title": "ASP.NET 中文文档",
+          "type": "官方文档",
+          "url": "https://learn.microsoft.com/zh-cn/aspnet/",
+          "provider": "Microsoft",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Microsoft 中文文档覆盖 ASP.NET Web 应用、API、认证和部署。"
+        }
+      ]
+    },
+    "ASP.NET MVC": {
+      "recommended_hours": 14,
+      "summary": "学习 MVC 控制器、模型绑定、Razor 视图、路由和过滤器。",
+      "resources": [
+        {
+          "title": "ASP.NET Core MVC 概述",
+          "type": "官方文档",
+          "url": "https://learn.microsoft.com/zh-cn/aspnet/core/mvc/overview",
+          "provider": "Microsoft",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Microsoft 中文文档介绍 MVC 控制器、视图、模型和路由。"
+        }
+      ]
+    },
+    "ASP.NET Core": {
+      "recommended_hours": 18,
+      "summary": "学习中间件、依赖注入、Web API、认证、日志和容器部署。",
+      "resources": [
+        {
+          "title": "ASP.NET Core 中文文档",
+          "type": "官方文档",
+          "url": "https://learn.microsoft.com/zh-cn/aspnet/core/",
+          "provider": "Microsoft",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Microsoft 中文文档覆盖 ASP.NET Core API、MVC、认证、中间件和部署。"
+        }
+      ]
+    },
+    "jQuery": {
+      "recommended_hours": 8,
+      "summary": "学习 jQuery 选择器、DOM、事件、Ajax 和插件。",
+      "resources": [
+        {
+          "title": "jQuery API Documentation",
+          "type": "官方文档",
+          "url": "https://api.jquery.com/",
+          "provider": "jQuery",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "jQuery 官方 API 文档覆盖 DOM、事件、Ajax 和效果。"
+        }
+      ]
+    },
+    "UiPath": {
+      "recommended_hours": 14,
+      "summary": "学习 RPA 流程、Activity、选择器、队列和 Orchestrator。",
+      "resources": [
+        {
+          "title": "UiPath Documentation",
+          "type": "官方文档",
+          "url": "https://docs.uipath.com/",
+          "provider": "UiPath",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "UiPath 官方文档覆盖 Studio、活动、机器人和 Orchestrator。"
+        }
+      ]
+    },
+    "UiBot": {
+      "recommended_hours": 12,
+      "summary": "学习 UiBot 流程设计、控件定位、异常处理和机器人部署。",
+      "resources": [
+        {
+          "title": "UiBot 官方网站",
+          "type": "产品资料",
+          "url": "https://www.uibot.com.cn/",
+          "provider": "UiBot",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "UiBot 官方资料介绍 RPA 开发、部署和流程自动化能力。"
+        }
+      ]
+    },
+    "Automation Anywhere": {
+      "recommended_hours": 14,
+      "summary": "学习 Bot、Control Room、凭据、队列和企业 RPA 管理。",
+      "resources": [
+        {
+          "title": "Automation Anywhere Documentation",
+          "type": "官方文档",
+          "url": "https://docs.automationanywhere.com/",
+          "provider": "Automation Anywhere",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "官方文档覆盖 Bot 开发、Control Room、部署和审计。"
+        }
+      ]
+    },
+    "g2o": {
+      "recommended_hours": 14,
+      "summary": "学习图优化顶点、边、误差函数、稀疏求解和 SLAM。",
+      "resources": [
+        {
+          "title": "g2o Repository",
+          "type": "代码与文档",
+          "url": "https://gitee.com/mirrors/g2o",
+          "provider": "开源项目镜像",
+          "difficulty": "高级",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Gitee 镜像提供 g2o 图优化框架源码和示例。"
+        }
+      ]
+    },
+    "Ceres": {
+      "recommended_hours": 14,
+      "summary": "学习非线性最小二乘、自动求导、损失函数和求解器。",
+      "resources": [
+        {
+          "title": "Ceres Solver Documentation",
+          "type": "官方文档",
+          "url": "http://ceres-solver.org/",
+          "provider": "Ceres",
+          "difficulty": "高级",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Ceres 官方文档介绍建模、自动求导、损失函数和求解器。"
+        }
+      ]
+    },
+    "GTSAM": {
+      "recommended_hours": 14,
+      "summary": "学习因子图、非线性优化、iSAM2 和机器人状态估计。",
+      "resources": [
+        {
+          "title": "GTSAM Documentation",
+          "type": "官方文档",
+          "url": "https://borglab.github.io/gtsam/",
+          "provider": "GTSAM",
+          "difficulty": "高级",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "GTSAM 官方文档介绍因子图、优化、iSAM2 和导航示例。"
+        }
+      ]
+    },
+    "VINS": {
+      "recommended_hours": 18,
+      "summary": "学习视觉惯性预积分、滑动窗口、初始化和联合优化。",
+      "resources": [
+        {
+          "title": "VINS-Mono Repository",
+          "type": "代码与论文",
+          "url": "https://gitee.com/mirrors/VINS-Mono",
+          "provider": "开源项目镜像",
+          "difficulty": "高级",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Gitee 镜像提供 VINS-Mono 视觉惯性估计实现和说明。"
+        }
+      ]
+    },
+    "UE5": {
+      "recommended_hours": 24,
+      "summary": "学习 Unreal Engine 5 编辑器、蓝图、C++、Nanite、Lumen 和打包。",
+      "resources": [
+        {
+          "title": "Unreal Engine 中文文档",
+          "type": "官方文档",
+          "url": "https://dev.epicgames.com/documentation/zh-cn/unreal-engine",
+          "provider": "Epic Games",
+          "difficulty": "进阶",
+          "estimated_hours": 24,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Epic Games 中文文档覆盖 UE5 编辑器、蓝图、C++、渲染和发布。"
+        }
+      ]
+    },
+    "UE4蓝图": {
+      "recommended_hours": 14,
+      "summary": "学习 UE4 蓝图节点、事件、变量、组件通信和调试。",
+      "resources": [
+        {
+          "title": "Blueprints Visual Scripting",
+          "type": "官方教程",
+          "url": "https://dev.epicgames.com/documentation/zh-cn/unreal-engine/blueprints-visual-scripting-in-unreal-engine",
+          "provider": "Epic Games",
+          "difficulty": "入门",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Epic 官方教程介绍蓝图可视化脚本、事件、变量和函数。"
+        }
+      ]
+    },
+    "UMG": {
+      "recommended_hours": 12,
+      "summary": "学习 Widget、布局、控件、绑定、动画和 Unreal UI。",
+      "resources": [
+        {
+          "title": "UMG UI Designer",
+          "type": "官方文档",
+          "url": "https://dev.epicgames.com/documentation/zh-cn/unreal-engine/umg-ui-designer-for-unreal-engine",
+          "provider": "Epic Games",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Epic 官方文档介绍 UMG Widget、布局、绑定和 UI 交互。"
+        }
+      ]
+    },
+    "OpenGL": {
+      "recommended_hours": 18,
+      "summary": "学习 OpenGL 上下文、缓冲、纹理、GLSL 和渲染管线。",
+      "resources": [
+        {
+          "title": "Khronos OpenGL",
+          "type": "官方规范",
+          "url": "https://www.khronos.org/opengl/",
+          "provider": "Khronos",
+          "difficulty": "高级",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Khronos 官方资料提供 OpenGL API、规范和扩展。"
+        }
+      ]
+    },
+    "OSG": {
+      "recommended_hours": 14,
+      "summary": "学习 OpenSceneGraph 场景图、节点、渲染状态和模型加载。",
+      "resources": [
+        {
+          "title": "OpenSceneGraph Project",
+          "type": "项目文档",
+          "url": "http://www.openscenegraph.org/",
+          "provider": "OpenSceneGraph",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "项目官方资料介绍 C++ 场景图、渲染、插件和可视化。"
+        }
+      ]
+    },
+    "OGRE": {
+      "recommended_hours": 14,
+      "summary": "学习 OGRE 场景管理、资源、材质、光照和跨平台渲染。",
+      "resources": [
+        {
+          "title": "OGRE Documentation",
+          "type": "官方文档",
+          "url": "https://ogrecave.github.io/ogre/",
+          "provider": "OGRE",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "OGRE 官方文档介绍场景管理、资源、材质和 C++ API。"
+        }
+      ]
+    },
+    "Unigine": {
+      "recommended_hours": 16,
+      "summary": "学习 Unigine 场景、渲染、地形、物理和仿真开发。",
+      "resources": [
+        {
+          "title": "Unigine Documentation",
+          "type": "官方文档",
+          "url": "https://docs.unigine.com/",
+          "provider": "Unigine",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Unigine 官方文档覆盖编辑器、渲染、物理、地形和脚本。"
+        }
+      ]
+    },
+    "Cesium for UE4": {
+      "recommended_hours": 14,
+      "summary": "学习 Cesium Unreal 地理坐标、3D Tiles、地形和大范围场景。",
+      "resources": [
+        {
+          "title": "Cesium for Unreal Documentation",
+          "type": "官方文档",
+          "url": "https://cesium.com/learn/ue4/",
+          "provider": "Cesium",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Cesium 官方文档介绍 Unreal 插件、全球地形、影像和 3D Tiles。"
+        }
+      ]
+    },
+    "Lua": {
+      "recommended_hours": 10,
+      "summary": "学习 Lua 表、函数、闭包、协程、模块和 C API。",
+      "resources": [
+        {
+          "title": "Lua Reference Manual",
+          "type": "官方手册",
+          "url": "https://www.lua.org/manual/5.4/",
+          "provider": "Lua",
+          "difficulty": "入门",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Lua 官方手册定义语言、标准库、协程、元表和 C API。"
+        }
+      ]
+    },
+    "NGUI": {
+      "recommended_hours": 10,
+      "summary": "学习 Unity NGUI 控件、图集、布局、事件和窗口管理。",
+      "resources": [
+        {
+          "title": "NGUI Official Website",
+          "type": "产品资料",
+          "url": "https://www.tasharen.com/ngui/",
+          "provider": "Tasharen",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NGUI 官方资料介绍 Unity UI 控件、布局和图集工具。"
+        }
+      ]
+    },
+    "UGUI": {
+      "recommended_hours": 12,
+      "summary": "学习 Unity Canvas、RectTransform、控件、布局和 EventSystem。",
+      "resources": [
+        {
+          "title": "Unity UI Manual",
+          "type": "官方文档",
+          "url": "https://docs.unity3d.com/Manual/UISystem.html",
+          "provider": "Unity",
+          "difficulty": "入门",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Unity 官方文档介绍 Canvas、控件、布局和事件系统。"
+        }
+      ]
+    },
+    "3ds Max": {
+      "recommended_hours": 20,
+      "summary": "学习 3ds Max 建模、修改器、材质、动画、灯光和渲染。",
+      "resources": [
+        {
+          "title": "Autodesk 3ds Max Documentation",
+          "type": "官方文档",
+          "url": "https://help.autodesk.com/view/3DSMAX/2025/ENU/",
+          "provider": "Autodesk",
+          "difficulty": "进阶",
+          "estimated_hours": 20,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Autodesk 官方文档覆盖建模、动画、材质、渲染和脚本。"
+        }
+      ]
+    },
+    "Rhino": {
+      "recommended_hours": 16,
+      "summary": "学习 Rhino NURBS 曲线曲面、实体、文件交换和 Grasshopper。",
+      "resources": [
+        {
+          "title": "McNeel Documentation",
+          "type": "官方文档",
+          "url": "https://docs.mcneel.com/",
+          "provider": "McNeel",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "McNeel 官方文档提供 Rhino、NURBS、Grasshopper 和开发资料。"
+        }
+      ]
+    },
+    "Xen": {
+      "recommended_hours": 14,
+      "summary": "学习 Xen Hypervisor、Domain、虚拟机资源、迁移和高可用。",
+      "resources": [
+        {
+          "title": "Xen Project Documentation",
+          "type": "官方文档",
+          "url": "https://xenproject.org/help/documentation/",
+          "provider": "Xen Project",
+          "difficulty": "高级",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Xen 官方资料介绍 Hypervisor、虚拟机管理、设备和部署。"
+        }
+      ]
+    },
+    "VMware vSphere": {
+      "recommended_hours": 18,
+      "summary": "学习 ESXi、vCenter、集群、vMotion、HA、存储和虚拟网络。",
+      "resources": [
+        {
+          "title": "VMware vSphere Documentation",
+          "type": "官方文档",
+          "url": "https://docs.vmware.com/cn/VMware-vSphere/index.html",
+          "provider": "VMware",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "VMware 中文文档覆盖 vSphere 虚拟机、集群、迁移、存储和网络。"
+        }
+      ]
+    },
+    "CloudStack": {
+      "recommended_hours": 16,
+      "summary": "学习 CloudStack 区域、主机、网络、存储、模板和多租户。",
+      "resources": [
+        {
+          "title": "Apache CloudStack Documentation",
+          "type": "官方文档",
+          "url": "https://docs.cloudstack.apache.org/",
+          "provider": "Apache",
+          "difficulty": "高级",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Apache 官方文档介绍 CloudStack IaaS 架构、计算、网络、存储和 API。"
+        }
+      ]
+    },
+    "Mesos": {
+      "recommended_hours": 14,
+      "summary": "学习 Mesos Master/Agent、资源 offer、Framework 和集群调度。",
+      "resources": [
+        {
+          "title": "Apache Mesos Documentation",
+          "type": "官方文档",
+          "url": "https://mesos.apache.org/documentation/latest/",
+          "provider": "Apache",
+          "difficulty": "高级",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Apache 官方文档介绍 Mesos 架构、资源 offer、框架和集群管理。"
+        }
+      ]
+    },
+    "Apache": {
+      "recommended_hours": 10,
+      "summary": "学习 Apache HTTP Server 虚拟主机、模块、代理、TLS 和日志。",
+      "resources": [
+        {
+          "title": "Apache HTTP Server Documentation",
+          "type": "官方文档",
+          "url": "https://httpd.apache.org/docs/2.4/",
+          "provider": "Apache",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Apache 官方文档覆盖 HTTP Server 配置、模块、代理、日志和安全。"
+        }
+      ]
+    },
+    "Memcached": {
+      "recommended_hours": 8,
+      "summary": "学习 Memcached 键值缓存、过期淘汰、协议和集群部署。",
+      "resources": [
+        {
+          "title": "Memcached Official Site",
+          "type": "官方文档入口",
+          "url": "https://memcached.org/",
+          "provider": "Memcached",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Memcached 官方站点介绍高性能分布式内存缓存及协议资料。"
+        }
+      ]
+    },
+    "嵌入式Linux": {
+      "recommended_hours": 20,
+      "summary": "学习交叉编译、Bootloader、内核、设备树、驱动和 Yocto。",
+      "resources": [
+        {
+          "title": "Yocto Project Documentation",
+          "type": "官方文档",
+          "url": "https://docs.yoctoproject.org/",
+          "provider": "Yocto Project",
+          "difficulty": "高级",
+          "estimated_hours": 20,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Yocto 官方文档介绍嵌入式 Linux 镜像、配方、层和工具链。"
+        }
+      ]
+    },
+    "Windows": {
+      "recommended_hours": 14,
+      "summary": "学习 Windows 服务、进程、权限、PowerShell、日志和网络管理。",
+      "resources": [
+        {
+          "title": "Windows Documentation",
+          "type": "官方文档",
+          "url": "https://learn.microsoft.com/zh-cn/windows/",
+          "provider": "Microsoft",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Microsoft 中文文档覆盖 Windows 客户端、服务器、管理、安全和开发。"
+        }
+      ]
+    },
+    "WinDriver": {
+      "recommended_hours": 12,
+      "summary": "学习 Windows 设备枚举、驱动接口、安装签名和调试。",
+      "resources": [
+        {
+          "title": "Jungo WinDriver",
+          "type": "产品文档",
+          "url": "https://www.jungo.com/st/windriver/",
+          "provider": "Jungo",
+          "difficulty": "高级",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Jungo 官方资料介绍 WinDriver 设备驱动开发和硬件接口支持。"
+        }
+      ]
+    },
+    "OpenMP": {
+      "recommended_hours": 12,
+      "summary": "学习共享内存并行、parallel、task、同步和性能调优。",
+      "resources": [
+        {
+          "title": "OpenMP API Specification",
+          "type": "标准文档",
+          "url": "https://www.openmp.org/specifications/",
+          "provider": "OpenMP ARB",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "OpenMP 官方规范定义指令、运行时 API、任务和同步模型。"
+        }
+      ]
+    },
+    "TBB": {
+      "recommended_hours": 12,
+      "summary": "学习 oneTBB 任务调度、并行算法、并发容器和 C++ 多核编程。",
+      "resources": [
+        {
+          "title": "oneTBB Documentation",
+          "type": "官方文档",
+          "url": "https://uxlfoundation.github.io/oneTBB/",
+          "provider": "oneAPI UXL Foundation",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "oneTBB 官方文档介绍任务调度、并行算法、并发容器和 flow graph。"
+        }
+      ]
+    },
+    "SSE": {
+      "recommended_hours": 10,
+      "summary": "学习 x86 SSE SIMD 指令、内在函数、向量化和数据对齐。",
+      "resources": [
+        {
+          "title": "Intel Intrinsics Guide",
+          "type": "官方参考",
+          "url": "https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html",
+          "provider": "Intel",
+          "difficulty": "高级",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Intel 官方指南列出 SSE 等 SIMD 指令及编译器内在函数。"
+        }
+      ]
+    },
+    "CUDA": {
+      "recommended_hours": 20,
+      "summary": "学习 CUDA 线程层次、内存、Kernel、Stream 和 GPU 性能优化。",
+      "resources": [
+        {
+          "title": "CUDA C++ Programming Guide",
+          "type": "官方文档",
+          "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+          "provider": "NVIDIA",
+          "difficulty": "高级",
+          "estimated_hours": 20,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NVIDIA 官方指南覆盖 CUDA 线程、内存、Kernel、同步和优化。"
+        }
+      ]
+    },
+    "OpenCL": {
+      "recommended_hours": 16,
+      "summary": "学习 OpenCL 平台、设备、Kernel、内存对象和异构计算。",
+      "resources": [
+        {
+          "title": "Khronos OpenCL",
+          "type": "官方规范",
+          "url": "https://www.khronos.org/opencl/",
+          "provider": "Khronos",
+          "difficulty": "高级",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Khronos 官方资料提供 OpenCL API、语言和设备模型。"
+        }
+      ]
+    },
+    "阿里云": {
+      "recommended_hours": 18,
+      "summary": "学习 ECS、VPC、OSS、RDS、ACK、RAM 和云监控。",
+      "resources": [
+        {
+          "title": "Alibaba Cloud Documentation",
+          "type": "中文官方文档",
+          "url": "https://help.aliyun.com/",
+          "provider": "阿里云",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "阿里云中文文档覆盖计算、网络、存储、数据库、容器和安全。"
+        }
+      ]
+    },
+    "腾讯云": {
+      "recommended_hours": 18,
+      "summary": "学习 CVM、VPC、COS、CDB、TKE、CAM 和云监控。",
+      "resources": [
+        {
+          "title": "腾讯云开发者文档",
+          "type": "中文官方文档",
+          "url": "https://cloud.tencent.com/document/product",
+          "provider": "腾讯云",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "腾讯云中文文档覆盖云服务器、网络、存储、数据库、容器和安全。"
+        }
+      ]
+    },
+    "华为云": {
+      "recommended_hours": 18,
+      "summary": "学习 ECS、VPC、OBS、RDS、CCE、IAM 和云监控。",
+      "resources": [
+        {
+          "title": "华为云帮助中心",
+          "type": "中文官方文档",
+          "url": "https://support.huaweicloud.com/",
+          "provider": "华为云",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "华为云中文文档覆盖计算、网络、存储、数据库、容器和 AI 服务。"
+        }
+      ]
+    },
+    "Ansible": {
+      "recommended_hours": 14,
+      "summary": "学习 Inventory、Module、Playbook、Role、Vault 和幂等部署。",
+      "resources": [
+        {
+          "title": "Ansible 中文文档",
+          "type": "官方文档",
+          "url": "https://docs.ansible.com/ansible/latest/",
+          "provider": "Ansible",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Ansible 官方文档覆盖 Playbook、模块、Role、变量、Vault 和自动化。"
+        }
+      ]
+    },
+    "VMware": {
+      "recommended_hours": 16,
+      "summary": "学习 VMware 虚拟化、虚拟网络、存储、集群和迁移。",
+      "resources": [
+        {
+          "title": "VMware 中文文档",
+          "type": "官方文档",
+          "url": "https://docs.vmware.com/cn/",
+          "provider": "VMware",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "VMware 中文文档汇总虚拟化、数据中心、网络、存储和云产品资料。"
+        }
+      ]
+    },
+    "R": {
+      "recommended_hours": 16,
+      "summary": "学习 R 语言、数据框、统计建模、可视化和 R Markdown。",
+      "resources": [
+        {
+          "title": "R Project 中文资源入口",
+          "type": "官方资源",
+          "url": "https://www.r-project.org/other-docs.html",
+          "provider": "R Project",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "R 官方项目提供语言、统计计算和扩展包学习入口。"
+        }
+      ]
+    },
+    "scikit-learn": {
+      "recommended_hours": 16,
+      "summary": "学习预处理、Pipeline、分类、回归、聚类、评估和调参。",
+      "resources": [
+        {
+          "title": "scikit-learn 中文文档",
+          "type": "文档",
+          "url": "https://scikit-learn.org/stable/user_guide.html",
+          "provider": "scikit-learn",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "scikit-learn 官方指南覆盖监督/无监督学习、预处理、模型选择和评估。"
+        }
+      ]
+    },
+    "Zabbix": {
+      "recommended_hours": 12,
+      "summary": "学习监控项、触发器、模板、Agent、SNMP、告警和仪表板。",
+      "resources": [
+        {
+          "title": "Zabbix 中文手册",
+          "type": "官方文档",
+          "url": "https://www.zabbix.com/documentation/current/zh/manual",
+          "provider": "Zabbix",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Zabbix 官方中文手册覆盖监控、模板、告警和可视化。"
+        }
+      ]
+    },
+    "XMind": {
+      "recommended_hours": 6,
+      "summary": "学习思维导图主题、分支、任务、模板、导出和协作。",
+      "resources": [
+        {
+          "title": "XMind 官方网站",
+          "type": "产品资料",
+          "url": "https://xmind.app/",
+          "provider": "XMind",
+          "difficulty": "入门",
+          "estimated_hours": 6,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "XMind 官方资料介绍思维导图、结构化笔记和模板。"
+        }
+      ]
+    },
+    "Office": {
+      "recommended_hours": 16,
+      "summary": "学习 Word 文档、Excel 分析、PowerPoint 汇报和 Office 协作。",
+      "resources": [
+        {
+          "title": "Microsoft 365 培训",
+          "type": "官方课程",
+          "url": "https://support.microsoft.com/zh-cn/training",
+          "provider": "Microsoft",
+          "difficulty": "入门",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Microsoft 中文培训资料覆盖 Word、Excel、PowerPoint 和协作。"
+        }
+      ]
+    },
+    "MXNet": {
+      "recommended_hours": 14,
+      "summary": "学习 Gluon、NDArray、自动求导、训练和分布式部署。",
+      "resources": [
+        {
+          "title": "Apache MXNet 文档",
+          "type": "官方文档",
+          "url": "https://mxnet.apache.org/versions/1.9.1/",
+          "provider": "Apache",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Apache MXNet 官方文档介绍 Gluon、NDArray、自动求导和训练。"
+        }
+      ]
+    },
+    "SaltStack": {
+      "recommended_hours": 14,
+      "summary": "学习 Salt Master/Minion、State、Pillar、Grains 和事件自动化。",
+      "resources": [
+        {
+          "title": "Salt Project Documentation",
+          "type": "官方文档",
+          "url": "https://docs.saltproject.io/",
+          "provider": "Salt Project",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Salt 官方文档介绍远程执行、状态管理、Pillar、Grains 和事件系统。"
+        }
+      ]
+    },
+    "Puppet": {
+      "recommended_hours": 14,
+      "summary": "学习 Puppet 资源、模块、类、Hiera、Agent/Server 和配置收敛。",
+      "resources": [
+        {
+          "title": "Puppet Documentation",
+          "type": "官方文档",
+          "url": "https://www.puppet.com/docs/puppet/",
+          "provider": "Puppet",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Puppet 官方文档介绍声明式资源、模块、Hiera、Agent/Server 和报告。"
+        }
+      ]
+    },
+    "Webpack": {
+      "recommended_hours": 12,
+      "summary": "学习入口、模块、Loader、Plugin、分包、缓存和构建优化。",
+      "resources": [
+        {
+          "title": "Webpack 中文文档入口",
+          "type": "官方文档",
+          "url": "https://webpack.js.org/concepts/",
+          "provider": "Webpack",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Webpack 官方文档覆盖依赖图、Loader、插件、代码分割和优化。"
+        }
+      ]
+    },
+    "Gulp": {
+      "recommended_hours": 8,
+      "summary": "学习任务、文件流、插件、串并行执行和构建监听。",
+      "resources": [
+        {
+          "title": "Gulp 中文资料入口",
+          "type": "官方文档",
+          "url": "https://gulpjs.com/docs/en/getting-started/",
+          "provider": "Gulp",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Gulp 官方文档介绍任务、文件流、插件、监听和构建。"
+        }
+      ]
+    },
+    "Ant Design": {
+      "recommended_hours": 10,
+      "summary": "学习 React 企业级组件、表单、表格、布局、主题和国际化。",
+      "resources": [
+        {
+          "title": "Ant Design 中文文档",
+          "type": "官方文档",
+          "url": "https://ant.design/index-cn",
+          "provider": "Ant Group",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Ant Design 中文文档介绍 React 组件、设计规范、表单、表格和主题。"
+        }
+      ]
+    },
+    "PKI/CA": {
+      "recommended_hours": 12,
+      "summary": "学习 X.509 证书、CA、证书链、吊销和密钥保护。",
+      "resources": [
+        {
+          "title": "RFC 5280 PKI",
+          "type": "标准文档",
+          "url": "https://www.rfc-editor.org/rfc/rfc5280",
+          "provider": "IETF",
+          "difficulty": "高级",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "IETF RFC 5280 定义 X.509 证书和公钥基础设施。"
+        }
+      ]
+    },
+    "防火墙": {
+      "recommended_hours": 10,
+      "summary": "学习状态检测、ACL、NAT、策略、日志和防火墙运维。",
+      "resources": [
+        {
+          "title": "NIST Firewall Guidelines",
+          "type": "权威指南",
+          "url": "https://csrc.nist.gov/publications/detail/sp/800-41/rev-1/final",
+          "provider": "NIST",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NIST 指南介绍防火墙技术、策略和安全运维。"
+        }
+      ]
+    },
+    "防病毒软件": {
+      "recommended_hours": 8,
+      "summary": "学习特征、行为、启发式检测、隔离、更新和终端响应。",
+      "resources": [
+        {
+          "title": "NIST Malware Prevention Guide",
+          "type": "权威指南",
+          "url": "https://csrc.nist.gov/publications/detail/sp/800-83/rev-1/final",
+          "provider": "NIST",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NIST 指南介绍恶意软件预防、检测和处置。"
+        }
+      ]
+    },
+    "IDS/IPS": {
+      "recommended_hours": 12,
+      "summary": "学习签名/异常检测、内联阻断、告警关联和误报调优。",
+      "resources": [
+        {
+          "title": "NIST IDPS Guide",
+          "type": "权威指南",
+          "url": "https://csrc.nist.gov/publications/detail/sp/800-94/final",
+          "provider": "NIST",
+          "difficulty": "高级",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NIST SP 800-94 介绍网络型、主机型和无线入侵检测防御系统。"
+        }
+      ]
+    },
+    "VPN": {
+      "recommended_hours": 10,
+      "summary": "学习 IPsec/TLS 隧道、认证、加密、路由和远程接入。",
+      "resources": [
+        {
+          "title": "NIST IPsec VPN Guide",
+          "type": "权威指南",
+          "url": "https://csrc.nist.gov/publications/detail/sp/800-77/rev-1/final",
+          "provider": "NIST",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NIST 指南介绍 IPsec VPN 架构、认证、加密和部署。"
+        }
+      ]
+    },
+    "DLP": {
+      "recommended_hours": 10,
+      "summary": "学习敏感数据识别、分类、策略、阻断、审计和事件响应。",
+      "resources": [
+        {
+          "title": "NIST PII Protection Guide",
+          "type": "权威指南",
+          "url": "https://csrc.nist.gov/publications/detail/sp/800-122/final",
+          "provider": "NIST",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NIST 指南介绍个人信息分类、保护和防止不当披露。"
+        }
+      ]
+    },
+    "堡垒机": {
+      "recommended_hours": 8,
+      "summary": "学习特权账号、审批、最小权限、会话审计和命令控制。",
+      "resources": [
+        {
+          "title": "CIS Account Management Controls",
+          "type": "安全指南",
+          "url": "https://www.cisecurity.org/controls/account-management",
+          "provider": "CIS",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "CIS Controls 强调特权账号、访问授权、认证和审计。"
+        }
+      ]
+    },
+    "漏洞扫描工具": {
+      "recommended_hours": 10,
+      "summary": "学习资产发现、CVE/CVSS、扫描策略、误报和修复验证。",
+      "resources": [
+        {
+          "title": "NIST Vulnerability Management Guide",
+          "type": "权威指南",
+          "url": "https://csrc.nist.gov/publications/detail/sp/800-40/rev-4/final",
+          "provider": "NIST",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NIST 指南介绍漏洞识别、风险排序、补丁和修复验证。"
+        }
+      ]
+    },
+    "Element UI": {
+      "recommended_hours": 8,
+      "summary": "学习 Vue 组件、表单、表格、布局、主题和按需引入。",
+      "resources": [
+        {
+          "title": "Element UI 中文文档",
+          "type": "官方文档",
+          "url": "https://element.eleme.cn/#/zh-CN",
+          "provider": "Element",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Element 官方中文文档列出 Vue 组件、属性、事件和示例。"
+        }
+      ]
+    },
+    "ECharts": {
+      "recommended_hours": 10,
+      "summary": "学习 ECharts option、series、坐标系、交互和地图可视化。",
+      "resources": [
+        {
+          "title": "Apache ECharts 中文文档",
+          "type": "官方文档",
+          "url": "https://echarts.apache.org/zh/index.html",
+          "provider": "Apache",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Apache ECharts 中文文档介绍图表配置、交互组件、地图和数据集。"
+        }
+      ]
+    },
+    "Solidity": {
+      "recommended_hours": 18,
+      "summary": "学习合约、状态、函数、事件、Gas 和智能合约安全。",
+      "resources": [
+        {
+          "title": "Solidity 中文文档",
+          "type": "官方文档",
+          "url": "https://docs.soliditylang.org/zh-cn/latest/",
+          "provider": "Solidity",
+          "difficulty": "高级",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Solidity 官方中文文档覆盖语法、EVM、编译和安全注意事项。"
+        }
+      ]
+    },
+    "Hyperledger Fabric": {
+      "recommended_hours": 18,
+      "summary": "学习 Peer、Orderer、Channel、MSP、Chaincode 和背书策略。",
+      "resources": [
+        {
+          "title": "Hyperledger Fabric 中文文档",
+          "type": "官方文档",
+          "url": "https://hyperledger-fabric.readthedocs.io/zh-cn/latest/",
+          "provider": "Hyperledger",
+          "difficulty": "高级",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Fabric 官方中文文档介绍网络、身份、通道、链码、背书和账本。"
+        }
+      ]
+    },
+    "Ethereum": {
+      "recommended_hours": 18,
+      "summary": "学习账户、交易、Gas、EVM、节点和智能合约交互。",
+      "resources": [
+        {
+          "title": "Ethereum 中文开发者文档",
+          "type": "官方文档",
+          "url": "https://ethereum.org/zh/developers/docs/",
+          "provider": "Ethereum Foundation",
+          "difficulty": "高级",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Ethereum 官方中文文档介绍网络、账户、交易、EVM、合约和节点。"
+        }
+      ]
+    },
+    "VTK": {
+      "recommended_hours": 16,
+      "summary": "学习 VTK 数据管线、滤波、体绘制、渲染和交互。",
+      "resources": [
+        {
+          "title": "VTK Documentation",
+          "type": "官方文档",
+          "url": "https://vtk.org/documentation/",
+          "provider": "Kitware",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "VTK 官方文档介绍数据模型、可视化管线、滤波和渲染。"
+        }
+      ]
+    },
+    "ITK": {
+      "recommended_hours": 16,
+      "summary": "学习医学图像滤波、分割、配准、变换和多维数据。",
+      "resources": [
+        {
+          "title": "ITK Documentation",
+          "type": "官方文档",
+          "url": "https://itk.org/learn/",
+          "provider": "ITK",
+          "difficulty": "高级",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "ITK 官方资料介绍医学图像处理、分割、配准和多语言接口。"
+        }
+      ]
+    },
+    "Microsoft PowerPoint": {
+      "recommended_hours": 8,
+      "summary": "学习演示文稿版式、图表、动画、模板和协作。",
+      "resources": [
+        {
+          "title": "PowerPoint 培训",
+          "type": "官方课程",
+          "url": "https://support.microsoft.com/zh-cn/powerpoint",
+          "provider": "Microsoft",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Microsoft 中文资料覆盖 PowerPoint 创建、设计、图表和演示。"
+        }
+      ]
+    },
+    "Microsoft Word": {
+      "recommended_hours": 8,
+      "summary": "学习 Word 样式、目录、表格、引用、审阅和协作。",
+      "resources": [
+        {
+          "title": "Word 培训",
+          "type": "官方课程",
+          "url": "https://support.microsoft.com/zh-cn/word",
+          "provider": "Microsoft",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Microsoft 中文资料覆盖 Word 文档、格式、引用、审阅和协作。"
+        }
+      ]
+    },
+    "Microsoft Excel": {
+      "recommended_hours": 12,
+      "summary": "学习 Excel 公式、透视表、Power Query、图表和 VBA。",
+      "resources": [
+        {
+          "title": "Excel 培训",
+          "type": "官方课程",
+          "url": "https://support.microsoft.com/zh-cn/excel",
+          "provider": "Microsoft",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Microsoft 中文资料覆盖公式、函数、透视表、Power Query 和图表。"
+        }
+      ]
+    },
+    "Computer-Aided Design": {
+      "recommended_hours": 18,
+      "summary": "学习 CAD 二维制图、三维建模、约束、装配和工程输出。",
+      "resources": [
+        {
+          "title": "Autodesk CAD 解决方案",
+          "type": "官方资料",
+          "url": "https://www.autodesk.com.cn/solutions/cad-software",
+          "provider": "Autodesk",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Autodesk 中国官方资料介绍 CAD 制图、三维设计和工程协作。"
+        }
+      ]
+    },
+    "Kaldi": {
+      "recommended_hours": 18,
+      "summary": "学习语音特征、HMM、声学模型、解码和 WER 评估。",
+      "resources": [
+        {
+          "title": "Kaldi Documentation",
+          "type": "项目文档",
+          "url": "https://kaldi-asr.org/doc/",
+          "provider": "Kaldi",
+          "difficulty": "高级",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Kaldi 文档介绍数据准备、特征、训练、解码和评估。"
+        }
+      ]
+    },
+    "NLTK": {
+      "recommended_hours": 12,
+      "summary": "学习分词、词性、语料库、分类器和传统 NLP 处理。",
+      "resources": [
+        {
+          "title": "NLTK 官方文档",
+          "type": "文档",
+          "url": "https://www.nltk.org/",
+          "provider": "NLTK",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NLTK 官方站点介绍语料库、分词、标注、分类和语言处理。"
+        }
+      ]
+    },
+    "Theano": {
+      "recommended_hours": 10,
+      "summary": "了解 Theano 符号图、自动微分和 GPU 数值计算；注意项目已停止维护。",
+      "resources": [
+        {
+          "title": "Aesara Documentation",
+          "type": "后继项目文档",
+          "url": "https://aesara.readthedocs.io/en/latest/",
+          "provider": "Aesara",
+          "difficulty": "高级",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Aesara 是 Theano 思路的后继项目，文档介绍符号图、自动微分和优化编译。"
+        }
+      ]
+    },
+    "MindSpore": {
+      "recommended_hours": 18,
+      "summary": "学习 MindSpore Tensor、Cell、自动微分、分布式训练和部署。",
+      "resources": [
+        {
+          "title": "MindSpore 中文文档",
+          "type": "官方文档",
+          "url": "https://www.mindspore.cn/docs/zh-CN/master/index.html",
+          "provider": "MindSpore",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "MindSpore 中文文档覆盖模型开发、自动微分、分布式训练和推理部署。"
+        }
+      ]
+    },
+    "PaddlePaddle": {
+      "recommended_hours": 18,
+      "summary": "学习 Paddle 动态图、Layer、Dataset、训练和推理部署。",
+      "resources": [
+        {
+          "title": "飞桨中文文档",
+          "type": "官方文档",
+          "url": "https://www.paddlepaddle.org.cn/documentation/docs/zh/2.6/index_cn.html",
+          "provider": "百度飞桨",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "飞桨官方中文文档介绍模型开发、训练、分布式、推理和部署。"
+        }
+      ]
+    },
+    "SPSS": {
+      "recommended_hours": 12,
+      "summary": "学习数据管理、描述统计、检验、回归、聚类和输出。",
+      "resources": [
+        {
+          "title": "IBM SPSS 文档",
+          "type": "官方文档",
+          "url": "https://www.ibm.com/docs/zh/spss-statistics",
+          "provider": "IBM",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "IBM 中文文档介绍 SPSS 数据管理、统计过程、图表和语法。"
+        }
+      ]
+    },
+    "DALSA": {
+      "recommended_hours": 12,
+      "summary": "学习工业相机、采集卡、触发、GenICam 和机器视觉采集。",
+      "resources": [
+        {
+          "title": "Teledyne DALSA Imaging",
+          "type": "产品资料",
+          "url": "https://www.teledynedalsa.com/en/products/imaging/",
+          "provider": "Teledyne DALSA",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Teledyne DALSA 官方资料介绍工业相机、采集硬件和视觉成像。"
+        }
+      ]
+    },
+    "ZStack": {
+      "recommended_hours": 16,
+      "summary": "学习私有云区域、主机、虚拟机、网络、存储和 API。",
+      "resources": [
+        {
+          "title": "ZStack Documentation",
+          "type": "官方文档",
+          "url": "https://docs.zstack.io/",
+          "provider": "ZStack",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "ZStack 官方文档介绍云平台计算、网络、存储、镜像和运维。"
+        }
+      ]
+    },
+    "Ceph": {
+      "recommended_hours": 18,
+      "summary": "学习 MON、OSD、CRUSH、RBD、CephFS、RGW 和故障恢复。",
+      "resources": [
+        {
+          "title": "Ceph 中文文档",
+          "type": "官方文档",
+          "url": "https://docs.ceph.com/zh/latest/",
+          "provider": "Ceph",
+          "difficulty": "高级",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Ceph 官方中文文档覆盖集群组件、CRUSH、块、文件和对象存储。"
+        }
+      ]
+    },
+    "永洪BI": {
+      "recommended_hours": 12,
+      "summary": "学习永洪 BI 数据连接、模型、指标、报表和仪表板。",
+      "resources": [
+        {
+          "title": "永洪 BI 官方网站",
+          "type": "产品资料",
+          "url": "https://www.yonghongtech.com/",
+          "provider": "永洪科技",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "永洪科技官方资料介绍商业智能、数据可视化和企业分析。"
+        }
+      ]
+    },
+    "Greenplum": {
+      "recommended_hours": 16,
+      "summary": "学习 MPP 架构、Segment、分布键、SQL、装载和资源管理。",
+      "resources": [
+        {
+          "title": "Greenplum 中文文档",
+          "type": "官方文档",
+          "url": "https://docs.vmware.com/cn/VMware-Greenplum/index.html",
+          "provider": "VMware",
+          "difficulty": "高级",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "VMware 中文文档介绍 Greenplum 架构、分布、SQL、装载和运维。"
+        }
+      ]
+    },
+    "Storm": {
+      "recommended_hours": 14,
+      "summary": "学习 Spout、Bolt、Topology、并行度、ACK 和容错。",
+      "resources": [
+        {
+          "title": "Apache Storm Documentation",
+          "type": "官方文档",
+          "url": "https://storm.apache.org/documentation/",
+          "provider": "Apache",
+          "difficulty": "高级",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Apache 官方文档介绍 Storm 拓扑、算子、消息可靠性和集群运行。"
+        }
+      ]
+    },
+    "Robot Framework": {
+      "recommended_hours": 12,
+      "summary": "学习关键字驱动测试、测试库、数据驱动、报告和 CI。",
+      "resources": [
+        {
+          "title": "Robot Framework User Guide",
+          "type": "官方文档",
+          "url": "https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html",
+          "provider": "Robot Framework",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Robot Framework 官方指南介绍测试数据、关键字、库、变量和报告。"
+        }
+      ]
+    },
+    "Hugging Face Transformers": {
+      "recommended_hours": 18,
+      "summary": "学习 Tokenizer、预训练模型、Pipeline、Trainer、微调和部署。",
+      "resources": [
+        {
+          "title": "Hugging Face Transformers 中文文档",
+          "type": "文档",
+          "url": "https://huggingface.co/docs/transformers/zh/index",
+          "provider": "Hugging Face",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Hugging Face 中文文档覆盖模型、Tokenizer、Pipeline、Trainer 和微调。"
+        }
+      ]
+    },
+    "spaCy": {
+      "recommended_hours": 12,
+      "summary": "学习 NLP 管线、Doc/Token、实体识别、Matcher 和训练。",
+      "resources": [
+        {
+          "title": "spaCy Documentation",
+          "type": "官方文档",
+          "url": "https://spacy.io/usage",
+          "provider": "spaCy",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "spaCy 官方文档介绍处理管线、实体识别、匹配器、训练和部署。"
+        }
+      ]
+    },
+    "PowerShell": {
+      "recommended_hours": 10,
+      "summary": "学习 Cmdlet、对象管道、脚本、模块、远程管理和跨平台运维。",
+      "resources": [
+        {
+          "title": "PowerShell 中文文档",
+          "type": "官方文档",
+          "url": "https://learn.microsoft.com/zh-cn/powershell/",
+          "provider": "Microsoft",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Microsoft 中文文档覆盖 PowerShell 语言、脚本、模块和远程管理。"
+        }
+      ]
+    },
+    "Ollama": {
+      "recommended_hours": 8,
+      "summary": "学习本地模型拉取、运行、Modelfile、API 和资源配置。",
+      "resources": [
+        {
+          "title": "Ollama Documentation",
+          "type": "官方文档",
+          "url": "https://docs.ollama.com/",
+          "provider": "Ollama",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Ollama 官方文档介绍模型运行、Modelfile、命令行和 HTTP API。"
+        }
+      ]
+    },
+    "Message Queue": {
+      "recommended_hours": 12,
+      "summary": "学习消息生产消费、主题、确认、重试、顺序、幂等和死信。",
+      "resources": [
+        {
+          "title": "Apache Kafka 中文文档",
+          "type": "官方文档",
+          "url": "https://kafka.apache.org/zh/documentation/",
+          "provider": "Apache Kafka",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Kafka 官方文档介绍主题、分区、生产者、消费者、持久化和流处理。"
+        }
+      ]
+    },
+    "I2C": {
+      "recommended_hours": 8,
+      "summary": "学习 SDA/SCL、地址、ACK、时序、上拉和嵌入式驱动。",
+      "resources": [
+        {
+          "title": "I2C-bus Specification",
+          "type": "协议规范",
+          "url": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf",
+          "provider": "NXP",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NXP 官方规范定义 I2C 信号、时序、地址、ACK 和电气要求。"
+        }
+      ]
+    },
+    "Wi-Fi": {
+      "recommended_hours": 14,
+      "summary": "学习 802.11 接入、信道、漫游、WPA2/WPA3、射频和排障。",
+      "resources": [
+        {
+          "title": "Wi-Fi Alliance 官方资料",
+          "type": "技术资料",
+          "url": "https://www.wi-fi.org/discover-wi-fi",
+          "provider": "Wi-Fi Alliance",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Wi-Fi Alliance 资料介绍 Wi-Fi 标准、安全和互操作认证。"
+        }
+      ]
+    },
+    "ZigBee": {
+      "recommended_hours": 12,
+      "summary": "学习 Zigbee 节点角色、组网、路由、GATT 类应用和低功耗。",
+      "resources": [
+        {
+          "title": "Zigbee 官方资料",
+          "type": "标准资料",
+          "url": "https://csa-iot.org/all-solutions/zigbee/",
+          "provider": "Connectivity Standards Alliance",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "联盟官方资料介绍 Zigbee 低功耗、网状网络和物联网应用。"
+        }
+      ]
+    },
+    "Cadence": {
+      "recommended_hours": 16,
+      "summary": "学习 Cadence 数字与模拟集成电路设计自动化流程，覆盖原理图、仿真、版图和时序验证。",
+      "resources": [
+        {
+          "title": "Cadence 官方学习与技术资源",
+          "type": "官方技术资源",
+          "url": "https://www.cadence.com/zh_CN/home/learning.html",
+          "provider": "Cadence",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Cadence 官方页面介绍其 EDA 设计、仿真、实现和验证工具及学习资源。"
+        }
+      ]
+    },
+    "Altium Designer": {
+      "recommended_hours": 14,
+      "summary": "学习 Altium Designer 的原理图设计、PCB 布局布线、规则检查、输出制造文件和版本管理。",
+      "resources": [
+        {
+          "title": "Altium Designer 官方文档",
+          "type": "官方文档",
+          "url": "https://www.altium.com/documentation/altium-designer",
+          "provider": "Altium",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Altium 官方文档覆盖原理图、PCB 编辑器、设计规则、输出和协作功能。"
+        }
+      ]
+    },
+    "RS-232": {
+      "recommended_hours": 6,
+      "summary": "掌握 RS-232 点对点异步串行通信的电平、引脚、帧格式、流控和调试方法。",
+      "resources": [
+        {
+          "title": "RS-232 接口技术说明",
+          "type": "技术规范",
+          "url": "https://www.ti.com.cn/lit/an/slla037a/slla037a.pdf",
+          "provider": "Texas Instruments",
+          "difficulty": "入门",
+          "estimated_hours": 6,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "TI 应用报告说明 RS-232 电气特性、收发器和接口设计注意事项。"
+        }
+      ]
+    },
+    "RS-485": {
+      "recommended_hours": 8,
+      "summary": "学习 RS-485 差分总线、半双工拓扑、终端匹配、偏置、收发器选型与抗干扰布线。",
+      "resources": [
+        {
+          "title": "RS-485 设计指南",
+          "type": "官方应用报告",
+          "url": "https://www.ti.com.cn/lit/an/slla070e/slla070e.pdf",
+          "provider": "Texas Instruments",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "TI 设计指南介绍 RS-485 信号、电缆、终端和故障保护设计。"
+        }
+      ]
+    },
+    "CAN总线": {
+      "recommended_hours": 10,
+      "summary": "掌握 CAN 帧、仲裁、错误处理、位填充、终端电阻以及嵌入式节点通信调试。",
+      "resources": [
+        {
+          "title": "CAN 总线技术资料",
+          "type": "官方技术资料",
+          "url": "https://www.nxp.com.cn/products/interfaces/can-transceivers",
+          "provider": "NXP",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NXP 中国官网介绍 CAN 收发器及其汽车和工业通信应用。"
+        }
+      ]
+    },
+    "MIPS": {
+      "recommended_hours": 14,
+      "summary": "学习 MIPS 指令集、寄存器、流水线、异常处理、汇编调试及嵌入式处理器开发。",
+      "resources": [
+        {
+          "title": "MIPS 架构官方资料",
+          "type": "架构文档",
+          "url": "https://www.mips.com/technical-documents/",
+          "provider": "MIPS",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "MIPS 技术文档提供指令集架构和处理器开发所需的参考资料。"
+        }
+      ]
+    },
+    "Web Service": {
+      "recommended_hours": 10,
+      "summary": "学习基于 HTTP 的 Web Service、REST/SOAP、接口契约、序列化、鉴权和服务间集成。",
+      "resources": [
+        {
+          "title": "MDN Web HTTP 文档",
+          "type": "权威开发文档",
+          "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP",
+          "provider": "MDN",
+          "difficulty": "入门",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "MDN 中文文档系统说明 HTTP 请求响应、状态码、认证和 Web API 基础。"
+        }
+      ]
+    },
+    "炬芯芯片平台": {
+      "recommended_hours": 12,
+      "summary": "了解炬芯科技芯片平台的 SDK、音频与 IoT 应用开发、烧录调试和硬件适配流程。",
+      "resources": [
+        {
+          "title": "炬芯科技官方网站",
+          "type": "厂商平台资料",
+          "url": "https://www.actions-semi.com/",
+          "provider": "炬芯科技",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "炬芯科技官网介绍其智能音频、IoT 芯片及配套开发支持；具体 SDK 需按项目权限获取。"
+        }
+      ]
+    },
+    "恒玄芯片平台": {
+      "recommended_hours": 12,
+      "summary": "学习恒玄科技蓝牙音频与可穿戴芯片平台的 SDK、低功耗设计、音频链路和固件调试。",
+      "resources": [
+        {
+          "title": "恒玄科技官方网站",
+          "type": "厂商平台资料",
+          "url": "https://www.bestechnic.com/",
+          "provider": "恒玄科技",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "恒玄官网介绍蓝牙音频、智能穿戴等芯片产品；平台 SDK 与开发资料以厂商交付为准。"
+        }
+      ]
+    },
+    "杰理芯片平台": {
+      "recommended_hours": 12,
+      "summary": "了解杰理蓝牙音频芯片平台的 SDK 配置、蓝牙协议、音频播放、功耗和量产烧录。",
+      "resources": [
+        {
+          "title": "杰理科技官方网站",
+          "type": "厂商平台资料",
+          "url": "https://www.zh-jieli.com/",
+          "provider": "杰理科技",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "杰理科技官网展示蓝牙音频及相关芯片产品；实际 SDK 文档由厂商或授权渠道提供。"
+        }
+      ]
+    },
+    "ClearQuest": {
+      "recommended_hours": 10,
+      "summary": "学习 ClearQuest 的需求与缺陷记录、状态工作流、查询报表、权限及团队协作管理。",
+      "resources": [
+        {
+          "title": "IBM Rational ClearQuest 文档",
+          "type": "官方文档",
+          "url": "https://www.ibm.com/docs/en/rational-clearquest",
+          "provider": "IBM",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "IBM 文档说明 ClearQuest 数据库、记录类型、工作流、查询和管理功能。"
+        }
+      ]
+    },
+    "LoadRunner": {
+      "recommended_hours": 14,
+      "summary": "掌握 LoadRunner 性能测试的脚本录制、参数化、关联、场景设计、监控和结果分析。",
+      "resources": [
+        {
+          "title": "LoadRunner Professional 官方文档",
+          "type": "官方文档",
+          "url": "https://admhelp.microfocus.com/lr/",
+          "provider": "OpenText",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "官方文档覆盖 VuGen 脚本、Controller 场景、负载生成和 Analysis 报告。"
+        }
+      ]
+    },
+    "Tsung": {
+      "recommended_hours": 10,
+      "summary": "学习 Tsung 分布式负载测试的 XML 场景、并发模型、HTTP/XMPP 协议、监控和报告。",
+      "resources": [
+        {
+          "title": "Tsung 官方用户手册",
+          "type": "官方文档",
+          "url": "https://tsung.erlang-projects.org/user_manual/",
+          "provider": "Tsung/Erlang",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Tsung 用户手册介绍分布式压测架构、场景配置、协议支持及统计报告。"
+        }
+      ]
+    },
+    "4G": {
+      "recommended_hours": 12,
+      "summary": "了解 4G/LTE 无线接入、E-UTRAN、核心网、频段、切换、承载和网络优化指标。",
+      "resources": [
+        {
+          "title": "中国移动通信研究院 LTE 技术资料",
+          "type": "运营商技术资料",
+          "url": "https://labs.chinamobile.com/",
+          "provider": "中国移动研究院",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "运营商研究院公开资料涉及 LTE 网络架构、无线优化和移动通信技术。"
+        }
+      ]
+    },
+    "FoxBot": {
+      "recommended_hours": 8,
+      "summary": "FoxBot 属于具体机器人产品或平台名称，应以项目提供的控制器、编程环境和操作手册为准学习。",
+      "resources": [
+        {
+          "title": "FoxBot 官方平台信息",
+          "type": "厂商产品资料",
+          "url": "https://www.foxbot.ai/",
+          "provider": "FoxBot",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "公开官网用于确认 FoxBot 产品信息；由于公开课程有限，具体指令集和 SDK 应以设备厂商手册为准。"
+        }
+      ]
+    },
+    "MPI": {
+      "recommended_hours": 12,
+      "summary": "掌握 MPI 进程通信、点对点与集合通信、通信子、派生数据类型及并行程序调试。",
+      "resources": [
+        {
+          "title": "MPI Forum 标准文档",
+          "type": "标准规范",
+          "url": "https://www.mpi-forum.org/docs/",
+          "provider": "MPI Forum",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "MPI Forum 发布 MPI 标准，定义消息传递接口、通信和并行语义。"
+        }
+      ]
+    },
+    "Parity": {
+      "recommended_hours": 10,
+      "summary": "Parity 名称在岗位中通常指 Parity Technologies 的区块链客户端与 Substrate 生态，应学习其节点、运行时和工具链。",
+      "resources": [
+        {
+          "title": "Parity Technologies 官方文档",
+          "type": "官方文档",
+          "url": "https://docs.parity.io/",
+          "provider": "Parity Technologies",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Parity 官方文档介绍其区块链基础设施、客户端和 Substrate 相关开发资源。"
+        }
+      ]
+    },
+    "Isaac Gym": {
+      "recommended_hours": 14,
+      "summary": "学习 Isaac Gym 的 GPU 加速物理仿真、机器人环境、强化学习接口和批量并行训练。",
+      "resources": [
+        {
+          "title": "NVIDIA Isaac Gym 文档",
+          "type": "官方文档",
+          "url": "https://developer.nvidia.com/isaac-gym",
+          "provider": "NVIDIA",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NVIDIA 官方页面说明 Isaac Gym 面向机器人强化学习的物理仿真和 GPU 加速能力。"
+        }
+      ]
+    },
+    "PyBullet": {
+      "recommended_hours": 12,
+      "summary": "掌握 PyBullet 刚体与软体仿真、URDF 模型、碰撞检测、控制器和强化学习环境构建。",
+      "resources": [
+        {
+          "title": "PyBullet 官方文档与项目主页",
+          "type": "官方项目资料",
+          "url": "https://pybullet.org/",
+          "provider": "PyBullet",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "PyBullet 项目主页提供物理引擎、机器人仿真和 Python 接口相关资料。"
+        }
+      ]
+    },
+    "Gazebo": {
+      "recommended_hours": 14,
+      "summary": "学习 Gazebo 机器人仿真中的世界与模型、传感器、插件、ROS 连接及仿真调试。",
+      "resources": [
+        {
+          "title": "Gazebo 官方文档",
+          "type": "官方文档",
+          "url": "https://gazebosim.org/docs",
+          "provider": "Open Robotics",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Gazebo 官方文档介绍仿真世界、模型、传感器、插件和系统接口。"
+        }
+      ]
+    },
+    "ABB机器人系统": {
+      "recommended_hours": 16,
+      "summary": "学习 ABB 工业机器人系统的控制器、RobotStudio 仿真、RAPID 编程、轨迹调试和安全操作。",
+      "resources": [
+        {
+          "title": "ABB 中国机器人技术资料",
+          "type": "厂商官方资料",
+          "url": "https://new.abb.com/products/robotics/zh",
+          "provider": "ABB",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "ABB 中国机器人页面介绍工业机器人、控制器、RobotStudio 和应用方案。"
+        }
+      ]
+    },
+    "KUKA机器人系统": {
+      "recommended_hours": 16,
+      "summary": "掌握 KUKA 机器人控制器、KRL 编程、离线仿真、坐标系、轨迹及安全配置。",
+      "resources": [
+        {
+          "title": "KUKA 中国机器人资料",
+          "type": "厂商官方资料",
+          "url": "https://www.kuka.com/zh-cn",
+          "provider": "KUKA",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "KUKA 中国官网介绍机器人系统、控制器、软件和工业应用。"
+        }
+      ]
+    },
+    "FANUC机器人系统": {
+      "recommended_hours": 16,
+      "summary": "学习 FANUC 控制器、TP 程序、坐标系、示教器操作、离线编程和机器人单元安全。",
+      "resources": [
+        {
+          "title": "发那科中国机器人官网",
+          "type": "厂商官方资料",
+          "url": "https://www.fanuc.com.cn/robot",
+          "provider": "FANUC 中国",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "发那科中国官网介绍工业机器人、控制系统和自动化应用。"
+        }
+      ]
+    },
+    "川崎机器人系统": {
+      "recommended_hours": 14,
+      "summary": "掌握川崎工业机器人控制器、示教编程、AS 语言、轨迹与工艺参数配置。",
+      "resources": [
+        {
+          "title": "川崎机器人官方资料",
+          "type": "厂商官方资料",
+          "url": "https://robotics.kawasaki.com.cn/",
+          "provider": "川崎机器人",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "川崎机器人中国官网介绍机器人产品、控制器和工业自动化应用。"
+        }
+      ]
+    },
+    "埃斯顿机器人系统": {
+      "recommended_hours": 14,
+      "summary": "学习埃斯顿工业机器人本体、控制器、示教编程、运动参数和产线集成。",
+      "resources": [
+        {
+          "title": "埃斯顿机器人官方资料",
+          "type": "厂商官方资料",
+          "url": "https://www.estun.com/robot/",
+          "provider": "埃斯顿",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "埃斯顿官网机器人板块介绍机器人产品、控制系统和自动化解决方案。"
+        }
+      ]
+    },
+    "埃夫特机器人系统": {
+      "recommended_hours": 14,
+      "summary": "掌握埃夫特工业机器人控制器、示教器、离线编程、轨迹调试和系统集成基础。",
+      "resources": [
+        {
+          "title": "埃夫特机器人官方网站",
+          "type": "厂商官方资料",
+          "url": "https://www.efort.com.cn/",
+          "provider": "埃夫特",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "埃夫特官网介绍工业机器人、控制系统和智能制造应用；具体软件培训以厂商资料为准。"
+        }
+      ]
+    },
+    "安川机器人系统": {
+      "recommended_hours": 16,
+      "summary": "学习安川 Motoman 机器人控制器、 INFORM 编程、示教、焊接工艺和安全维护。",
+      "resources": [
+        {
+          "title": "安川首钢机器人官方资料",
+          "type": "厂商官方资料",
+          "url": "https://www.yaskawa.com.cn/robotics",
+          "provider": "安川电机",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "安川中国机器人资料介绍 Motoman 产品、控制器及工业应用。"
+        }
+      ]
+    },
+    "Siemens PLC": {
+      "recommended_hours": 18,
+      "summary": "掌握西门子 PLC 的 TIA Portal、S7-1200/1500、梯形图与结构化文本、通信和诊断。",
+      "resources": [
+        {
+          "title": "西门子工业支持中心",
+          "type": "官方技术文档",
+          "url": "https://support.industry.siemens.com/cs/cn/zh/",
+          "provider": "Siemens",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "西门子中国工业支持中心提供 SIMATIC、TIA Portal、通信和诊断手册。"
+        }
+      ]
+    },
+    "Allen-Bradley PLC": {
+      "recommended_hours": 18,
+      "summary": "学习 Allen-Bradley/Rockwell PLC 的 Studio 5000、Logix 控制器、梯形图、EtherNet/IP 和故障诊断。",
+      "resources": [
+        {
+          "title": "Rockwell Automation 中文资料",
+          "type": "官方技术文档",
+          "url": "https://www.rockwellautomation.com.cn/",
+          "provider": "Rockwell Automation",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Rockwell 中国官网提供 Allen-Bradley 控制器、Studio 5000 和工业网络产品资料。"
+        }
+      ]
+    },
+    "Markdown": {
+      "recommended_hours": 6,
+      "summary": "掌握 Markdown 标题、列表、链接、代码、表格、引用及文档组织与渲染差异。",
+      "resources": [
+        {
+          "title": "CommonMark 规范",
+          "type": "规范文档",
+          "url": "https://spec.commonmark.org/",
+          "provider": "CommonMark",
+          "difficulty": "入门",
+          "estimated_hours": 6,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "CommonMark 规范定义 Markdown 语法和解析行为，是实现兼容性的权威参考。"
+        }
+      ]
+    },
+    "reStructuredText": {
+      "recommended_hours": 8,
+      "summary": "学习 reStructuredText 标记、指令、角色、交叉引用及 Sphinx 文档构建。",
+      "resources": [
+        {
+          "title": "Docutils reStructuredText 文档",
+          "type": "官方文档",
+          "url": "https://docutils.sourceforge.io/rst.html",
+          "provider": "Docutils",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Docutils 官方文档说明 reStructuredText 语法、指令和解析器行为。"
+        }
+      ]
+    },
+    "Visual Studio Code": {
+      "recommended_hours": 8,
+      "summary": "掌握 VS Code 编辑、调试、扩展、版本控制、远程开发和工作区配置。",
+      "resources": [
+        {
+          "title": "Visual Studio Code 官方文档",
+          "type": "官方文档",
+          "url": "https://code.visualstudio.com/docs",
+          "provider": "Microsoft",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "VS Code 官方文档覆盖编辑器、调试器、扩展、Git 和远程开发。"
+        }
+      ]
+    },
+    "draw.io": {
+      "recommended_hours": 6,
+      "summary": "学习 draw.io/diagrams.net 的流程图、架构图、网络图、图形库、协作和文件导出。",
+      "resources": [
+        {
+          "title": "diagrams.net 官方文档",
+          "type": "官方文档",
+          "url": "https://www.diagrams.net/doc/",
+          "provider": "diagrams.net",
+          "difficulty": "入门",
+          "estimated_hours": 6,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "diagrams.net 文档介绍图形编辑、模板、导入导出和协作使用。"
+        }
+      ]
+    },
+    "Vert.x": {
+      "recommended_hours": 12,
+      "summary": "掌握 Vert.x 异步事件循环、Verticle、Event Bus、HTTP 服务、异步组合和部署。",
+      "resources": [
+        {
+          "title": "Eclipse Vert.x 官方文档",
+          "type": "官方文档",
+          "url": "https://vertx.io/docs/",
+          "provider": "Eclipse Vert.x",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Vert.x 官方文档介绍核心 API、Web、Event Bus、异步和多语言支持。"
+        }
+      ]
+    },
+    "Lucene": {
+      "recommended_hours": 14,
+      "summary": "学习 Lucene 索引、倒排结构、分词、查询解析、相关性评分和索引维护。",
+      "resources": [
+        {
+          "title": "Apache Lucene 官方文档",
+          "type": "官方文档",
+          "url": "https://lucene.apache.org/core/documentation.html",
+          "provider": "Apache Lucene",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Apache Lucene 文档和 Javadocs 说明索引、分析器、查询和评分 API。"
+        }
+      ]
+    },
+    "Solr": {
+      "recommended_hours": 14,
+      "summary": "掌握 Solr 核心、schema、索引更新、查询语法、分面、高亮、集群和运维。",
+      "resources": [
+        {
+          "title": "Apache Solr 官方参考指南",
+          "type": "官方文档",
+          "url": "https://solr.apache.org/guide/",
+          "provider": "Apache Solr",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Solr 官方指南覆盖核心配置、查询、索引、SolrCloud 和管理接口。"
+        }
+      ]
+    },
+    "Simulink": {
+      "recommended_hours": 16,
+      "summary": "学习 Simulink 图形化建模、求解器、信号与状态、模型测试、代码生成及自动控制仿真。",
+      "resources": [
+        {
+          "title": "Simulink 中文官方文档",
+          "type": "官方文档",
+          "url": "https://ww2.mathworks.cn/help/simulink/",
+          "provider": "MathWorks",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "MathWorks 中文文档介绍 Simulink 建模、仿真、测试和代码生成工具。"
+        }
+      ]
+    },
+    "CarSim": {
+      "recommended_hours": 14,
+      "summary": "学习 CarSim 车辆动力学建模、道路与工况配置、控制器接口和仿真结果分析。",
+      "resources": [
+        {
+          "title": "CarSim 官方产品资料",
+          "type": "厂商产品资料",
+          "url": "https://www.carsim.com/",
+          "provider": "Mechanical Simulation",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "CarSim 官方资料说明车辆动力学仿真、场景配置及与控制器的联合仿真。"
+        }
+      ]
+    },
+    "TruckSim": {
+      "recommended_hours": 14,
+      "summary": "学习 TruckSim 商用车与挂车动力学模型、道路工况、驾驶员模型和控制系统联合仿真。",
+      "resources": [
+        {
+          "title": "TruckSim 官方产品资料",
+          "type": "厂商产品资料",
+          "url": "https://www.carsim.com/products/trucksim/",
+          "provider": "Mechanical Simulation",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "TruckSim 官方页面介绍卡车、挂车及车辆动力学仿真能力。"
+        }
+      ]
+    },
+    "PreScan": {
+      "recommended_hours": 14,
+      "summary": "学习 PreScan 场景建模、传感器仿真、交通参与者、自动驾驶算法接口和闭环测试。",
+      "resources": [
+        {
+          "title": "Siemens PreScan 产品资料",
+          "type": "厂商产品资料",
+          "url": "https://plm.sw.siemens.com/en-US/insights/articles/prescan-autonomous-driving-simulation/",
+          "provider": "Siemens",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Siemens 产品资料介绍 PreScan 面向自动驾驶的场景、传感器和闭环仿真。"
+        }
+      ]
+    },
+    "Amazon Redshift": {
+      "recommended_hours": 14,
+      "summary": "掌握 Redshift 分布式数据仓库、表设计、排序键、压缩、SQL、COPY/UNLOAD 和性能分析。",
+      "resources": [
+        {
+          "title": "Amazon Redshift 中国区文档",
+          "type": "官方文档",
+          "url": "https://docs.amazonaws.cn/redshift/",
+          "provider": "AWS 中国",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "AWS 中国文档覆盖 Redshift 架构、SQL、装载、表设计和运维。"
+        }
+      ]
+    },
+    "DataStage": {
+      "recommended_hours": 14,
+      "summary": "学习 IBM DataStage 的作业设计、连接器、变换、并行引擎、调度和数据质量处理。",
+      "resources": [
+        {
+          "title": "IBM DataStage 文档",
+          "type": "官方文档",
+          "url": "https://www.ibm.com/docs/en/iis",
+          "provider": "IBM",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "IBM Information Server 文档包含 DataStage 作业、并行处理、连接器和管理说明。"
+        }
+      ]
+    },
+    "BusinessObjects": {
+      "recommended_hours": 12,
+      "summary": "掌握 SAP BusinessObjects 的语义层、查询报表、宇宙设计、权限和发布调度。",
+      "resources": [
+        {
+          "title": "SAP BusinessObjects 官方帮助",
+          "type": "官方文档",
+          "url": "https://help.sap.com/docs/SAP_BUSINESSOBJECTS_BUSINESS_INTELLIGENCE_PLATFORM",
+          "provider": "SAP",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "SAP Help Portal 介绍 BusinessObjects BI 平台、语义层、报表和管理。"
+        }
+      ]
+    },
+    "FineReport": {
+      "recommended_hours": 12,
+      "summary": "学习 FineReport 数据连接、报表模板、参数、填报、权限、部署和大屏展示。",
+      "resources": [
+        {
+          "title": "FineReport 官方帮助中心",
+          "type": "官方文档",
+          "url": "https://help.fanruan.com/finereport/",
+          "provider": "帆软",
+          "difficulty": "入门",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "帆软帮助中心提供 FineReport 报表设计、数据集、参数和部署文档。"
+        }
+      ]
+    },
+    "Lucidworks": {
+      "recommended_hours": 12,
+      "summary": "了解 Lucidworks 搜索与发现平台的 Solr/Lucene 索引、查询、数据接入和相关性配置。",
+      "resources": [
+        {
+          "title": "Lucidworks 官方文档",
+          "type": "官方文档",
+          "url": "https://doc.lucidworks.com/",
+          "provider": "Lucidworks",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Lucidworks 文档介绍 Fusion 搜索平台、数据管道、查询和相关性管理。"
+        }
+      ]
+    },
+    "Splunk": {
+      "recommended_hours": 12,
+      "summary": "掌握 Splunk 数据采集、索引、SPL 查询、告警、仪表盘和安全运维分析。",
+      "resources": [
+        {
+          "title": "Splunk 官方文档",
+          "type": "官方文档",
+          "url": "https://docs.splunk.com/Documentation",
+          "provider": "Splunk",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Splunk 文档覆盖数据输入、索引、SPL、搜索、报表和告警。"
+        }
+      ]
+    },
+    "DataWorks": {
+      "recommended_hours": 14,
+      "summary": "学习阿里云 DataWorks 的数据集成、离线/实时开发、调度、数据治理和质量监控。",
+      "resources": [
+        {
+          "title": "阿里云 DataWorks 文档",
+          "type": "官方文档",
+          "url": "https://help.aliyun.com/product/137696.html",
+          "provider": "阿里云",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "阿里云文档介绍 DataWorks 数据开发、集成、调度、治理和运维。"
+        }
+      ]
+    },
+    "DataV": {
+      "recommended_hours": 10,
+      "summary": "掌握阿里云 DataV 数据接入、可视化组件、交互配置、地图和大屏发布。",
+      "resources": [
+        {
+          "title": "阿里云 DataV 文档",
+          "type": "官方文档",
+          "url": "https://help.aliyun.com/product/113622.html",
+          "provider": "阿里云",
+          "difficulty": "入门",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "阿里云文档覆盖 DataV 数据源、组件、交互、地图和可视化大屏。"
+        }
+      ]
+    },
+    "DataFocus": {
+      "recommended_hours": 10,
+      "summary": "学习 DataFocus 的数据分析、可视化仪表盘、自然语言问数和业务指标配置。",
+      "resources": [
+        {
+          "title": "DataFocus 官方网站",
+          "type": "厂商产品资料",
+          "url": "https://www.datafocus.net/",
+          "provider": "DataFocus",
+          "difficulty": "入门",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "DataFocus 官方网站介绍其数据分析、可视化和智能问数产品能力。"
+        }
+      ]
+    },
+    "Sybase": {
+      "recommended_hours": 12,
+      "summary": "了解 SAP Sybase 数据库体系、SQL、事务、存储过程、备份恢复和企业应用连接。",
+      "resources": [
+        {
+          "title": "SAP Sybase 官方帮助",
+          "type": "官方文档",
+          "url": "https://help.sap.com/docs/SAP_ASE",
+          "provider": "SAP",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "SAP Help Portal 提供 SAP ASE（原 Sybase ASE）数据库管理和开发文档。"
+        }
+      ]
+    },
+    "PL/SQL Developer": {
+      "recommended_hours": 8,
+      "summary": "掌握 PL/SQL Developer 的 SQL/PLSQL 编写、调试、对象管理、版本控制和 Oracle 数据库开发。",
+      "resources": [
+        {
+          "title": "PL/SQL Developer 官方产品页",
+          "type": "厂商产品资料",
+          "url": "https://www.allroundautomations.com/",
+          "provider": "Allround Automations",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "产品官网介绍 PL/SQL Developer 的 Oracle 开发、调试和数据库对象管理功能。"
+        }
+      ]
+    },
+    "Aqua Data Studio": {
+      "recommended_hours": 8,
+      "summary": "学习 Aqua Data Studio 的多数据库连接、SQL 编辑调试、数据建模、查询分析和脚本管理。",
+      "resources": [
+        {
+          "title": "Aqua Data Studio 官方文档",
+          "type": "官方文档",
+          "url": "https://www.aquafold.com/aquadatastudio/",
+          "provider": "AquaFold",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "AquaFold 产品资料介绍跨数据库 IDE、SQL 工具和数据管理能力。"
+        }
+      ]
+    },
+    "Matplotlib": {
+      "recommended_hours": 10,
+      "summary": "掌握 Matplotlib 图形对象、坐标轴、样式、注释、中文字体、保存和交互式可视化。",
+      "resources": [
+        {
+          "title": "Matplotlib 官方文档",
+          "type": "官方文档",
+          "url": "https://matplotlib.org/stable/contents.html",
+          "provider": "Matplotlib",
+          "difficulty": "入门",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Matplotlib 官方文档覆盖绘图 API、图表类型、样式、后端和保存格式。"
+        }
+      ]
+    },
+    "TiDB": {
+      "recommended_hours": 14,
+      "summary": "学习 TiDB 分布式 SQL、事务、水平扩展、TiKV/TiFlash、部署运维和 MySQL 兼容性。",
+      "resources": [
+        {
+          "title": "TiDB 中文官方文档",
+          "type": "官方文档",
+          "url": "https://docs.pingcap.com/zh/tidb/stable/",
+          "provider": "PingCAP",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "PingCAP 中文文档介绍 TiDB 架构、SQL、部署、扩缩容和故障排查。"
+        }
+      ]
+    },
+    "达梦数据库": {
+      "recommended_hours": 14,
+      "summary": "掌握达梦数据库 SQL、实例与用户管理、备份恢复、性能诊断和国产化迁移适配。",
+      "resources": [
+        {
+          "title": "达梦数据库官方文档",
+          "type": "官方文档",
+          "url": "https://eco.dameng.com/document/dm/zh-cn/start",
+          "provider": "武汉达梦",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "达梦生态文档提供数据库安装、开发、管理、备份和迁移资料。"
+        }
+      ]
+    },
+    "UNIX": {
+      "recommended_hours": 12,
+      "summary": "学习 UNIX/POSIX shell、进程与文件、权限、管道、网络工具、服务管理和脚本自动化。",
+      "resources": [
+        {
+          "title": "The Open Group POSIX 规范",
+          "type": "标准规范",
+          "url": "https://pubs.opengroup.org/onlinepubs/9699919799/",
+          "provider": "The Open Group",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "POSIX 规范定义 UNIX 类系统的 shell、命令和系统接口标准。"
+        }
+      ]
+    },
+    "PowerCenter": {
+      "recommended_hours": 14,
+      "summary": "学习 Informatica PowerCenter 的映射、转换、工作流、调度、连接器和数据质量监控。",
+      "resources": [
+        {
+          "title": "Informatica PowerCenter 文档",
+          "type": "官方文档",
+          "url": "https://docs.informatica.com/data-integration/powercenter.html",
+          "provider": "Informatica",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Informatica 文档介绍 PowerCenter Designer、Workflow、Mapping 和运行管理。"
+        }
+      ]
+    },
+    "Spark MLlib": {
+      "recommended_hours": 14,
+      "summary": "掌握 Spark MLlib 的特征处理、分类回归、聚类、推荐、流水线和模型评估。",
+      "resources": [
+        {
+          "title": "Apache Spark MLlib 官方指南",
+          "type": "官方文档",
+          "url": "https://spark.apache.org/docs/latest/ml-guide.html",
+          "provider": "Apache Spark",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Spark 官方 MLlib 指南覆盖算法、特征、Pipeline、调参与评估。"
+        }
+      ]
+    },
+    "PySpark": {
+      "recommended_hours": 14,
+      "summary": "学习 PySpark DataFrame、Spark SQL、RDD、结构化流、分布式调度和 Python 与 JVM 交互。",
+      "resources": [
+        {
+          "title": "PySpark 官方 API 与指南",
+          "type": "官方文档",
+          "url": "https://spark.apache.org/docs/latest/api/python/",
+          "provider": "Apache Spark",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Spark 官方 Python API 文档说明 PySpark SQL、RDD、机器学习和流处理接口。"
+        }
+      ]
+    },
+    "LightGBM": {
+      "recommended_hours": 12,
+      "summary": "掌握 LightGBM 的梯度提升树、分类回归、特征重要性、参数调优、早停和模型部署。",
+      "resources": [
+        {
+          "title": "LightGBM 官方文档",
+          "type": "官方文档",
+          "url": "https://lightgbm.readthedocs.io/en/latest/",
+          "provider": "Microsoft LightGBM",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "LightGBM 文档介绍基于直方图的梯度提升算法、Python API、参数和训练评估。"
+        }
+      ]
+    },
+    "JDBC": {
+      "recommended_hours": 10,
+      "summary": "学习 Java Database Connectivity 的连接管理、PreparedStatement、事务、批处理、元数据和连接池使用。",
+      "resources": [
+        {
+          "title": "Java JDBC 官方 API 文档",
+          "type": "官方 API 文档",
+          "url": "https://docs.oracle.com/javase/8/docs/technotes/guides/jdbc/",
+          "provider": "Oracle",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Oracle JDBC 指南说明驱动、连接、语句、事务和结果集等标准接口。"
+        }
+      ]
+    },
+    "正则表达式": {
+      "recommended_hours": 8,
+      "summary": "掌握字符类、量词、分组、捕获、断言、转义以及在常见编程语言中的匹配与替换。",
+      "resources": [
+        {
+          "title": "MDN 正则表达式指南",
+          "type": "权威开发文档",
+          "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Regular_expressions",
+          "provider": "MDN",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "MDN 中文指南系统介绍正则语法、组、断言、替换和 JavaScript 使用方式。"
+        }
+      ]
+    },
+    "KNX": {
+      "recommended_hours": 12,
+      "summary": "学习 KNX 楼宇自动化总线、拓扑、组地址、设备参数、通信调试和 ETS 工程配置。",
+      "resources": [
+        {
+          "title": "KNX Association 官方资料",
+          "type": "标准与厂商资料",
+          "url": "https://www.knx.org/knx-en/for-professionals/index.php",
+          "provider": "KNX Association",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "KNX 协会资料介绍 KNX 系统、设备互操作、拓扑和 ETS 工程工具。"
+        }
+      ]
+    },
+    "CoAP": {
+      "recommended_hours": 8,
+      "summary": "掌握面向受限设备的 CoAP 方法、资源模型、消息类型、观察机制、代理和 DTLS 安全。",
+      "resources": [
+        {
+          "title": "RFC 7252 CoAP 规范",
+          "type": "互联网标准",
+          "url": "https://www.rfc-editor.org/rfc/rfc7252",
+          "provider": "IETF",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "IETF RFC 7252 定义 CoAP 的消息格式、方法、响应码、观察和传输语义。"
+        }
+      ]
+    },
+    "Home Assistant": {
+      "recommended_hours": 10,
+      "summary": "学习 Home Assistant 集成配置、实体与设备、自动化、脚本、场景、仪表盘及本地部署。",
+      "resources": [
+        {
+          "title": "Home Assistant 官方文档",
+          "type": "官方文档",
+          "url": "https://www.home-assistant.io/docs/",
+          "provider": "Home Assistant",
+          "difficulty": "入门",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "官方文档覆盖集成、自动化、脚本、设备和配置管理。"
+        }
+      ]
+    },
+    "OPC UA": {
+      "recommended_hours": 12,
+      "summary": "掌握 OPC UA 信息模型、客户端服务器、订阅、节点空间、历史数据和安全策略。",
+      "resources": [
+        {
+          "title": "OPC Foundation 官方 OPC UA 资料",
+          "type": "标准与官方资料",
+          "url": "https://opcfoundation.org/about/opc-technologies/opc-ua/",
+          "provider": "OPC Foundation",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "OPC Foundation 介绍 OPC UA 的信息模型、互操作、安全和跨平台能力。"
+        }
+      ]
+    },
+    "EPLAN": {
+      "recommended_hours": 14,
+      "summary": "学习 EPLAN 电气工程图纸、符号与部件库、端子排、线缆、报表和项目规范化管理。",
+      "resources": [
+        {
+          "title": "EPLAN 中国官方资料",
+          "type": "厂商官方资料",
+          "url": "https://www.eplan.cn/",
+          "provider": "EPLAN",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "EPLAN 中国官网介绍电气设计平台、数据管理、自动报表和工程协作。"
+        }
+      ]
+    },
+    "Siemens SIMATIC IT": {
+      "recommended_hours": 14,
+      "summary": "了解 SIMATIC IT 制造执行系统中的生产模型、工艺流程、数据采集、追溯和 MES 集成。",
+      "resources": [
+        {
+          "title": "西门子 SIMATIC IT 官方支持",
+          "type": "官方技术文档",
+          "url": "https://support.industry.siemens.com/cs/cn/zh/",
+          "provider": "Siemens",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "西门子工业支持中心提供 SIMATIC IT/MES 产品手册、组态和维护资料。"
+        }
+      ]
+    },
+    "Rockwell FactoryTalk": {
+      "recommended_hours": 14,
+      "summary": "学习 FactoryTalk 的 HMI/SCADA、历史数据、资产管理、报警、用户权限和与 Logix 控制器集成。",
+      "resources": [
+        {
+          "title": "Rockwell FactoryTalk 官方资料",
+          "type": "厂商官方资料",
+          "url": "https://www.rockwellautomation.com.cn/products/software/factorytalk.html",
+          "provider": "Rockwell Automation",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Rockwell 中国资料介绍 FactoryTalk 软件套件及监控、数据和自动化集成功能。"
+        }
+      ]
+    },
+    "达索DELMIA": {
+      "recommended_hours": 16,
+      "summary": "学习 DELMIA 数字化制造、工艺规划、机器人离线编程、产线仿真和制造执行协同。",
+      "resources": [
+        {
+          "title": "Dassault Systèmes DELMIA 官方资料",
+          "type": "厂商官方资料",
+          "url": "https://www.3ds.com/zh-hans/products/delmia",
+          "provider": "Dassault Systèmes",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "达索系统中文官网介绍 DELMIA 的制造规划、仿真、机器人和生产运营能力。"
+        }
+      ]
+    },
+    "用友U9 Cloud": {
+      "recommended_hours": 14,
+      "summary": "学习 U9 Cloud 的企业资源计划、供应链、生产制造、财务、组织权限和业务流程配置。",
+      "resources": [
+        {
+          "title": "用友 U9 Cloud 官方资料",
+          "type": "厂商官方资料",
+          "url": "https://www.yonyou.com/solution/u9cloud",
+          "provider": "用友",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "用友官网介绍 U9 Cloud 面向制造企业的 ERP、供应链和生产管理能力。"
+        }
+      ]
+    },
+    "CMake": {
+      "recommended_hours": 10,
+      "summary": "掌握 CMake 工程描述、目标与依赖、生成器、配置选项、测试、安装和跨平台构建。",
+      "resources": [
+        {
+          "title": "CMake 官方文档",
+          "type": "官方文档",
+          "url": "https://cmake.org/cmake/help/latest/",
+          "provider": "Kitware",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "CMake 官方文档覆盖命令、目标、工具链、测试和安装打包。"
+        }
+      ]
+    },
+    "Modbus": {
+      "recommended_hours": 8,
+      "summary": "学习 Modbus RTU/TCP 的功能码、寄存器、异常响应、帧校验、主从通信和工业设备调试。",
+      "resources": [
+        {
+          "title": "Modbus 应用协议规范",
+          "type": "协议规范",
+          "url": "https://modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf",
+          "provider": "Modbus Organization",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Modbus Organization 发布的规范定义功能码、数据模型和异常处理。"
+        }
+      ]
+    },
+    "MindManager": {
+      "recommended_hours": 6,
+      "summary": "掌握 MindManager 思维导图、主题关系、任务信息、模板、协作及项目规划输出。",
+      "resources": [
+        {
+          "title": "MindManager 中国官方资料",
+          "type": "厂商产品资料",
+          "url": "https://www.mindmanager.com/cn/",
+          "provider": "MindManager",
+          "difficulty": "入门",
+          "estimated_hours": 6,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "MindManager 中国页面介绍思维导图、项目规划、任务管理和协作功能。"
+        }
+      ]
+    },
+    "VehicleSpy": {
+      "recommended_hours": 12,
+      "summary": "学习 Vehicle Spy 的 CAN/LIN 总线监控、报文分析、脚本、仿真、测试和日志回放。",
+      "resources": [
+        {
+          "title": "Intrepid Vehicle Spy 官方资料",
+          "type": "厂商产品资料",
+          "url": "https://www.intrepidcs.com/products/vehiclespy/",
+          "provider": "Intrepid Control Systems",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Intrepid 官方页面介绍 Vehicle Spy 的汽车网络分析、仿真和测试能力。"
+        }
+      ]
+    },
+    "Postman": {
+      "recommended_hours": 8,
+      "summary": "掌握 Postman 请求构造、环境变量、集合、脚本、断言、Mock、Runner 和接口协作。",
+      "resources": [
+        {
+          "title": "Postman 官方文档",
+          "type": "官方文档",
+          "url": "https://learning.postman.com/docs/",
+          "provider": "Postman",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Postman 文档覆盖请求、集合、测试脚本、运行器、Mock 和协作。"
+        }
+      ]
+    },
+    "VB.NET": {
+      "recommended_hours": 10,
+      "summary": "学习 VB.NET 语法、面向对象、.NET 类库、异常、文件与数据库访问及 Windows 应用开发。",
+      "resources": [
+        {
+          "title": "Microsoft Visual Basic 文档",
+          "type": "官方文档",
+          "url": "https://learn.microsoft.com/zh-cn/dotnet/visual-basic/",
+          "provider": "Microsoft",
+          "difficulty": "入门",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "微软中文文档介绍 Visual Basic 语言、.NET API 和应用开发。"
+        }
+      ]
+    },
+    "GDB": {
+      "recommended_hours": 10,
+      "summary": "掌握 GDB 断点、单步、变量与栈检查、线程调试、core dump 和远程调试。",
+      "resources": [
+        {
+          "title": "GNU GDB 官方手册",
+          "type": "官方文档",
+          "url": "https://sourceware.org/gdb/documentation/",
+          "provider": "GNU Project",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "GNU 官方手册说明 GDB 命令、断点、观察点、线程和远程调试。"
+        }
+      ]
+    },
+    "ASP": {
+      "recommended_hours": 10,
+      "summary": "学习经典 ASP 请求处理、VBScript、Session/Cookie、ADO 数据访问和 IIS 部署维护。",
+      "resources": [
+        {
+          "title": "Microsoft Classic ASP 文档",
+          "type": "官方文档",
+          "url": "https://learn.microsoft.com/zh-cn/previous-versions/iis/6.0-sdk/ms525396(v=vs.90)",
+          "provider": "Microsoft",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "微软文档介绍经典 ASP 在 IIS 中的请求、脚本和应用对象。"
+        }
+      ]
+    },
+    "NVIDIA DeepStream": {
+      "recommended_hours": 14,
+      "summary": "学习 DeepStream 视频分析管线、GStreamer 插件、解码、推理、跟踪、消息输出和性能调优。",
+      "resources": [
+        {
+          "title": "NVIDIA DeepStream 官方文档",
+          "type": "官方文档",
+          "url": "https://docs.nvidia.com/metropolis/deepstream/dev-guide/",
+          "provider": "NVIDIA",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NVIDIA 文档覆盖 DeepStream 插件、参考应用、推理、跟踪和部署。"
+        }
+      ]
+    },
+    "OpenVX": {
+      "recommended_hours": 10,
+      "summary": "了解 OpenVX 图像处理图模型、节点、张量、内存管理、目标检测和异构硬件加速接口。",
+      "resources": [
+        {
+          "title": "Khronos OpenVX 规范",
+          "type": "标准规范",
+          "url": "https://www.khronos.org/openvx/",
+          "provider": "Khronos Group",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Khronos 官方页面提供 OpenVX 规范及面向视觉加速的图执行模型资料。"
+        }
+      ]
+    },
+    "九数": {
+      "recommended_hours": 6,
+      "summary": "学习九数云的数据表、在线计算、图表、仪表盘、权限和团队协作功能。",
+      "resources": [
+        {
+          "title": "九数云官方帮助",
+          "type": "厂商产品文档",
+          "url": "https://help.jiushu.com/",
+          "provider": "九数云",
+          "difficulty": "入门",
+          "estimated_hours": 6,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "九数云帮助中心介绍数据表、分析图表、仪表盘和协作配置。"
+        }
+      ]
+    },
+    "数据银行": {
+      "recommended_hours": 8,
+      "summary": "数据银行通常指品牌数据资产与消费者运营平台，学习人群、标签、洞察和营销分析的合规使用。",
+      "resources": [
+        {
+          "title": "阿里妈妈数据产品官方帮助",
+          "type": "官方产品资料",
+          "url": "https://help.alimama.com/",
+          "provider": "阿里妈妈",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "阿里妈妈帮助中心提供品牌数据、人群分析和营销产品说明；具体数据银行功能以账号权限和最新产品版本为准。"
+        }
+      ]
+    },
+    "WebSocket": {
+      "recommended_hours": 8,
+      "summary": "掌握 WebSocket 握手、全双工帧、连接生命周期、心跳、广播、断线重连和安全认证。",
+      "resources": [
+        {
+          "title": "MDN WebSocket 中文文档",
+          "type": "权威开发文档",
+          "url": "https://developer.mozilla.org/zh-CN/docs/Web/API/WebSocket",
+          "provider": "MDN",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "MDN 中文文档说明 WebSocket API、连接、消息、错误和关闭事件。"
+        }
+      ]
+    },
+    "5G": {
+      "recommended_hours": 14,
+      "summary": "学习 5G NR、频段与帧结构、核心网、切片、边缘计算、5G 行业应用和网络指标。",
+      "resources": [
+        {
+          "title": "IMT-2020(5G) 推进组官方资料",
+          "type": "产业技术资料",
+          "url": "https://www.imt-2020.cn/",
+          "provider": "IMT-2020(5G)推进组",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "推进组公开 5G 技术、测试验证、标准和产业进展资料。"
+        }
+      ]
+    },
+    "NB-IoT": {
+      "recommended_hours": 10,
+      "summary": "掌握 NB-IoT 低功耗广域通信、覆盖增强、窄带资源、功耗模式、连接管理和物联网应用。",
+      "resources": [
+        {
+          "title": "3GPP NB-IoT 标准资料",
+          "type": "标准资料",
+          "url": "https://www.3gpp.org/technologies/nbiot",
+          "provider": "3GPP",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "3GPP 技术页面介绍 NB-IoT 的标准化特性、网络能力和物联网应用。"
+        }
+      ]
+    },
+    "PhantomJS": {
+      "recommended_hours": 8,
+      "summary": "了解 PhantomJS 无界面 WebKit 脚本工具、页面渲染、截图和自动化测试；该项目已停止维护，应重点理解遗留系统使用。",
+      "resources": [
+        {
+          "title": "PhantomJS 官方项目文档",
+          "type": "项目文档",
+          "url": "https://phantomjs.org/documentation/",
+          "provider": "PhantomJS",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "项目文档说明 PhantomJS API 和无界面浏览器用法；官方已声明项目不再维护。"
+        }
+      ]
+    },
+    "51单片机": {
+      "recommended_hours": 14,
+      "summary": "学习 8051/51 单片机架构、定时器、中断、串口、GPIO、C 语言固件和仿真调试。",
+      "resources": [
+        {
+          "title": "STC 单片机官方资料",
+          "type": "厂商技术资料",
+          "url": "https://www.stcmicro.com/",
+          "provider": "宏晶科技",
+          "difficulty": "入门",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "STC 官网提供 51 兼容单片机型号、数据手册、下载工具和应用资料。"
+        }
+      ]
+    },
+    "GSM": {
+      "recommended_hours": 12,
+      "summary": "了解 GSM 无线接入、时隙与帧结构、信道编码、核心网、短信和移动性管理。",
+      "resources": [
+        {
+          "title": "3GPP GSM 技术标准资料",
+          "type": "标准资料",
+          "url": "https://www.3gpp.org/technologies/gsm",
+          "provider": "3GPP",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "3GPP 技术资料介绍 GSM 标准演进、无线接入和核心网络相关规范。"
+        }
+      ]
+    },
+    "Power PCB": {
+      "recommended_hours": 12,
+      "summary": "学习 PADS PowerPCB 的原理图到 PCB 流程、层叠、布线规则、设计检查和制造文件输出。",
+      "resources": [
+        {
+          "title": "Siemens PADS 官方资料",
+          "type": "厂商产品资料",
+          "url": "https://eda.sw.siemens.com/en-US/pcb/pads/",
+          "provider": "Siemens Digital Industries Software",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Siemens EDA 页面介绍 PADS PCB 设计、布局布线、规则检查和制造输出。"
+        }
+      ]
+    },
+    "Protel": {
+      "recommended_hours": 10,
+      "summary": "了解 Protel/早期 Altium Designer 的原理图、PCB 布局布线、封装库、规则检查和 Gerber 输出。",
+      "resources": [
+        {
+          "title": "Altium PCB 设计官方文档",
+          "type": "官方文档",
+          "url": "https://www.altium.com/documentation/altium-designer",
+          "provider": "Altium",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Altium 官方文档覆盖与 Protel 工作流对应的原理图、PCB、规则和制造输出能力。"
+        }
+      ]
+    },
+    "RGMII": {
+      "recommended_hours": 8,
+      "summary": "掌握 RGMII 千兆以太网 MAC-PHY 接口的时钟、数据采样、延时、复位和硬件布线要求。",
+      "resources": [
+        {
+          "title": "TI RGMII 接口应用资料",
+          "type": "官方应用文档",
+          "url": "https://www.ti.com/lit/an/snla243/snla243.pdf",
+          "provider": "Texas Instruments",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "TI 应用资料讨论以太网 PHY 与 MAC 的 RGMII 时序、延时和设计注意事项。"
+        }
+      ]
+    },
+    "ST单片机平台": {
+      "recommended_hours": 14,
+      "summary": "学习 STM32 等 ST MCU 的 HAL/LL、外设驱动、中断、时钟、低功耗、调试和 Cube 工具链。",
+      "resources": [
+        {
+          "title": "STMicroelectronics 中国 STM32 资料",
+          "type": "厂商官方资料",
+          "url": "https://www.st.com.cn/zh/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html",
+          "provider": "STMicroelectronics",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "ST 中国官网提供 STM32 产品、参考手册、软件工具和开发生态资料。"
+        }
+      ]
+    },
+    "Silicon Labs单片机平台": {
+      "recommended_hours": 14,
+      "summary": "学习 Silicon Labs MCU/无线 SoC 的 Simplicity Studio、外设驱动、低功耗、无线协议和固件调试。",
+      "resources": [
+        {
+          "title": "Silicon Labs 中文技术资料",
+          "type": "厂商官方资料",
+          "url": "https://www.silabs.com.cn/",
+          "provider": "Silicon Labs",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Silicon Labs 中国站点介绍 MCU、无线 SoC、开发工具和软件生态。"
+        }
+      ]
+    },
+    "Neo4j": {
+      "recommended_hours": 14,
+      "summary": "掌握 Neo4j 图模型、节点关系、索引约束、事务、查询优化和图数据建模。",
+      "resources": [
+        {
+          "title": "Neo4j 中文文档",
+          "type": "官方文档",
+          "url": "https://neo4j.com/docs/",
+          "provider": "Neo4j",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Neo4j 官方文档覆盖图数据库、Cypher、索引、事务和管理。"
+        }
+      ]
+    },
+    "Cypher": {
+      "recommended_hours": 10,
+      "summary": "学习 Cypher 图查询语言的模式匹配、路径、聚合、更新、约束和查询计划。",
+      "resources": [
+        {
+          "title": "Neo4j Cypher 官方手册",
+          "type": "官方文档",
+          "url": "https://neo4j.com/docs/cypher-manual/current/",
+          "provider": "Neo4j",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Cypher 手册定义查询语法、模式、函数、更新和执行计划。"
+        }
+      ]
+    },
+    "万用表": {
+      "recommended_hours": 6,
+      "summary": "掌握万用表测量电压、电流、电阻、通断、二极管和电容的量程选择及安全规范。",
+      "resources": [
+        {
+          "title": "福禄克数字万用表测量指南",
+          "type": "厂商技术指南",
+          "url": "https://www.fluke.com.cn/zh-cn/learn/blog/digital-multimeters",
+          "provider": "Fluke",
+          "difficulty": "入门",
+          "estimated_hours": 6,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "福禄克中国技术文章介绍数字万用表功能、测量方法和安全注意事项。"
+        }
+      ]
+    },
+    "示波器": {
+      "recommended_hours": 8,
+      "summary": "学习示波器探头、采样率、触发、带宽、时域波形、协议解码和测量误差。",
+      "resources": [
+        {
+          "title": "泰克中国示波器基础资料",
+          "type": "厂商技术指南",
+          "url": "https://www.tek.com.cn/learn",
+          "provider": "Tektronix",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "泰克中国学习资料介绍示波器原理、探头、触发、带宽和波形测量。"
+        }
+      ]
+    },
+    "负载仪": {
+      "recommended_hours": 8,
+      "summary": "掌握电子负载的恒流/恒压/恒阻/恒功率模式、动态负载、保护和电源测试。",
+      "resources": [
+        {
+          "title": "Keysight 中国电子负载资料",
+          "type": "厂商技术资料",
+          "url": "https://www.keysight.com.cn/cn/zh/products/dc-electronic-loads.html",
+          "provider": "Keysight",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Keysight 中国资料介绍直流电子负载模式、动态测试和保护功能。"
+        }
+      ]
+    },
+    "直流电源": {
+      "recommended_hours": 6,
+      "summary": "学习直流稳压电源的恒压恒流、限流、纹波、串并联、远端补偿和安全操作。",
+      "resources": [
+        {
+          "title": "Keysight 中国直流电源资料",
+          "type": "厂商技术资料",
+          "url": "https://www.keysight.com.cn/cn/zh/products/dc-power-supplies.html",
+          "provider": "Keysight",
+          "difficulty": "入门",
+          "estimated_hours": 6,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Keysight 中国资料介绍直流电源的输出、测量、保护和测试应用。"
+        }
+      ]
+    },
+    "PADS2007": {
+      "recommended_hours": 12,
+      "summary": "学习 PADS 2007 的原理图、元件封装、PCB 布线、设计规则、检查和 Gerber 输出。",
+      "resources": [
+        {
+          "title": "Siemens PADS 官方产品资料",
+          "type": "厂商产品资料",
+          "url": "https://eda.sw.siemens.com/en-US/pcb/pads/",
+          "provider": "Siemens Digital Industries Software",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "PADS 官方产品资料提供与 PADS 2007 工作流相对应的 PCB 设计和制造输出说明。"
+        }
+      ]
+    },
+    "网络分析仪": {
+      "recommended_hours": 10,
+      "summary": "掌握矢量网络分析仪的 S 参数、校准、扫频、阻抗/驻波比和射频器件测量。",
+      "resources": [
+        {
+          "title": "Keysight 中国网络分析仪基础",
+          "type": "厂商技术指南",
+          "url": "https://www.keysight.com.cn/cn/zh/learn/instrumentation/network-analyzers.html",
+          "provider": "Keysight",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Keysight 资料介绍网络分析仪、S 参数、校准和射频测量方法。"
+        }
+      ]
+    },
+    "数据采集仪": {
+      "recommended_hours": 10,
+      "summary": "学习数据采集系统的模拟/数字通道、采样率、量化、触发、信号调理和软件采集。",
+      "resources": [
+        {
+          "title": "NI 中国数据采集基础",
+          "type": "厂商技术资料",
+          "url": "https://www.ni.com/zh-cn/shop/data-acquisition.html",
+          "provider": "NI",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NI 中国资料介绍数据采集硬件、信号调理、采样和测量软件。"
+        }
+      ]
+    },
+    "OrCAD": {
+      "recommended_hours": 12,
+      "summary": "掌握 OrCAD Capture 原理图、PSpice 仿真、PCB 编辑、元件库、规则检查和制造输出。",
+      "resources": [
+        {
+          "title": "Cadence OrCAD 官方资料",
+          "type": "厂商官方资料",
+          "url": "https://www.cadence.com/zh_CN/home/tools/pcb-design-and-analysis/orcad.html",
+          "provider": "Cadence",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Cadence 中国页面介绍 OrCAD 原理图、仿真和 PCB 设计工具链。"
+        }
+      ]
+    },
+    "PADS": {
+      "recommended_hours": 12,
+      "summary": "学习 PADS PCB 设计中的原理图、布局布线、差分对、约束管理、检查和生产文件。",
+      "resources": [
+        {
+          "title": "Siemens PADS 官方产品资料",
+          "type": "厂商产品资料",
+          "url": "https://eda.sw.siemens.com/en-US/pcb/pads/",
+          "provider": "Siemens Digital Industries Software",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Siemens EDA 官方资料覆盖 PADS 的 PCB 设计、规则、协同和制造输出。"
+        }
+      ]
+    },
+    "KiCad": {
+      "recommended_hours": 12,
+      "summary": "掌握 KiCad 原理图、符号与封装库、PCB 布局布线、DRC、Gerber 和版本化工程管理。",
+      "resources": [
+        {
+          "title": "KiCad 官方文档",
+          "type": "官方文档",
+          "url": "https://docs.kicad.org/",
+          "provider": "KiCad",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "KiCad 文档覆盖原理图编辑、PCB 编辑、库管理、设计检查和制造输出。"
+        }
+      ]
+    },
+    "汇编语言": {
+      "recommended_hours": 14,
+      "summary": "学习汇编指令、寄存器、寻址、栈、调用约定、链接调试以及与 C/C++ 的混合编程。",
+      "resources": [
+        {
+          "title": "Intel 软件开发者手册",
+          "type": "架构手册",
+          "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html",
+          "provider": "Intel",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Intel 手册定义 x86 指令集、系统编程、调用和异常等汇编开发基础。"
+        }
+      ]
+    },
+    "Apollo": {
+      "recommended_hours": 16,
+      "summary": "学习百度 Apollo 自动驾驶的感知、定位、规划、控制、仿真、车辆适配和数据闭环。",
+      "resources": [
+        {
+          "title": "百度 Apollo 开发者平台",
+          "type": "官方开发文档",
+          "url": "https://developer.apollo.auto/",
+          "provider": "百度 Apollo",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Apollo 开发者平台提供自动驾驶模块、开发环境、仿真和车辆接入资料。"
+        }
+      ]
+    },
+    "Autoware": {
+      "recommended_hours": 16,
+      "summary": "掌握 Autoware 自动驾驶开源栈的 ROS 组件、感知、定位、规划、控制、仿真和车辆接口。",
+      "resources": [
+        {
+          "title": "Autoware 官方文档",
+          "type": "官方文档",
+          "url": "https://autowarefoundation.github.io/autoware-documentation/main/",
+          "provider": "Autoware Foundation",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Autoware 官方文档介绍自动驾驶软件栈、模块、仿真和部署流程。"
+        }
+      ]
+    },
+    "IS-IS": {
+      "recommended_hours": 12,
+      "summary": "学习 IS-IS 链路状态路由、邻居建立、L1/L2 区域、TLV、SPF 和故障排查。",
+      "resources": [
+        {
+          "title": "RFC 1142 IS-IS 协议规范",
+          "type": "互联网标准",
+          "url": "https://www.rfc-editor.org/rfc/rfc1142",
+          "provider": "IETF",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "RFC 1142 描述 IS-IS 路由协议的邻居、链路状态和区域机制。"
+        }
+      ]
+    },
+    "NETCONF": {
+      "recommended_hours": 10,
+      "summary": "掌握 NETCONF 会话、RPC、配置候选库、提交回滚、锁和 YANG 模型驱动管理。",
+      "resources": [
+        {
+          "title": "RFC 6241 NETCONF 规范",
+          "type": "互联网标准",
+          "url": "https://www.rfc-editor.org/rfc/rfc6241",
+          "provider": "IETF",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "RFC 6241 定义 NETCONF 操作、数据存储、锁和事务式配置管理。"
+        }
+      ]
+    },
+    "SNMP": {
+      "recommended_hours": 10,
+      "summary": "学习 SNMP 管理模型、OID/MIB、GET/SET、Trap/Inform、版本安全和网络监控实践。",
+      "resources": [
+        {
+          "title": "RFC 3411 SNMP 架构规范",
+          "type": "互联网标准",
+          "url": "https://www.rfc-editor.org/rfc/rfc3411",
+          "provider": "IETF",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "RFC 3411 定义 SNMP 管理框架、实体、消息处理和安全子系统。"
+        }
+      ]
+    },
+    "VXLAN": {
+      "recommended_hours": 12,
+      "summary": "掌握 VXLAN 隧道、VNI、VTEP、封装、泛洪学习、EVPN 控制平面和数据中心互联。",
+      "resources": [
+        {
+          "title": "RFC 7348 VXLAN 规范",
+          "type": "互联网标准",
+          "url": "https://www.rfc-editor.org/rfc/rfc7348",
+          "provider": "IETF",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "RFC 7348 定义 VXLAN 的 VNI、VTEP、UDP 封装和虚拟二层网络机制。"
+        }
+      ]
+    },
+    "EVPN": {
+      "recommended_hours": 12,
+      "summary": "学习 EVPN 路由类型、MAC/IP 通告、VXLAN 集成、多归属、泛洪抑制和数据中心网络设计。",
+      "resources": [
+        {
+          "title": "RFC 7432 EVPN 规范",
+          "type": "互联网标准",
+          "url": "https://www.rfc-editor.org/rfc/rfc7432",
+          "provider": "IETF",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "RFC 7432 定义基于 BGP 的 EVPN 控制平面、路由类型和多归属机制。"
+        }
+      ]
+    },
+    "WAF": {
+      "recommended_hours": 10,
+      "summary": "掌握 Web 应用防火墙的请求检测、规则策略、SQL 注入/XSS 防护、限流、日志和误报治理。",
+      "resources": [
+        {
+          "title": "OWASP Web 应用防火墙资料",
+          "type": "权威安全资料",
+          "url": "https://owasp.org/www-community/Web_Application_Firewall",
+          "provider": "OWASP",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "OWASP 页面介绍 WAF 的部署位置、规则检测和 Web 攻击防护范围。"
+        }
+      ]
+    },
+    "VRRP": {
+      "recommended_hours": 8,
+      "summary": "学习 VRRP 主备选举、虚拟 IP、优先级、抢占、通告和网关高可用故障切换。",
+      "resources": [
+        {
+          "title": "RFC 5798 VRRP 规范",
+          "type": "互联网标准",
+          "url": "https://www.rfc-editor.org/rfc/rfc5798",
+          "provider": "IETF",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "RFC 5798 定义 IPv4/IPv6 VRRP 的角色、状态机、通告和虚拟路由器行为。"
+        }
+      ]
+    },
+    "MPLS": {
+      "recommended_hours": 12,
+      "summary": "掌握 MPLS 标签转发、LSP、LDP、标签分发、流量工程和运营商骨干网故障排查。",
+      "resources": [
+        {
+          "title": "RFC 3031 MPLS 架构规范",
+          "type": "互联网标准",
+          "url": "https://www.rfc-editor.org/rfc/rfc3031",
+          "provider": "IETF",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "RFC 3031 说明 MPLS 标签、转发等价类、LSP 和网络架构。"
+        }
+      ]
+    },
+    "IP": {
+      "recommended_hours": 10,
+      "summary": "学习 IPv4/IPv6 编址、子网、路由、分片、TTL、邻居发现和常用 IP 故障诊断。",
+      "resources": [
+        {
+          "title": "RFC 791 Internet Protocol 规范",
+          "type": "互联网标准",
+          "url": "https://www.rfc-editor.org/rfc/rfc791",
+          "provider": "IETF",
+          "difficulty": "入门",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "RFC 791 定义 IPv4 数据报、地址、分片和转发基本语义。"
+        }
+      ]
+    },
+    "MPLS VPN": {
+      "recommended_hours": 14,
+      "summary": "掌握 MPLS L3VPN 的 VRF、RD/RT、MP-BGP、PE/P 路由和跨站点 VPN 故障排查。",
+      "resources": [
+        {
+          "title": "RFC 4364 BGP/MPLS IP VPN 规范",
+          "type": "互联网标准",
+          "url": "https://www.rfc-editor.org/rfc/rfc4364",
+          "provider": "IETF",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "RFC 4364 定义 BGP/MPLS IP VPN 的 VPN-IPv4、VRF、路由区分符和传播机制。"
+        }
+      ]
+    },
+    "HTTPS": {
+      "recommended_hours": 8,
+      "summary": "学习 HTTPS 中的 TLS 握手、证书链、密钥协商、加密套件、验证、HSTS 和常见故障排查。",
+      "resources": [
+        {
+          "title": "MDN HTTPS 中文文档",
+          "type": "权威开发文档",
+          "url": "https://developer.mozilla.org/zh-CN/docs/Glossary/HTTPS",
+          "provider": "MDN",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "MDN 中文资料说明 HTTPS 通过 TLS 保护 HTTP 的机密性、完整性和身份认证。"
+        }
+      ]
+    },
+    "FreeCAD": {
+      "recommended_hours": 12,
+      "summary": "学习 FreeCAD 参数化建模、草图约束、零件与装配、工程图和 Python 自动化。",
+      "resources": [
+        {
+          "title": "FreeCAD 官方文档",
+          "type": "官方文档",
+          "url": "https://wiki.freecad.org/",
+          "provider": "FreeCAD",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "FreeCAD 官方 Wiki 覆盖工作台、参数化建模、装配、工程图和脚本。"
+        }
+      ]
+    },
+    "Ubuntu": {
+      "recommended_hours": 12,
+      "summary": "掌握 Ubuntu 安装、APT、用户权限、systemd、网络、存储、日志和服务器运维。",
+      "resources": [
+        {
+          "title": "Ubuntu 中文官方文档",
+          "type": "官方文档",
+          "url": "https://documentation.ubuntu.com/",
+          "provider": "Canonical",
+          "difficulty": "入门",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Canonical 官方文档介绍 Ubuntu 桌面、服务器、安装、软件包和系统管理。"
+        }
+      ]
+    },
+    "Minitab": {
+      "recommended_hours": 12,
+      "summary": "学习 Minitab 的描述统计、假设检验、回归、控制图、DOE 和质量改进分析。",
+      "resources": [
+        {
+          "title": "Minitab 中文支持文档",
+          "type": "官方文档",
+          "url": "https://support.minitab.com/zh-cn/minitab/",
+          "provider": "Minitab",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Minitab 中文支持中心提供统计分析、质量工具、图表和软件操作说明。"
+        }
+      ]
+    },
+    "HTK": {
+      "recommended_hours": 12,
+      "summary": "掌握 Hidden Markov Model Toolkit 的特征处理、HMM 训练、声学模型、网络和语音识别解码。",
+      "resources": [
+        {
+          "title": "HTK Speech Recognition Toolkit",
+          "type": "研究软件官方资料",
+          "url": "https://htk.eng.cam.ac.uk/",
+          "provider": "University of Cambridge",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "剑桥大学 HTK 官方站点提供工具包、用户手册和语音识别 HMM 建模资料。"
+        }
+      ]
+    },
+    "K2": {
+      "recommended_hours": 12,
+      "summary": "学习 k2 语音识别有限状态自动机工具包的 FSA/FST、可微运算、GPU 加速和解码图构建。",
+      "resources": [
+        {
+          "title": "k2 官方文档",
+          "type": "研究软件官方文档",
+          "url": "https://k2-fsa.github.io/k2/",
+          "provider": "k2 FSA",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "k2 官方文档介绍有限状态自动机、RaggedTensor、可微操作和语音识别集成。"
+        }
+      ]
+    },
+    "CAN FD": {
+      "recommended_hours": 10,
+      "summary": "掌握 CAN FD 的可变数据段、仲裁与数据相位、位速率切换、帧格式和错误处理。",
+      "resources": [
+        {
+          "title": "CAN FD 官方技术规范",
+          "type": "协议规范",
+          "url": "https://www.bosch-semiconductors.com/products/ip-modules/can-ip-modules/can-fd/",
+          "provider": "Bosch",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Bosch 官方资料介绍 CAN FD 帧格式、数据速率和兼容性设计。"
+        }
+      ]
+    },
+    "车载以太网": {
+      "recommended_hours": 12,
+      "summary": "学习车载以太网物理层、100BASE-T1/1000BASE-T1、TSN、诊断、交换和 EMC 设计。",
+      "resources": [
+        {
+          "title": "NXP 中国汽车以太网资料",
+          "type": "厂商技术资料",
+          "url": "https://www.nxp.com.cn/applications/automotive/networking/automotive-ethernet",
+          "provider": "NXP",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NXP 中国页面介绍汽车以太网 PHY、交换和车载网络应用。"
+        }
+      ]
+    },
+    "诊断协议": {
+      "recommended_hours": 12,
+      "summary": "掌握汽车 UDS 诊断服务、会话与安全访问、故障码、刷写流程和诊断通信时序。",
+      "resources": [
+        {
+          "title": "Vector UDS 诊断技术资料",
+          "type": "厂商技术资料",
+          "url": "https://www.vector.com/cn/zh/know-how/protocols/diagnostic-protocols/uds/",
+          "provider": "Vector",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Vector 中国资料介绍基于 ISO 14229 的 UDS 服务、诊断会话和 ECU 通信。"
+        }
+      ]
+    },
+    "同星总线工具": {
+      "recommended_hours": 10,
+      "summary": "学习同星智能总线工具的 CAN/LIN 报文监控、数据库解析、仿真、测试脚本和日志分析。",
+      "resources": [
+        {
+          "title": "同星智能官方产品资料",
+          "type": "厂商产品资料",
+          "url": "https://www.tosunai.com/",
+          "provider": "同星智能",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "同星智能官网介绍汽车总线分析、测试工具和 CAN/LIN 应用；具体软件功能以版本手册为准。"
+        }
+      ]
+    },
+    "Access": {
+      "recommended_hours": 10,
+      "summary": "掌握 Microsoft Access 表、查询、关系、窗体、报表、宏及 VBA 数据库应用。",
+      "resources": [
+        {
+          "title": "Microsoft Access 中文文档",
+          "type": "官方文档",
+          "url": "https://support.microsoft.com/zh-cn/access",
+          "provider": "Microsoft",
+          "difficulty": "入门",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "微软中文支持文档覆盖 Access 数据库、查询、窗体、报表和导入导出。"
+        }
+      ]
+    },
+    "Adams": {
+      "recommended_hours": 14,
+      "summary": "学习 MSC Adams 多体动力学建模、约束、载荷、运动、求解和结果后处理。",
+      "resources": [
+        {
+          "title": "MSC Adams 官方产品资料",
+          "type": "厂商产品资料",
+          "url": "https://hexagon.com/products/adams",
+          "provider": "Hexagon",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Hexagon 官方页面介绍 Adams 多体系统建模、动力学仿真和工程应用。"
+        }
+      ]
+    },
+    "ST": {
+      "recommended_hours": 10,
+      "summary": "学习 IEC 61131-3 Structured Text 的变量、控制结构、函数块、任务和 PLC 调试规范。",
+      "resources": [
+        {
+          "title": "IEC 61131-3 PLC 编程标准",
+          "type": "标准规范",
+          "url": "https://webstore.iec.ch/publication/4552",
+          "provider": "IEC",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "IEC 61131-3 定义 PLC 的 Structured Text、功能块、梯形图和程序组织单元。"
+        }
+      ]
+    },
+    "SCL": {
+      "recommended_hours": 12,
+      "summary": "掌握西门子 SCL 在 TIA Portal 中的变量、数组、循环、函数块、DB 和程序诊断。",
+      "resources": [
+        {
+          "title": "西门子 SCL 官方支持资料",
+          "type": "官方技术文档",
+          "url": "https://support.industry.siemens.com/cs/cn/zh/",
+          "provider": "Siemens",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "西门子工业支持中心提供 SIMATIC SCL、TIA Portal、功能块和调试文档。"
+        }
+      ]
+    },
+    "CodeWarrior": {
+      "recommended_hours": 12,
+      "summary": "学习 CodeWarrior 的嵌入式工程、编译器、调试器、烧录和 NXP/Motorola MCU 开发流程。",
+      "resources": [
+        {
+          "title": "NXP CodeWarrior 官方资料",
+          "type": "厂商官方文档",
+          "url": "https://www.nxp.com/design/software/development-software/codewarrior-development-tools:CODEWARRIOR",
+          "provider": "NXP",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NXP 官方页面介绍 CodeWarrior 开发工具、编译、调试和目标处理器支持。"
+        }
+      ]
+    },
+    "LabVIEW": {
+      "recommended_hours": 14,
+      "summary": "掌握 LabVIEW 虚拟仪器、数据流编程、DAQ、仪器通信、用户界面和并行任务。",
+      "resources": [
+        {
+          "title": "NI 中国 LabVIEW 文档",
+          "type": "官方文档",
+          "url": "https://www.ni.com/zh-cn/shop/labview.html",
+          "provider": "NI",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "NI 中国资料介绍 LabVIEW 图形化编程、测量自动化和硬件集成。"
+        }
+      ]
+    },
+    "Appium": {
+      "recommended_hours": 10,
+      "summary": "学习 Appium 移动端自动化的驱动、定位、手势、上下文、设备管理和测试框架集成。",
+      "resources": [
+        {
+          "title": "Appium 官方文档",
+          "type": "官方文档",
+          "url": "https://appium.io/docs/en/latest/",
+          "provider": "Appium",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Appium 文档覆盖驱动安装、会话、元素定位、移动端操作和多语言客户端。"
+        }
+      ]
+    },
+    "Python UIAutomator": {
+      "recommended_hours": 8,
+      "summary": "学习 Android UI Automator 的元素选择、跨应用操作、滚动、等待和 Python 自动化封装。",
+      "resources": [
+        {
+          "title": "Android UI Automator 官方文档",
+          "type": "官方文档",
+          "url": "https://developer.android.com/training/testing/other-components/ui-automator?hl=zh-cn",
+          "provider": "Google Android",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Android 中文文档介绍 UI Automator 的跨应用 UI 测试、选择器和设备操作。"
+        }
+      ]
+    },
+    "Cobbler": {
+      "recommended_hours": 10,
+      "summary": "掌握 Cobbler 的 PXE 裸机部署、发行版与配置文件、网络引导、模板和自动化装机。",
+      "resources": [
+        {
+          "title": "Cobbler 官方文档",
+          "type": "官方文档",
+          "url": "https://cobbler.readthedocs.io/en/latest/",
+          "provider": "Cobbler Project",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Cobbler 文档介绍网络安装服务、profile、system、模板和部署命令。"
+        }
+      ]
+    },
+    "Gurobi": {
+      "recommended_hours": 14,
+      "summary": "学习 Gurobi 线性、整数、二次规划建模、变量约束、参数调优和求解结果分析。",
+      "resources": [
+        {
+          "title": "Gurobi 官方文档",
+          "type": "官方文档",
+          "url": "https://www.gurobi.com/documentation/",
+          "provider": "Gurobi Optimization",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Gurobi 文档覆盖优化建模 API、求解器参数、MIP 和结果诊断。"
+        }
+      ]
+    },
+    "CPLEX": {
+      "recommended_hours": 14,
+      "summary": "掌握 IBM ILOG CPLEX 的线性/整数规划建模、Concert API、参数、割平面和求解报告。",
+      "resources": [
+        {
+          "title": "IBM CPLEX 官方文档",
+          "type": "官方文档",
+          "url": "https://www.ibm.com/docs/en/icos",
+          "provider": "IBM",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "IBM ILOG CPLEX Optimization Studio 文档介绍建模语言、API、求解和参数配置。"
+        }
+      ]
+    },
+    "CBC": {
+      "recommended_hours": 10,
+      "summary": "学习 COIN-OR CBC 开源混合整数规划求解器、模型输入、参数和求解结果解释。",
+      "resources": [
+        {
+          "title": "COIN-OR CBC 官方文档",
+          "type": "开源项目文档",
+          "url": "https://github.com/coin-or/Cbc",
+          "provider": "COIN-OR",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "COIN-OR 项目资料说明 CBC 的混合整数线性规划求解能力、接口和构建方式。"
+        }
+      ]
+    },
+    "SCIP": {
+      "recommended_hours": 12,
+      "summary": "掌握 SCIP 的整数规划、约束规划、分支定界、插件机制和优化模型调试。",
+      "resources": [
+        {
+          "title": "SCIP 官方文档",
+          "type": "官方文档",
+          "url": "https://www.scipopt.org/doc-",
+          "provider": "SCIP Optimization Suite",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "SCIP 官方站点提供求解器、建模接口、约束处理和插件开发文档。"
+        }
+      ]
+    },
+    "OR-Tools": {
+      "recommended_hours": 12,
+      "summary": "学习 OR-Tools 的线性/整数规划、CP-SAT、路由、排程、约束和 Python 建模接口。",
+      "resources": [
+        {
+          "title": "Google OR-Tools 官方文档",
+          "type": "官方文档",
+          "url": "https://developers.google.com/optimization?hl=zh-cn",
+          "provider": "Google",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "OR-Tools 中文文档覆盖 CP-SAT、线性规划、车辆路径、排程和多语言 API。"
+        }
+      ]
+    },
+    "Excel VBA": {
+      "recommended_hours": 10,
+      "summary": "掌握 Excel VBA 的对象模型、过程与函数、事件、工作表操作、数据处理和宏安全。",
+      "resources": [
+        {
+          "title": "Microsoft Excel VBA 文档",
+          "type": "官方文档",
+          "url": "https://learn.microsoft.com/zh-cn/office/vba/api/overview/excel",
+          "provider": "Microsoft",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "微软中文文档提供 Excel 对象模型、VBA 属性、方法和事件参考。"
+        }
+      ]
+    },
+    "WebRTC": {
+      "recommended_hours": 14,
+      "summary": "学习 WebRTC 的媒体采集、ICE、STUN/TURN、SDP、DTLS-SRTP、DataChannel 和连接诊断。",
+      "resources": [
+        {
+          "title": "WebRTC 官方项目文档",
+          "type": "官方文档",
+          "url": "https://webrtc.org/getting-started/overview",
+          "provider": "WebRTC",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "WebRTC 官方资料介绍实时音视频、连接建立、媒体和数据通道基础。"
+        }
+      ]
+    },
+    "GStreamer": {
+      "recommended_hours": 14,
+      "summary": "掌握 GStreamer 元素、管线、Caps、总线、插件、解码编码和实时媒体处理。",
+      "resources": [
+        {
+          "title": "GStreamer 官方文档",
+          "type": "官方文档",
+          "url": "https://gstreamer.freedesktop.org/documentation/",
+          "provider": "GStreamer",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "GStreamer 官方文档覆盖核心对象、管线、插件、音视频处理和应用开发。"
+        }
+      ]
+    },
+    "RTP": {
+      "recommended_hours": 10,
+      "summary": "学习 RTP/RTCP 的实时媒体包、时间戳、序列号、同步、抖动统计和传输控制。",
+      "resources": [
+        {
+          "title": "RFC 3550 RTP/RTCP 规范",
+          "type": "互联网标准",
+          "url": "https://www.rfc-editor.org/rfc/rfc3550",
+          "provider": "IETF",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "RFC 3550 定义 RTP 数据包、RTCP 统计、同步和实时媒体传输机制。"
+        }
+      ]
+    },
+    "RTMP": {
+      "recommended_hours": 10,
+      "summary": "掌握 RTMP 推流、握手、消息块、音视频封装、发布播放和直播故障排查。",
+      "resources": [
+        {
+          "title": "SRS 中文 RTMP 文档",
+          "type": "开源项目官方文档",
+          "url": "https://ossrs.net/lts/zh-cn/docs/v5/doc/rtmp",
+          "provider": "SRS",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "SRS 中文文档说明 RTMP 协议、推拉流、消息和直播服务器配置。"
+        }
+      ]
+    },
+    "ENVI": {
+      "recommended_hours": 12,
+      "summary": "学习 ENVI 遥感影像导入、预处理、分类、光谱分析、变化检测和结果制图。",
+      "resources": [
+        {
+          "title": "ENVI 官方产品资料",
+          "type": "厂商产品资料",
+          "url": "https://www.nv5geospatialsoftware.com/Products/ENVI",
+          "provider": "NV5 Geospatial",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "ENVI 官方产品页介绍遥感影像处理、光谱分析、分类和地理空间工作流。"
+        }
+      ]
+    },
+    "ERDAS": {
+      "recommended_hours": 12,
+      "summary": "学习 ERDAS IMAGINE 遥感影像处理、正射校正、分类、镶嵌、变化检测和空间分析。",
+      "resources": [
+        {
+          "title": "Hexagon ERDAS IMAGINE 官方资料",
+          "type": "厂商产品资料",
+          "url": "https://hexagon.com/products/erdas-imagine",
+          "provider": "Hexagon",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Hexagon 官方页面介绍 ERDAS IMAGINE 遥感处理和地理空间分析能力。"
+        }
+      ]
+    },
+    "ArcServer": {
+      "recommended_hours": 14,
+      "summary": "掌握 ArcGIS Server 服务发布、地图与要素服务、权限、缓存、REST API 和运维。",
+      "resources": [
+        {
+          "title": "Esri ArcGIS Server 中文文档",
+          "type": "官方文档",
+          "url": "https://enterprise.arcgis.com/zh-cn/server/",
+          "provider": "Esri",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Esri 中文企业文档覆盖 ArcGIS Server 发布、服务管理、缓存和安全。"
+        }
+      ]
+    },
+    "ArcSDE": {
+      "recommended_hours": 12,
+      "summary": "学习 ArcSDE/企业级地理数据库连接、版本管理、空间索引、编辑和数据库权限。",
+      "resources": [
+        {
+          "title": "Esri 企业级地理数据库中文文档",
+          "type": "官方文档",
+          "url": "https://enterprise.arcgis.com/zh-cn/geodatabase/",
+          "provider": "Esri",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Esri 文档介绍企业级地理数据库、数据库连接、版本和空间数据管理；ArcSDE 为历史产品称呼。"
+        }
+      ]
+    },
+    "GitLab CI": {
+      "recommended_hours": 12,
+      "summary": "掌握 GitLab CI/CD 的 .gitlab-ci.yml、Runner、阶段、缓存、制品、变量、环境和部署流水线。",
+      "resources": [
+        {
+          "title": "GitLab CI/CD 官方文档",
+          "type": "官方文档",
+          "url": "https://docs.gitlab.com/ee/ci/",
+          "provider": "GitLab",
+          "difficulty": "进阶",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "GitLab 文档覆盖流水线语法、Runner、作业、缓存、制品、环境和部署。"
+        }
+      ]
+    },
+    "VLAN": {
+      "recommended_hours": 8,
+      "summary": "学习 VLAN 划分、802.1Q 标签、Access/Trunk、Native VLAN、广播域和交换机故障排查。",
+      "resources": [
+        {
+          "title": "IEEE 802.1Q 官方资料",
+          "type": "网络标准",
+          "url": "https://www.ieee802.org/1/pages/802.1Q.html",
+          "provider": "IEEE 802.1",
+          "difficulty": "进阶",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "IEEE 802.1Q 规范定义 VLAN 标记、桥接和虚拟局域网相关机制。"
+        }
+      ]
+    },
+    "IPv6": {
+      "recommended_hours": 10,
+      "summary": "掌握 IPv6 地址、邻居发现、无状态配置、路由、扩展头、ICMPv6 和过渡技术。",
+      "resources": [
+        {
+          "title": "RFC 8200 IPv6 规范",
+          "type": "互联网标准",
+          "url": "https://www.rfc-editor.org/rfc/rfc8200",
+          "provider": "IETF",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "RFC 8200 定义 IPv6 基础报头、寻址和数据包处理语义。"
+        }
+      ]
+    },
+    "Valgrind": {
+      "recommended_hours": 10,
+      "summary": "掌握 Valgrind Memcheck 内存错误检测、泄漏分析、调用栈、线程检查和性能工具使用。",
+      "resources": [
+        {
+          "title": "Valgrind 官方文档",
+          "type": "官方文档",
+          "url": "https://valgrind.org/docs/manual/",
+          "provider": "Valgrind",
+          "difficulty": "进阶",
+          "estimated_hours": 10,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "Valgrind 手册介绍 Memcheck、Callgrind、线程检查和命令行分析方法。"
+        }
+      ]
+    },
+    "RIP": {
+      "recommended_hours": 8,
+      "summary": "学习 RIP 距离向量路由、跳数、定时器、水平分割、RIPv2 和路由收敛问题。",
+      "resources": [
+        {
+          "title": "RFC 2453 RIPv2 规范",
+          "type": "互联网标准",
+          "url": "https://www.rfc-editor.org/rfc/rfc2453",
+          "provider": "IETF",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "RFC 2453 定义 RIPv2 报文、路由更新、认证和 RIP 运行机制。"
+        }
+      ]
+    },
+    "DHCP": {
+      "recommended_hours": 8,
+      "summary": "掌握 DHCP Discover/Offer/Request/ACK、地址租约、选项、中继和地址冲突排查。",
+      "resources": [
+        {
+          "title": "RFC 2131 DHCP 规范",
+          "type": "互联网标准",
+          "url": "https://www.rfc-editor.org/rfc/rfc2131",
+          "provider": "IETF",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "RFC 2131 定义 DHCP 客户端状态机、租约、服务器和中继行为。"
+        }
+      ]
+    },
+    "NAT": {
+      "recommended_hours": 8,
+      "summary": "学习 NAT 地址转换、静态与动态映射、NAPT、连接跟踪、端口映射和网络排障。",
+      "resources": [
+        {
+          "title": "RFC 3022 传统 NAT 规范",
+          "type": "互联网标准",
+          "url": "https://www.rfc-editor.org/rfc/rfc3022",
+          "provider": "IETF",
+          "difficulty": "入门",
+          "estimated_hours": 8,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-24",
+          "evidence": "RFC 3022 说明基本 NAT、NAPT、地址映射和传输层连接处理。"
+        }
+      ]
+    },
+    "Dart": {
+      "recommended_hours": 18,
+      "summary": "面向对象、类型安全并支持声音式并发的通用编程语言，Flutter 使用它构建跨平台应用。",
+      "resources": [
+        {
+          "title": "Dart language tour",
+          "type": "官方文档",
+          "url": "https://dart.dev/language",
+          "provider": "Dart",
+          "difficulty": "入门",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-25",
+          "evidence": "Dart 官方语言文档覆盖类型、类、异步、库和并发等核心主题。"
+        }
+      ]
+    },
+    "Bound services overview": {
+      "recommended_hours": 12,
+      "summary": "Android 中通过绑定建立客户端与 Service 之间连接的应用组件机制，客户端可调用服务接口并接收生命周期回调。",
+      "resources": [
+        {
+          "title": "Android Bound services",
+          "type": "官方文档",
+          "url": "https://developer.android.com/develop/background-work/services/bound-services",
+          "provider": "Android Developers",
+          "difficulty": "入门",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-25",
+          "evidence": "Android 官方文档介绍绑定服务、Binder 接口、ServiceConnection 和生命周期管理。"
+        }
+      ]
+    },
+    "Protocol Buffers": {
+      "recommended_hours": 18,
+      "summary": "由 Google 设计的语言中立、平台中立的结构化数据序列化机制，通过 .proto schema 生成多语言类型和编码代码。",
+      "resources": [
+        {
+          "title": "Protocol Buffers Language Guide",
+          "type": "官方文档",
+          "url": "https://protobuf.dev/overview/",
+          "provider": "Google",
+          "difficulty": "入门",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-25",
+          "evidence": "Protocol Buffers 官方文档说明 schema、编码格式、代码生成和兼容性规则。"
+        }
+      ]
+    },
+    "digital logic design": {
+      "recommended_hours": 18,
+      "summary": "使用布尔代数、逻辑门和时序电路构造数字系统的基础工程学科。",
+      "resources": [
+        {
+          "title": "MIT 6.004 Computation Structures",
+          "type": "官方文档",
+          "url": "https://6004.mit.edu/",
+          "provider": "MIT",
+          "difficulty": "入门",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-25",
+          "evidence": "MIT 课程系统讲解数字逻辑、组合/时序电路、数据通路和硬件抽象。"
+        }
+      ]
+    },
+    "Hardware Description Language (HDL)": {
+      "recommended_hours": 18,
+      "summary": "用于以文本形式描述数字电路结构、行为和时序，并交由仿真、综合工具处理的硬件描述语言类别。",
+      "resources": [
+        {
+          "title": "IEEE 1800 SystemVerilog standard",
+          "type": "官方文档",
+          "url": "https://standards.ieee.org/ieee/1800/10775/",
+          "provider": "IEEE",
+          "difficulty": "入门",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-25",
+          "evidence": "IEEE SystemVerilog 标准定义硬件描述、验证、建模和 RTL 语义。"
+        }
+      ]
+    },
+    "supervised learning": {
+      "recommended_hours": 18,
+      "summary": "利用带标签样本学习输入到目标输出映射的机器学习范式，常用于分类和回归。",
+      "resources": [
+        {
+          "title": "Google Machine Learning Crash Course",
+          "type": "官方文档",
+          "url": "https://developers.google.cn/machine-learning/crash-course",
+          "provider": "Google Developers 中国站",
+          "difficulty": "入门",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-25",
+          "evidence": "课程覆盖监督学习、损失、梯度、泛化、分类和模型评估。"
+        }
+      ]
+    },
+    "object-oriented programming (OOP)": {
+      "recommended_hours": 18,
+      "summary": "以对象封装状态和行为，并通过抽象、封装、继承和多态组织软件结构的编程范式。",
+      "resources": [
+        {
+          "title": "Oracle Java Tutorials - Object-Oriented Programming Concepts",
+          "type": "官方文档",
+          "url": "https://docs.oracle.com/javase/tutorial/java/concepts/",
+          "provider": "Oracle",
+          "difficulty": "入门",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-25",
+          "evidence": "Oracle 官方教程介绍对象、类、继承、接口和封装等面向对象概念。"
+        }
+      ]
+    },
+    "Public-key cryptography": {
+      "recommended_hours": 18,
+      "summary": "使用公钥和私钥对实现加密、数字签名、密钥交换与身份认证的密码学方法。",
+      "resources": [
+        {
+          "title": "NIST Cryptographic Standards and Guidelines",
+          "type": "官方文档",
+          "url": "https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines",
+          "provider": "NIST",
+          "difficulty": "入门",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-25",
+          "evidence": "NIST 密码学标准与指南涵盖公钥算法、数字签名、密钥建立和安全参数。"
+        }
+      ]
+    },
+    "npm": {
+      "recommended_hours": 12,
+      "summary": "Node.js 生态的包管理器和注册表客户端，用于安装、发布、版本管理及运行 JavaScript 项目脚本。",
+      "resources": [
+        {
+          "title": "npm Documentation",
+          "type": "官方文档",
+          "url": "https://docs.npmjs.com/",
+          "provider": "npm",
+          "difficulty": "入门",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-25",
+          "evidence": "npm 官方文档覆盖包安装、package.json、脚本、发布和依赖管理。"
+        }
+      ]
+    },
+    "XML": {
+      "recommended_hours": 12,
+      "summary": "使用标签描述层次化数据的可扩展标记语言，强调数据结构和文档互操作而非固定展示标签。",
+      "resources": [
+        {
+          "title": "W3C XML 1.0",
+          "type": "官方文档",
+          "url": "https://www.w3.org/TR/xml/",
+          "provider": "W3C",
+          "difficulty": "入门",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-25",
+          "evidence": "W3C XML 规范定义 XML 文档语法、字符、元素、属性和良构性规则。"
+        }
+      ]
+    },
+    "无人机飞行操控": {
+      "recommended_hours": 24,
+      "summary": "学习多旋翼和固定翼无人机的飞行前检查、起飞、悬停、航线飞行、返航与降落，并在合规场地完成实操训练。",
+      "resources": [
+        {
+          "title": "PX4 中文官方文档",
+          "type": "官方文档",
+          "url": "https://docs.px4.io/main/zh/",
+          "provider": "PX4 Autopilot",
+          "difficulty": "入门",
+          "estimated_hours": 24,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-26",
+          "evidence": "PX4 中文官方文档提供飞行器配置、飞行模式、任务执行和安全操作等资料，可用于建立无人机飞行操控基础。"
+        }
+      ]
+    },
+    "无人机航线规划": {
+      "recommended_hours": 16,
+      "summary": "学习以航点、航高、速度、航向、作业区域和返航策略构建无人机任务，并理解航线参数对任务覆盖和安全的影响。",
+      "resources": [
+        {
+          "title": "PX4 中文官方文档",
+          "type": "官方文档",
+          "url": "https://docs.px4.io/main/zh/",
+          "provider": "PX4 Autopilot",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-26",
+          "evidence": "PX4 中文官方文档包含任务飞行、航点任务、飞行模式和安全参数等内容，可用于学习航线任务配置。"
+        }
+      ]
+    },
+    "无人机地面站与航电": {
+      "recommended_hours": 18,
+      "summary": "掌握地面站中的飞行器连接、任务上传、遥测状态查看、参数配置、返航和失联保护等基础操作。",
+      "resources": [
+        {
+          "title": "PX4 中文官方文档",
+          "type": "官方文档",
+          "url": "https://docs.px4.io/main/zh/",
+          "provider": "PX4 Autopilot",
+          "difficulty": "进阶",
+          "estimated_hours": 18,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-26",
+          "evidence": "PX4 中文官方文档覆盖飞控板配置、传感器校准、地面控制站使用和遥测相关主题。"
+        }
+      ]
+    },
+    "无人机组装调试与维护": {
+      "recommended_hours": 20,
+      "summary": "学习机体、动力、电源、螺旋桨和传感器的检查与装配，按制造商手册完成校准、固件维护和试飞前检查。",
+      "resources": [
+        {
+          "title": "PX4 中文官方文档",
+          "type": "官方文档",
+          "url": "https://docs.px4.io/main/zh/",
+          "provider": "PX4 Autopilot",
+          "difficulty": "进阶",
+          "estimated_hours": 20,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-26",
+          "evidence": "PX4 中文官方文档覆盖机架组装、飞控安装、传感器校准、动力系统配置和飞行前检查等基础主题。"
+        }
+      ]
+    },
+    "无人机飞行监控与故障排查": {
+      "recommended_hours": 16,
+      "summary": "学习通过遥测状态、告警信息和飞行记录识别低电量、定位、通信等异常，并按预案执行返航、降落和故障复盘。",
+      "resources": [
+        {
+          "title": "PX4 中文官方文档",
+          "type": "官方文档",
+          "url": "https://docs.px4.io/main/zh/",
+          "provider": "PX4 Autopilot",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-26",
+          "evidence": "PX4 中文官方文档覆盖遥测、故障保护、飞行日志和飞行器状态诊断等主题，可用于学习飞行监控与异常处置。"
+        }
+      ]
+    },
+    "无人机航空测绘与航摄": {
+      "recommended_hours": 24,
+      "summary": "学习航摄任务设计、像控点、影像重叠度、地面分辨率、外业采集和质量检查，建立可用于测绘处理的影像数据集。",
+      "resources": [
+        {
+          "title": "DJI Terra 官方产品页",
+          "type": "官方产品资料",
+          "url": "https://www.dji.com/cn/dji-terra",
+          "provider": "大疆行业应用",
+          "difficulty": "进阶",
+          "estimated_hours": 24,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-26",
+          "evidence": "DJI Terra 是大疆行业应用的航测与二维、三维重建软件；官方产品页说明其面向无人机航测数据处理和重建工作流。"
+        }
+      ]
+    },
+    "无人机任务载荷参数设置": {
+      "recommended_hours": 16,
+      "summary": "学习相机、倾斜相机和激光雷达等载荷的安装检查、参数配置、触发方式与飞行参数协同设置。",
+      "resources": [
+        {
+          "title": "PX4 中文官方文档",
+          "type": "官方文档",
+          "url": "https://docs.px4.io/main/zh/",
+          "provider": "PX4 Autopilot",
+          "difficulty": "进阶",
+          "estimated_hours": 16,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-26",
+          "evidence": "PX4 中文官方文档包含飞行器配置、传感器和任务执行等主题，可作为理解载荷接入、飞行器参数配置及任务协同的基础资料。"
+        }
+      ]
+    },
+    "无人机倾斜摄影建模": {
+      "recommended_hours": 24,
+      "summary": "学习倾斜摄影的影像采集条件、航线设计、空三处理、点云和模型重建、精度检查及成果导出。",
+      "resources": [
+        {
+          "title": "DJI Terra 官方产品页",
+          "type": "官方产品资料",
+          "url": "https://www.dji.com/cn/dji-terra",
+          "provider": "大疆行业应用",
+          "difficulty": "进阶",
+          "estimated_hours": 24,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-26",
+          "evidence": "DJI Terra 官方产品页说明其支持基于无人机影像的二维、三维重建，可作为学习倾斜摄影建模处理流程的厂商资料。"
+        }
+      ]
+    },
+    "无人机飞行数据处理": {
+      "recommended_hours": 14,
+      "summary": "学习导出、整理和核验飞行日志、遥测及任务数据，形成任务复盘、故障定位和作业归档所需的数据记录。",
+      "resources": [
+        {
+          "title": "PX4 中文官方文档",
+          "type": "官方文档",
+          "url": "https://docs.px4.io/main/zh/",
+          "provider": "PX4 Autopilot",
+          "difficulty": "进阶",
+          "estimated_hours": 14,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-26",
+          "evidence": "PX4 中文官方文档包含飞行日志和飞行器状态诊断主题，可用于学习飞行数据导出、分析和故障复盘。"
+        }
+      ]
+    },
+    "无人机飞行安全与法规": {
+      "recommended_hours": 12,
+      "summary": "学习无人驾驶航空器运行分类、飞行活动管理、人员责任、空域和安全要求，并结合实际机型手册执行飞行前风险控制。",
+      "resources": [
+        {
+          "title": "民用无人驾驶航空器综合管理平台（UOM）",
+          "type": "民航行业官方平台",
+          "url": "https://uom.caac.gov.cn/",
+          "provider": "中国民用航空局",
+          "difficulty": "入门",
+          "estimated_hours": 12,
+          "source_type": "official_or_authoritative",
+          "accessed_at": "2026-08-26",
+          "evidence": "UOM 是中国民用航空局的民用无人驾驶航空器综合管理平台，面向无人机实名登记、运行管理等民航监管业务。"
         }
       ]
     }

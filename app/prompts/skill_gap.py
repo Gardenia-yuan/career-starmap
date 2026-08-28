@@ -62,13 +62,42 @@ SKILL_GAP_IDENTIFIER_SYSTEM_PROMPT = """你是**技能差距识别助手**。对
 }
 """
 
-SKILL_GAP_IDENTIFIER_TASK_PROMPT = """## 用户简历技能摘要
-{resume_skills}
+SKILL_GAP_IDENTIFIER_TASK_PROMPT = """## 一、用户简历技能摘要
+规范技能列表：
+{technical_skills_json}
 
-## 目标岗位技能需求
+技能掌握程度：
+{technical_skill_levels_json}
+
+## 二、简历原文证据与结构化经历
+简历原文：
+{resume_raw_text}
+
+个人摘要：
+{resume_summary}
+
+证书：
+{resume_certifications_json}
+
+工作经历：
+{resume_experience_json}
+
+教育经历：
+{resume_education_json}
+
+项目经历：
+{resume_projects_json}
+
+## 三、目标岗位技能需求
 {skill_requirements_json}
 
 请逐项对比评估，返回差距分析结果。
+
+判断规则：
+1. 优先依据 technical_skill_levels 判断技能掌握程度；
+2. 技能出现在 technical_skills 但没有对应等级时，根据原文证据判断 current_level；
+3. 原文和结构化经历仅用于核验、补充上下文，不得凭空添加简历中没有证据的技能；
+4. 对每项目标岗位技能都输出一条差距分析结果。
 """
 
 LEARNING_PATH_SCHEDULER_SYSTEM_PROMPT = """你是**学习路径规划助手**。根据用户的技能差距分析结果，规划结构化的学习路径。

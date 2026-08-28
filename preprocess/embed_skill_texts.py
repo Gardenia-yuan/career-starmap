@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = ROOT / "data" / "learn_path_analysis" / "skill_embedding.json"
 DEFAULT_OUTPUT = ROOT / "data" / "learn_path_analysis" / "skill_embeddings.json"
 DEFAULT_ENV_FILE = ROOT / ".env"
+DEFAULT_EXISTING_OUTPUT = ROOT / "data" / "skill_embedding" / "skill_embedding_value.json"
 
 
 def load_input(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -114,12 +115,29 @@ def generate_output(
     }
 
 
+def append_missing_vectors(payload: dict[str, Any], existing_path: Path, client: OpenAIEmbeddings, model: str, batch_size: int) -> dict[str, Any]:
+    existing = json.loads(existing_path.read_text(encoding="utf-8")) if existing_path.is_file() else {"embeddings": []}
+    rows = list(existing.get("embeddings", []))
+    known = {str(x.get("id")) for x in rows if isinstance(x, dict)}
+    missing = [x for x in payload["embeddings"] if str(x.get("id")) not in known]
+    vectors = []
+    for start in range(0, len(missing), batch_size):
+        vectors.extend(client.embed_documents([x["embedding_text"] for x in missing[start:start + batch_size]]))
+    rows.extend({"id": x["id"], "skill": x["skill"], "embedding": v} for x, v in zip(missing, vectors))
+    dims = {len(x["embedding"]) for x in rows if x.get("embedding")}
+    if len(dims) != 1:
+        raise RuntimeError(f"embedding dimensions are inconsistent: {sorted(dims)}")
+    return {"schema_version": existing.get("schema_version", "1.0"), "source_file": payload.get("source_file", "skill_embedding_text.json"), "embedding_model": model, "skill_count": len(rows), "embedding_count": len(rows), "dimension": dims.pop(), "embeddings": rows}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="为技能文本生成 embedding 向量")
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT, help="技能文本 JSON")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="向量输出 JSON")
     parser.add_argument("--env-file", type=Path, default=DEFAULT_ENV_FILE, help=".env 路径")
     parser.add_argument("--batch-size", type=int, default=50, help="每次请求的文本数量")
+    parser.add_argument("--existing-output", type=Path, default=DEFAULT_EXISTING_OUTPUT)
+    parser.add_argument("--append", action="store_true")
     args = parser.parse_args()
 
     source_payload, records = load_input(args.input)
@@ -129,7 +147,7 @@ def main() -> None:
             f"输入声明 embedding_count={declared_count}，实际记录数为 {len(records)}"
         )
     client, model = load_embedding_client(args.env_file)
-    result = generate_output(records, client, model, args.batch_size, args.input.name)
+    result = append_missing_vectors(source_payload, args.existing_output, client, model, args.batch_size) if args.append else generate_output(records, client, model, args.batch_size, args.input.name)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

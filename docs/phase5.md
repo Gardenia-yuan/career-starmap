@@ -2,7 +2,7 @@
 
 ## 已完成内容
 
-- `LearningPathScheduler`：加载 `data/skills_dependency.toml` 与 `data/learning_resources.toml`，递归展开前置技能、检测依赖环、执行稳定的拓扑排序，并按学习深度生成阶段路径。
+- `LearningPathScheduler`：加载学习路径 JSON 证据目录，递归展开前置技能、检测依赖环、执行稳定的拓扑排序，并使用运行时技能嵌入进行阶段聚类。
 - `LearnerProfile`：从 `ResumeData` 和 `SkillGaps` 中构建目标岗位、已有技能、缺失技能、当前等级、优势技能和待学习前置技能。事实字段只来自已验证输入与 TOML。
 - `LearningPlanner`：先生成规则路径骨架，再按需调用 Agent 生成画像摘要、学习策略和阶段说明。LLM 输出只能更新描述字段；模型不可用或格式错误时自动回退到规则路径。
 - 学习路径 API：`POST /api/v1/plan/learning-path` 接收已有的 `GapAnalysisResponse`，返回同一份差距结果、`LearnerProfile` 和 `LearningPath`，不重复上传简历或调用差距分析。
@@ -10,9 +10,9 @@
 
 ## 数据格式
 
-`skills_dependency.toml` 保持已有的 `[prerequisites]` 和 `[clusters]` 结构，是技能学习顺序的唯一事实来源。
+`skill_dependencies_evidence.json` 是技能学习顺序的事实来源。
 
-`learning_resources.toml` 使用资源目录格式：
+`learning_resources_evidence.json` 使用资源目录格式：
 
 ```toml
 [skills."Python"]

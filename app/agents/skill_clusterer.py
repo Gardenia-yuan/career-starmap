@@ -27,14 +27,14 @@ class ConstrainedSkillClusterer:
 
     def __init__(
         self,
-        embedding_path: Path,
+        embedding_path: Path | None,
         prerequisites: dict[str, list[str]],
         *,
         max_groups: int = 8,
     ) -> None:
         self.max_groups = max(1, max_groups)
         self._prerequisites = prerequisites
-        self._embeddings = self._load_embeddings(embedding_path)
+        self._embeddings = self._load_embeddings(embedding_path) if embedding_path else {}
 
     @staticmethod
     def _load_embeddings(path: Path) -> dict[str, list[float]]:
@@ -61,8 +61,14 @@ class ConstrainedSkillClusterer:
                 vectors[skill.casefold()] = [float(value) for value in vector]
         return vectors
 
-    def cluster(self, ordered_skills: Iterable[str]) -> list[list[str]]:
+    def cluster(
+        self,
+        ordered_skills: Iterable[str],
+        embeddings: dict[str, list[float]] | None = None,
+    ) -> list[list[str]]:
         """Return dependency-safe groups in a valid learning order."""
+        if embeddings is not None:
+            self._embeddings = {str(name).casefold(): vector for name, vector in embeddings.items()}
         skills = list(dict.fromkeys(skill for skill in ordered_skills if skill.strip()))
         if not skills:
             return []
