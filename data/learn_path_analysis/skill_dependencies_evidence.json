@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-08-26",
+  "generated_at": "2026-08-29",
   "source_config": "rag/config.py",
   "skill_count": 566,
-  "covered_skill_count": 328,
+  "covered_skill_count": 333,
   "uncovered_skills": [
     "3ds Max",
     "5G",
@@ -249,7 +249,7 @@
     "evidence_policy": "Each relation is supported by an official documentation, tutorial, or official project page. Relations are recommendations and should be reviewed before being promoted to hard prerequisites.",
     "merge_note": "已将 LLM 审核文件中主证据表尚未收录的关系合并；按前置技能与目标技能去重，并为新增关系重新编号。"
   },
-  "relation_count": 329,
+  "relation_count": 353,
   "relations": [
     {
       "id": "dep-001",
@@ -3869,6 +3869,270 @@
       "evidence_title": "PX4 Flight Review",
       "evidence_url": "https://docs.px4.io/main/en/log/flight_review.html",
       "evidence": "PX4 官方 Flight Review 以飞行日志及其状态字段开展复盘分析。先理解飞控、地面站和遥测所记录的基本状态，能显著帮助学习者完成日志导出、指标解读和异常定位的入门练习。"
+    },
+    {
+      "id": "dep-536",
+      "prerequisite": ".NET",
+      "dependent": "ASP.NET MVC",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.86,
+      "evidence": ".NET提供运行时、项目结构、类库与配置等基础，ASP.NET MVC构建于其上；先掌握可明显帮助理解开发与排错。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-537",
+      "prerequisite": ".NET",
+      "dependent": "WPF",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.86,
+      "evidence": ".NET提供WPF所依赖的运行时、类库、程序集及C#基础；掌握这些概念有助于理解控件、数据绑定和事件，但不要求先掌握全部.NET。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-538",
+      "prerequisite": "C#",
+      "dependent": "EF Core",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.98,
+      "evidence": "EF Core以C#实体、LINQ、泛型和异步编程为基础；先掌握C#能显著帮助理解模型映射、查询及排错。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-539",
+      "prerequisite": ".NET",
+      "dependent": "EF Core",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.93,
+      "evidence": ".NET提供运行时、依赖注入和配置等基础，EF Core的DbContext、迁移与查询接口依赖这些概念，先学更易理解和排错。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-540",
+      "prerequisite": "Java",
+      "dependent": "Maven",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.86,
+      "evidence": "Maven主要管理Java项目的编译、测试、依赖与打包；Java源码结构、类路径和编译错误概念能显著提升配置理解与排错能力。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-541",
+      "prerequisite": "Microsoft Excel",
+      "dependent": "VBA",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.95,
+      "evidence": "VBA常以Excel对象模型、工作表和单元格操作为核心；先掌握Excel功能与术语可理解宏自动化、调试及代码效果。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-542",
+      "prerequisite": "Java",
+      "dependent": "Socket",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.9,
+      "evidence": "Socket编程需用Java语言实现网络API、流处理、并发与异常处理；先掌握Java可直接理解Socket接口并排错。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-543",
+      "prerequisite": ".NET",
+      "dependent": "Socket",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.93,
+      "evidence": ".NET提供Socket类库、异步编程模型及网络API，先掌握其运行时和工具链能明显降低学习Socket编程与排错难度。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-544",
+      "prerequisite": "HTTP",
+      "dependent": "Node.js",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.97,
+      "evidence": "HTTP是Node.js网络编程的核心基础，理解请求、响应、方法、状态码等概念能直接帮助使用其Web与客户端API并排错。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-545",
+      "prerequisite": "Linux",
+      "dependent": "Node.js",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.88,
+      "evidence": "Node.js开发常依赖Linux命令行、进程管理、文件权限与网络环境，先掌握Linux能明显帮助安装、运行和排错。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-546",
+      "prerequisite": "C++",
+      "dependent": "OpenGL",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.97,
+      "evidence": "OpenGL核心接口可由多种语言调用，但C++中的指针、内存、类型和工程调试能力普遍有助于理解与排错OpenGL程序。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-547",
+      "prerequisite": "C",
+      "dependent": "Socket",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.86,
+      "evidence": "Socket编程通常通过C的指针、内存、结构体、文件描述符和系统调用接口实现；先掌握C能显著降低网络API使用与排错门槛。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-548",
+      "prerequisite": "Spring",
+      "dependent": "Spring MVC",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.96,
+      "evidence": "Spring MVC建立在Spring IoC/DI、Bean生命周期、配置与组件管理之上；先掌握Spring能理解控制器注入、上下文及排错链路。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-549",
+      "prerequisite": "Linux",
+      "dependent": "Socket",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.88,
+      "evidence": "Linux提供进程、文件描述符、网络命令和系统调用等基础，能明显帮助理解Socket接口、调试连接及排查网络问题。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-550",
+      "prerequisite": "Java",
+      "dependent": "Selenium",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.93,
+      "evidence": "Selenium常通过Java WebDriver API编写自动化脚本；Java的语法、面向对象、异常处理和构建工具是实践与排错的直接前置。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-551",
+      "prerequisite": ".NET",
+      "dependent": "ASP.NET Core",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.96,
+      "evidence": "ASP.NET Core基于.NET运行时、SDK、CLI、依赖注入与基础类库；先掌握.NET能直接理解其项目结构、构建发布和调试链路。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-552",
+      "prerequisite": "HTTP",
+      "dependent": "RESTful",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.96,
+      "evidence": "RESTful API以HTTP的方法、状态码、URI、请求响应与无状态语义为核心约束；先掌握HTTP才能理解REST接口设计、调用和排错。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-553",
+      "prerequisite": "Python",
+      "dependent": "Socket",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.93,
+      "evidence": "Socket编程通常需用语言实现；先掌握Python的变量、函数、IO、异常和并发基础，才能理解并实践socket API及排错。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-554",
+      "prerequisite": "Swift",
+      "dependent": "iOS",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.9,
+      "evidence": "Swift是iOS应用开发中调用UIKit、SwiftUI及系统API的主要语言；先掌握语法、类型与内存模型能直接支撑实现和排错。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-555",
+      "prerequisite": "C",
+      "dependent": "GDB",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.93,
+      "evidence": "GDB调试需理解C的语法、内存布局、指针、栈帧和编译产物；这些概念直接决定断点、变量检查与崩溃排错能力。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-556",
+      "prerequisite": "HTTP",
+      "dependent": "HTTPS",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.98,
+      "evidence": "HTTPS是在HTTP语义与报文交互之上加入TLS加密、认证和完整性保护；理解请求响应、状态码与头部是配置和排错HTTPS的直接前置。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-557",
+      "prerequisite": "JavaScript",
+      "dependent": "Selenium",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.9,
+      "evidence": "Selenium常通过JavaScript绑定编写定位、等待、断言和调试；JS语法与DOM异步模型是实践前置。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-558",
+      "prerequisite": "HTML5",
+      "dependent": "Selenium",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.91,
+      "evidence": "Selenium依赖理解HTML的DOM结构、元素标签、属性和表单控件，才能可靠定位元素、编写断言并排查页面交互失败。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
+    },
+    {
+      "id": "dep-559",
+      "prerequisite": "C",
+      "dependent": "OpenGL",
+      "relation": "recommended_prerequisite",
+      "strength": "recommended",
+      "confidence": 0.9,
+      "evidence": "OpenGL常通过C/C++ API调用，需理解指针、内存、函数接口和编译链接；C是其底层编程实践的重要前置。",
+      "evidence_type": "llm_judgement",
+      "source": "skill_dependency_agent_judgements.jsonl"
     }
   ],
   "merge_summary": {

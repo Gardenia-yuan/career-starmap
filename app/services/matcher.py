@@ -32,6 +32,8 @@ DEFAULT_RERANK_BATCH_SIZE = 5
 DEFAULT_MAX_CONCURRENCY = 3
 DEFAULT_FIELD_CANDIDATE_K = 20
 DEFAULT_FUSED_CANDIDATE_K = 50
+RETRIEVAL_MODE_MULTI_FIELD_HYBRID = "multi_field_hybrid"
+RETRIEVAL_MODE_FULL_RESUME_VECTOR = "full_resume_vector"
 # Retrieval weights are applied only to the cross-field weighted RRF stage.
 # Work/project context carries role responsibilities and delivered outcomes,
 # so it should outweigh a bare list of technologies. The values are normalized
@@ -104,7 +106,14 @@ class JobMatcher:
         max_concurrency: int = DEFAULT_MAX_CONCURRENCY,
         field_candidate_k: int = DEFAULT_FIELD_CANDIDATE_K,
         fused_candidate_k: int = DEFAULT_FUSED_CANDIDATE_K,
+        retrieval_mode: str = RETRIEVAL_MODE_MULTI_FIELD_HYBRID,
+        preference_filter_enabled: bool = True,
     ) -> None:
+        if retrieval_mode not in {
+            RETRIEVAL_MODE_MULTI_FIELD_HYBRID,
+            RETRIEVAL_MODE_FULL_RESUME_VECTOR,
+        }:
+            raise ValueError(f"Unsupported retrieval mode: {retrieval_mode}")
         self.evidence_store = evidence_store
         self._no_llm = not use_llm
         self._llm: Any = None
@@ -113,6 +122,8 @@ class JobMatcher:
         self.max_concurrency = max(1, max_concurrency)
         self.field_candidate_k = max(1, field_candidate_k)
         self.fused_candidate_k = max(1, fused_candidate_k)
+        self.retrieval_mode = retrieval_mode
+        self.preference_filter_enabled = preference_filter_enabled
 
     def _get_rerank_agent(self) -> Optional[BaseAgent]:
         """Create the agent lazily so local ATS-only use does not need an API key."""
@@ -213,6 +224,12 @@ class JobMatcher:
         only rank is fused so backend score scales do not affect the result.
         """
         resume_text = get_resume_text(resume)
+        if self.retrieval_mode == RETRIEVAL_MODE_FULL_RESUME_VECTOR:
+            query = str(getattr(resume, "raw_text", "")).strip() or resume_text
+            if not query:
+                return resume_text, []
+            return resume_text, self.evidence_store.retrieve_vector_with_scores(query, k=top_k)
+
         queries = self._build_retrieval_queries(resume, target_role)
         if not queries:
             return resume_text, []
@@ -222,24 +239,45 @@ class JobMatcher:
         # other resume dimensions, while the final scoring pool stays bounded.
         fused_candidate_k = max(top_k * 5, self.fused_candidate_k)
         field_candidate_k = self.field_candidate_k
-        results_by_dimension = {
-            dimension: [
-                (record, score)
-                for record, score in self.evidence_store.retrieve_with_scores(
-                    query,
-                    k=field_candidate_k,
-                    candidate_k=field_candidate_k,
-                )
-                if matches_job_preferences(record, resume.job_preferences)
-            ]
-            for dimension, (query, _weight) in queries.items()
-        }
+        results_by_dimension = {}
+        for dimension, (query, _weight) in queries.items():
+            recalled = self.evidence_store.retrieve_with_scores(
+                query,
+                k=field_candidate_k,
+                candidate_k=field_candidate_k,
+            )
+            if self.preference_filter_enabled:
+                recalled = [
+                    (record, score)
+                    for record, score in recalled
+                    if matches_job_preferences(record, resume.job_preferences)
+                ]
+            results_by_dimension[dimension] = recalled
         fused = self._fuse_retrieval_results(
             results_by_dimension,
             queries,
             fused_candidate_k,
         )
         return resume_text, fused
+
+    def prefetch_retrieval_embeddings(
+        self,
+        resumes: Sequence[ResumeData],
+        target_role: Optional[str] = None,
+    ) -> None:
+        """Batch-embed retrieval queries without changing retrieval semantics."""
+        if self.retrieval_mode == RETRIEVAL_MODE_FULL_RESUME_VECTOR:
+            queries = [
+                str(getattr(resume, "raw_text", "")).strip() or get_resume_text(resume)
+                for resume in resumes
+            ]
+        else:
+            queries = [
+                query
+                for resume in resumes
+                for query, _weight in self._build_retrieval_queries(resume, target_role).values()
+            ]
+        self.evidence_store.prefetch_query_embeddings(queries)
 
     @staticmethod
     def _build_retrieval_queries(
@@ -408,19 +446,31 @@ class JobMatcher:
         hybrid_scores = _normalise_retrieval_scores(
             [score for _, score in retrieved_candidates]
         )
-        ats_results = {jd.evidence_id: compute_ats_score(resume, jd) for jd in candidates}
-        llm_outputs = await self.rerank_candidates(resume_text, candidates, target_role)
+        is_vector_baseline = self.retrieval_mode == RETRIEVAL_MODE_FULL_RESUME_VECTOR
+        ats_results = {} if is_vector_baseline else {
+            jd.evidence_id: compute_ats_score(resume, jd) for jd in candidates
+        }
+        llm_outputs = {} if is_vector_baseline else await self.rerank_candidates(
+            resume_text, candidates, target_role
+        )
         matches: list[JDMatchResult] = []
         for jd, hybrid_score in zip(candidates, hybrid_scores):
-            ats = ats_results[jd.evidence_id]
-            llm_output = llm_outputs.get(jd.evidence_id, {})
-            # When LLM is unavailable, ATS becomes the semantic-score fallback.
-            llm_score = _bounded_score(llm_output.get("overall_score"), ats["overall"])
-            overall = (
-                LLM_WEIGHT * llm_score
-                + ATS_WEIGHT * ats["overall"]
-                + HYBRID_WEIGHT * hybrid_score
+            ats = ats_results.get(
+                jd.evidence_id,
+                {"overall": 0.0, "skill_overlap": [], "missing_skills": []},
             )
+            llm_output = llm_outputs.get(jd.evidence_id, {})
+            if is_vector_baseline:
+                llm_score = 0.0
+                overall = hybrid_score
+            else:
+                # When LLM is unavailable, ATS becomes the semantic-score fallback.
+                llm_score = _bounded_score(llm_output.get("overall_score"), ats["overall"])
+                overall = (
+                    LLM_WEIGHT * llm_score
+                    + ATS_WEIGHT * ats["overall"]
+                    + HYBRID_WEIGHT * hybrid_score
+                )
             matches.append(
                 JDMatchResult(
                     evidence_id=jd.evidence_id,
@@ -465,6 +515,8 @@ __all__ = [
     "DEFAULT_RERANK_BATCH_SIZE",
     "DEFAULT_FIELD_CANDIDATE_K",
     "DEFAULT_FUSED_CANDIDATE_K",
+    "RETRIEVAL_MODE_MULTI_FIELD_HYBRID",
+    "RETRIEVAL_MODE_FULL_RESUME_VECTOR",
     "RETRIEVAL_FIELD_WEIGHTS",
     "LLM_WEIGHT",
     "ATS_WEIGHT",

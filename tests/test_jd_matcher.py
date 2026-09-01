@@ -19,6 +19,7 @@ from app.services.matcher import (
     HYBRID_WEIGHT,
     LLM_WEIGHT,
     JobMatcher,
+    RETRIEVAL_MODE_FULL_RESUME_VECTOR,
     _normalise_retrieval_scores,
 )
 from rag.evidence_store import EvidenceStore
@@ -31,13 +32,19 @@ class StubRetriever:
     def __init__(self) -> None:
         self.documents = []
         self.queries: list[tuple[str, int, int | None]] = []
+        self.vector_queries: list[tuple[str, int]] = []
         self.scores = [0.8, 0.4, 0.2]
+        self.vector_retriever = self
 
     def add_documents(self, documents):
         self.documents.extend(documents)
 
     def search_with_scores(self, query: str, k: int = 12, candidate_k: int | None = None):
         self.queries.append((query, k, candidate_k))
+        return list(zip(self.documents, self.scores, strict=False))[:k]
+
+    def get_relevant_documents(self, query: str, k: int = 3):
+        self.vector_queries.append((query, k))
         return list(zip(self.documents, self.scores, strict=False))[:k]
 
 
@@ -189,3 +196,32 @@ class TestThreeStageMatcher:
         result = JobMatcher(store, use_llm=False).match(ResumeData(), top_k=3)
         assert result.matches == []
         assert result.total_jds_considered == 0
+
+    def test_preference_filter_can_be_disabled_without_changing_query_fields(
+        self, resume: ResumeData, store: EvidenceStore
+    ) -> None:
+        resume_with_preferences = resume.model_copy(
+            update={"job_preferences": {"expected_work_city": "北京"}}
+        )
+        result = JobMatcher(
+            store,
+            use_llm=False,
+            preference_filter_enabled=False,
+        ).match(resume_with_preferences, top_k=2)
+
+        assert len(result.matches) == 2
+        assert len(store.retriever.queries) == 4
+
+    def test_full_resume_vector_mode_uses_one_raw_text_query(self, resume: ResumeData, store: EvidenceStore) -> None:
+        baseline_resume = resume.model_copy(update={"raw_text": "complete original resume text"})
+        result = JobMatcher(
+            store,
+            use_llm=True,
+            retrieval_mode=RETRIEVAL_MODE_FULL_RESUME_VECTOR,
+        ).match(baseline_resume, top_k=3, target_role="Ignored role")
+
+        assert store.retriever.vector_queries == [("complete original resume text", 3)]
+        assert store.retriever.queries == []
+        assert [item.match_score.overall for item in result.matches] == [100.0, 66.7, 0.0]
+        assert all(item.match_score.ats_score == 0.0 for item in result.matches)
+        assert all(item.match_score.llm_score == 0.0 for item in result.matches)

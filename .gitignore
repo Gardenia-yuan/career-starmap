@@ -17,6 +17,8 @@ data/pjf_baseline.db
 data/skill_embedding
 data/evaluation
 data/resume_cache
+data/chroma_db_unpruned_old
+data/resume_cache_old
 output/
 temp/
 tests/gap_analysis_results
@@ -24,3 +26,5 @@ tests/job_match_accuracy_test
 tests/job_match_accuracy_test_new
 tests/learning_path_results
 tests/resume_parse_accuracy_test
+tests/test_version_1
+tests/test_version_2
