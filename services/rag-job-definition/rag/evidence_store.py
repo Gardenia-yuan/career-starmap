@@ -56,18 +56,35 @@ class EvidenceStore:
         self.records.append(record)
         return True
 
-    def retrieve_with_scores(self, query: str, k: int = 12) -> list[tuple[JobRecord, float]]:
+    def retrieve_with_scores(
+        self,
+        query: str,
+        k: int = 12,
+        candidate_k: Optional[int] = None,
+    ) -> list[tuple[JobRecord, float]]:
         """唯一的召回入口。生成阶段请把返回值传给 ``generate_from_records``。"""
 
+        result_k = max(1, k)
+        retrieval_depth = max(result_k, candidate_k or result_k)
         search_with_scores = getattr(self.retriever, "search_with_scores", None)
         if callable(search_with_scores):
-            matches = search_with_scores(query, k=k)
+            try:
+                matches = search_with_scores(
+                    query,
+                    k=result_k,
+                    candidate_k=retrieval_depth,
+                )
+            except TypeError:
+                # Keep injected and legacy retrievers that only accept query/k.
+                matches = search_with_scores(query, k=result_k)
         else:
             # Backward compatibility for the original retriever contract and
             # lightweight injected test/offline retrievers.
             matches = (
                 (document, 1.0 / rank)
-                for rank, document in enumerate(self.retriever.search(query, k=k), start=1)
+                for rank, document in enumerate(
+                    self.retriever.search(query, k=result_k), start=1
+                )
             )
 
         seen, records = set(), []
@@ -84,6 +101,24 @@ class EvidenceStore:
     def retrieve(self, query: str, k: int = 12) -> list[JobRecord]:
         """仅返回 JobRecord 列表，忽略相关性分数。"""
         return [record for record, _ in self.retrieve_with_scores(query, k=k)]
+
+    def retrieve_vector_with_scores(
+        self, query: str, k: int = 12
+    ) -> list[tuple[JobRecord, float]]:
+        """Use the vector leg directly for reproducible vector-only baselines."""
+        vector_retriever = getattr(self.retriever, "vector_retriever", None)
+        search = getattr(vector_retriever, "get_relevant_documents", None)
+        if not callable(search):
+            return self.retrieve_with_scores(query, k=k)
+
+        seen: set[str] = set()
+        records: list[tuple[JobRecord, float]] = []
+        for document, score in search(query, k=max(1, k)):
+            record = JobRecord.from_document(document.metadata, document.page_content)
+            if record.evidence_id and record.evidence_id not in seen:
+                seen.add(record.evidence_id)
+                records.append((record, score))
+        return records
 
     @classmethod
     def build_skill_evidence(

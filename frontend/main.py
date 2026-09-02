@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import streamlit as st
 from frontend.config import config
+from frontend.components.resume_panel import render_global_resume_panel
 
 st.set_page_config(
     page_title=config.page_title,
@@ -19,6 +20,14 @@ page = st.sidebar.radio(
     ["岗位匹配", "人岗差距分析", "学习路径", "能力图谱"],
     index=0,
 )
+
+st.sidebar.checkbox(
+    "启用 JSON 结果导入",
+    value=False,
+    key="json_import_mode",
+)
+
+render_global_resume_panel()
 
 st.sidebar.markdown("---")
 st.sidebar.markdown("**PJF Baseline** v0.1.0")

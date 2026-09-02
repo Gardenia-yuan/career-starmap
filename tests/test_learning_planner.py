@@ -37,7 +37,7 @@ def test_profile_uses_resume_and_gap_facts() -> None:
     )
 
     assert profile.target_role == "云原生工程师"
-    assert profile.current_skills == ["Python", "Linux基础"]
+    assert profile.current_skills == ["Python", "Linux"]
     assert profile.missing_skills == ["Docker", "Kubernetes"]
     assert profile.existing_strengths == ["Python"]
     assert profile.prerequisite_skills_to_learn == []
@@ -47,7 +47,7 @@ def test_scheduler_expands_prerequisites_and_topologically_orders_them() -> None
     scheduler = LearningPathScheduler()
     route = scheduler._topological_route(["Kubernetes"], set())
 
-    assert route.index("Linux基础") < route.index("Docker") < route.index("Kubernetes")
+    assert route.index("Linux") < route.index("Docker") < route.index("Kubernetes")
 
 
 def test_current_skills_stop_prerequisite_expansion() -> None:
@@ -55,6 +55,25 @@ def test_current_skills_stop_prerequisite_expansion() -> None:
     route = scheduler._topological_route(["Kubernetes"], {"Linux基础"})
 
     assert route == ["Docker", "Kubernetes"]
+
+
+def test_mastered_skill_implies_its_prerequisites() -> None:
+    scheduler = LearningPathScheduler()
+
+    route = scheduler._topological_route(["TensorFlow"], {"PyTorch"})
+
+    assert route == ["TensorFlow"]
+
+
+def test_profile_current_skills_are_scanned_from_resume_source_text() -> None:
+    planner = LearningPlanner(use_llm=False)
+    profile = planner.build_learner_profile(
+        ResumeData(raw_text="项目使用 python3 和 PyTorch 完成模型训练。", technical_skills=[]),
+        "机器学习工程师",
+        [],
+    )
+
+    assert profile.current_skills == ["Python", "PyTorch"]
 
 
 def test_rule_path_groups_topics_and_binds_resources() -> None:
@@ -69,6 +88,8 @@ def test_rule_path_groups_topics_and_binds_resources() -> None:
     assert path.goal_role == "后端工程师"
     assert path.total_sessions >= 1
     assert any(topic.name == "Django" for session in path.sessions for topic in session.topics)
+    assert all(session.title == "" for session in path.sessions)
+    assert all(session.objectives == [] for session in path.sessions)
     django_topic = next(topic for session in path.sessions for topic in session.topics if topic.name == "Django")
     assert django_topic.resources[0].url.startswith("https://docs.djangoproject.com/")
     assert path.total_estimated_hours == sum(item.estimated_hours for item in path.sessions)
@@ -81,7 +102,7 @@ def test_unknown_skill_has_search_resource_fallback() -> None:
     topic = result.learning_path.sessions[0].topics[0]
     assert topic.name == "图神经网络"
     assert topic.resources[0].resource_type == "检索建议"
-    assert "google.com/search" in topic.resources[0].url
+    assert "www.baidu.com/s?wd=" in topic.resources[0].url
 
 
 class NarrativeAgent:

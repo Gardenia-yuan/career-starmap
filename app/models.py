@@ -9,6 +9,13 @@ from typing import Optional
 from pydantic import BaseModel, Field
 
 
+class LevelCurrent(str, Enum):
+    unlearned = "unlearned"
+    beginner = "beginner"
+    intermediate = "intermediate"
+    advanced = "advanced"
+
+
 # ── Resume ──
 
 class WorkExperience(BaseModel):
@@ -31,26 +38,30 @@ class Project(BaseModel):
     technologies: list[str] = Field(default_factory=list)
 
 
+class JobPreferences(BaseModel):
+    """Resume-supported job-selection constraints; unknown values stay empty."""
+
+    expected_work_city: str = ""
+    minimum_acceptable_salary: str = ""
+    education: str = ""
+    experience_duration: str = ""
+
+
 class ResumeData(BaseModel):
     summary: str = ""
     technical_skills: list[str] = Field(default_factory=list)
+    technical_skill_levels: dict[str, LevelCurrent] = Field(default_factory=dict)
     work_experience: list[WorkExperience] = Field(default_factory=list)
     education: list[Education] = Field(default_factory=list)
     projects: list[Project] = Field(default_factory=list)
     certifications: list[str] = Field(default_factory=list)
+    job_preferences: JobPreferences = Field(default_factory=JobPreferences)
     raw_text: str = ""
 
 
 # ── Skill Gap ──
 
 class LevelRequired(str, Enum):
-    beginner = "beginner"
-    intermediate = "intermediate"
-    advanced = "advanced"
-
-
-class LevelCurrent(str, Enum):
-    unlearned = "unlearned"
     beginner = "beginner"
     intermediate = "intermediate"
     advanced = "advanced"
@@ -96,11 +107,21 @@ class LearningResource(BaseModel):
     description: str = ""
 
 
+class SkillFeatures(BaseModel):
+    """Structured characteristics of one skill from the evidence catalog."""
+
+    brief: str = ""
+    value_proposition: str = ""
+    use_cases: list[str] = Field(default_factory=list)
+    core_topics: list[str] = Field(default_factory=list)
+
+
 class TopicItem(BaseModel):
     name: str
     description: str = ""
     estimated_minutes: int = 0
     resources: list[LearningResource] = Field(default_factory=list)
+    features: SkillFeatures | None = None
 
 
 class LearnerProfile(BaseModel):

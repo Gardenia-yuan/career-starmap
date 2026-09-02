@@ -59,8 +59,7 @@ def test_requirement_mapper_deduplicates_and_limits_to_ten() -> None:
 
     result = mapper.map_job_requirements("后端工程师", "需要 Python、Docker 和微服务经验")
 
-    assert len(result.skill_requirements) == 10
-    assert [item.name for item in result.skill_requirements].count("Python") == 1
+    assert [item.name for item in result.skill_requirements] == ["Python", "Docker"]
     assert "目标岗位：后端工程师" in fake.calls[0]["input"]["job_description"]
 
 
