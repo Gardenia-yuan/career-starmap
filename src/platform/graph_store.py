@@ -239,6 +239,108 @@ class GraphPublicationStore:
         value["remote_reserved"] = False
         return value
 
+    def reserve_direct(
+        self,
+        *,
+        source_record_id: str,
+        graph_payload: Mapping[str, Any],
+        remote_enabled: bool,
+    ) -> dict[str, Any]:
+        """Upsert one mutable source snapshot without changing review publications."""
+        payload = self._validate_payload(graph_payload)
+        serialized = json.dumps(payload, ensure_ascii=False, sort_keys=True)
+        review_item_id = f"normalized-jd:{source_record_id}"
+        with self._connection() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            existing = connection.execute(
+                """
+                SELECT * FROM graph_publications
+                WHERE review_item_id = ? AND review_version = 1
+                """,
+                (review_item_id,),
+            ).fetchone()
+            if existing is None:
+                publication_id = f"publication_{uuid.uuid4().hex}"
+                timestamp = datetime.now(UTC).isoformat()
+                remote_status = "pending" if remote_enabled else "not_configured"
+                remote_reserved = remote_enabled
+                connection.execute(
+                    """
+                    INSERT INTO graph_publications
+                        (publication_id, review_item_id, review_version, payload_json,
+                         remote_status, remote_detail_json, attempt_count,
+                         created_at, updated_at)
+                    VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        publication_id,
+                        review_item_id,
+                        serialized,
+                        remote_status,
+                        json.dumps(
+                            {"state": "reserved"} if remote_enabled else {},
+                            ensure_ascii=False,
+                            sort_keys=True,
+                        ),
+                        1 if remote_enabled else 0,
+                        timestamp,
+                        timestamp,
+                    ),
+                )
+                created = True
+                payload_updated = False
+            else:
+                publication_id = str(existing["publication_id"])
+                changed = str(existing["payload_json"]) != serialized
+                if changed and existing["remote_status"] == "pending":
+                    raise ValueError("direct graph snapshot update is already pending")
+                retry_remote = remote_enabled and existing["remote_status"] in {
+                    "failed",
+                    "not_configured",
+                }
+                remote_reserved = bool(changed and remote_enabled) or retry_remote
+                remote_status = (
+                    "pending"
+                    if remote_reserved
+                    else "not_configured"
+                    if changed
+                    else str(existing["remote_status"])
+                )
+                timestamp = datetime.now(UTC).isoformat()
+                if changed or remote_reserved:
+                    connection.execute(
+                        """
+                        UPDATE graph_publications
+                        SET payload_json = ?, remote_status = ?,
+                            remote_detail_json = ?,
+                            attempt_count = attempt_count + ?, updated_at = ?
+                        WHERE publication_id = ?
+                        """,
+                        (
+                            serialized,
+                            remote_status,
+                            json.dumps(
+                                {"state": "reserved"} if remote_reserved else {},
+                                ensure_ascii=False,
+                                sort_keys=True,
+                            ),
+                            1 if remote_reserved else 0,
+                            timestamp,
+                            publication_id,
+                        ),
+                    )
+                created = False
+                payload_updated = changed
+            row = connection.execute(
+                "SELECT * FROM graph_publications WHERE publication_id = ?",
+                (publication_id,),
+            ).fetchone()
+        value = self._row(row)
+        value["created"] = created
+        value["payload_updated"] = payload_updated
+        value["remote_reserved"] = remote_reserved
+        return value
+
     def get(self, *, review_item_id: str, review_version: int) -> dict[str, Any] | None:
         with self._connection() as connection:
             row = connection.execute(

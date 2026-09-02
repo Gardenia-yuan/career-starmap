@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 import unittest
 from collections import Counter
 from html.parser import HTMLParser
@@ -53,7 +54,7 @@ class PlatformStaticContractTests(unittest.TestCase):
             "/api/v1/resumes/upload",
             "/api/v1/matches/diagnose",
             "/api/v1/learning-paths",
-            "/api/v1/system/closed-loop",
+            "/api/v1/system/live-analysis",
             "/api/v1/graph/explore",
         }
         self.assertEqual(
@@ -77,6 +78,14 @@ class PlatformStaticContractTests(unittest.TestCase):
         self.assertIn('aria-live="polite"', self.html)
         self.assertIn(":focus-visible", self.styles)
         self.assertIn("prefers-reduced-motion", self.styles)
+
+    def test_discovery_displays_the_full_normalized_data_scope(self) -> None:
+        collector = _IdCollector()
+        collector.feed(self.html)
+
+        self.assertIn("analysis-scope", collector.ids)
+        self.assertIn('q("#analysis-scope")', self.script)
+        self.assertIn("normalized_jd_count", self.script)
 
     def test_starmap_design_tokens_and_accessibility_guards_are_present(
         self,
@@ -104,6 +113,96 @@ class PlatformStaticContractTests(unittest.TestCase):
         )
         self.assertIn("#panorama-graph", self.styles)
         self.assertIn("--graph-night:", self.styles)
+
+    def test_graph_node_circle_uses_the_radius_derived_for_its_entity_type(
+        self,
+    ) -> None:
+        """Catch undefined SVG radius variables before the browser renders a graph."""
+
+        javascript = r"""
+global.document = { addEventListener() {} };
+global.__STARMAP_TEST_HOOK__ = {};
+require('./src/platform/static/app.js');
+const assert = require('node:assert/strict');
+assert.deepEqual(
+  global.__STARMAP_TEST_HOOK__.graphNodeCircleAttributes({ label: 'Position' }),
+  { r: 32 }
+);
+assert.deepEqual(
+  global.__STARMAP_TEST_HOOK__.graphNodeCircleAttributes({ label: 'Job' }),
+  { r: 32 }
+);
+assert.deepEqual(
+  global.__STARMAP_TEST_HOOK__.graphNodeCircleAttributes({ label: 'Skill' }),
+  { r: 15 }
+);
+assert.deepEqual(
+  global.__STARMAP_TEST_HOOK__.graphNodeCircleAttributes({ label: 'Framework' }),
+  { r: 14 }
+);
+"""
+        result = subprocess.run(
+            ["node", "-e", javascript],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_evolution_role_filter_and_real_explorer_selection_are_behavioral(self) -> None:
+        javascript = r"""
+global.document = { addEventListener() {} };
+global.__STARMAP_TEST_HOOK__ = {};
+require('./src/platform/static/app.js');
+const assert = require('node:assert/strict');
+const hooks = global.__STARMAP_TEST_HOOK__;
+const changes = [
+  { standard_job_name: 'Java开发工程师', item_name: 'Spring', baseline_years: [2022, 2023, 2024, 2025], target_year: 2026 },
+  { standard_job_name: 'Python开发工程师', item_name: 'FastAPI' },
+  { standard_job_name: 'Python开发工程师', item_name: 'PyTorch' },
+];
+const summaries = [
+  { standard_job_name: '算法工程师', baseline_years: [2024, 2025], target_year: 2026, analysis_status: '样本不足' },
+];
+assert.deepEqual(hooks.evolutionRoles(changes, summaries), ['算法工程师', 'Java开发工程师', 'Python开发工程师']);
+assert.deepEqual(hooks.evolutionRoleOptions([], [
+  { standard_job_id: 'job_a', standard_job_name: '算法工程师' },
+  { standard_job_id: 'job_b', standard_job_name: '算法工程师' },
+]), [
+  { key: 'job_a', name: '算法工程师' },
+  { key: 'job_b', name: '算法工程师' },
+]);
+assert.deepEqual(
+  hooks.filterEvolutionChanges(changes, 'Python开发工程师').map((item) => item.item_name),
+  ['FastAPI', 'PyTorch'],
+);
+assert.equal(hooks.filterEvolutionChanges(changes, '').length, 3);
+assert.deepEqual(hooks.evolutionWindowForRole({ evolution: { changes, summaries } }, '算法工程师'), {
+  historical: [2024, 2025], current: 2026,
+});
+assert.deepEqual(hooks.graphPointerDelta({ x: 200, y: 100 }, { x: 0, y: 0 }, 2), { x: 100, y: 50 });
+const selected = hooks.selectExplorerGraph({
+  graph_source: 'empty',
+  published_graph: { nodes: [], relationships: [] },
+  latest_preview_graph: { nodes: [{ label: 'Job', key: 'demo' }], relationships: [] },
+});
+assert.equal(selected.nodes.length, 0);
+"""
+        result = subprocess.run(
+            ["node", "-e", javascript],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn(".slice(0, 18)", self.script)
+        self.assertIn('"data-from-key"', self.script)
+        self.assertIn('"pointercancel"', self.script)
+        self.assertIn("getScreenCTM().inverse()", self.script)
 
     def test_diagnosis_exposes_accessible_dependency_and_grouped_learning_views(
         self,

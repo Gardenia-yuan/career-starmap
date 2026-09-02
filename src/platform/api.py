@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 import os
 import re
+from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
@@ -19,6 +21,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.staticfiles import StaticFiles
 
 from src.integration.normalized_jd_store import NormalizedJDStore
+from src.integration.direct_jd_graph import DirectJDGraphMaterializer
 from src.integration.source_hub_cleaning import SourceHubCleaningBridge
 from src.platform.closed_loop import ClosedLoopService
 from src.platform.graph_store import GraphPublicationStore
@@ -43,6 +46,7 @@ from src.resume.parser import (
 from src.resume.json_import import parse_json_bytes
 
 ROOT = Path(__file__).resolve().parents[2]
+LOGGER = logging.getLogger("career_starmap.platform")
 STATIC_INDEX = Path(__file__).resolve().parent / "static" / "index.html"
 SERVICE = PlatformService(
     dictionary_version=os.getenv("CAREER_DICTIONARY_VERSION", "production")
@@ -222,6 +226,23 @@ class ReviewUpdateRequest(BaseModel):
     payload_patch: dict[str, Any] = Field(default_factory=dict)
 
 
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    materializer = DirectJDGraphMaterializer(
+        graph_store=GRAPH_STORE,
+        kg_api_url=os.getenv("CAREER_KG_API_URL", ""),
+        graph_import_token=os.getenv("CAREER_GRAPH_IMPORT_TOKEN", ""),
+    )
+    result = await materializer.backfill(NORMALIZED_JD_STORE)
+    LOGGER.info(
+        "normalized JD graph backfill total=%s materialized=%s failed=%s",
+        result["total"],
+        result["materialized"],
+        result["failed"],
+    )
+    yield
+
+
 app = FastAPI(
     title="职海星图统一平台 API",
     version="1.1.0",
@@ -229,6 +250,7 @@ app = FastAPI(
         "七层系统的统一演示接口：简历解析、人岗匹配、学习路径、可信度、"
         "图谱预览和人工审核。"
     ),
+    lifespan=lifespan,
 )
 
 origins = [
@@ -419,6 +441,20 @@ def run_closed_loop(request: ClosedLoopRunRequest) -> dict[str, Any]:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
+@app.post("/api/v1/system/live-analysis", status_code=201)
+def run_live_analysis() -> dict[str, Any]:
+    """Analyze every persisted normalized JD without creating review work."""
+    try:
+        records = NORMALIZED_JD_STORE.list_all_records()
+        result = CLOSED_LOOP_SERVICE.run(
+            normalized_records=records,
+            compact=True,
+        )
+        return response(result, message="live_analysis_completed", code=201)
+    except (TypeError, ValueError, RuntimeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
 @app.get("/api/v1/system/runs")
 def list_closed_loop_runs(
     limit: int = Query(default=20, ge=1, le=100),
@@ -434,8 +470,24 @@ def get_closed_loop_run(run_id: str) -> dict[str, Any]:
         raise HTTPException(status_code=404, detail="闭环运行记录不存在") from exc
 
 
+def configured_kg_api_url() -> str | None:
+    value = os.getenv("CAREER_KG_API_URL", "").strip().rstrip("/")
+    return value or None
+
+
+async def kg_graph_get(path: str, *, params: dict[str, Any] | None = None) -> Any:
+    kg_api_url = configured_kg_api_url()
+    if not kg_api_url:
+        raise RuntimeError("Neo4j API is not configured")
+    async with httpx.AsyncClient(timeout=8) as client:
+        result = await client.get(f"{kg_api_url}{path}", params=params)
+        result.raise_for_status()
+        payload = result.json()
+    return payload.get("data", payload)
+
+
 @app.get("/api/v1/graph/explore")
-def explore_graph() -> dict[str, Any]:
+async def explore_graph() -> dict[str, Any]:
     runs = PIPELINE_RUN_STORE.list(limit=1)
     latest_preview: dict[str, Any] | None = None
     latest_run_id: str | None = None
@@ -443,12 +495,224 @@ def explore_graph() -> dict[str, Any]:
         latest = PIPELINE_RUN_STORE.get(runs[0]["run_id"])["result"]
         latest_preview = latest.get("graph")
         latest_run_id = latest.get("run_id")
+    published_graph = GRAPH_STORE.merged_graph()
+    graph_source = "published_store" if published_graph.get("nodes") else "empty"
+    if configured_kg_api_url():
+        try:
+            published_graph = await kg_graph_get(
+                "/integration/graph/explore",
+                params={"depth": 2, "max_nodes": 80},
+            )
+            graph_source = "neo4j"
+        except (httpx.HTTPError, RuntimeError, ValueError):
+            pass
     return response(
         {
-            "published_graph": GRAPH_STORE.merged_graph(),
+            "published_graph": published_graph,
             "latest_preview_graph": latest_preview,
             "latest_run_id": latest_run_id,
             "publications": GRAPH_STORE.list(limit=20),
+            "graph_source": graph_source,
+        }
+    )
+
+
+def _active_exploration_graph() -> dict[str, Any]:
+    """Return the same graph source used by the public explorer."""
+
+    published = GRAPH_STORE.merged_graph()
+    if published.get("nodes"):
+        return published
+    runs = PIPELINE_RUN_STORE.list(limit=1)
+    if not runs:
+        return {"schema_version": "1.0", "nodes": [], "relationships": []}
+    latest = PIPELINE_RUN_STORE.get(runs[0]["run_id"])["result"]
+    return latest.get("graph") or {
+        "schema_version": "1.0",
+        "nodes": [],
+        "relationships": [],
+    }
+
+
+@app.get("/api/v1/graph/search")
+async def search_graph_entities(
+    query: str = Query(min_length=1, max_length=200),
+    limit: int = Query(default=20, ge=1, le=50),
+) -> dict[str, Any]:
+    """Search only the real published/latest graph currently available."""
+
+    normalized = query.strip().casefold()
+    if configured_kg_api_url():
+        try:
+            nodes = await kg_graph_get(
+                "/integration/graph/search",
+                params={"query": query.strip(), "limit": limit},
+            )
+            return response({"query": query.strip(), "nodes": nodes, "graph_source": "neo4j"})
+        except (httpx.HTTPError, RuntimeError, ValueError):
+            pass
+    graph = _active_exploration_graph()
+    matches: list[tuple[int, str, dict[str, Any]]] = []
+    for node in graph.get("nodes") or []:
+        properties = node.get("properties") or {}
+        name = str(properties.get("name") or properties.get("title") or "")
+        values = [
+            name,
+            str(node.get("label") or ""),
+            str(properties.get("category") or ""),
+            *(str(alias) for alias in properties.get("aliases") or []),
+        ]
+        haystack = " ".join(values).casefold()
+        if normalized not in haystack:
+            continue
+        score = 0 if name.casefold() == normalized else 1 if name.casefold().startswith(normalized) else 2
+        matches.append((score, name, node))
+    matches.sort(key=lambda item: (item[0], item[1]))
+    return response({"query": query.strip(), "nodes": [item[2] for item in matches[:limit]]})
+
+
+@app.get("/api/v1/graph/paths")
+async def graph_paths(
+    start_key: str = Query(min_length=1, max_length=256),
+    end_key: str = Query(min_length=1, max_length=256),
+) -> dict[str, Any]:
+    """Return a shortest path from the active graph without synthesizing edges."""
+
+    if configured_kg_api_url():
+        try:
+            graph = await kg_graph_get(
+                "/integration/graph/paths",
+                params={"start_key": start_key, "end_key": end_key, "limit": 3},
+            )
+            return response({**graph, "graph_source": "neo4j"})
+        except (httpx.HTTPError, RuntimeError, ValueError):
+            pass
+    graph = _active_exploration_graph()
+    nodes = {
+        str(node.get("key") or node.get("id") or ""): node
+        for node in graph.get("nodes") or []
+    }
+    if start_key not in nodes or end_key not in nodes:
+        raise HTTPException(status_code=404, detail="图谱路径端点不存在")
+    adjacency: dict[str, list[tuple[str, dict[str, Any]]]] = {}
+    for relation in graph.get("relationships") or []:
+        source = str((relation.get("from") or {}).get("key") or "")
+        target = str((relation.get("to") or {}).get("key") or "")
+        if source and target:
+            adjacency.setdefault(source, []).append((target, relation))
+            adjacency.setdefault(target, []).append((source, relation))
+    queue = [start_key]
+    previous: dict[str, str | None] = {start_key: None}
+    previous_relation: dict[str, dict[str, Any]] = {}
+    while queue and end_key not in previous:
+        current = queue.pop(0)
+        for neighbor, relation in adjacency.get(current, []):
+            if neighbor in previous:
+                continue
+            previous[neighbor] = current
+            previous_relation[neighbor] = relation
+            queue.append(neighbor)
+    if end_key not in previous:
+        return response(
+            {"schema_version": "1.0", "nodes": [], "relationships": [], "path_count": 0}
+        )
+    path_keys: list[str] = []
+    path_relationships: list[dict[str, Any]] = []
+    cursor: str | None = end_key
+    while cursor is not None:
+        path_keys.append(cursor)
+        if cursor in previous_relation:
+            path_relationships.append(previous_relation[cursor])
+        cursor = previous[cursor]
+    path_keys.reverse()
+    path_relationships.reverse()
+    return response(
+        {
+            "schema_version": "1.0",
+            "nodes": [nodes[key] for key in path_keys],
+            "relationships": path_relationships,
+            "path_count": 1,
+        }
+    )
+
+
+@app.get("/api/v1/graph/neighbors/{node_key}")
+async def graph_neighbors(
+    node_key: str,
+    depth: int = Query(default=1, ge=1, le=2),
+    max_nodes: int = Query(default=80, ge=2, le=200),
+    run_id: str | None = Query(default=None, min_length=1, max_length=128),
+) -> dict[str, Any]:
+    """Return a bounded 1–2 hop neighborhood for progressive graph expansion."""
+
+    if not run_id and configured_kg_api_url():
+        try:
+            graph = await kg_graph_get(
+                f"/integration/graph/neighbors/{node_key}",
+                params={"depth": depth, "max_nodes": max_nodes},
+            )
+            return response({**graph, "focus_node_key": node_key, "depth": depth, "graph_source": "neo4j"})
+        except (httpx.HTTPError, RuntimeError, ValueError):
+            pass
+    if run_id:
+        try:
+            graph = PIPELINE_RUN_STORE.get(run_id)["result"].get("graph") or {}
+        except PipelineRunNotFound as exc:
+            raise HTTPException(status_code=404, detail="图谱分析快照不存在") from exc
+    else:
+        graph = _active_exploration_graph()
+    nodes = graph.get("nodes") or []
+    relationships = graph.get("relationships") or []
+    node_by_key = {
+        str(node.get("key") or node.get("id") or ""): node
+        for node in nodes
+        if isinstance(node, dict)
+    }
+    if node_key not in node_by_key:
+        raise HTTPException(status_code=404, detail="图谱节点不存在")
+
+    adjacency: dict[str, list[tuple[str, dict[str, Any]]]] = {}
+    for relation in relationships:
+        if not isinstance(relation, dict):
+            continue
+        source = str((relation.get("from") or {}).get("key") or "")
+        target = str((relation.get("to") or {}).get("key") or "")
+        if not source or not target:
+            continue
+        adjacency.setdefault(source, []).append((target, relation))
+        adjacency.setdefault(target, []).append((source, relation))
+
+    selected = {node_key}
+    frontier = {node_key}
+    for _ in range(depth):
+        next_frontier: set[str] = set()
+        for current in sorted(frontier):
+            for neighbor, _relation in adjacency.get(current, []):
+                if neighbor in selected:
+                    continue
+                if len(selected) >= max_nodes:
+                    break
+                selected.add(neighbor)
+                next_frontier.add(neighbor)
+        frontier = next_frontier
+        if not frontier or len(selected) >= max_nodes:
+            break
+
+    neighborhood_relationships = [
+        relation
+        for relation in relationships
+        if str((relation.get("from") or {}).get("key") or "") in selected
+        and str((relation.get("to") or {}).get("key") or "") in selected
+    ]
+    return response(
+        {
+            "schema_version": "1.0",
+            "focus_node_key": node_key,
+            "run_id": run_id,
+            "depth": depth,
+            "nodes": [node_by_key[key] for key in selected if key in node_by_key],
+            "relationships": neighborhood_relationships,
+            "truncated": len(selected) >= max_nodes,
         }
     )
 

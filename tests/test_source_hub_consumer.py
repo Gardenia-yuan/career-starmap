@@ -64,6 +64,20 @@ class FakeSourceHub:
         return self.value
 
 
+class FakeGraphMaterializer:
+    def __init__(self, error: Exception | None = None) -> None:
+        self.error = error
+        self.calls: list[tuple[str, dict[str, Any]]] = []
+
+    async def materialize(
+        self, *, raw_job_version_id: str, record: dict[str, Any]
+    ) -> dict[str, Any]:
+        self.calls.append((raw_job_version_id, record))
+        if self.error is not None:
+            raise self.error
+        return {"created": True}
+
+
 def event_fields(event_id: str = "outbox-1") -> dict[str, str]:
     return {
         "outbox_event_id": event_id,
@@ -93,6 +107,7 @@ class SourceHubConsumerTests(unittest.IsolatedAsyncioTestCase):
         source_hub: FakeSourceHub,
         *,
         max_attempts: int = 2,
+        graph_materializer: FakeGraphMaterializer | None = None,
     ) -> CleaningStreamConsumer:
         return CleaningStreamConsumer(
             redis=self.redis,  # type: ignore[arg-type]
@@ -100,6 +115,7 @@ class SourceHubConsumerTests(unittest.IsolatedAsyncioTestCase):
             bridge=SourceHubCleaningBridge(),
             source_hub=source_hub,  # type: ignore[arg-type]
             settings=ConsumerSettings(max_attempts=max_attempts),
+            graph_materializer=graph_materializer,
         )
 
     async def test_success_is_persisted_acked_and_idempotent(self) -> None:
@@ -127,6 +143,17 @@ class SourceHubConsumerTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await consumer._process("2-0", fields), "ignored")
         self.assertEqual(self.redis.acked, ["2-0"])
 
+    async def test_graph_is_materialized_before_event_becomes_terminal(self) -> None:
+        materializer = FakeGraphMaterializer(RuntimeError("neo4j unavailable"))
+        consumer = self.consumer(FakeSourceHub(wrapper()), graph_materializer=materializer)
+
+        self.assertEqual(await consumer._process("4-0", event_fields()), "retrying")
+
+        self.assertEqual(materializer.calls[0][0], "version-1")
+        self.assertIsNone(self.store.get_normalized("version-1"))
+        self.assertEqual(self.store.event("outbox-1")["status"], "retrying")
+        self.assertEqual(self.redis.acked, [])
+
     async def test_failure_retries_then_dead_letters_and_acks(self) -> None:
         consumer = self.consumer(FakeSourceHub(RuntimeError("temporary failure")))
 
@@ -140,6 +167,24 @@ class SourceHubConsumerTests(unittest.IsolatedAsyncioTestCase):
 
 
 class NormalizedJDStoreTests(unittest.TestCase):
+    def test_list_all_records_reads_every_page_without_client_limit(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            store = NormalizedJDStore(Path(directory) / "normalized.db")
+            for index in range(7):
+                store.upsert_normalized(
+                    raw_job_version_id=f"version-{index}",
+                    raw_job_id=f"raw-{index}",
+                    source_name="source-a",
+                    record={"jd_id": f"JD{index}", "year": 2021 + index % 6},
+                )
+
+            records = store.list_all_records(page_size=3)
+
+            self.assertEqual(len(records), 7)
+            self.assertEqual({record["jd_id"] for record in records}, {
+                f"JD{index}" for index in range(7)
+            })
+
     def test_same_version_is_upserted_without_duplicate_rows(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             store = NormalizedJDStore(Path(directory) / "normalized.db")

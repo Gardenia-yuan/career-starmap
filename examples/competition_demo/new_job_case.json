@@ -37,7 +37,7 @@
     "credibility_score": 0.62,
     "decision_source": "skill_anchor_guardrail",
     "demand_strength_score": 0.75,
-    "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：RAG、FastAPI、LangChain、Python、LangGraph",
+    "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：FastAPI、LangGraph、LangChain、RAG、Python",
     "evidence_ids": [
       "CAND_AUTO_001_EV01",
       "CAND_AUTO_001_EV02",
@@ -66,11 +66,11 @@
       "JD2026_54DD5AE5B6E079"
     ],
     "required_skills": [
-      "RAG",
       "FastAPI",
+      "LangGraph",
       "LangChain",
-      "Python",
-      "LangGraph"
+      "RAG",
+      "Python"
     ],
     "review_status": "待人工审核",
     "role_title_evidence": {
@@ -95,7 +95,7 @@
     "source_cluster_id": "CLUSTER_2026_001",
     "split_resolution": 1.0,
     "target_window": 2026,
-    "tentative_name": "RAG + FastAPI + LangChain能力簇（待审核命名）",
+    "tentative_name": "FastAPI + LangGraph + LangChain能力簇（待审核命名）",
     "typical_scenarios": [
       "知识库问答"
     ],

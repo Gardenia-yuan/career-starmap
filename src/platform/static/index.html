@@ -30,10 +30,6 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5M8 16h7"/></svg><span>职业诊断</span>
         </button>
       </nav>
-      <div class="sidebar-foot">
-        <span class="service-dot" aria-hidden="true"></span>
-        <span><strong>分析服务在线</strong><small>数据结论保留证据来源</small></span>
-      </div>
     </aside>
 
     <div class="product-content">
@@ -44,12 +40,7 @@
           </button>
           <p class="header-title" id="header-title">新岗位发现</p>
         </div>
-        <div class="header-meta">
-          <span id="dataset-time">正在同步数据</span>
-          <button class="primary-button" id="run-analysis" type="button">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>运行岗位分析
-          </button>
-        </div>
+        <span class="header-product-mark">岗位能力智能分析系统</span>
       </header>
 
       <main class="workspace-main" id="workspace" tabindex="-1">
@@ -58,19 +49,19 @@
         <section class="workspace-panel" id="panel-discovery" role="tabpanel" aria-labelledby="tab-discovery">
           <div class="workspace-heading">
             <div><h1>发现正在形成的新岗位</h1><p>聚合多源市场信号，识别并验证正在形成的岗位，给出有证据支撑的岗位定义与能力要求。</p></div>
+            <p class="analysis-scope" id="analysis-scope">正在连接规范化岗位库…</p>
           </div>
           <div class="discovery-layout">
             <section class="candidate-pane" aria-labelledby="candidate-list-title">
               <div class="filter-bar">
-                <label>年度<select id="discovery-year"><option>2026</option><option>2025</option></select></label>
                 <label>技术栈<select id="discovery-stack"><option value="">全部</option><option>人工智能</option><option>大数据</option><option>云计算</option></select></label>
               </div>
               <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="candidate-search" type="search" placeholder="搜索岗位名称或关键技能"></label>
               <div class="table-head" id="candidate-list-title"><span>岗位名称</span><span>置信度</span><span>趋势</span></div>
-              <div class="candidate-list" id="candidate-list"><div class="list-placeholder">运行分析后显示新岗位候选</div></div>
+              <div class="candidate-list" id="candidate-list"><div class="list-placeholder">正在生成新岗位候选…</div></div>
             </section>
             <section class="detail-pane" id="discovery-result">
-              <div class="empty-state"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="29" cy="29" r="18"/><path d="m43 43 12 12M29 20v18M20 29h18"/></svg><h2>等待岗位分析</h2><p>系统将使用多年度、多来源岗位数据发现候选，并生成完整岗位定义。</p><button class="secondary-button start-analysis" type="button">开始分析</button></div>
+              <div class="empty-state"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="29" cy="29" r="18"/><path d="m43 43 12 12M29 20v18M20 29h18"/></svg><h2>正在构建岗位视图</h2><p>系统正在聚合多年度、多来源岗位数据，并生成完整岗位定义。</p><span class="loading-pulse" aria-hidden="true"></span></div>
             </section>
           </div>
         </section>
@@ -78,31 +69,28 @@
         <section class="workspace-panel" id="panel-evolution" role="tabpanel" aria-labelledby="tab-evolution" hidden>
           <div class="workspace-heading heading-with-controls">
             <div><h1>追踪既有岗位能力演化</h1><p>对比时间窗口中的岗位要求，清晰呈现新增、持续与弱化能力及其代表性数据源。</p></div>
-            <div class="inline-filters"><label>目标岗位<select id="evolution-role"><option>Java开发工程师</option></select></label><label>对比窗口<select><option>2025 → 2026</option></select></label></div>
+            <div class="inline-filters"><label>目标岗位<select id="evolution-role"><option value="" disabled>正在载入岗位…</option></select></label></div>
           </div>
           <section class="evolution-overview">
-            <div class="timeline-axis"><span>2025 基线能力</span><i></i><strong>2026 当前能力</strong></div>
-            <div id="evolution-summary" class="summary-strip"><span>运行岗位分析后生成跨年度能力变化</span></div>
+            <div class="timeline-axis"><span id="evolution-baseline-label">历史基线能力</span><i></i><strong id="evolution-current-label">当前能力</strong></div>
+            <div id="evolution-summary" class="summary-strip"><span>正在生成跨年度能力变化…</span></div>
           </section>
           <section id="evolution-result" class="evolution-result">
-            <div class="empty-state compact"><h2>尚无演化结果</h2><p>先运行岗位分析，系统会按变化类型和强度排列能力项。</p><button class="secondary-button start-analysis" type="button">运行岗位分析</button></div>
+            <div class="empty-state compact"><h2>正在计算演化结果</h2><p>系统会按变化类型和强度排列能力项。</p><span class="loading-pulse" aria-hidden="true"></span></div>
           </section>
         </section>
 
         <section class="workspace-panel graph-workspace" id="panel-graph" role="tabpanel" aria-labelledby="tab-graph" hidden>
-          <div class="workspace-heading heading-with-controls">
+          <div class="workspace-heading">
             <div><h1>新一代信息技术能力图谱</h1><p>从岗位出发查看技能点、职责与典型场景之间的关系，候选关系与已验证关系分层展示。</p></div>
-            <button class="secondary-button" id="load-graph" type="button">读取最新图谱</button>
           </div>
-          <div class="graph-toolbar">
-            <label>技术栈<select id="panorama-stack-filter"><option value="">全部技术栈</option></select></label>
-            <label>能力级别<select id="panorama-level-filter"><option value="">全部级别</option><option value="basic">基础</option><option value="familiar">熟悉</option><option value="proficient">熟练</option><option value="expert">专家</option></select></label>
-            <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="panorama-search" type="search" placeholder="搜索岗位或技能"></label>
-            <div class="graph-legend"><span><i class="node-dot position"></i>岗位</span><span><i class="node-dot skill"></i>技能</span><span><i class="line-key candidate"></i>待核验</span></div>
+          <div class="graph-commandbar">
+            <label class="search-field graph-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="panorama-search" type="search" list="graph-search-options" autocomplete="off" placeholder="搜索岗位、技能、职责或场景"><datalist id="graph-search-options"></datalist></label>
+            <button class="icon-button" id="graph-fit" type="button" title="缩放至全部节点" aria-label="缩放至全部节点"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button>
           </div>
           <div class="graph-stage">
-            <svg id="panorama-graph" viewBox="0 0 1000 620" role="img" aria-label="岗位技能关系图"><text x="500" y="300" text-anchor="middle">运行分析后显示能力图谱</text></svg>
-            <aside class="graph-inspector" id="panorama-inspector"><span class="section-label">节点详情</span><h2>选择一个节点</h2><p>点击图谱中的岗位或技能，查看类别、级别、证据状态和稳定标识。</p></aside>
+            <div class="graph-canvas-wrap"><svg id="panorama-graph" viewBox="0 0 1000 620" role="img" aria-label="可缩放、拖拽的岗位能力关系图"><text x="500" y="300" text-anchor="middle">正在载入已发布图谱…</text></svg><div class="graph-legend" aria-label="实体图例"><span data-type="job">岗位</span><span data-type="domain">领域</span><span data-type="skill">技能</span><span data-type="framework">框架</span><span data-type="tool">工具</span><span data-type="responsibility">职责</span><span data-type="scenario">场景</span><span data-type="datasource">来源</span></div><div class="graph-hint">滚轮缩放 · 拖动画布 · 双击节点展开邻居</div></div>
+            <aside class="graph-inspector" id="panorama-inspector"><span class="section-label">实体属性</span><h2>选择一个节点</h2><p>点击节点查看键值属性、关系与来源元数据；双击可继续展开邻居。</p></aside>
           </div>
           <p class="graph-summary" id="panorama-summary">暂无可展示的图谱数据。</p>
         </section>

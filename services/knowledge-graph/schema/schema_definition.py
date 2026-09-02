@@ -152,7 +152,86 @@ class RecruitmentKnowledgeGraphSchema:
         """初始化Schema定义"""
         self.validator = DataValidator()
         self.schema = self._build_schema()
+        self._extend_integration_schema()
         self._build_entity_validators()
+
+    def _extend_integration_schema(self) -> None:
+        """Add the normalized-JD graph model while retaining the legacy schema."""
+
+        def entity(label: str, description: str) -> Dict[str, Any]:
+            return {
+                "label": label,
+                "description": description,
+                "properties": {
+                    "integration_key": {
+                        "type": "string",
+                        "required": True,
+                        "unique": True,
+                        "description": "统一图谱幂等标识",
+                    },
+                    "name": {
+                        "type": "string",
+                        "required": True,
+                        "description": "规范化实体名称",
+                    },
+                },
+                "primary_key": "integration_key",
+                "indexes": ["integration_key", "name"],
+            }
+
+        entities = self.schema["entities"]
+        entities.update(
+            {
+                "Domain": entity("技术领域", "岗位所属的技术或业务领域"),
+                "Tool": entity("工具", "JD技能字典明确分类为工具的实体"),
+                "Framework": entity("框架", "JD技能字典明确分类为框架的实体"),
+                "Responsibility": entity("岗位职责", "JD解析得到的规范化职责"),
+                "Scenario": entity("应用场景", "JD解析得到的规范化应用场景"),
+                "DataSource": entity("数据来源", "招聘数据来源平台或数据集"),
+                "JobPosting": entity("招聘记录", "保留单条JD版本与岗位之间的映射"),
+                "Evidence": entity("来源证据", "可追溯至原始JD版本的证据节点"),
+            }
+        )
+        for name in ("Job", "Skill"):
+            properties = entities[name]["properties"]
+            properties.setdefault(
+                "integration_key",
+                {"type": "string", "required": False, "unique": True},
+            )
+            properties.setdefault(
+                "name",
+                {"type": "string", "required": False},
+            )
+
+        def relation(label: str, source: str, target: str) -> Dict[str, Any]:
+            return {
+                "label": label,
+                "description": label,
+                "direction": "directed",
+                "source": source,
+                "target": target,
+                "cardinality": "many_to_many",
+                "properties": {
+                    "confidence": {"type": "float", "required": False},
+                    "evidence_ids": {"type": "list", "required": False},
+                    "source_url": {"type": "string", "required": False},
+                },
+                "group": "统一岗位能力图谱关系",
+            }
+
+        self.schema["relations"].update(
+            {
+                "BELONGS_TO": relation("属于领域", "Job", "Domain"),
+                "USES_TOOL": relation("使用工具", "Job", "Tool"),
+                "USES_FRAMEWORK": relation("使用框架", "Job", "Framework"),
+                "HAS_RESPONSIBILITY": relation("承担职责", "Job", "Responsibility"),
+                "APPLIES_IN": relation("应用于场景", "Job", "Scenario"),
+                "FROM_SOURCE": relation("来自数据源", "Job", "DataSource"),
+                "INSTANCE_OF": relation("对应规范岗位", "JobPosting", "Job"),
+                "SUPPORTED_BY": relation("由证据支持", "JobPosting", "Evidence"),
+            }
+        )
+        self.schema["schema_version"] = "4.0.0"
     
     def _build_schema(self) -> Dict[str, Any]:
         """构建完整的Schema定义"""
@@ -639,8 +718,28 @@ class RecruitmentKnowledgeGraphSchema:
             "WorkPlace": self._validate_workplace,
             "Education": self._validate_education,
             "Experience": self._validate_experience,
-            "Skill": self._validate_skill
+            "Skill": self._validate_skill,
+            "Domain": self._validate_integration_entity,
+            "Tool": self._validate_integration_entity,
+            "Framework": self._validate_integration_entity,
+            "Responsibility": self._validate_integration_entity,
+            "Scenario": self._validate_integration_entity,
+            "DataSource": self._validate_integration_entity,
+            "JobPosting": self._validate_integration_entity,
+            "Evidence": self._validate_integration_entity,
         }
+
+    def _validate_integration_entity(
+        self, data: Dict[str, Any]
+    ) -> Tuple[bool, List[str]]:
+        errors: List[str] = []
+        for field_name in ("integration_key", "name"):
+            valid, message = self.validator.validate_string(
+                data.get(field_name), field_name
+            )
+            if not valid and message:
+                errors.append(message)
+        return len(errors) == 0, errors
     
     # ==================== 实体验证方法 ====================
     

@@ -228,6 +228,67 @@ class QueryAndApiRegressionTests(unittest.TestCase):
                 api_module.config.RATE_LIMIT_ENABLED,
             ) = originals
 
+    def test_graph_exploration_routes_use_bounded_read_only_queries(self):
+        class Explorer:
+            def __init__(self, connector):
+                self.connector = connector
+
+            def search(self, query, limit=20):
+                return [{"label": "Job", "key": "job_1", "properties": {"name": query}}]
+
+            def explore(self, depth=2, max_nodes=80):
+                return {
+                    "schema_version": "1.0",
+                    "focus_node_key": "job_1",
+                    "nodes": [{"label": "Job", "key": "job_1", "properties": {"name": "RAG工程师"}}],
+                    "relationships": [],
+                }
+
+            def neighbors(self, node_key, depth=1, max_nodes=80):
+                return {
+                    "schema_version": "1.0",
+                    "nodes": [{"label": "Job", "key": node_key, "properties": {"name": "RAG工程师"}}],
+                    "relationships": [],
+                }
+
+            def paths(self, start_key, end_key, limit=3):
+                return {"schema_version": "1.0", "nodes": [], "relationships": [], "path_count": 0}
+
+        service = SimpleNamespace(connector=object())
+        originals = (
+            api_module.get_query_service,
+            api_module.GraphExplorer,
+            api_module.config.RATE_LIMIT_ENABLED,
+        )
+        try:
+            api_module.get_query_service = lambda *args, **kwargs: service
+            api_module.GraphExplorer = Explorer
+            api_module.config.RATE_LIMIT_ENABLED = False
+            client = TestClient(api_module.app)
+
+            explored = client.get("/integration/graph/explore")
+            searched = client.get("/integration/graph/search", params={"query": "RAG", "limit": 8})
+            neighbors = client.get("/integration/graph/neighbors/job_1", params={"depth": 2})
+            paths = client.get(
+                "/integration/graph/paths",
+                params={"start_key": "job_1", "end_key": "skill_1"},
+            )
+
+            self.assertEqual(explored.status_code, 200, explored.text)
+            self.assertEqual(explored.json()["data"]["focus_node_key"], "job_1")
+            self.assertEqual(searched.status_code, 200, searched.text)
+            self.assertEqual(searched.json()["data"][0]["key"], "job_1")
+            self.assertEqual(neighbors.status_code, 200, neighbors.text)
+            self.assertEqual(neighbors.json()["data"]["focus_node_key"], "job_1")
+            self.assertEqual(paths.status_code, 200, paths.text)
+            self.assertEqual(paths.json()["data"]["path_count"], 0)
+        finally:
+            (
+                api_module.get_query_service,
+                api_module.GraphExplorer,
+                api_module.config.RATE_LIMIT_ENABLED,
+            ) = originals
+
     def test_query_routes_are_sync_for_fastapi_threadpool_execution(self):
         self.assertFalse(inspect.iscoroutinefunction(api_module.get_skill_trend))
         self.assertFalse(inspect.iscoroutinefunction(api_module.search))

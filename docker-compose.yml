@@ -192,10 +192,14 @@ services:
       CAREER_CLEANING_GROUP: ${CAREER_CLEANING_GROUP:-cleaning-trust-group}
       CAREER_SOURCE_HUB_URL: http://jd-source-hub:8000
       CAREER_NORMALIZED_JD_DB: /data/runtime/normalized_jds.db
+      CAREER_GRAPH_DB: /data/runtime/published_graph.db
+      CAREER_KG_API_URL: http://knowledge-graph-api:8000
+      CAREER_GRAPH_IMPORT_TOKEN: ${CAREER_GRAPH_IMPORT_TOKEN:-}
       CAREER_CLEANING_MAX_ATTEMPTS: ${CAREER_CLEANING_MAX_ATTEMPTS:-5}
     depends_on:
       redis: {condition: service_healthy}
       jd-source-hub: {condition: service_started}
+      knowledge-graph-api: {condition: service_started}
     command: ["python", "-m", "src.integration.source_hub_consumer"]
     restart: unless-stopped
     volumes: ["platform-runtime:/data/runtime"]

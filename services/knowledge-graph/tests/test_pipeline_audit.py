@@ -16,7 +16,12 @@ from data_processing.relation_extraction import (
     EntityType as ExtractionEntityType,
 )
 from graph_builder.build_nodes import EntityDataConverter
-from graph_builder.neo4j_connector import QueryBuilder
+from graph_builder.neo4j_connector import (
+    ExecutionResult,
+    Neo4jConnector,
+    QueryBuilder,
+    QueryType,
+)
 from schema.schema_definition import DataValidator, RecruitmentKnowledgeGraphSchema
 from utils.config import Config
 
@@ -138,19 +143,54 @@ class MappingAndGraphAuditTests(unittest.TestCase):
 
 
 class SchemaAndConfigAuditTests(unittest.TestCase):
+    def test_connector_creates_integration_key_constraints_for_graph_payload_labels(self):
+        connector = object.__new__(Neo4jConnector)
+        calls = []
+
+        def ensure(label, property_name="name"):
+            calls.append((label, property_name))
+            return ExecutionResult(True, QueryType.SCHEMA)
+
+        connector.ensure_unique_constraint = ensure
+
+        result = connector.create_constraints()
+
+        self.assertTrue(result.success)
+        for label in (
+            "Job", "Skill", "Domain", "Tool", "Framework",
+            "Responsibility", "Scenario", "DataSource", "Evidence", "JobPosting",
+        ):
+            self.assertIn((label, "integration_key"), calls)
+        self.assertNotIn(("JobPosting", "name"), calls)
+        self.assertNotIn(("Responsibility", "name"), calls)
+
     def test_schema_matches_runtime_relationship_contract(self):
         schema = RecruitmentKnowledgeGraphSchema()
-        self.assertEqual(
-            schema.get_relation_types(),
-            [
+        self.assertTrue(
+            {
+                "Domain", "Job", "Skill", "Tool", "Framework",
+                "Responsibility", "Scenario", "DataSource",
+            }.issubset(schema.get_entity_types())
+        )
+        self.assertTrue(
+            {
                 "RELEVANT_KEYWORD", "RELEASE_JOB", "WORK_AT",
                 "NEED_EDUCATION", "NEED_EXPERIENCE", "REQUIRES",
-            ],
+                "BELONGS_TO", "USES_TOOL", "USES_FRAMEWORK",
+                "HAS_RESPONSIBILITY", "APPLIES_IN", "FROM_SOURCE",
+            }.issubset(schema.get_relation_types())
         )
         self.assertEqual(schema.get_relation_pair("RELEVANT_KEYWORD"), ("Job", "Keyword"))
+        self.assertEqual(schema.get_relation_pair("USES_FRAMEWORK"), ("Job", "Framework"))
+        self.assertEqual(schema.get_relation_pair("FROM_SOURCE"), ("Job", "DataSource"))
         self.assertIn(
             "min_exp_year", schema.get_relation_definition("NEED_EXPERIENCE")["properties"]
         )
+
+        valid, errors = schema.validate_entity_data(
+            "Framework", {"integration_key": "framework:pytorch", "name": "PyTorch"}
+        )
+        self.assertTrue(valid, errors)
 
     def test_relation_required_properties_are_checked_for_empty_dict(self):
         schema = RecruitmentKnowledgeGraphSchema()

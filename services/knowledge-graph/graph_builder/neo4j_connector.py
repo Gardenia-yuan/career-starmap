@@ -863,11 +863,26 @@ class Neo4jConnector:
     ENTITY_INDEXES = {
         "Keyword": ["name", "keyword_id"],
         "Company": ["name", "com_id"],
-        "Job": ["name", "job_id", "title", "publish_year"],
+        "Job": ["name", "job_id", "title", "publish_year", "integration_key"],
         "WorkPlace": ["name", "place_id"],
         "Education": ["name", "edu_id"],
         "Experience": ["name", "exp_id"],
-        "Skill": ["name", "skill_id", "skill_type"],
+        "Skill": ["name", "skill_id", "skill_type", "integration_key"],
+        "Domain": ["name", "integration_key"],
+        "Tool": ["name", "integration_key"],
+        "Framework": ["name", "integration_key"],
+        "Responsibility": ["name", "integration_key"],
+        "Scenario": ["name", "integration_key"],
+        "DataSource": ["name", "integration_key"],
+        "Evidence": ["integration_key"],
+        "JobPosting": ["integration_key"],
+    }
+    INTEGRATION_LABELS = {
+        "Job", "Skill", "Domain", "Tool", "Framework", "Responsibility",
+        "Scenario", "DataSource", "Evidence", "JobPosting",
+    }
+    LEGACY_NAME_LABELS = {
+        "Keyword", "Company", "Job", "WorkPlace", "Education", "Experience", "Skill",
     }
     
     def __init__(self, config: Optional[Neo4jConfig] = None, **kwargs):
@@ -1240,8 +1255,13 @@ class Neo4jConnector:
         """创建唯一约束"""
         results = [
             self.ensure_unique_constraint(label, "name")
-            for label in self.ENTITY_INDEXES
+            for label, properties in self.ENTITY_INDEXES.items()
+            if "name" in properties and label in self.LEGACY_NAME_LABELS
         ]
+        results.extend(
+            self.ensure_unique_constraint(label, "integration_key")
+            for label in self.INTEGRATION_LABELS
+        )
         
         return ExecutionResult(
             success=all(r.success for r in results),

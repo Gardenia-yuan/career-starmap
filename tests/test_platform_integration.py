@@ -59,12 +59,52 @@ def _normalized_record(lineage: dict[str, object]) -> dict[str, object]:
         "normalized_experience": "3年以上",
         "recruitment_count": 2,
         "source_platform": "公开招聘平台A",
+        "source_name": "公开招聘平台A",
+        "source_type": "api",
+        "source_url": "https://example.test/jobs/42",
+        "published_at": "2026-07-18",
         "dictionary_version": "v3_frozen",
         "extraction_confidence": 0.91,
         "unique_skill_names": ["Python", "RAG"],
         "normalized_skills": [
-            {"skill_id": "SKILL_PYTHON", "standard_name": "Python", "confidence": 0.93},
+            {
+                "skill_id": "SKILL_PYTHON",
+                "standard_name": "Python",
+                "category": "编程语言",
+                "evidence": "需要熟练使用 Python",
+                "confidence": 0.93,
+            },
+            {
+                "skill_id": "SKILL_PYTORCH",
+                "standard_name": "PyTorch",
+                "category": "AI框架与计算库",
+                "evidence": "熟悉 PyTorch 框架",
+                "confidence": 0.92,
+            },
+            {
+                "skill_id": "SKILL_GIT",
+                "standard_name": "Git",
+                "category": "开发运维工具",
+                "evidence": "使用 Git 协作",
+                "confidence": 0.91,
+            },
             {"skill_id": "SKILL_RAG", "standard_name": "RAG", "confidence": 0.90},
+        ],
+        "normalized_responsibilities": [
+            {
+                "responsibility_id": "RESP_KB",
+                "standard_name": "企业知识库研发",
+                "evidence": "负责企业知识库研发",
+                "confidence": 0.94,
+            }
+        ],
+        "normalized_scenarios": [
+            {
+                "scenario_id": "SCENE_ENTERPRISE_KB",
+                "standard_name": "企业知识库",
+                "evidence": "面向企业知识库场景",
+                "confidence": 0.89,
+            }
         ],
         "lineage": lineage,
     }
@@ -151,11 +191,11 @@ class PlatformAdapterIntegrationTests(unittest.TestCase):
         self.assertEqual(contract["normalized_jd_id"], "JD2026_INTEGRATION_001")
         self.assertEqual(
             [item["standard_name"] for item in contract["skills"]],
-            ["Python", "RAG"],
+            ["Python", "PyTorch", "Git", "RAG"],
         )
         self.assertEqual(rag_record["provider"], "公开招聘平台A")
         self.assertEqual(graph_record["job_key"], expected["graph_job_key"])
-        self.assertEqual(graph_record["skills"], ["Python", "RAG"])
+        self.assertEqual(graph_record["skills"], ["Python", "PyTorch", "Git", "RAG"])
         evidence = next(node for node in graph_payload["nodes"] if node["label"] == "Evidence")
         self.assertEqual(evidence["key"], expected["evidence_id"])
         self.assertEqual(evidence["properties"]["raw_job_version_id"], "raw_version_3")
@@ -163,6 +203,82 @@ class PlatformAdapterIntegrationTests(unittest.TestCase):
         failed = dict(candidate, fetch_status="failed")
         with self.assertRaisesRegex(ValueError, "failed acquisition"):
             candidate_to_normalization_envelope(failed, persisted)
+
+    def test_normalized_jd_graph_uses_typed_entities_and_traceable_edges(self) -> None:
+        normalized = _normalized_record(
+            {
+                "raw_job_id": "raw_job_42",
+                "raw_job_version_id": "raw_version_3",
+                "source_identity_hash": "identity-hash-42",
+                "source_content_hash": "content-hash-v3",
+                "normalized_jd_id": "JD2026_INTEGRATION_001",
+                "evidence_id": "JD2026_INTEGRATION_001",
+                "graph_job_key": "job:JD2026_INTEGRATION_001",
+            }
+        )
+
+        contract = canonical_normalized_jd(normalized)
+        payload = normalized_jd_to_graph_payload(normalized)
+
+        self.assertEqual(
+            contract["responsibilities"][0]["standard_name"],
+            "企业知识库研发",
+        )
+        self.assertEqual(contract["scenarios"][0]["standard_name"], "企业知识库")
+        self.assertEqual(contract["source"]["url"], "https://example.test/jobs/42")
+
+        nodes = {(node["label"], node["properties"].get("name")): node for node in payload["nodes"]}
+        self.assertIn(("Job", "RAG工程师"), nodes)
+        self.assertIn(("Domain", "大模型应用"), nodes)
+        self.assertIn(("Skill", "Python"), nodes)
+        self.assertIn(("Framework", "PyTorch"), nodes)
+        self.assertIn(("Tool", "Git"), nodes)
+        self.assertIn(("Responsibility", "企业知识库研发"), nodes)
+        self.assertIn(("Scenario", "企业知识库"), nodes)
+        self.assertIn(("DataSource", "公开招聘平台A"), nodes)
+        self.assertNotIn(("Position", "RAG工程师"), nodes)
+        self.assertTrue(
+            all(
+                node["properties"].get("name")
+                for node in payload["nodes"]
+                if node["label"] in {"Evidence", "JobPosting"}
+            )
+        )
+
+        relation_types = {relation["type"] for relation in payload["relationships"]}
+        self.assertTrue(
+            {
+                "BELONGS_TO",
+                "REQUIRES",
+                "USES_FRAMEWORK",
+                "USES_TOOL",
+                "HAS_RESPONSIBILITY",
+                "APPLIES_IN",
+                "FROM_SOURCE",
+            }.issubset(relation_types)
+        )
+        self.assertTrue(
+            any(
+                relation["type"] == "FROM_SOURCE"
+                and relation["from"]["label"] == "Job"
+                and relation["to"]["label"] == "DataSource"
+                for relation in payload["relationships"]
+            )
+        )
+        ability_relations = [
+            relation
+            for relation in payload["relationships"]
+            if relation["type"]
+            in {"REQUIRES", "USES_FRAMEWORK", "USES_TOOL", "HAS_RESPONSIBILITY", "APPLIES_IN"}
+        ]
+        self.assertTrue(ability_relations)
+        self.assertTrue(
+            all(
+                relation["properties"]["evidence_ids"]
+                and relation["properties"]["source_url"]
+                for relation in ability_relations
+            )
+        )
 
     def test_rag_pending_skill_never_becomes_a_formal_graph_edge(self) -> None:
         definition = {

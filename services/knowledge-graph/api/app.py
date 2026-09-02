@@ -164,10 +164,11 @@ except ImportError as exc:
     logging.warning("query_service.py 无法加载: %s", exc)
 
 try:
-    from integration_import import GraphPayloadImporter
+    from integration_import import GraphExplorer, GraphPayloadImporter
 
     GRAPH_IMPORT_AVAILABLE = True
 except ImportError as exc:
+    GraphExplorer = None
     GraphPayloadImporter = None
     GRAPH_IMPORT_AVAILABLE = False
     logging.warning("integration_import.py 无法加载: %s", exc)
@@ -2345,6 +2346,87 @@ def import_integration_graph(payload: IntegrationGraphPayload):
         data={**imported, "idempotent": True},
         message="图谱载荷已导入",
     )
+
+
+@app.get(
+    "/integration/graph/explore",
+    tags=["岗位能力图谱"],
+    summary="获取岗位为焦点的初始图谱",
+)
+def explore_integration_graph(
+    depth: int = Query(default=2, ge=1, le=2),
+    max_nodes: int = Query(default=80, ge=2, le=200),
+):
+    service = get_query_service()
+    try:
+        graph = GraphExplorer(service.connector).explore(
+            depth=depth,
+            max_nodes=max_nodes,
+        )
+    except (ValueError, RuntimeError) as exc:
+        raise HTTPException(status_code=502, detail="Neo4j 图谱查询失败") from exc
+    return success_response(data=graph)
+
+
+@app.get(
+    "/integration/graph/search",
+    tags=["岗位能力图谱"],
+    summary="模糊搜索统一图谱实体",
+)
+def search_integration_graph(
+    query: Annotated[str, Query(min_length=1, max_length=200)],
+    limit: int = Query(default=20, ge=1, le=50),
+):
+    service = get_query_service()
+    try:
+        nodes = GraphExplorer(service.connector).search(query, limit=limit)
+    except (ValueError, RuntimeError) as exc:
+        raise HTTPException(status_code=502, detail="Neo4j 图谱查询失败") from exc
+    return success_response(data=nodes)
+
+
+@app.get(
+    "/integration/graph/neighbors/{node_key}",
+    tags=["岗位能力图谱"],
+    summary="查询实体一至二跳邻居",
+)
+def integration_graph_neighbors(
+    node_key: Annotated[str, Path(min_length=1, max_length=256)],
+    depth: int = Query(default=1, ge=1, le=2),
+    max_nodes: int = Query(default=80, ge=2, le=200),
+):
+    service = get_query_service()
+    try:
+        graph = GraphExplorer(service.connector).neighbors(
+            node_key,
+            depth=depth,
+            max_nodes=max_nodes,
+        )
+    except (ValueError, RuntimeError) as exc:
+        raise HTTPException(status_code=502, detail="Neo4j 图谱查询失败") from exc
+    return success_response(data={**graph, "focus_node_key": node_key, "depth": depth})
+
+
+@app.get(
+    "/integration/graph/paths",
+    tags=["岗位能力图谱"],
+    summary="查询实体之间的最短推理路径",
+)
+def integration_graph_paths(
+    start_key: Annotated[str, Query(min_length=1, max_length=256)],
+    end_key: Annotated[str, Query(min_length=1, max_length=256)],
+    limit: int = Query(default=3, ge=1, le=5),
+):
+    service = get_query_service()
+    try:
+        graph = GraphExplorer(service.connector).paths(
+            start_key,
+            end_key,
+            limit=limit,
+        )
+    except (ValueError, RuntimeError) as exc:
+        raise HTTPException(status_code=502, detail="Neo4j 图谱查询失败") from exc
+    return success_response(data=graph)
 
 
 # ==================== 第一部分：岗位-技能关联接口 ====================

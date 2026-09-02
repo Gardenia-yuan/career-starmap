@@ -164,6 +164,62 @@ class NormalizedJDStore:
                 timestamp=timestamp,
             )
 
+    def upsert_normalized(
+        self,
+        *,
+        raw_job_version_id: str,
+        raw_job_id: str,
+        source_name: str | None,
+        record: Mapping[str, Any],
+    ) -> dict[str, bool]:
+        """Import a normalized record without inventing an ingestion event."""
+        if not raw_job_version_id.strip() or not raw_job_id.strip():
+            raise ValueError("normalized JD import requires persisted source lineage")
+        timestamp = _now()
+        serialized = _json_payload(record)
+        normalized_jd_id = str(
+            record.get("jd_id") or record.get("normalized_jd_id") or ""
+        ).strip()
+        if not normalized_jd_id:
+            raise ValueError("normalized JD record is missing jd_id")
+        with self._connection() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            existing = connection.execute(
+                """
+                SELECT record_json FROM normalized_jds
+                WHERE raw_job_version_id = ?
+                """,
+                (raw_job_version_id,),
+            ).fetchone()
+            created = existing is None
+            changed = created or str(existing["record_json"]) != serialized
+            connection.execute(
+                """
+                INSERT INTO normalized_jds (
+                    raw_job_version_id, raw_job_id, normalized_jd_id, source_name,
+                    source_record_hash, record_json, processed_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(raw_job_version_id) DO UPDATE SET
+                    raw_job_id = excluded.raw_job_id,
+                    normalized_jd_id = excluded.normalized_jd_id,
+                    source_name = excluded.source_name,
+                    source_record_hash = excluded.source_record_hash,
+                    record_json = excluded.record_json,
+                    updated_at = excluded.updated_at
+                """,
+                (
+                    raw_job_version_id,
+                    raw_job_id,
+                    normalized_jd_id,
+                    source_name,
+                    record.get("source_record_hash"),
+                    serialized,
+                    timestamp,
+                    timestamp,
+                ),
+            )
+        return {"created": created, "changed": changed}
+
     def record_terminal(
         self,
         *,
@@ -360,6 +416,30 @@ class NormalizedJDStore:
             "limit": safe_limit,
             "total": total,
         }
+
+    def list_all_records(self, *, page_size: int = 500) -> list[dict[str, Any]]:
+        """Return every normalized JD from one paged, read-consistent snapshot."""
+        safe_page_size = max(1, min(int(page_size), 500))
+        offset = 0
+        records: list[dict[str, Any]] = []
+        with self._connection() as connection:
+            connection.execute("BEGIN")
+            total = int(
+                connection.execute("SELECT COUNT(*) FROM normalized_jds").fetchone()[0]
+            )
+            while offset < total:
+                rows = connection.execute(
+                    """
+                    SELECT record_json FROM normalized_jds
+                    ORDER BY raw_job_version_id ASC LIMIT ? OFFSET ?
+                    """,
+                    (safe_page_size, offset),
+                ).fetchall()
+                if not rows:
+                    break
+                records.extend(json.loads(row["record_json"]) for row in rows)
+                offset += len(rows)
+        return records
 
     def list_events(
         self,

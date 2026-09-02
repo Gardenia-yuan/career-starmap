@@ -119,11 +119,11 @@ def competition_demo_candidates() -> list[dict[str, Any]]:
 
 def _trust_record(candidate: Mapping[str, Any]) -> dict[str, Any]:
     return {
-        "title": candidate.get("title_raw"),
-        "company": candidate.get("company_raw"),
-        "provider": candidate.get("source_name"),
-        "published_at": candidate.get("publish_time_raw"),
-        "description": candidate.get("full_text"),
+        "title": candidate.get("title_raw") or candidate.get("raw_job_title"),
+        "company": candidate.get("company_raw") or candidate.get("company"),
+        "provider": candidate.get("source_name") or candidate.get("source_platform"),
+        "published_at": candidate.get("publish_time_raw") or candidate.get("year"),
+        "description": candidate.get("full_text") or candidate.get("cleaned_description"),
         "content_hash": candidate.get("content_hash"),
     }
 
@@ -219,6 +219,183 @@ def _new_job_name(candidate: Mapping[str, Any]) -> str:
     return aliases[0] if aliases else str(candidate.get("tentative_name") or "待审核新岗位")
 
 
+def _compact_candidate(candidate: Mapping[str, Any]) -> dict[str, Any]:
+    fields = (
+        "candidate_id",
+        "tentative_name",
+        "role_name",
+        "classification",
+        "classification_reason",
+        "difference_from_existing_job",
+        "overall_score",
+        "credibility_score",
+        "demand_strength_score",
+        "novelty_score",
+        "technology_stack",
+        "category",
+        "job_family",
+        "target_window",
+    )
+    projected = {field: candidate.get(field) for field in fields if candidate.get(field) is not None}
+    for field, limit in (
+        ("aliases", 8),
+        ("required_skills", 20),
+        ("bonus_skills", 12),
+        ("core_responsibilities", 12),
+        ("typical_scenarios", 12),
+    ):
+        projected[field] = list(candidate.get(field) or [])[:limit]
+    projected["evidence_count"] = len(
+        candidate.get("representative_jd_ids") or candidate.get("evidence_ids") or []
+    )
+    return projected
+
+
+def _compact_definition(definition: Mapping[str, Any]) -> dict[str, Any]:
+    projected = {
+        field: definition.get(field)
+        for field in (
+            "role_name",
+            "minimum_education",
+            "minimum_experience_years",
+        )
+        if definition.get(field) is not None
+    }
+    for field, limit in (
+        ("required_skills", 20),
+        ("bonus_skills", 12),
+        ("core_responsibilities", 12),
+        ("typical_scenarios", 12),
+    ):
+        projected[field] = list(definition.get(field) or [])[:limit]
+    evidence_summary = dict(definition.get("evidence_summary") or {})
+    projected["evidence_summary"] = {
+        "retrieved_jd_count": int(evidence_summary.get("retrieved_jd_count") or 0)
+    }
+    return projected
+
+
+def _compact_change(change: Mapping[str, Any]) -> dict[str, Any]:
+    projected = {
+        field: change.get(field)
+        for field in (
+            "change_id",
+            "standard_job_id",
+            "standard_job_name",
+            "item_type",
+            "item_id",
+            "item_name",
+            "change_type",
+            "change_strength",
+            "target_year",
+            "baseline_years",
+            "baseline_frequency",
+            "current_frequency",
+        )
+        if change.get(field) is not None
+    }
+    projected["evidence_count"] = len(change.get("representative_jd_ids") or [])
+    return projected
+
+
+def _compact_evolution_summary(summary: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        field: summary.get(field)
+        for field in (
+            "standard_job_id",
+            "standard_job_name",
+            "target_year",
+            "available_years",
+            "baseline_years",
+            "baseline_job_jd_count",
+            "current_job_jd_count",
+            "analysis_status",
+            "change_count",
+        )
+        if summary.get(field) is not None
+    }
+
+
+def evolution_config_for_records(
+    records: Sequence[Mapping[str, Any]],
+) -> EvolutionConfig:
+    """Compare the latest year with every earlier year available in the dataset."""
+
+    years = sorted(
+        {year for record in records if (year := record_year(record)) is not None}
+    )
+    return EvolutionConfig(baseline_windows=max(len(years) - 1, 1))
+
+
+def _compact_frontend_result(result: Mapping[str, Any]) -> dict[str, Any]:
+    evolution_result = result.get("evolution") or {}
+    changes = list(evolution_result.get("changes") or [])
+    summaries = list(evolution_result.get("summaries") or [])
+
+    def group(change: Mapping[str, Any]) -> str:
+        value = str(change.get("change_type") or "")
+        if "删除" in value or "弱化" in value:
+            return "removed"
+        if "持续" in value or "核心" in value:
+            return "stable"
+        return "added"
+
+    visible_changes: list[dict[str, Any]] = []
+    for group_name in ("added", "stable", "removed"):
+        ranked = sorted(
+            (change for change in changes if group(change) == group_name),
+            key=lambda item: float(item.get("change_strength") or 0),
+            reverse=True,
+        )
+        visible_changes.extend(_compact_change(change) for change in ranked)
+
+    discovery = dict(result.get("discovery") or {})
+    candidates = list(discovery.get("candidates") or [])[:60]
+    return {
+        field: result.get(field)
+        for field in (
+            "schema_version",
+            "run_id",
+            "status",
+            "started_at",
+            "completed_at",
+            "elapsed_ms",
+            "data_scope",
+            "data_summary",
+        )
+    } | {
+        "discovery": {
+            "selected_candidate": _compact_candidate(
+                discovery.get("selected_candidate") or {}
+            ),
+            "candidates": [_compact_candidate(candidate) for candidate in candidates],
+            "job_definition": _compact_definition(
+                discovery.get("job_definition") or {}
+            ),
+        },
+        "evolution": {
+            "total_change_count": len(changes),
+            "changes": visible_changes,
+            "summaries": [
+                _compact_evolution_summary(summary) for summary in summaries
+            ],
+            "metadata": {
+                "all_years": list(
+                    ((result.get("evolution") or {}).get("metadata") or {}).get(
+                        "all_years"
+                    )
+                    or []
+                ),
+                "target_year": (
+                    ((result.get("evolution") or {}).get("metadata") or {}).get(
+                        "target_year"
+                    )
+                ),
+            },
+        },
+    }
+
+
 class ClosedLoopService:
     """Connect existing layer implementations without replacing their methods."""
 
@@ -232,17 +409,32 @@ class ClosedLoopService:
         self,
         *,
         candidates: Sequence[Mapping[str, Any]] | None = None,
+        normalized_records: Sequence[Mapping[str, Any]] | None = None,
         resume_text: str | None = None,
+        compact: bool = False,
     ) -> dict[str, Any]:
         started_at = datetime.now(UTC)
-        source_records = [dict(record) for record in (candidates or competition_demo_candidates())]
-        if not source_records:
-            raise ValueError("closed-loop run requires at least one source record")
-
-        cleaning = self.cleaner.normalize_batch(source_records)
-        normalized = cleaning["records"]
-        if not normalized:
-            raise ValueError("all source records were rejected during cleaning")
+        if normalized_records is not None:
+            normalized = [dict(record) for record in normalized_records]
+            if not normalized:
+                raise ValueError("live analysis requires at least one normalized JD")
+            source_records = normalized
+            cleaning = {
+                "accepted_count": len(normalized),
+                "rejected_count": 0,
+            }
+            data_scope = "normalized_store"
+        else:
+            source_records = [
+                dict(record) for record in (candidates or competition_demo_candidates())
+            ]
+            if not source_records:
+                raise ValueError("closed-loop run requires at least one source record")
+            cleaning = self.cleaner.normalize_batch(source_records)
+            normalized = cleaning["records"]
+            if not normalized:
+                raise ValueError("all source records were rejected during cleaning")
+            data_scope = "bundled_demo" if candidates is None else "user_supplied"
         trust = assess_evidence_group([_trust_record(record) for record in source_records]).to_dict()
 
         new_job_candidates, support, evidence_by_candidate = _discover_new_jobs(normalized)
@@ -290,21 +482,23 @@ class ClosedLoopService:
         target_year = max(record_year(record) or 0 for record in normalized)
         evolution = calculate_evolution(
             normalized,
-            EvolutionConfig(),
+            evolution_config_for_records(normalized),
             target_year=target_year,
         )
         changes = self.candidate_pipeline.ability_updates(evolution["changes"])
         evolution["changes"] = changes
 
-        graph_payload = merge_graph_payloads(
-            [
-                rag_definition_to_graph_payload(definition),
-                ability_changes_to_graph_payload(changes),
-                merge_graph_payloads(
-                    normalized_jd_to_graph_payload(record) for record in normalized
-                ),
-            ]
-        )
+        graph_payload = None
+        if not compact:
+            graph_payload = merge_graph_payloads(
+                [
+                    rag_definition_to_graph_payload(definition),
+                    ability_changes_to_graph_payload(changes),
+                    merge_graph_payloads(
+                        normalized_jd_to_graph_payload(record) for record in normalized
+                    ),
+                ]
+            )
 
         profile = self.platform.parse_resume_text(resume_text or DEMO_RESUME)
         diagnosis = self.platform.diagnose(
@@ -321,14 +515,32 @@ class ClosedLoopService:
             }
         )
         change_counts = dict(Counter(item["change_type"] for item in changes))
-        return {
+        years = sorted(
+            {year for record in normalized if (year := record_year(record)) is not None}
+        )
+        source_names = sorted(
+            {
+                str(record.get("source_name") or record.get("source_platform")).strip()
+                for record in source_records
+                if str(record.get("source_name") or record.get("source_platform") or "").strip()
+            }
+        )
+        result = {
             "schema_version": "1.0",
             "run_id": f"run_{uuid.uuid4().hex}",
             "status": "completed",
             "started_at": started_at.isoformat(),
             "completed_at": datetime.now(UTC).isoformat(),
             "elapsed_ms": elapsed_ms,
-            "data_scope": "bundled_demo" if candidates is None else "user_supplied",
+            "data_scope": data_scope,
+            "data_summary": {
+                "normalized_jd_count": len(normalized),
+                "source_count": len(source_names),
+                "source_names": source_names,
+                "years": years,
+                "year_start": years[0] if years else None,
+                "year_end": years[-1] if years else None,
+            },
             "layers": [
                 {
                     "index": 1,
@@ -368,10 +580,12 @@ class ClosedLoopService:
                 {
                     "index": 5,
                     "name": "岗位能力知识图谱层",
-                    "status": "preview_ready",
+                    "status": "loaded_separately" if compact else "preview_ready",
                     "metrics": {
-                        "node_count": len(graph_payload["nodes"]),
-                        "relationship_count": len(graph_payload["relationships"]),
+                        "node_count": len(graph_payload["nodes"]) if graph_payload else None,
+                        "relationship_count": (
+                            len(graph_payload["relationships"]) if graph_payload else None
+                        ),
                     },
                 },
                 {
@@ -394,22 +608,26 @@ class ClosedLoopService:
                     },
                 },
             ],
-            "source": {
-                "records": source_records,
-                "trust": trust,
-            },
             "cleaning": cleaning,
-            "extraction": {"records": normalized},
             "discovery": {
                 "selected_candidate": selected_candidate,
                 "candidates": new_job_candidates,
                 "job_definition": definition,
             },
             "evolution": evolution,
-            "graph": graph_payload,
             "resume": {"profile": profile, **diagnosis},
-            "review_payloads": {
-                "job_definition": definition,
-                "ability_change": {"changes": changes},
-            },
         }
+        if compact:
+            return _compact_frontend_result(result)
+        result.update(
+            {
+                "source": {"records": source_records, "trust": trust},
+                "extraction": {"records": normalized},
+                "graph": graph_payload,
+                "review_payloads": {
+                    "job_definition": definition,
+                    "ability_change": {"changes": changes},
+                },
+            }
+        )
+        return result

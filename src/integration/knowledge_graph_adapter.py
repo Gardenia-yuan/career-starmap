@@ -26,11 +26,14 @@ def normalized_jd_to_graph_record(record: Mapping[str, Any]) -> dict[str, Any]:
         "job_desc": canonical["cleaned_description"],
         "skills": skills,
         "skill_details": skill_details,
+        "responsibilities": canonical.get("responsibilities") or [],
+        "scenarios": canonical.get("scenarios") or [],
         "edu_require": canonical.get("normalized_education"),
         "exp_require": canonical.get("normalized_experience"),
         "publish_year": canonical["year"],
         "recruit_num": canonical.get("recruitment_count"),
         "data_source": canonical.get("source_platform"),
+        "source": canonical.get("source") or {},
         "standard_job_id": canonical.get("standard_job_id"),
         "job_family": canonical.get("job_family"),
         "dictionary_version": canonical["dictionary_version"],
@@ -42,16 +45,25 @@ def normalized_jd_to_graph_record(record: Mapping[str, Any]) -> dict[str, Any]:
 def normalized_jd_to_graph_payload(record: Mapping[str, Any]) -> dict[str, Any]:
     graph_record = normalized_jd_to_graph_record(record)
     lineage = graph_record["lineage"]
-    position_key = str(
+    job_key = str(
         record.get("standard_job_id")
-        or stable_lineage_id("position", graph_record.get("job_name"))
+        or stable_lineage_id("job", graph_record.get("job_name"))
     )
     posting_key = str(graph_record["job_key"])
     evidence_key = str(lineage["evidence_id"])
+    source = graph_record.get("source") or {}
+    source_name = str(source.get("name") or graph_record.get("data_source") or "").strip()
+    source_url = str(source.get("url") or "").strip()
+    trace_properties = {
+        "evidence_ids": [evidence_key],
+        "source_name": source_name or None,
+        "source_url": source_url or None,
+        "published_at": source.get("published_at"),
+    }
     nodes = [
         {
-            "label": "Position",
-            "key": position_key,
+            "label": "Job",
+            "key": job_key,
             "properties": {
                 "name": graph_record.get("job_name"),
                 "family": graph_record.get("job_family"),
@@ -62,6 +74,7 @@ def normalized_jd_to_graph_payload(record: Mapping[str, Any]) -> dict[str, Any]:
             "label": "JobPosting",
             "key": posting_key,
             "properties": {
+                "name": graph_record.get("raw_title"),
                 "title": graph_record.get("raw_title"),
                 "year": graph_record.get("publish_year"),
                 "source": graph_record.get("data_source"),
@@ -72,6 +85,7 @@ def normalized_jd_to_graph_payload(record: Mapping[str, Any]) -> dict[str, Any]:
             "label": "Evidence",
             "key": evidence_key,
             "properties": {
+                "name": f"JD证据 · {evidence_key}",
                 "normalized_jd_id": lineage["normalized_jd_id"],
                 "raw_job_version_id": lineage["raw_job_version_id"],
                 "source_content_hash": lineage["source_content_hash"],
@@ -82,7 +96,7 @@ def normalized_jd_to_graph_payload(record: Mapping[str, Any]) -> dict[str, Any]:
         {
             "type": "INSTANCE_OF",
             "from": {"label": "JobPosting", "key": posting_key},
-            "to": {"label": "Position", "key": position_key},
+            "to": {"label": "Job", "key": job_key},
             "properties": {},
         },
         {
@@ -92,12 +106,69 @@ def normalized_jd_to_graph_payload(record: Mapping[str, Any]) -> dict[str, Any]:
             "properties": {},
         },
     ]
-    for detail in graph_record["skill_details"]:
-        skill = detail["standard_name"]
-        skill_key = stable_lineage_id("skill", skill)
+    domain_name = str(graph_record.get("job_family") or "").strip()
+    if domain_name:
+        domain_key = stable_lineage_id("domain", domain_name)
         nodes.append(
             {
-                "label": "Skill",
+                "label": "Domain",
+                "key": domain_key,
+                "properties": {"name": domain_name},
+            }
+        )
+        relationships.append(
+            {
+                "type": "BELONGS_TO",
+                "from": {"label": "Job", "key": job_key},
+                "to": {"label": "Domain", "key": domain_key},
+                "properties": dict(trace_properties),
+            }
+        )
+    if source_name:
+        source_key = stable_lineage_id("source", source_name)
+        nodes.append(
+            {
+                "label": "DataSource",
+                "key": source_key,
+                "properties": {
+                    "name": source_name,
+                    "source_type": source.get("type"),
+                    "url": source_url or None,
+                },
+            }
+        )
+        relationships.append(
+            {
+                "type": "FROM_SOURCE",
+                "from": {"label": "Evidence", "key": evidence_key},
+                "to": {"label": "DataSource", "key": source_key},
+                "properties": dict(trace_properties),
+            }
+        )
+        relationships.append(
+            {
+                "type": "FROM_SOURCE",
+                "from": {"label": "Job", "key": job_key},
+                "to": {"label": "DataSource", "key": source_key},
+                "properties": dict(trace_properties),
+            }
+        )
+    for detail in graph_record["skill_details"]:
+        skill = detail["standard_name"]
+        category = str(detail.get("category") or "")
+        if "框架" in category:
+            entity_label = "Framework"
+            relation_name = "USES_FRAMEWORK"
+        elif "工具" in category:
+            entity_label = "Tool"
+            relation_name = "USES_TOOL"
+        else:
+            entity_label = "Skill"
+            relation_name = "REQUIRES"
+        skill_key = str(detail.get("skill_id") or stable_lineage_id(entity_label.lower(), skill))
+        nodes.append(
+            {
+                "label": entity_label,
                 "key": skill_key,
                 "properties": {
                     "name": skill,
@@ -108,14 +179,68 @@ def normalized_jd_to_graph_payload(record: Mapping[str, Any]) -> dict[str, Any]:
         )
         relationships.append(
             {
-                "type": "CANDIDATE_REQUIRES" if detail.get("is_pending") else "REQUIRES",
-                "from": {"label": "Position", "key": position_key},
-                "to": {"label": "Skill", "key": skill_key},
+                "type": f"CANDIDATE_{relation_name}" if detail.get("is_pending") else relation_name,
+                "from": {"label": "Job", "key": job_key},
+                "to": {"label": entity_label, "key": skill_key},
                 "properties": {
-                    "evidence_id": evidence_key,
+                    **trace_properties,
                     "confidence": detail.get("confidence"),
                     "source_type": detail.get("source_type"),
                     "skill_level": detail.get("skill_level"),
+                    "evidence": detail.get("evidence"),
+                },
+            }
+        )
+    for detail in graph_record["responsibilities"]:
+        item_key = str(
+            detail.get("id")
+            or stable_lineage_id("responsibility", detail["standard_name"])
+        )
+        nodes.append(
+            {
+                "label": "Responsibility",
+                "key": item_key,
+                "properties": {
+                    "name": detail["standard_name"],
+                    "category": detail.get("category"),
+                },
+            }
+        )
+        relationships.append(
+            {
+                "type": "CANDIDATE_HAS_RESPONSIBILITY" if detail.get("is_pending") else "HAS_RESPONSIBILITY",
+                "from": {"label": "Job", "key": job_key},
+                "to": {"label": "Responsibility", "key": item_key},
+                "properties": {
+                    **trace_properties,
+                    "confidence": detail.get("confidence"),
+                    "evidence": detail.get("evidence"),
+                },
+            }
+        )
+    for detail in graph_record["scenarios"]:
+        item_key = str(
+            detail.get("id")
+            or stable_lineage_id("scenario", detail["standard_name"])
+        )
+        nodes.append(
+            {
+                "label": "Scenario",
+                "key": item_key,
+                "properties": {
+                    "name": detail["standard_name"],
+                    "category": detail.get("category"),
+                },
+            }
+        )
+        relationships.append(
+            {
+                "type": "CANDIDATE_APPLIES_IN" if detail.get("is_pending") else "APPLIES_IN",
+                "from": {"label": "Job", "key": job_key},
+                "to": {"label": "Scenario", "key": item_key},
+                "properties": {
+                    **trace_properties,
+                    "confidence": detail.get("confidence"),
                     "evidence": detail.get("evidence"),
                 },
             }
@@ -177,7 +302,7 @@ def ability_changes_to_graph_payload(
         if not position_name or not item_name:
             continue
         position_key = str(
-            change.get("standard_job_id") or stable_lineage_id("position", position_name)
+            change.get("standard_job_id") or stable_lineage_id("job", position_name)
         )
         item_label = "Skill" if change.get("item_type") == "技能" else "Responsibility"
         item_key = str(change.get("item_id") or stable_lineage_id(item_label.lower(), item_name))
@@ -203,7 +328,7 @@ def ability_changes_to_graph_payload(
         nodes.extend(
             [
                 {
-                    "label": "Position",
+                    "label": "Job",
                     "key": position_key,
                     "properties": {"name": position_name},
                 },
@@ -221,7 +346,7 @@ def ability_changes_to_graph_payload(
         relationships.append(
             {
                 "type": relation_type,
-                "from": {"label": "Position", "key": position_key},
+                "from": {"label": "Job", "key": position_key},
                 "to": {"label": item_label, "key": item_key},
                 "properties": {
                     "change_id": change.get("change_id"),

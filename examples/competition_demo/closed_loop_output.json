@@ -6771,7 +6771,7 @@
         "credibility_score": 0.62,
         "decision_source": "skill_anchor_guardrail",
         "demand_strength_score": 0.75,
-        "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：RAG、FastAPI、LangChain、Python、LangGraph",
+        "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：FastAPI、LangGraph、LangChain、RAG、Python",
         "evidence_ids": [
           "CAND_AUTO_001_EV01",
           "CAND_AUTO_001_EV02",
@@ -6800,11 +6800,11 @@
           "JD2026_54DD5AE5B6E079"
         ],
         "required_skills": [
-          "RAG",
           "FastAPI",
+          "LangGraph",
           "LangChain",
-          "Python",
-          "LangGraph"
+          "RAG",
+          "Python"
         ],
         "review_status": "待人工审核",
         "role_title_evidence": {
@@ -6829,7 +6829,7 @@
         "source_cluster_id": "CLUSTER_2026_001",
         "split_resolution": 1.0,
         "target_window": 2026,
-        "tentative_name": "RAG + FastAPI + LangChain能力簇（待审核命名）",
+        "tentative_name": "FastAPI + LangGraph + LangChain能力簇（待审核命名）",
         "typical_scenarios": [
           "知识库问答"
         ],
@@ -6879,7 +6879,7 @@
         "credibility_score": 0.82,
         "decision_source": "skill_anchor_guardrail",
         "demand_strength_score": 1.0,
-        "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：Spring Cloud、RAG、FastAPI、LangChain、Agent、LLM",
+        "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：FastAPI、LangChain、RAG、Spring Cloud、Agent、LLM",
         "evidence_ids": [
           "CAND_AUTO_003_EV01",
           "CAND_AUTO_003_EV02",
@@ -6911,9 +6911,9 @@
           "Agent",
           "LLM",
           "Spring Cloud",
-          "RAG",
           "FastAPI",
-          "LangChain"
+          "LangChain",
+          "RAG"
         ],
         "review_status": "待人工审核",
         "role_title_evidence": {
@@ -6982,7 +6982,7 @@
         "credibility_score": 0.62,
         "decision_source": "llm_pending",
         "demand_strength_score": 0.75,
-        "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：Spring Cloud、Kubernetes、Kafka",
+        "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：Kafka、Kubernetes、Spring Cloud",
         "evidence_ids": [
           "CAND_AUTO_002_EV01",
           "CAND_AUTO_002_EV02",
@@ -7011,11 +7011,11 @@
           "JD2026_0CF5C02CAAE67B"
         ],
         "required_skills": [
-          "Java",
-          "Spring Cloud",
           "Kafka",
           "Redis",
-          "Kubernetes"
+          "Java",
+          "Kubernetes",
+          "Spring Cloud"
         ],
         "review_status": "等待LLM语义判定",
         "role_title_evidence": {
@@ -7033,7 +7033,7 @@
         "source_cluster_id": "CLUSTER_2026_002",
         "split_resolution": 1.0,
         "target_window": 2026,
-        "tentative_name": "Java + Spring Cloud + Kafka能力簇（待审核命名）",
+        "tentative_name": "Kafka + Redis + Java能力簇（待审核命名）",
         "typical_scenarios": [],
         "universality_score": 0.52,
         "window_support": {
@@ -7410,7 +7410,7 @@
       "credibility_score": 0.62,
       "decision_source": "skill_anchor_guardrail",
       "demand_strength_score": 0.75,
-      "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：RAG、FastAPI、LangChain、Python、LangGraph",
+      "difference_from_existing_job": "相对“Java开发工程师”，该能力簇未被基线覆盖的代表技能包括：FastAPI、LangGraph、LangChain、RAG、Python",
       "evidence_ids": [
         "CAND_AUTO_001_EV01",
         "CAND_AUTO_001_EV02",
@@ -7439,11 +7439,11 @@
         "JD2026_54DD5AE5B6E079"
       ],
       "required_skills": [
-        "RAG",
         "FastAPI",
+        "LangGraph",
         "LangChain",
-        "Python",
-        "LangGraph"
+        "RAG",
+        "Python"
       ],
       "review_status": "待人工审核",
       "role_title_evidence": {
@@ -7468,7 +7468,7 @@
       "source_cluster_id": "CLUSTER_2026_001",
       "split_resolution": 1.0,
       "target_window": 2026,
-      "tentative_name": "RAG + FastAPI + LangChain能力簇（待审核命名）",
+      "tentative_name": "FastAPI + LangGraph + LangChain能力簇（待审核命名）",
       "typical_scenarios": [
         "知识库问答"
       ],

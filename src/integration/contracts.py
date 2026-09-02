@@ -7,6 +7,43 @@ from typing import Any, Mapping
 from .lineage import LineageCrosswalk
 
 
+def _canonical_entities(
+    values: Any,
+    *,
+    id_field: str,
+) -> list[dict[str, Any]]:
+    """Preserve normalized entities without inferring missing semantics."""
+
+    entities: list[dict[str, Any]] = []
+    for value in values or []:
+        if isinstance(value, str):
+            value = {"standard_name": value}
+        if not isinstance(value, Mapping):
+            continue
+        name = str(value.get("standard_name") or value.get("name") or "").strip()
+        if not name:
+            continue
+        try:
+            confidence = max(
+                0.0,
+                min(1.0, float(value.get("confidence", 0.0) or 0.0)),
+            )
+        except (TypeError, ValueError):
+            confidence = 0.0
+        entities.append(
+            {
+                "id": str(value.get(id_field) or value.get("id") or ""),
+                "standard_name": name,
+                "confidence": confidence,
+                "evidence": str(value.get("evidence") or ""),
+                "source_type": value.get("source_type"),
+                "category": value.get("category"),
+                "is_pending": bool(value.get("is_pending")),
+            }
+        )
+    return entities
+
+
 def canonical_normalized_jd(record: Mapping[str, Any]) -> dict[str, Any]:
     """Translate a native main-pipeline row into ``NormalizedJD v1``.
 
@@ -22,7 +59,9 @@ def canonical_normalized_jd(record: Mapping[str, Any]) -> dict[str, Any]:
         raise ValueError("normalized JD requires an integer year") from exc
     raw_title = str(record.get("raw_job_title") or "").strip()
     standard_name = str(record.get("standard_job_name") or raw_title).strip()
-    description = str(record.get("cleaned_description") or "").strip()
+    description = str(
+        record.get("cleaned_description") or record.get("jd_text") or ""
+    ).strip()
     if not raw_title or not standard_name or not description:
         raise ValueError("normalized JD requires title, standard job name and description")
 
@@ -66,6 +105,21 @@ def canonical_normalized_jd(record: Mapping[str, Any]) -> dict[str, Any]:
                     }
                 )
 
+    responsibilities = _canonical_entities(
+        record.get("normalized_responsibilities"),
+        id_field="responsibility_id",
+    )
+    scenarios = _canonical_entities(
+        record.get("normalized_scenarios"),
+        id_field="scenario_id",
+    )
+    source_name = (
+        record.get("source_name")
+        or record.get("source_platform")
+        or record.get("source_file")
+    )
+    published_at = record.get("published_at") or record.get("publish_time")
+
     return {
         "schema_version": "1.0",
         "normalized_jd_id": lineage.normalized_jd_id,
@@ -74,15 +128,25 @@ def canonical_normalized_jd(record: Mapping[str, Any]) -> dict[str, Any]:
         "standard_job_name": standard_name,
         "cleaned_description": description,
         "skills": skills,
+        "responsibilities": responsibilities,
+        "scenarios": scenarios,
         "dictionary_version": record.get("dictionary_version") or "production",
         "pipeline_run_id": record.get("pipeline_run_id"),
         "company": record.get("company"),
         "city": record.get("city"),
         "district": record.get("district"),
-        "published_at": record.get("published_at"),
+        "published_at": published_at,
         "source_platform": record.get("source_platform"),
         "source_file": record.get("source_file"),
         "source_row": record.get("source_row"),
+        "source": {
+            "name": source_name,
+            "type": record.get("source_type"),
+            "url": record.get("source_url"),
+            "published_at": published_at,
+            "fetched_at": record.get("fetched_at"),
+            "raw_job_id": record.get("raw_job_id") or record.get("source_job_id"),
+        },
         "standard_job_id": record.get("standard_job_id"),
         "job_family": record.get("job_family"),
         "salary_min": record.get("salary_min"),

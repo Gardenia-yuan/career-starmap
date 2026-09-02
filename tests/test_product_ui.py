@@ -18,7 +18,7 @@ def test_dashboard_keeps_real_workflow_targets() -> None:
     html = TestClient(app).get("/").text
 
     required_targets = (
-        'id="run-analysis"',
+        'id="analysis-scope"',
         'id="discovery-result"',
         'id="evolution-result"',
         'id="panorama-graph"',
@@ -32,6 +32,7 @@ def test_dashboard_keeps_real_workflow_targets() -> None:
     )
     for target in required_targets:
         assert target in html
+    assert 'id="run-analysis"' not in html
 
 
 def test_dashboard_has_responsive_product_shell_landmarks() -> None:
@@ -49,13 +50,14 @@ def test_dashboard_exposes_starmap_visual_language_without_changing_workflows() 
     assert 'data-visual-system="starmap-console"' in html
     assert 'class="brand-orbit"' in html
     for target in (
-        'id="run-analysis"',
+        'id="analysis-scope"',
         'id="discovery-result"',
         'id="evolution-result"',
         'id="panorama-graph"',
         'id="diagnosis-form"',
     ):
         assert target in html
+    assert 'id="run-analysis"' not in html
 
 
 def test_dashboard_favicon_does_not_create_a_console_404() -> None:
@@ -80,3 +82,27 @@ def test_dashboard_exposes_mobile_dependency_fallback() -> None:
     html = TestClient(app).get("/").text
 
     assert 'id="dependency-list"' in html
+
+
+def test_dashboard_keeps_only_useful_discovery_evolution_and_graph_controls() -> None:
+    html = TestClient(app).get("/").text
+
+    assert 'id="discovery-year"' not in html
+    assert 'id="evolution-role"' in html
+    assert "全部岗位" not in html
+    assert '<option value="" disabled>正在载入岗位…</option>' in html
+    for removed_target in (
+        'id="graph-filter-panel"',
+        'id="graph-filter-toggle"',
+        'id="graph-weight"',
+        'id="relation-type-filters"',
+        'id="path-start"',
+        'id="path-end"',
+        'id="find-path"',
+        'id="clear-path"',
+    ):
+        assert removed_target not in html
+    assert 'class="layout-switcher"' not in html
+    assert 'id="panorama-search"' in html
+    assert 'id="graph-fit"' in html
+    assert 'id="panorama-inspector"' in html

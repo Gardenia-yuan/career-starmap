@@ -39,6 +39,25 @@
         }
       }
     },
+    "responsibilities": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/normalized_entity"}
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/normalized_entity"}
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "name": {"type": ["string", "null"]},
+        "type": {"type": ["string", "null"]},
+        "url": {"type": ["string", "null"]},
+        "published_at": {"type": ["string", "null"]},
+        "fetched_at": {"type": ["string", "null"]},
+        "raw_job_id": {"type": ["string", "null"]}
+      }
+    },
     "dictionary_version": {"type": "string"},
     "pipeline_run_id": {"type": ["string", "null"]},
     "company": {"type": ["string", "null"]},
@@ -46,6 +65,19 @@
     "lineage": {"$ref": "#/$defs/lineage"}
   },
   "$defs": {
+    "normalized_entity": {
+      "type": "object",
+      "required": ["id", "standard_name", "confidence"],
+      "properties": {
+        "id": {"type": "string"},
+        "standard_name": {"type": "string", "minLength": 1},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence": {"type": "string"},
+        "source_type": {"type": ["string", "null"]},
+        "category": {"type": ["string", "null"]},
+        "is_pending": {"type": "boolean"}
+      }
+    },
     "lineage": {
       "type": "object",
       "required": ["normalized_jd_id", "evidence_id", "graph_job_key"],

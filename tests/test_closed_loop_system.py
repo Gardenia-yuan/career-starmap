@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import json
 import tempfile
 import threading
 import time
@@ -14,7 +15,13 @@ from fastapi.testclient import TestClient
 
 from src.integration.knowledge_graph_adapter import ability_changes_to_graph_payload
 from src.platform import api
-from src.platform.closed_loop import ClosedLoopService
+from src.platform.closed_loop import (
+    ClosedLoopService,
+    _compact_frontend_result,
+    competition_demo_candidates,
+    evolution_config_for_records,
+)
+from src.integration.normalized_jd_store import NormalizedJDStore
 from src.platform.graph_store import GraphPublicationStore
 from src.platform.pipeline_store import PipelineRunStore
 from src.platform.publication import build_publication_preview
@@ -22,6 +29,88 @@ from src.platform.review_store import ReviewStore
 
 
 class ClosedLoopServiceTests(unittest.TestCase):
+    def test_live_evolution_uses_every_year_before_the_current_year_as_baseline(self) -> None:
+        records = [{"year": year} for year in range(2021, 2027)]
+
+        config = evolution_config_for_records(records)
+
+        self.assertEqual(config.baseline_windows, 5)
+
+    def test_compact_frontend_result_keeps_all_role_changes(self) -> None:
+        changes = [
+            {
+                "standard_job_name": f"岗位{index % 4}",
+                "item_name": f"技能{index}",
+                "change_type": "新增",
+                "change_strength": index / 100,
+            }
+            for index in range(75)
+        ]
+
+        changes[0]["baseline_years"] = [2021, 2022, 2023, 2024, 2025]
+        changes[0]["target_year"] = 2026
+        summaries = [
+            {
+                "standard_job_id": "job_without_changes",
+                "standard_job_name": "无变化岗位",
+                "baseline_years": [2024, 2025],
+                "target_year": 2026,
+                "analysis_status": "样本不足",
+                "change_count": 0,
+            }
+        ]
+
+        result = _compact_frontend_result(
+            {"evolution": {"changes": changes, "summaries": summaries}}
+        )
+
+        self.assertEqual(result["evolution"]["total_change_count"], 75)
+        self.assertEqual(len(result["evolution"]["changes"]), 75)
+        skill_zero = next(
+            item
+            for item in result["evolution"]["changes"]
+            if item["item_name"] == "技能0"
+        )
+        self.assertEqual(skill_zero["baseline_years"], [2021, 2022, 2023, 2024, 2025])
+        self.assertEqual(result["evolution"]["summaries"][0]["standard_job_name"], "无变化岗位")
+
+    def test_live_analysis_uses_normalized_store_without_review_payloads(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            store = NormalizedJDStore(Path(directory) / "normalized.db")
+            normalized = ClosedLoopService().cleaner.normalize_batch(
+                competition_demo_candidates()
+            )["records"]
+            for index, record in enumerate(normalized):
+                store.upsert_normalized(
+                    raw_job_version_id=f"version-{index}",
+                    raw_job_id=f"raw-{index}",
+                    source_name=str(record.get("source_name") or "demo-source"),
+                    record=record,
+                )
+
+            previous = api.NORMALIZED_JD_STORE
+            api.NORMALIZED_JD_STORE = store
+            try:
+                response = TestClient(api.app).post("/api/v1/system/live-analysis")
+            finally:
+                api.NORMALIZED_JD_STORE = previous
+
+            self.assertEqual(response.status_code, 201, response.text)
+            result = response.json()["data"]
+            self.assertEqual(result["data_scope"], "normalized_store")
+            self.assertEqual(result["data_summary"]["normalized_jd_count"], 30)
+            self.assertEqual(result["data_summary"]["years"], [2025, 2026])
+            self.assertNotIn("source", result)
+            self.assertNotIn("extraction", result)
+            self.assertNotIn("graph", result)
+            self.assertNotIn("review_payloads", result)
+            self.assertNotIn("review_items", result)
+            self.assertTrue(result["discovery"]["candidates"])
+            self.assertLess(len(json.dumps(result, ensure_ascii=False)), 80_000)
+            self.assertLessEqual(len(result["evolution"]["changes"]), 54)
+            self.assertNotIn("resume", result)
+            self.assertNotIn("layers", result)
+
     @patch("src.platform.closed_loop._discover_new_jobs")
     def test_discovery_governance_uses_actual_evidence_records(
         self, discover_new_jobs_mock
@@ -154,7 +243,7 @@ class ClosedLoopServiceTests(unittest.TestCase):
 
         position = next(
             node for node in result["graph"]["nodes"]
-            if node["label"] == "Position"
+            if node["label"] == "Job"
             and node["properties"].get("candidate_governance")
         )
         graph_candidate = position["properties"]["candidate_governance"]
@@ -263,6 +352,73 @@ class ClosedLoopApiTests(unittest.TestCase):
             status="approved",
             reviewer_note="已核对发布证据",
         )
+
+    def test_graph_explore_prefers_configured_neo4j_api(self) -> None:
+        remote_graph = {
+            "schema_version": "1.0",
+            "focus_node_key": "job_remote",
+            "nodes": [
+                {"label": "Job", "key": "job_remote", "properties": {"name": "远程岗位"}}
+            ],
+            "relationships": [],
+        }
+
+        class RemoteResponse:
+            def raise_for_status(self):
+                return None
+
+            def json(self):
+                return {"data": remote_graph}
+
+        class RemoteClient:
+            def __init__(self, *args, **kwargs):
+                pass
+
+            async def __aenter__(self):
+                return self
+
+            async def __aexit__(self, *args):
+                return None
+
+            async def get(self, url, params=None):
+                self.url = url
+                self.params = params
+                if url.endswith("/search"):
+                    class SearchResponse(RemoteResponse):
+                        def json(self):
+                            return {"data": remote_graph["nodes"]}
+                    return SearchResponse()
+                if url.endswith("/paths"):
+                    class PathResponse(RemoteResponse):
+                        def json(self):
+                            return {"data": {**remote_graph, "path_count": 1}}
+                    return PathResponse()
+                return RemoteResponse()
+
+        with (
+            patch.dict(os.environ, {"CAREER_KG_API_URL": "http://kg.test"}),
+            patch.object(api.httpx, "AsyncClient", RemoteClient),
+        ):
+            result = self.client.get("/api/v1/graph/explore")
+            searched = self.client.get("/api/v1/graph/search", params={"query": "远程"})
+            neighbors = self.client.get("/api/v1/graph/neighbors/job_remote")
+            paths = self.client.get(
+                "/api/v1/graph/paths",
+                params={"start_key": "job_remote", "end_key": "skill_remote"},
+            )
+
+        self.assertEqual(result.status_code, 200, result.text)
+        self.assertEqual(result.json()["data"]["graph_source"], "neo4j")
+        self.assertEqual(
+            result.json()["data"]["published_graph"]["nodes"][0]["key"],
+            "job_remote",
+        )
+        self.assertEqual(searched.status_code, 200, searched.text)
+        self.assertEqual(searched.json()["data"]["nodes"][0]["key"], "job_remote")
+        self.assertEqual(neighbors.status_code, 200, neighbors.text)
+        self.assertEqual(neighbors.json()["data"]["nodes"][0]["key"], "job_remote")
+        self.assertEqual(paths.status_code, 200, paths.text)
+        self.assertEqual(paths.json()["data"]["path_count"], 1)
 
     def test_configured_kg_success_is_not_imported_twice(self) -> None:
         item = self._approved_publication_item()
@@ -424,6 +580,53 @@ class ClosedLoopApiTests(unittest.TestCase):
         graph = explored.json()["data"]["published_graph"]
         self.assertGreaterEqual(len(graph["nodes"]), 1)
         self.assertGreaterEqual(len(graph["relationships"]), 1)
+
+        focus_key = graph["nodes"][0]["key"]
+        neighborhood = self.client.get(
+            f"/api/v1/graph/neighbors/{focus_key}",
+            params={"depth": 1, "max_nodes": 20},
+        )
+        self.assertEqual(neighborhood.status_code, 200, neighborhood.text)
+        neighborhood_data = neighborhood.json()["data"]
+        self.assertEqual(neighborhood_data["focus_node_key"], focus_key)
+        self.assertIn(focus_key, {node["key"] for node in neighborhood_data["nodes"]})
+        self.assertLessEqual(len(neighborhood_data["nodes"]), 20)
+
+        searchable_node = next(
+            node for node in graph["nodes"] if (node.get("properties") or {}).get("name")
+        )
+        searched = self.client.get(
+            "/api/v1/graph/search",
+            params={"query": searchable_node["properties"]["name"]},
+        )
+        self.assertEqual(searched.status_code, 200, searched.text)
+        self.assertIn(
+            searchable_node["key"],
+            {node["key"] for node in searched.json()["data"]["nodes"]},
+        )
+
+        first_relation = graph["relationships"][0]
+        path = self.client.get(
+            "/api/v1/graph/paths",
+            params={
+                "start_key": first_relation["from"]["key"],
+                "end_key": first_relation["to"]["key"],
+            },
+        )
+        self.assertEqual(path.status_code, 200, path.text)
+        self.assertGreaterEqual(path.json()["data"]["path_count"], 1)
+
+        preview_focus_key = result["graph"]["nodes"][0]["key"]
+        snapshot_neighborhood = self.client.get(
+            f"/api/v1/graph/neighbors/{preview_focus_key}",
+            params={"run_id": result["run_id"], "depth": 2},
+        )
+        self.assertEqual(
+            snapshot_neighborhood.status_code, 200, snapshot_neighborhood.text
+        )
+        self.assertEqual(
+            snapshot_neighborhood.json()["data"]["run_id"], result["run_id"]
+        )
 
     def test_user_supplied_mode_requires_candidates(self) -> None:
         result = self.client.post(

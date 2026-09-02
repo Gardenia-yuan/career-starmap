@@ -15,8 +15,10 @@ from urllib.parse import urlsplit
 import httpx
 from redis.asyncio import Redis, from_url
 
+from src.integration.direct_jd_graph import DirectJDGraphMaterializer
 from src.integration.normalized_jd_store import NormalizedJDStore
 from src.integration.source_hub_cleaning import SourceHubCleaningBridge
+from src.platform.graph_store import GraphPublicationStore
 
 LOGGER = logging.getLogger("career_starmap.cleaning_consumer")
 
@@ -109,12 +111,14 @@ class CleaningStreamConsumer:
         bridge: SourceHubCleaningBridge,
         source_hub: SourceHubClient,
         settings: ConsumerSettings,
+        graph_materializer: DirectJDGraphMaterializer | None = None,
     ) -> None:
         self.redis = redis
         self.store = store
         self.bridge = bridge
         self.source_hub = source_hub
         self.settings = settings
+        self.graph_materializer = graph_materializer
 
     async def ensure_group(self) -> None:
         try:
@@ -179,13 +183,19 @@ class CleaningStreamConsumer:
             source_name = str(candidate.get("source_name") or source_name or "") or None
             result = self.bridge.normalize_batch([wrapper])
             if result["accepted_count"] == 1:
+                record = result["records"][0]
+                if self.graph_materializer is not None:
+                    await self.graph_materializer.materialize(
+                        raw_job_version_id=raw_version_id,
+                        record=record,
+                    )
                 self.store.record_success(
                     outbox_event_id=outbox_event_id,
                     redis_message_id=message_id,
                     raw_job_version_id=raw_version_id,
                     raw_job_id=raw_job_id,
                     source_name=source_name,
-                    record=result["records"][0],
+                    record=record,
                 )
                 await self._ack(message_id)
                 return "processed"
@@ -314,6 +324,13 @@ async def main() -> None:
         ),
         source_hub=SourceHubClient(settings.source_hub_url),
         settings=settings,
+        graph_materializer=DirectJDGraphMaterializer(
+            graph_store=GraphPublicationStore(
+                os.getenv("CAREER_GRAPH_DB", "/data/runtime/published_graph.db")
+            ),
+            kg_api_url=os.getenv("CAREER_KG_API_URL", ""),
+            graph_import_token=os.getenv("CAREER_GRAPH_IMPORT_TOKEN", ""),
+        ),
     )
     try:
         await consumer.run_forever()

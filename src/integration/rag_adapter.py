@@ -48,10 +48,10 @@ def rag_definition_to_graph_payload(definition: Mapping[str, Any]) -> dict[str, 
     role_name = str(definition.get("role_name") or "").strip()
     if not role_name:
         raise ValueError("RAG definition is missing role_name")
-    position_key = stable_lineage_id("position", role_name)
+    position_key = stable_lineage_id("job", role_name)
     nodes: list[dict[str, Any]] = [
         {
-            "label": "Position",
+            "label": "Job",
             "key": position_key,
             "properties": {
                 "name": role_name,
@@ -93,7 +93,7 @@ def rag_definition_to_graph_payload(definition: Mapping[str, Any]) -> dict[str, 
             relationships.append(
                 {
                     "type": relation_type,
-                    "from": {"label": "Position", "key": position_key},
+                    "from": {"label": "Job", "key": position_key},
                     "to": {"label": "Skill", "key": skill_key},
                     "properties": {
                         "status": status,
@@ -128,7 +128,7 @@ def rag_definition_to_graph_payload(definition: Mapping[str, Any]) -> dict[str, 
             relationships.append(
                 {
                     "type": effective_relation_type,
-                    "from": {"label": "Position", "key": position_key},
+                    "from": {"label": "Job", "key": position_key},
                     "to": {"label": label, "key": key},
                     "properties": {
                         "status": properties.get("status", "待审核"),
