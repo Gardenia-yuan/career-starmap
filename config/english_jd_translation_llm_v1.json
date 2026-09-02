@@ -5,6 +5,7 @@
   "api_key_env": "DEEPSEEK_API_KEY",
   "thinking": "disabled",
   "max_tokens": 4096,
-  "timeout": 60,
-  "retries": 2
+  "timeout": 90,
+  "retries": 2,
+  "usd_to_cny": 6.8
 }

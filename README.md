@@ -19,6 +19,9 @@ V2 字典位于 `data/dictionaries/versions/main_pipeline_candidate_v2/`，包�
 [`config/main_pipeline_candidate_v2.json`](config/main_pipeline_candidate_v2.json) 和
 [`docs/project_docs/current/12_双通道端到端跑通指南.md`](docs/project_docs/current/12_双通道端到端跑通指南.md)。
 
+历史 v3.2 交付材料中的 AIDD 候选使用稳定标识 `CAND_2023_D7080B349414`，其状态仍为
+`NOT_PUBLISHED`，该标识只用于跨材料追溯，不代表正式岗位认定。
+
 ## 七层技术同步来源（2026-08-17）
 
 本次同步把两个固定提交作为算法来源，而不是合并目标：

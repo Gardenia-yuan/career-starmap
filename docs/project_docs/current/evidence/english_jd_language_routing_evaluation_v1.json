@@ -1,0 +1,458 @@
+{
+  "schema_version": "english_jd_language_routing_evaluation_v1",
+  "scope": "small final-stage functional routing evaluation; not a generalization or production accuracy claim",
+  "fixture": "tests/fixtures/english_jd_language_routing_v1.json",
+  "external_english_source_used": true,
+  "case_count": 20,
+  "synthetic_case_count": 14,
+  "existing_official_ats_case_count": 6,
+  "character_ratio_threshold_runs": [
+    {
+      "method": "character_ratio",
+      "policy": {
+        "method": "character_ratio",
+        "threshold": 0.5,
+        "min_latin_chars": 40
+      },
+      "metrics": {
+        "case_count": 20,
+        "correct": 15,
+        "accuracy": 0.75,
+        "translation_precision": 0.6875,
+        "translation_recall": 1.0,
+        "translation_f1": 0.814815,
+        "true_positive": 11,
+        "true_negative": 4,
+        "false_positive": 5,
+        "false_negative": 0,
+        "misclassified_case_ids": [
+          "ZH_TECH_DENSE",
+          "ZH_CODE_IDENTIFIERS",
+          "ZH_LONG_BRANDS",
+          "MIXED_ZH_DOMINANT",
+          "UNKNOWN_TOKENS_ONLY"
+        ]
+      }
+    },
+    {
+      "method": "character_ratio",
+      "policy": {
+        "method": "character_ratio",
+        "threshold": 0.6,
+        "min_latin_chars": 40
+      },
+      "metrics": {
+        "case_count": 20,
+        "correct": 15,
+        "accuracy": 0.75,
+        "translation_precision": 0.6875,
+        "translation_recall": 1.0,
+        "translation_f1": 0.814815,
+        "true_positive": 11,
+        "true_negative": 4,
+        "false_positive": 5,
+        "false_negative": 0,
+        "misclassified_case_ids": [
+          "ZH_TECH_DENSE",
+          "ZH_CODE_IDENTIFIERS",
+          "ZH_LONG_BRANDS",
+          "MIXED_ZH_DOMINANT",
+          "UNKNOWN_TOKENS_ONLY"
+        ]
+      }
+    },
+    {
+      "method": "character_ratio",
+      "policy": {
+        "method": "character_ratio",
+        "threshold": 0.7,
+        "min_latin_chars": 40
+      },
+      "metrics": {
+        "case_count": 20,
+        "correct": 16,
+        "accuracy": 0.8,
+        "translation_precision": 0.733333,
+        "translation_recall": 1.0,
+        "translation_f1": 0.846154,
+        "true_positive": 11,
+        "true_negative": 5,
+        "false_positive": 4,
+        "false_negative": 0,
+        "misclassified_case_ids": [
+          "ZH_TECH_DENSE",
+          "ZH_CODE_IDENTIFIERS",
+          "ZH_LONG_BRANDS",
+          "UNKNOWN_TOKENS_ONLY"
+        ]
+      }
+    },
+    {
+      "method": "character_ratio",
+      "policy": {
+        "method": "character_ratio",
+        "threshold": 0.8,
+        "min_latin_chars": 40
+      },
+      "metrics": {
+        "case_count": 20,
+        "correct": 17,
+        "accuracy": 0.85,
+        "translation_precision": 0.785714,
+        "translation_recall": 1.0,
+        "translation_f1": 0.88,
+        "true_positive": 11,
+        "true_negative": 6,
+        "false_positive": 3,
+        "false_negative": 0,
+        "misclassified_case_ids": [
+          "ZH_TECH_DENSE",
+          "ZH_LONG_BRANDS",
+          "UNKNOWN_TOKENS_ONLY"
+        ]
+      }
+    },
+    {
+      "method": "character_ratio",
+      "policy": {
+        "method": "character_ratio",
+        "threshold": 0.9,
+        "min_latin_chars": 40
+      },
+      "metrics": {
+        "case_count": 20,
+        "correct": 17,
+        "accuracy": 0.85,
+        "translation_precision": 0.9,
+        "translation_recall": 0.818182,
+        "translation_f1": 0.857143,
+        "true_positive": 9,
+        "true_negative": 8,
+        "false_positive": 1,
+        "false_negative": 2,
+        "misclassified_case_ids": [
+          "MIXED_EN_DOMINANT",
+          "MIXED_SECTIONED",
+          "UNKNOWN_TOKENS_ONLY"
+        ]
+      }
+    }
+  ],
+  "best_character_ratio": {
+    "method": "character_ratio",
+    "policy": {
+      "method": "character_ratio",
+      "threshold": 0.8,
+      "min_latin_chars": 40
+    },
+    "metrics": {
+      "case_count": 20,
+      "correct": 17,
+      "accuracy": 0.85,
+      "translation_precision": 0.785714,
+      "translation_recall": 1.0,
+      "translation_f1": 0.88,
+      "true_positive": 11,
+      "true_negative": 6,
+      "false_positive": 3,
+      "false_negative": 0,
+      "misclassified_case_ids": [
+        "ZH_TECH_DENSE",
+        "ZH_LONG_BRANDS",
+        "UNKNOWN_TOKENS_ONLY"
+      ]
+    },
+    "decisions": [
+      {
+        "case_id": "ZH_TECH_COMMON",
+        "expected": false,
+        "predicted": false,
+        "predicted_language": "zh"
+      },
+      {
+        "case_id": "ZH_TECH_DENSE",
+        "expected": false,
+        "predicted": true,
+        "predicted_language": "mixed"
+      },
+      {
+        "case_id": "ZH_MLOPS_TITLE",
+        "expected": false,
+        "predicted": false,
+        "predicted_language": "zh"
+      },
+      {
+        "case_id": "ZH_CODE_IDENTIFIERS",
+        "expected": false,
+        "predicted": false,
+        "predicted_language": "zh"
+      },
+      {
+        "case_id": "ZH_LONG_BRANDS",
+        "expected": false,
+        "predicted": true,
+        "predicted_language": "mixed"
+      },
+      {
+        "case_id": "EN_STANDARD",
+        "expected": true,
+        "predicted": true,
+        "predicted_language": "en"
+      },
+      {
+        "case_id": "EN_SCIENTIST",
+        "expected": true,
+        "predicted": true,
+        "predicted_language": "en"
+      },
+      {
+        "case_id": "EN_DATA",
+        "expected": true,
+        "predicted": true,
+        "predicted_language": "en"
+      },
+      {
+        "case_id": "MIXED_ZH_DOMINANT",
+        "expected": false,
+        "predicted": false,
+        "predicted_language": "zh"
+      },
+      {
+        "case_id": "MIXED_EN_DOMINANT",
+        "expected": true,
+        "predicted": true,
+        "predicted_language": "mixed"
+      },
+      {
+        "case_id": "MIXED_SECTIONED",
+        "expected": true,
+        "predicted": true,
+        "predicted_language": "mixed"
+      },
+      {
+        "case_id": "UNKNOWN_TOKENS_ONLY",
+        "expected": false,
+        "predicted": true,
+        "predicted_language": "en"
+      },
+      {
+        "case_id": "SHORT_ENGLISH_NOT_JD",
+        "expected": false,
+        "predicted": false,
+        "predicted_language": "unknown"
+      },
+      {
+        "case_id": "ZH_ENGLISH_PRODUCT_SENTENCE",
+        "expected": false,
+        "predicted": false,
+        "predicted_language": "zh"
+      },
+      {
+        "case_id": "EXTERNAL_EN_01",
+        "expected": true,
+        "predicted": true,
+        "predicted_language": "en"
+      },
+      {
+        "case_id": "EXTERNAL_EN_02",
+        "expected": true,
+        "predicted": true,
+        "predicted_language": "en"
+      },
+      {
+        "case_id": "EXTERNAL_EN_03",
+        "expected": true,
+        "predicted": true,
+        "predicted_language": "en"
+      },
+      {
+        "case_id": "EXTERNAL_EN_04",
+        "expected": true,
+        "predicted": true,
+        "predicted_language": "en"
+      },
+      {
+        "case_id": "EXTERNAL_EN_05",
+        "expected": true,
+        "predicted": true,
+        "predicted_language": "en"
+      },
+      {
+        "case_id": "EXTERNAL_EN_06",
+        "expected": true,
+        "predicted": true,
+        "predicted_language": "en"
+      }
+    ]
+  },
+  "semantic_clause": {
+    "method": "semantic_clause",
+    "policy": {
+      "method": "semantic_clause",
+      "technical_terms": "built_in_v1"
+    },
+    "metrics": {
+      "case_count": 20,
+      "correct": 20,
+      "accuracy": 1.0,
+      "translation_precision": 1.0,
+      "translation_recall": 1.0,
+      "translation_f1": 1.0,
+      "true_positive": 11,
+      "true_negative": 9,
+      "false_positive": 0,
+      "false_negative": 0,
+      "misclassified_case_ids": []
+    },
+    "decisions": [
+      {
+        "case_id": "ZH_TECH_COMMON",
+        "expected": false,
+        "predicted": false,
+        "expected_language": "zh",
+        "predicted_language": "zh"
+      },
+      {
+        "case_id": "ZH_TECH_DENSE",
+        "expected": false,
+        "predicted": false,
+        "expected_language": "zh",
+        "predicted_language": "zh"
+      },
+      {
+        "case_id": "ZH_MLOPS_TITLE",
+        "expected": false,
+        "predicted": false,
+        "expected_language": "zh",
+        "predicted_language": "zh"
+      },
+      {
+        "case_id": "ZH_CODE_IDENTIFIERS",
+        "expected": false,
+        "predicted": false,
+        "expected_language": "zh",
+        "predicted_language": "zh"
+      },
+      {
+        "case_id": "ZH_LONG_BRANDS",
+        "expected": false,
+        "predicted": false,
+        "expected_language": "zh",
+        "predicted_language": "zh"
+      },
+      {
+        "case_id": "EN_STANDARD",
+        "expected": true,
+        "predicted": true,
+        "expected_language": "en",
+        "predicted_language": "en"
+      },
+      {
+        "case_id": "EN_SCIENTIST",
+        "expected": true,
+        "predicted": true,
+        "expected_language": "en",
+        "predicted_language": "en"
+      },
+      {
+        "case_id": "EN_DATA",
+        "expected": true,
+        "predicted": true,
+        "expected_language": "en",
+        "predicted_language": "en"
+      },
+      {
+        "case_id": "MIXED_ZH_DOMINANT",
+        "expected": false,
+        "predicted": false,
+        "expected_language": "mixed",
+        "predicted_language": "mixed"
+      },
+      {
+        "case_id": "MIXED_EN_DOMINANT",
+        "expected": true,
+        "predicted": true,
+        "expected_language": "mixed",
+        "predicted_language": "mixed"
+      },
+      {
+        "case_id": "MIXED_SECTIONED",
+        "expected": true,
+        "predicted": true,
+        "expected_language": "mixed",
+        "predicted_language": "mixed"
+      },
+      {
+        "case_id": "UNKNOWN_TOKENS_ONLY",
+        "expected": false,
+        "predicted": false,
+        "expected_language": "unknown",
+        "predicted_language": "unknown"
+      },
+      {
+        "case_id": "SHORT_ENGLISH_NOT_JD",
+        "expected": false,
+        "predicted": false,
+        "expected_language": "unknown",
+        "predicted_language": "unknown"
+      },
+      {
+        "case_id": "ZH_ENGLISH_PRODUCT_SENTENCE",
+        "expected": false,
+        "predicted": false,
+        "expected_language": "zh",
+        "predicted_language": "zh"
+      },
+      {
+        "case_id": "EXTERNAL_EN_01",
+        "expected": true,
+        "predicted": true,
+        "expected_language": "en",
+        "predicted_language": "en"
+      },
+      {
+        "case_id": "EXTERNAL_EN_02",
+        "expected": true,
+        "predicted": true,
+        "expected_language": "en",
+        "predicted_language": "en"
+      },
+      {
+        "case_id": "EXTERNAL_EN_03",
+        "expected": true,
+        "predicted": true,
+        "expected_language": "en",
+        "predicted_language": "en"
+      },
+      {
+        "case_id": "EXTERNAL_EN_04",
+        "expected": true,
+        "predicted": true,
+        "expected_language": "en",
+        "predicted_language": "en"
+      },
+      {
+        "case_id": "EXTERNAL_EN_05",
+        "expected": true,
+        "predicted": true,
+        "expected_language": "en",
+        "predicted_language": "en"
+      },
+      {
+        "case_id": "EXTERNAL_EN_06",
+        "expected": true,
+        "predicted": true,
+        "expected_language": "en",
+        "predicted_language": "en"
+      }
+    ]
+  },
+  "selected_method": "semantic_clause",
+  "selected_policy": {
+    "method": "semantic_clause",
+    "technical_terms": "built_in_v1"
+  },
+  "selection_reason": "higher accuracy/F1/precision",
+  "full_corpus_rerun": false,
+  "external_model_calls": 0
+}

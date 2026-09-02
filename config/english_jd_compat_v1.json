@@ -1,0 +1,23 @@
+{
+  "schema_version": "english_jd_compat_v1",
+  "status": "opt_in_small_smoke_profile",
+  "selected_routing_policy": "config/english_jd_language_routing_selected_v1.json",
+  "translation": {
+    "llm_config": "config/english_jd_translation_llm_v1.json",
+    "max_records": 6,
+    "max_source_chars": 12000,
+    "max_segments": 96,
+    "max_calls": 6,
+    "budget_cny": 0.5,
+    "expected_output_tokens": 4096,
+    "concurrency": 2,
+    "original_text_must_be_preserved": true,
+    "original_evidence_required_for_publication": true
+  },
+  "execution": {
+    "full_corpus_rerun": false,
+    "formal_dictionary_write": false,
+    "formal_graph_write": false,
+    "profile": "english-compat-smoke"
+  }
+}

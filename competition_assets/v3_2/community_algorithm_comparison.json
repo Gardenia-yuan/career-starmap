@@ -1,0 +1,37 @@
+{
+  "schema_version": "career_starmap_public_community_comparison_v3_2",
+  "decision": "NO_CLEAR_WINNER_KEEP_BASELINE",
+  "default_backend": "current_deterministic_louvain_first_phase",
+  "metrics": {
+    "current_deterministic_louvain_first_phase": {
+      "n": 20,
+      "new_count": 1,
+      "new_precision_at_20": 0.05,
+      "binary_ndcg_at_20": 0.430677,
+      "actionable_governance_yield_at_20": 0.85
+    },
+    "standard_multilevel_louvain": {
+      "n": 20,
+      "new_count": 1,
+      "new_precision_at_20": 0.05,
+      "binary_ndcg_at_20": 0.5,
+      "actionable_governance_yield_at_20": 0.85
+    },
+    "leiden": {
+      "n": 20,
+      "new_count": 2,
+      "new_precision_at_20": 0.1,
+      "binary_ndcg_at_20": 0.394138,
+      "actionable_governance_yield_at_20": 0.75
+    }
+  },
+  "semantic_convergence": {
+    "all_three_methods": [
+      "AI Agent工程师"
+    ],
+    "leiden_additional": [
+      "AI推理优化工程师"
+    ]
+  },
+  "boundary": "Internal Top20 human review per method; descriptive competition evidence only."
+}

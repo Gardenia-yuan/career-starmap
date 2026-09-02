@@ -1,0 +1,84 @@
+{
+  "figure_1_six_module_chain": [
+    "多来源招聘JD",
+    "可信数据治理",
+    "技能共现图",
+    "双通道能力簇发现",
+    "职责证据+多智能体反证",
+    "新岗位/已有岗位能力演化"
+  ],
+  "figure_2_aidd_chain": {
+    "stable_candidate_id": "CAND_2023_D7080B349414",
+    "steps": [
+      "2022 baseline",
+      "2023 target",
+      "Candidate",
+      "5D Score",
+      "职责闭环",
+      "Existing Falsifier",
+      "Human Review",
+      "新岗位候选资产"
+    ],
+    "disclosure": "候选资产，不是正式岗位发布"
+  },
+  "figure_3_existing_position_dual_channel": {
+    "channel_a": "TemporalAbilityChange",
+    "channel_b": "StructuralAbilityChange",
+    "output": "AbilityUpdateBundle",
+    "bundles": [
+      {
+        "target_position_name": "算法工程师",
+        "review_status": "HUMAN_PENDING"
+      },
+      {
+        "target_position_name": "运维工程师",
+        "review_status": "HUMAN_PENDING"
+      }
+    ]
+  },
+  "figure_4_discovery_5d": {
+    "dimensions": [
+      "Demand",
+      "Emergence",
+      "Cohesion",
+      "SkillNovelty",
+      "MarketDiffusion"
+    ],
+    "quality_flags_outside_score": true
+  },
+  "figure_5_agent_value": {
+    "experiment": "F_AGENT_COUNTEREVIDENCE_VALUE",
+    "status": "CLOSED",
+    "sample_size": 9,
+    "baseline_rule": "candidate_gate_passed AND skill_novelty>=0.70",
+    "baseline_scope": "pre-governance diagnostic on the frozen 9-candidate high-value sample",
+    "naive_new_position_count": 9,
+    "final_new_position_count": 1,
+    "over_creation_reduction": 8,
+    "over_creation_reduction_rate": 0.888889,
+    "update_existing_position_count": 3,
+    "direction_or_variant_count": 3,
+    "defer_count": 2,
+    "reject_count": 0,
+    "human_confirm_count": 9,
+    "human_modify_count": 0,
+    "human_defer_count": 0,
+    "human_reject_count": 0,
+    "human_modification_rate": 0.0,
+    "human_final_decision_distribution": {
+      "PROPOSE_NEW_POSITION": 1,
+      "DIRECTION_OR_VARIANT": 3,
+      "UPDATE_EXISTING_POSITION": 3,
+      "DEFER": 2
+    },
+    "conclusion": "Semantic duties plus advocate/falsifier/auditor governance reduced the naive 'novel skills = new job' calls in this reviewed sample.",
+    "limitation": "n=9 selected high-value candidates; this is not a population-wide causal estimate."
+  },
+  "figure_6_governance_distribution": {
+    "NEW": 1,
+    "UPDATE": 3,
+    "DIRECTION": 3,
+    "DEFER": 2,
+    "REJECT": 0
+  }
+}

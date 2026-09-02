@@ -1,14 +1,16 @@
-# 本地交付包说明
+# 大型写作与正式材料区
 
-`deliverables/` 保存可由源码、字典和文档重新生成的本地交接包，不提交 Git，以避免重复文件和大体积附件污染仓库。
+## 主材料
 
-GitHub 协作应直接使用：
+`Career_Starmap_v3.2_个人负责模块最终交付说明.md`是当前对外整合首选，覆盖最新版全量数据、社区算法人审、自主进化、展示和交付边界。
 
-- `README.md`
-- `docs/README.md`
-- `docs/project_docs/current/`
-- `data/dictionaries/versions/main_pipeline_candidate_v2/`
-- `data/evaluation/challenge_cup_latest_gold_200_after_fp_arbitration/`
-- `src/`、`scripts/`、`config/` 和 `tests/`
+`Career_Starmap_项目总材料_供挑战杯总文档整合.md`是P8历史长篇基线，仍可查旧实验与案例，但其状态码和待办不能覆盖v3.2当前事实。
 
-如需重新制作交接包，应从上述正式资产生成，而不是从旧交付目录反向覆盖主项目。
+## 使用方式
+
+- 大型项目书：按章节拆分并结合整件作品结构；
+- 研究报告：保留算法、实验、限制和证据追溯；
+- PPT：优先使用 `handoff/ppt/` 的压缩版，不要把长文直接贴进页面；
+- 修改事实：先更新机器审计与`competition_fact_sheet_v3_2.json`，再运行v3.2最终handoff构建与审计；不要单独运行P8生成器覆盖当前材料。
+
+历史交付文件已移入 `archive/repository_governance_20260812/legacy_deliverables/`。

@@ -1,0 +1,15 @@
+{
+  "schema_version": "career_starmap_competition_v3_2_community_backend_decision_v1",
+  "task_id": "V32-T09",
+  "decision": "NO_CLEAR_WINNER_KEEP_BASELINE",
+  "default_backend": "current_deterministic_louvain_first_phase",
+  "hybrid_enabled": false,
+  "secondary_challengers": [
+    "standard_multilevel_louvain",
+    "leiden"
+  ],
+  "reason": "Three-way human semantic coherence is tied; only the current backend has direct task labels, exact frozen candidate continuity and primary AIDD recovery. No alternative demonstrates sufficient task benefit for a competition-time migration.",
+  "candidate_identity_policy": "Keep the frozen 164 current candidate IDs; attach consensus and challenger evidence without merging candidate universes.",
+  "score_policy": "Do not add cross-algorithm consensus to unified 5D score in v3.2.",
+  "review_policy": "Alternative backends remain reproducible challengers for future experiments, not automatic publishers."
+}

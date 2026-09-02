@@ -1,0 +1,222 @@
+{
+  "stable_candidate_id": "CAND_2023_D7080B349414",
+  "legacy_candidate_id": "CAND_AUTO_115",
+  "legacy_candidate_id_usage": "LINEAGE_ONLY",
+  "publication_status": "NOT_PUBLISHED",
+  "discovery": {
+    "experiment": "E_AIDD_STRICT_REPLAY",
+    "status": "CLOSED",
+    "baseline_year": 2022,
+    "target_year": 2023,
+    "stable_candidate_id": "CAND_2023_D7080B349414",
+    "legacy_candidate_id": "CAND_AUTO_115",
+    "current_discovery_legacy_id": "CAND_AUTO_140",
+    "rank": 38,
+    "discovery_score": 0.8079,
+    "independent_support": 40,
+    "company_support": 32,
+    "effective_company_support": 32.0,
+    "nearest_existing_role": "算法工程师",
+    "quality_flags": [
+      "SOURCE_CONCENTRATED"
+    ],
+    "future_year_use": {
+      "candidate_generation": false,
+      "ranking": false,
+      "idf": false,
+      "existing_role_decision": false,
+      "future_validation_postponed": true,
+      "source_validation": {
+        "target_year": 2023,
+        "years_read": [
+          2022,
+          2023
+        ],
+        "future_years_forbidden": [
+          2024,
+          2025,
+          2026
+        ],
+        "future_records_used_for_discovery": false
+      }
+    },
+    "literal_dependency_audit": {
+      "passed": true,
+      "scanned": [
+        "src/discovery/new_job_discovery.py",
+        "src/analytics/job_ability_evolution.py"
+      ],
+      "literal_hits": [],
+      "note": "Execution/report scripts are excluded because they audit the named AIDD case; algorithm and score modules must be literal-free."
+    },
+    "company_whitelist": false,
+    "skill_whitelist": false,
+    "aidd_specific_threshold": false,
+    "asset_status": "HUMAN_APPROVED_NEW_POSITION_CANDIDATE_NOT_PUBLISHED"
+  },
+  "governance": {
+    "stable_candidate_id": "CAND_2023_D7080B349414",
+    "candidate_display_name": "计算化学 + 分子生成 + 计算生物学能力簇（待审核命名）",
+    "system_governance_recommendation": "PROPOSE_NEW_POSITION",
+    "human_review_action": "CONFIRM",
+    "final_governance_decision": "PROPOSE_NEW_POSITION",
+    "candidate_lifecycle_status": "APPROVED",
+    "target_existing_role_id": "POS_002512EA11",
+    "target_existing_role_name": "算法工程师",
+    "human_review_note": "人工二审确认系统建议。候选在药物研发/新药发现语境下形成跨企业重复的AIDD职责闭环，已有算法工程师对核心职责覆盖较低，且职责差异、产出差异与跨企业重复达到新岗位候选门槛。该结论仅表示进入新岗位候选资产，不等同于直接写入正式岗位字典；算法工程师仅作为最强已有岗位对照。",
+    "human_confidence": "HIGH",
+    "reviewer_id": "USER_MANUAL_SECOND_REVIEW",
+    "reviewed_at": "2026-08-12 00:18:00+08:00",
+    "discovery_rank": 38,
+    "discovery_score": 0.8079,
+    "independent_support": 40,
+    "representative_jd_count": 10,
+    "representative_company_count": 10,
+    "quality_flags": [
+      "SOURCE_CONCENTRATED"
+    ],
+    "governance_dimensions": {
+      "existing_role_coverage": "MEDIUM",
+      "duty_closure_difference": "HIGH",
+      "output_difference": "MEDIUM",
+      "cross_company_boundary_repeat": "HIGH"
+    },
+    "candidate_skills": [
+      "计算化学",
+      "分子生成",
+      "计算生物学"
+    ],
+    "responsibility_patterns": [
+      "药物研发领域的AI算法；研发与优化；构建算法的核心竞争力；提升早期药物研发的效率 [8 JD / 8 companies]",
+      "计算化学、云计算和人工智能等技术在药物发现和开发研究中的应用；发掘 [5 JD / 5 companies]",
+      "CADD助理研究员；带领；带领CADD助理研究员承担研发任务 [1 JD / 1 companies]",
+      "大模型和知识图谱相关研发项目；参与 [1 JD / 1 companies]"
+    ],
+    "business_outputs": [
+      "计算平台 [2 JD / 2 companies]",
+      "预训练模型 [2 JD / 2 companies]",
+      "基于口袋的全新分子生成算法 [1 JD / 1 companies]",
+      "适用于医疗领域的AI大模型；医疗领域的AI大模型；在多项下游任务中取得SOTA结果 [1 JD / 1 companies]",
+      "AI辅助药物分子生成、分子优化、分子动力学模拟等能力；药物研发领域的AI能力；提升早期药物研发的效率 [1 JD / 1 companies]"
+    ],
+    "scenarios": [
+      "药物研发或新药发现 [5 JD]",
+      "分子生成与设计 [3 JD]",
+      "分子模拟与计算 [2 JD]"
+    ],
+    "evidence_ids": [
+      "P5_FULL_2023_30504CD40083B279_RES_01",
+      "P5_FULL_2023_EFE4640046A8E9C6_RES_01",
+      "P5_FULL_2023_06E5B304DCB53FB2_RES_03",
+      "P5_FULL_2023_EFE4640046A8E9C6_RES_02",
+      "P5_FULL_2023_027488A8BFFD13E6_RES_03",
+      "P5_FULL_2023_027488A8BFFD13E6_RES_07",
+      "P5_FULL_2023_027488A8BFFD13E6_RES_01",
+      "P5_FULL_2023_027488A8BFFD13E6_RES_09",
+      "P5_FULL_2023_027488A8BFFD13E6_BUS_01",
+      "P5_FULL_2023_027488A8BFFD13E6_BUS_02",
+      "P5_FULL_2023_027488A8BFFD13E6_SCE_01"
+    ]
+  },
+  "candidate_asset": {
+    "asset_id": "NEW_POSITION_ASSET_CAND_2023_D7080B349414",
+    "asset_type": "NEW_POSITION_CANDIDATE",
+    "working_label": "AIDD（AI辅助药物研发）岗位候选",
+    "name_status": "PENDING_FORMAL_NAMING",
+    "stable_candidate_id": "CAND_2023_D7080B349414",
+    "candidate_display_name": "计算化学 + 分子生成 + 计算生物学能力簇（待审核命名）",
+    "candidate_skills": [
+      "计算化学",
+      "分子生成",
+      "计算生物学"
+    ],
+    "responsibility_patterns": [
+      "药物研发领域的AI算法；研发与优化；构建算法的核心竞争力；提升早期药物研发的效率 [8 JD / 8 companies]",
+      "计算化学、云计算和人工智能等技术在药物发现和开发研究中的应用；发掘 [5 JD / 5 companies]",
+      "CADD助理研究员；带领；带领CADD助理研究员承担研发任务 [1 JD / 1 companies]",
+      "大模型和知识图谱相关研发项目；参与 [1 JD / 1 companies]"
+    ],
+    "business_outputs": [
+      "计算平台 [2 JD / 2 companies]",
+      "预训练模型 [2 JD / 2 companies]",
+      "基于口袋的全新分子生成算法 [1 JD / 1 companies]",
+      "适用于医疗领域的AI大模型；医疗领域的AI大模型；在多项下游任务中取得SOTA结果 [1 JD / 1 companies]",
+      "AI辅助药物分子生成、分子优化、分子动力学模拟等能力；药物研发领域的AI能力；提升早期药物研发的效率 [1 JD / 1 companies]"
+    ],
+    "scenarios": [
+      "药物研发或新药发现 [5 JD]",
+      "分子生成与设计 [3 JD]",
+      "分子模拟与计算 [2 JD]"
+    ],
+    "governance_dimensions": {
+      "existing_role_coverage": "MEDIUM",
+      "duty_closure_difference": "HIGH",
+      "output_difference": "MEDIUM",
+      "cross_company_boundary_repeat": "HIGH"
+    },
+    "semantic_evidence": [
+      {
+        "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+        "evidence_id": "P5_FULL_2023_30504CD40083B279_RES_01"
+      },
+      {
+        "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+        "evidence_id": "P5_FULL_2023_EFE4640046A8E9C6_RES_01"
+      },
+      {
+        "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+        "evidence_id": "P5_FULL_2023_06E5B304DCB53FB2_RES_03"
+      },
+      {
+        "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+        "evidence_id": "P5_FULL_2023_EFE4640046A8E9C6_RES_02"
+      },
+      {
+        "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+        "evidence_id": "P5_FULL_2023_027488A8BFFD13E6_RES_03"
+      },
+      {
+        "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+        "evidence_id": "P5_FULL_2023_027488A8BFFD13E6_RES_07"
+      },
+      {
+        "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+        "evidence_id": "P5_FULL_2023_027488A8BFFD13E6_RES_01"
+      },
+      {
+        "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+        "evidence_id": "P5_FULL_2023_027488A8BFFD13E6_RES_09"
+      },
+      {
+        "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+        "evidence_id": "P5_FULL_2023_027488A8BFFD13E6_BUS_01"
+      },
+      {
+        "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+        "evidence_id": "P5_FULL_2023_027488A8BFFD13E6_BUS_02"
+      },
+      {
+        "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+        "evidence_id": "P5_FULL_2023_027488A8BFFD13E6_SCE_01"
+      }
+    ],
+    "quality_flags": [
+      "SOURCE_CONCENTRATED"
+    ],
+    "review_provenance": {
+      "human_review_action": "CONFIRM",
+      "human_confidence": "HIGH",
+      "reviewer_id": "USER_MANUAL_SECOND_REVIEW",
+      "reviewed_at": "2026-08-12 00:18:00+08:00",
+      "human_review_note": "人工二审确认系统建议。候选在药物研发/新药发现语境下形成跨企业重复的AIDD职责闭环，已有算法工程师对核心职责覆盖较低，且职责差异、产出差异与跨企业重复达到新岗位候选门槛。该结论仅表示进入新岗位候选资产，不等同于直接写入正式岗位字典；算法工程师仅作为最强已有岗位对照。"
+    },
+    "formal_dictionary_write": false,
+    "formal_graph_write": false,
+    "strongest_existing_role_alternative": {
+      "position_id": "POS_002512EA11",
+      "position_name": "算法工程师"
+    },
+    "candidate_status": "HUMAN_APPROVED_NEW_POSITION_CANDIDATE",
+    "publication_status": "NOT_PUBLISHED"
+  }
+}

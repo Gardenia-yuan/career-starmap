@@ -1,0 +1,291 @@
+{
+  "route": "TemporalAbilityChange + StructuralAbilityChange -> AbilityUpdateBundle",
+  "review_disclosure": "HUMAN_PENDING",
+  "bundles": [
+    {
+      "update_id": "ABILITY_UPDATE_POS_002512EA11_2025",
+      "target_position_id": "POS_002512EA11",
+      "target_position_name": "算法工程师",
+      "target_year": 2025,
+      "source_channels": [
+        "ROLE_TEMPORAL_MONITOR",
+        "CLUSTER_BACKFLOW"
+      ],
+      "related_change_ids": [
+        "CHANGE_0007"
+      ],
+      "related_candidate_ids": [
+        "CAND_2023_2476302E071A"
+      ],
+      "skills": [
+        "AI绘画",
+        "Midjourney",
+        "Stable Diffusion",
+        "大模型"
+      ],
+      "temporal_metrics": {
+        "profile_item_count": 8,
+        "actionable_change_count": 1,
+        "stable_core_count": 7,
+        "changes": [
+          {
+            "change_id": "CHANGE_0007",
+            "item_type": "技能",
+            "item_name": "大模型",
+            "change_type": "增强",
+            "baseline_frequency": 0.112139,
+            "current_frequency": 0.31669,
+            "confidence": 0.9875
+          }
+        ]
+      },
+      "cluster_metrics": {
+        "structural_change_count": 1,
+        "governance_dimensions": [
+          {
+            "existing_role_coverage": "HIGH",
+            "duty_closure_difference": "MEDIUM",
+            "output_difference": "MEDIUM",
+            "cross_company_boundary_repeat": "MEDIUM"
+          }
+        ],
+        "responsibility_patterns": [
+          "AI或算法模型研发与优化 [3 JD]",
+          "方案设计与业务支持 [2 JD]",
+          "研究预研与技术验证 [3 JD]"
+        ],
+        "business_outputs": [
+          "算法或模型 [3 JD]"
+        ]
+      },
+      "semantic_evidence": [
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_037300005F7BE391_RES_01"
+        },
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_037300005F7BE391_RES_03"
+        },
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_037300005F7BE391_RES_02"
+        },
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_037300005F7BE391_RES_08"
+        },
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_037300005F7BE391_BUS_01"
+        },
+        {
+          "source": "ROLE_TEMPORAL_MONITOR",
+          "evidence_id": "CHANGE_0007_EV01"
+        },
+        {
+          "source": "ROLE_TEMPORAL_MONITOR",
+          "evidence_id": "CHANGE_0007_EV02"
+        },
+        {
+          "source": "ROLE_TEMPORAL_MONITOR",
+          "evidence_id": "CHANGE_0007_EV03"
+        }
+      ],
+      "quality_flags": [
+        "LIMITED_EVIDENCE_COVERAGE",
+        "SOURCE_CONCENTRATED"
+      ],
+      "structural_review_status": "HUMAN_CONFIRMED",
+      "review_status": "HUMAN_PENDING",
+      "review_reason": "Structural candidate decisions are human-confirmed; the merged AbilityUpdateBundle remains pending domain/evidence review.",
+      "formal_dictionary_write": false,
+      "formal_graph_write": false
+    },
+    {
+      "update_id": "ABILITY_UPDATE_POS_2B706DB2B9_2025",
+      "target_position_id": "POS_2B706DB2B9",
+      "target_position_name": "运维工程师",
+      "target_year": 2025,
+      "source_channels": [
+        "ROLE_TEMPORAL_MONITOR",
+        "CLUSTER_BACKFLOW"
+      ],
+      "related_change_ids": [],
+      "related_candidate_ids": [
+        "CAND_2023_0C97BC960D5F",
+        "CAND_2023_533E2486D888"
+      ],
+      "skills": [
+        "CI/CD",
+        "DevOps",
+        "Docker",
+        "Go",
+        "Jenkins",
+        "容器技术"
+      ],
+      "temporal_metrics": {
+        "profile_item_count": 2,
+        "actionable_change_count": 0,
+        "stable_core_count": 2,
+        "changes": []
+      },
+      "cluster_metrics": {
+        "structural_change_count": 2,
+        "governance_dimensions": [
+          {
+            "existing_role_coverage": "HIGH",
+            "duty_closure_difference": "MEDIUM",
+            "output_difference": "MEDIUM",
+            "cross_company_boundary_repeat": "HIGH"
+          },
+          {
+            "existing_role_coverage": "HIGH",
+            "duty_closure_difference": "MEDIUM",
+            "output_difference": "UNKNOWN",
+            "cross_company_boundary_repeat": "HIGH"
+          }
+        ],
+        "responsibility_patterns": [
+          "平台、系统或工具开发 [6 JD]",
+          "平台、系统或工具开发 [9 JD]",
+          "方案设计与业务支持 [3 JD]",
+          "方案设计与业务支持 [4 JD]",
+          "部署、运维与稳定性保障 [5 JD]"
+        ],
+        "business_outputs": [
+          "工程系统或服务 [3 JD]",
+          "工程系统或服务 [5 JD]",
+          "平台 [2 JD]",
+          "平台 [3 JD]",
+          "技术或业务方案 [2 JD]",
+          "报告 [2 JD]"
+        ]
+      },
+      "semantic_evidence": [
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_005300EEF8C0013D_RES_01"
+        },
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_10471536F0F524B6_RES_03"
+        },
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_005300EEF8C0013D_RES_02"
+        },
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_17C541A13A2D2F56_RES_01"
+        },
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_17C541A13A2D2F56_BUS_01"
+        },
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_005300EEF8C0013D_BUS_01"
+        },
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_194E7013BB80C8A4_SCE_01"
+        },
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_005300EEF8C0013D_RES_01"
+        },
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_01D6F5BBD43BF274_RES_02"
+        },
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_005300EEF8C0013D_RES_02"
+        },
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_08D089332F9DA829_RES_02"
+        },
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_08D089332F9DA829_BUS_01"
+        },
+        {
+          "source": "CANDIDATE_SEMANTIC_EVIDENCE",
+          "evidence_id": "P5_FULL_2023_005300EEF8C0013D_BUS_01"
+        }
+      ],
+      "quality_flags": [
+        "SOURCE_CONCENTRATED"
+      ],
+      "structural_review_status": "HUMAN_CONFIRMED",
+      "review_status": "HUMAN_PENDING",
+      "review_reason": "Structural candidate decisions are human-confirmed; the merged AbilityUpdateBundle remains pending domain/evidence review.",
+      "formal_dictionary_write": false,
+      "formal_graph_write": false
+    }
+  ],
+  "review_status_records": [
+    {
+      "update_id": "ABILITY_UPDATE_POS_002512EA11_2025",
+      "target_position_id": "POS_002512EA11",
+      "target_position_name": "算法工程师",
+      "allowed_review_outcomes": [
+        "ACCEPT",
+        "PARTIAL_ACCEPT",
+        "REJECT",
+        "DEFER"
+      ],
+      "review_outcome": "HUMAN_PENDING",
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "system_evidence_recommendation": "PARTIAL_ACCEPT_RECOMMENDED",
+      "safe_boundary": "Retain AI-art structural evidence as supporting/extended algorithm ability; do not promote AI绘画, Stable Diffusion, or Midjourney alone to a role core. Keep temporal 大模型 evidence separate.",
+      "pending_reason": "Evidence coverage is limited and the temporal and cluster channels describe different changes; domain reviewer confirmation is required.",
+      "source_channels": [
+        "ROLE_TEMPORAL_MONITOR",
+        "CLUSTER_BACKFLOW"
+      ],
+      "skills": [
+        "AI绘画",
+        "Midjourney",
+        "Stable Diffusion",
+        "大模型"
+      ],
+      "formal_dictionary_write": false,
+      "formal_graph_write": false
+    },
+    {
+      "update_id": "ABILITY_UPDATE_POS_2B706DB2B9_2025",
+      "target_position_id": "POS_2B706DB2B9",
+      "target_position_name": "运维工程师",
+      "allowed_review_outcomes": [
+        "ACCEPT",
+        "PARTIAL_ACCEPT",
+        "REJECT",
+        "DEFER"
+      ],
+      "review_outcome": "HUMAN_PENDING",
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "system_evidence_recommendation": "PARTIAL_ACCEPT_RECOMMENDED",
+      "safe_boundary": "Retain Docker/容器/DevOps/CI-CD as a supporting operations bundle; do not promote Go or Jenkins alone to a role core. Output difference remains UNKNOWN for one source candidate.",
+      "pending_reason": "The role-temporal channel has no actionable operations change and one structural source has UNKNOWN output difference; domain reviewer confirmation is required.",
+      "source_channels": [
+        "ROLE_TEMPORAL_MONITOR",
+        "CLUSTER_BACKFLOW"
+      ],
+      "skills": [
+        "CI/CD",
+        "DevOps",
+        "Docker",
+        "Go",
+        "Jenkins",
+        "容器技术"
+      ],
+      "formal_dictionary_write": false,
+      "formal_graph_write": false
+    }
+  ]
+}

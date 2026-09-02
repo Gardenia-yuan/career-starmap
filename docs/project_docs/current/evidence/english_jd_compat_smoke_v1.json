@@ -1,0 +1,36 @@
+{
+  "schema_version": "english_jd_compat_smoke_evidence_v1",
+  "status": "passed_small_functional_smoke",
+  "date": "2026-08-25",
+  "scope": "Six existing public overseas ATS JD snapshots; functional smoke only, not a production accuracy evaluation.",
+  "routing": {
+    "method": "semantic_clause",
+    "input_count": 6,
+    "translation_required_count": 6,
+    "correctly_routed_count": 6
+  },
+  "translation": {
+    "valid_full_document_count": 6,
+    "truncated_count": 0,
+    "cache_replay_count": 6,
+    "cache_replay_new_model_calls": 0,
+    "total_experiment_model_calls": 11,
+    "total_experiment_cost_cny": 0.046625,
+    "note": "The total includes an initial capped precheck (6 calls, CNY 0.022828) and the subsequent full-document completion (5 new calls plus 1 cache hit, CNY 0.023797)."
+  },
+  "structured_output": {
+    "row_count": 6,
+    "normalized_skill_count": 46,
+    "normalized_scenario_count": 14,
+    "original_evidence_restored_count": 60,
+    "original_title_and_text_preserved": true,
+    "position_pending_review_count": 6,
+    "responsibility_count": 0
+  },
+  "safety": {
+    "full_corpus_rerun": false,
+    "formal_dictionary_written": false,
+    "formal_graph_written": false,
+    "responsibility_module_enabled": false
+  }
+}

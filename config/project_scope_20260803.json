@@ -4,7 +4,8 @@
   "engineering_freeze_immutable": "main_pipeline_candidate_v1",
   "active_work": [
     "jd_structured_extraction_and_normalization_handoff",
-    "current_documentation_restructure"
+    "current_documentation_restructure",
+    "competition_sample_responsibility_evidence_extraction"
   ],
   "cancelled_out_of_current_scope": [
     "scenario_extraction_effectiveness_and_standard_integration",
@@ -12,6 +13,7 @@
   ],
   "notes": [
     "The frozen V1 configuration retains its historical deferred_after_v1 record for reproducibility.",
-    "This scope file is the current project-management decision and does not mutate frozen runtime behavior or metrics."
+    "This scope file is the current project-management decision and does not mutate frozen runtime behavior or metrics.",
+    "2026-08-09 override: responsibility extraction is reopened only for the existing 200-row competition acceptance set and selected showcase cases; complete responsibility gold and inclusion in the headline 90-percent metrics remain out of scope."
   ]
 }

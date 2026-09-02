@@ -1,0 +1,573 @@
+{
+  "schema_version": "career_starmap_competition_fact_sheet_v3_2",
+  "updated_at": "2026-08-17",
+  "readiness_label": "JD_DISCOVERY_V3_2_FINAL_EXTERNAL_DELIVERY_READY",
+  "scope": {
+    "owned": [
+      "JD数据治理",
+      "新岗位发现",
+      "社区算法比较",
+      "候选稳定性与共识",
+      "职责证据",
+      "多智能体治理",
+      "策略级自主进化",
+      "本模块比赛交付"
+    ],
+    "excluded": [
+      "简历解析",
+      "人岗匹配",
+      "学习路径",
+      "交互前端",
+      "整体部署",
+      "视频录制",
+      "全项目联调"
+    ]
+  },
+  "data_snapshot": {
+    "version": "full_2022_2026_v3_1",
+    "source_rows": 309437,
+    "valid_rows": 309153,
+    "exact_deduplicated_rows": 277373,
+    "t15_mapped_rows": 277373,
+    "t15_unmapped_rows": 0,
+    "global_independent_units": 199737,
+    "target_year": 2026,
+    "target_cutoff": "2026-03-10",
+    "target_exact_deduplicated_rows": 12306,
+    "target_duplicate_aware_units": 10791,
+    "partial_year": true,
+    "latest_duplicate_and_repost_controls_integrated": true,
+    "old_full_output_retired": true
+  },
+  "graph_and_candidates": {
+    "nodes": 3186,
+    "edges": 21315,
+    "candidate_count": 164,
+    "deterministic_louvain": 156,
+    "emerging": 8
+  },
+  "candidate_stability": {
+    "bootstrap_replicates": 20,
+    "distribution": {
+      "HIGH": 1,
+      "LOW": 152,
+      "MEDIUM": 11
+    },
+    "risk_only": true
+  },
+  "cross_algorithm_consensus": {
+    "candidate_count": 164,
+    "cross_algorithm_stable_count": 55,
+    "consensus_count_distribution": {
+      "0": 8,
+      "1": 101,
+      "2": 20,
+      "3": 35
+    },
+    "reviewed_candidate_count": 105,
+    "reviewed_label_analysis": {
+      "DEFER": {
+        "reviewed_count": 15,
+        "cross_algorithm_stable_count": 1,
+        "cross_algorithm_stable_rate": 0.066667,
+        "mean_consensus_algorithm_count": 1.066667
+      },
+      "DIRECTION": {
+        "reviewed_count": 28,
+        "cross_algorithm_stable_count": 11,
+        "cross_algorithm_stable_rate": 0.392857,
+        "mean_consensus_algorithm_count": 1.535714
+      },
+      "NEW": {
+        "reviewed_count": 6,
+        "cross_algorithm_stable_count": 2,
+        "cross_algorithm_stable_rate": 0.333333,
+        "mean_consensus_algorithm_count": 1.333333
+      },
+      "REJECT": {
+        "reviewed_count": 5,
+        "cross_algorithm_stable_count": 1,
+        "cross_algorithm_stable_rate": 0.2,
+        "mean_consensus_algorithm_count": 1.4
+      },
+      "UPDATE": {
+        "reviewed_count": 51,
+        "cross_algorithm_stable_count": 22,
+        "cross_algorithm_stable_rate": 0.431373,
+        "mean_consensus_algorithm_count": 1.666667
+      }
+    },
+    "bootstrap_stability_analysis": {
+      "HIGH": {
+        "candidate_count": 1,
+        "cross_algorithm_stable_count": 1,
+        "cross_algorithm_stable_rate": 1.0
+      },
+      "MEDIUM": {
+        "candidate_count": 11,
+        "cross_algorithm_stable_count": 4,
+        "cross_algorithm_stable_rate": 0.363636
+      },
+      "LOW": {
+        "candidate_count": 152,
+        "cross_algorithm_stable_count": 50,
+        "cross_algorithm_stable_rate": 0.328947
+      }
+    },
+    "internal_governance_yield_analysis": {
+      "definition": "internal labels NEW/UPDATE/DIRECTION",
+      "cross_algorithm_stable": {
+        "reviewed_count": 37,
+        "actionable_count": 35,
+        "actionable_rate": 0.945946
+      },
+      "not_cross_algorithm_stable": {
+        "reviewed_count": 68,
+        "actionable_count": 50,
+        "actionable_rate": 0.735294
+      }
+    }
+  },
+  "responsibility_evidence": {
+    "candidate_rows": 164,
+    "candidates_with_verbatim_evidence": 164,
+    "candidates_without_verbatim_evidence": 0,
+    "selected_snippets": 645,
+    "explicit_section_snippets": 569,
+    "fallback_action_clauses": 76
+  },
+  "community_human_review": {
+    "unique_tasks": 58,
+    "method_rank_mappings": 60,
+    "valid_labels": 58,
+    "frozen_evidence_drift_cells": 0,
+    "formula_errors": 0,
+    "direct_task_metrics": {
+      "current_deterministic_louvain_first_phase": {
+        "n": 20,
+        "complete": true,
+        "label_distribution": {
+          "NEW": 1,
+          "UPDATE": 3,
+          "DIRECTION": 13,
+          "DEFER": 1,
+          "REJECT": 2
+        },
+        "new_count": 1,
+        "new_precision_at_20": 0.05,
+        "new_ranks": [
+          4
+        ],
+        "binary_dcg_at_20": 0.430677,
+        "binary_idcg_at_20": 1.0,
+        "binary_ndcg_at_20": 0.430677,
+        "actionable_count": 17,
+        "actionable_governance_yield_at_20": 0.85,
+        "defer_or_reject_count": 3,
+        "ranked_labels": [
+          {
+            "rank": 1,
+            "review_id": "ALG_TASK_4A95F6BFBAAF",
+            "label": "UPDATE"
+          },
+          {
+            "rank": 2,
+            "review_id": "ALG_TASK_B7B699F81739",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 3,
+            "review_id": "ALG_TASK_C948BE1B5A0A",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 4,
+            "review_id": "ALG_TASK_3E3037DCA140",
+            "label": "NEW"
+          },
+          {
+            "rank": 5,
+            "review_id": "ALG_TASK_7F5B7A5FF84F",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 6,
+            "review_id": "ALG_TASK_6E2146F5D417",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 7,
+            "review_id": "ALG_TASK_C0AA3B90B677",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 8,
+            "review_id": "ALG_TASK_8D428D83EC1A",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 9,
+            "review_id": "ALG_TASK_FFC865E9A914",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 10,
+            "review_id": "ALG_TASK_04002ECA258B",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 11,
+            "review_id": "ALG_TASK_6EA9C6CDD6A8",
+            "label": "REJECT"
+          },
+          {
+            "rank": 12,
+            "review_id": "ALG_TASK_69C0554D02D6",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 13,
+            "review_id": "ALG_TASK_81937503DC1C",
+            "label": "REJECT"
+          },
+          {
+            "rank": 14,
+            "review_id": "ALG_TASK_2AF3672EDC29",
+            "label": "UPDATE"
+          },
+          {
+            "rank": 15,
+            "review_id": "ALG_TASK_8ADDDD9D4FEA",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 16,
+            "review_id": "ALG_TASK_703BE9DEB08B",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 17,
+            "review_id": "ALG_TASK_6F86978A06AB",
+            "label": "DEFER"
+          },
+          {
+            "rank": 18,
+            "review_id": "ALG_TASK_A30C05CF0EA1",
+            "label": "UPDATE"
+          },
+          {
+            "rank": 19,
+            "review_id": "ALG_TASK_47CA454B5363",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 20,
+            "review_id": "ALG_TASK_73AEBEB228CE",
+            "label": "DIRECTION"
+          }
+        ]
+      },
+      "standard_multilevel_louvain": {
+        "n": 20,
+        "complete": true,
+        "label_distribution": {
+          "NEW": 1,
+          "UPDATE": 4,
+          "DIRECTION": 12,
+          "DEFER": 1,
+          "REJECT": 2
+        },
+        "new_count": 1,
+        "new_precision_at_20": 0.05,
+        "new_ranks": [
+          3
+        ],
+        "binary_dcg_at_20": 0.5,
+        "binary_idcg_at_20": 1.0,
+        "binary_ndcg_at_20": 0.5,
+        "actionable_count": 17,
+        "actionable_governance_yield_at_20": 0.85,
+        "defer_or_reject_count": 3,
+        "ranked_labels": [
+          {
+            "rank": 1,
+            "review_id": "ALG_TASK_875FAC0081FC",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 2,
+            "review_id": "ALG_TASK_9774030157BF",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 3,
+            "review_id": "ALG_TASK_5E6BCCF1C8D6",
+            "label": "NEW"
+          },
+          {
+            "rank": 4,
+            "review_id": "ALG_TASK_7C7B6CC577B5",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 5,
+            "review_id": "ALG_TASK_2022F9347B06",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 6,
+            "review_id": "ALG_TASK_27A465A8577C",
+            "label": "UPDATE"
+          },
+          {
+            "rank": 7,
+            "review_id": "ALG_TASK_031B9A6632BC",
+            "label": "UPDATE"
+          },
+          {
+            "rank": 8,
+            "review_id": "ALG_TASK_03FD4A1B4E16",
+            "label": "UPDATE"
+          },
+          {
+            "rank": 9,
+            "review_id": "ALG_TASK_148529437AA6",
+            "label": "REJECT"
+          },
+          {
+            "rank": 10,
+            "review_id": "ALG_TASK_3739E972800B",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 11,
+            "review_id": "ALG_TASK_6BB128407B26",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 12,
+            "review_id": "ALG_TASK_DB90DC80A2A9",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 13,
+            "review_id": "ALG_TASK_43F5D7C19DD8",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 14,
+            "review_id": "ALG_TASK_1EA3BD20725A",
+            "label": "DEFER"
+          },
+          {
+            "rank": 15,
+            "review_id": "ALG_TASK_2BD063FED5A9",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 16,
+            "review_id": "ALG_TASK_5A04AE83CA57",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 17,
+            "review_id": "ALG_TASK_25400050B492",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 18,
+            "review_id": "ALG_TASK_6908D92202EA",
+            "label": "UPDATE"
+          },
+          {
+            "rank": 19,
+            "review_id": "ALG_TASK_FDB95E4DB3D7",
+            "label": "REJECT"
+          },
+          {
+            "rank": 20,
+            "review_id": "ALG_TASK_5EEF63CE8A1B",
+            "label": "DIRECTION"
+          }
+        ]
+      },
+      "leiden": {
+        "n": 20,
+        "complete": true,
+        "label_distribution": {
+          "NEW": 2,
+          "UPDATE": 3,
+          "DIRECTION": 10,
+          "DEFER": 2,
+          "REJECT": 3
+        },
+        "new_count": 2,
+        "new_precision_at_20": 0.1,
+        "new_ranks": [
+          5,
+          14
+        ],
+        "binary_dcg_at_20": 0.642811,
+        "binary_idcg_at_20": 1.63093,
+        "binary_ndcg_at_20": 0.394138,
+        "actionable_count": 15,
+        "actionable_governance_yield_at_20": 0.75,
+        "defer_or_reject_count": 5,
+        "ranked_labels": [
+          {
+            "rank": 1,
+            "review_id": "ALG_TASK_0C06D79F5C82",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 2,
+            "review_id": "ALG_TASK_E499FEB01808",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 3,
+            "review_id": "ALG_TASK_7C7B6CC577B5",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 4,
+            "review_id": "ALG_TASK_2022F9347B06",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 5,
+            "review_id": "ALG_TASK_8956DFE26CE2",
+            "label": "NEW"
+          },
+          {
+            "rank": 6,
+            "review_id": "ALG_TASK_4AD945F5CBC0",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 7,
+            "review_id": "ALG_TASK_ED5AB4468B89",
+            "label": "DEFER"
+          },
+          {
+            "rank": 8,
+            "review_id": "ALG_TASK_08145CD48453",
+            "label": "REJECT"
+          },
+          {
+            "rank": 9,
+            "review_id": "ALG_TASK_1698FCD89204",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 10,
+            "review_id": "ALG_TASK_5F5B210B705F",
+            "label": "UPDATE"
+          },
+          {
+            "rank": 11,
+            "review_id": "ALG_TASK_15C834BEFC95",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 12,
+            "review_id": "ALG_TASK_BD612D3DDB26",
+            "label": "UPDATE"
+          },
+          {
+            "rank": 13,
+            "review_id": "ALG_TASK_891FB83A519C",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 14,
+            "review_id": "ALG_TASK_D32FE12597EC",
+            "label": "NEW"
+          },
+          {
+            "rank": 15,
+            "review_id": "ALG_TASK_E7B5B07FFE8C",
+            "label": "REJECT"
+          },
+          {
+            "rank": 16,
+            "review_id": "ALG_TASK_9EC4BBDCD80F",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 17,
+            "review_id": "ALG_TASK_063A493A481A",
+            "label": "REJECT"
+          },
+          {
+            "rank": 18,
+            "review_id": "ALG_TASK_0EC3DBBA0AC3",
+            "label": "DEFER"
+          },
+          {
+            "rank": 19,
+            "review_id": "ALG_TASK_F311EF70244F",
+            "label": "DIRECTION"
+          },
+          {
+            "rank": 20,
+            "review_id": "ALG_TASK_7FFFFA9BCD44",
+            "label": "UPDATE"
+          }
+        ]
+      }
+    },
+    "decision": "NO_CLEAR_WINNER_KEEP_BASELINE",
+    "default_backend": "current_deterministic_louvain_first_phase",
+    "challengers_passing_all_gates": [],
+    "semantic_convergence": {
+      "all_three_methods": [
+        "AI Agent工程师"
+      ],
+      "leiden_additional": [
+        "AI推理优化工程师"
+      ]
+    },
+    "claim_boundary": "This is an internal competition decision rule on one human-reviewed Top20 list per method. It is not a statistical population claim, does not establish external generalization, and cannot alone authorize migration of the frozen production candidate universe."
+  },
+  "autonomous_evolution": {
+    "feedback_case_count": 105,
+    "behavior_change_count": 20,
+    "accuracy_delta": -0.00952380952380949,
+    "major_error_rate_delta": 0.17142857142857143,
+    "evidence_violation_rate": 0.0,
+    "partial_year_violation_rate": 0.0,
+    "promotion_decision": "KEEP_CHAMPION",
+    "automatic_promotion_allowed": false,
+    "requires_human_approval": true,
+    "active_champion_hash_unchanged": true,
+    "claim_boundary": "The same internal feedback cohort generated the diagnosis and replay; metrics are descriptive and no out-of-sample effect claim is made."
+  },
+  "safety": {
+    "external_api_calls": 0,
+    "external_llm_calls": 0,
+    "formal_position_dictionary_writes": 0,
+    "formal_skill_dictionary_writes": 0,
+    "formal_graph_writes": 0,
+    "automatic_publication": false,
+    "automatic_strategy_promotion": false
+  },
+  "final_decision": {
+    "community_backend": "NO_CLEAR_WINNER_KEEP_BASELINE",
+    "readiness_before_external_packaging": "COMMUNITY_DIRECT_REVIEW_COMPLETE_BASELINE_RETAINED",
+    "current_delivery": "READY"
+  },
+  "claim_boundaries": [
+    "164 denotes candidates, not confirmed new positions.",
+    "55 cross-algorithm matches are supporting evidence, not 55 confirmed NEW roles.",
+    "Governance yield is not new-position accuracy.",
+    "2026 is partial through 2026-03-10.",
+    "The 105-case evolution replay is descriptive on the same internal feedback cohort.",
+    "No result authorizes automatic publication or formal dictionary/graph writes."
+  ],
+  "evidence": {
+    "full_run_manifest": "outputs/full_2022_2026_v3_1/full_run_manifest.json",
+    "community_final_audit": "outputs/competition_v3_2/audits/V32_T35_community_post_review_final_audit.json",
+    "final_external_delivery_audit": "outputs/competition_v3_2/audits/V32_T40_final_external_delivery_audit.json"
+  }
+}

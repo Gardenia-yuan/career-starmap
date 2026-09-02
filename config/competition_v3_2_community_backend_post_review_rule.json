@@ -1,0 +1,48 @@
+{
+  "schema_version": "career_starmap_competition_v3_2_community_backend_post_review_rule_v1",
+  "task_id": "V32-T34",
+  "frozen_at": "2026-08-17T19:25:53+08:00",
+  "purpose": "Freeze the competition-time decision rule before reading the submitted direct-task labels, so backend selection cannot be changed post hoc.",
+  "scope": {
+    "baseline": "current_deterministic_louvain_first_phase",
+    "challengers": [
+      "standard_multilevel_louvain",
+      "leiden"
+    ],
+    "evaluation_cutoff": 20,
+    "allowed_labels": [
+      "NEW",
+      "UPDATE",
+      "DIRECTION",
+      "DEFER",
+      "REJECT"
+    ],
+    "same_graph_weight_resolution_seed_and_candidate_contract_required": true
+  },
+  "switch_eligibility_gates": {
+    "all_unique_review_tasks_complete_and_valid": true,
+    "frozen_evidence_columns_unchanged": true,
+    "top20_new_precision_absolute_gain_minimum": 0.1,
+    "top20_binary_ndcg_absolute_gain_minimum": 0.05,
+    "top20_actionable_governance_yield_must_not_decrease": true,
+    "direct_semantic_coherent_rate_must_not_decrease": true,
+    "aidd_regression_status_must_not_equal": "NOT_RECOVERED",
+    "seed_stability_ari_mean_minimum": 0.75,
+    "seed_stability_ari_min_minimum": 0.6
+  },
+  "decision_logic": {
+    "all_gates_are_conjunctive": true,
+    "no_eligible_challenger": "NO_CLEAR_WINNER_KEEP_BASELINE",
+    "one_eligible_challenger": "CHALLENGER_EVIDENCE_WIN_HUMAN_APPROVAL_REQUIRED",
+    "multiple_eligible_challengers": "SELECT_HIGHEST_NEW_PRECISION_THEN_NDCG_THEN_STABILITY_HUMAN_APPROVAL_REQUIRED",
+    "automatic_default_backend_mutation": false,
+    "tie_policy": "Keep the current deterministic baseline because it preserves frozen candidate IDs, exact historical continuity and zero migration cost."
+  },
+  "metric_definitions": {
+    "new_precision_at_20": "NEW count among the method's first 20 directly reviewed tasks divided by 20.",
+    "binary_ndcg_at_20": "DCG@20 with relevance 1 only for NEW and 0 otherwise, divided by the ideal DCG for that method's observed NEW count.",
+    "actionable_governance_yield_at_20": "(NEW + UPDATE + DIRECTION) count among the method's first 20 directly reviewed tasks divided by 20.",
+    "semantic_coherent_rate": "COHERENT count in the already frozen direct semantic Top20 review divided by 20."
+  },
+  "claim_boundary": "This is an internal competition decision rule on one human-reviewed Top20 list per method. It is not a statistical population claim, does not establish external generalization, and cannot alone authorize migration of the frozen production candidate universe."
+}

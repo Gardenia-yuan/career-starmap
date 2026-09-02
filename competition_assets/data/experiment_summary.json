@@ -1,0 +1,36 @@
+{
+  "status": "EXPERIMENTS_A_TO_F_CLOSED",
+  "experiments": [
+    {
+      "experiment": "A_DUPLICATE_GOVERNANCE",
+      "status": "CLOSED"
+    },
+    {
+      "experiment": "B_NOVELTY_REPAIR",
+      "status": "CLOSED"
+    },
+    {
+      "experiment": "C_LEGACY_6D_VS_NEW_5D",
+      "status": "CLOSED"
+    },
+    {
+      "experiment": "D_LOUVAIN_VS_LOUVAIN_PLUS_EMERGING",
+      "status": "CLOSED"
+    },
+    {
+      "experiment": "E_AIDD_STRICT_REPLAY",
+      "status": "CLOSED"
+    },
+    {
+      "experiment": "F_AGENT_COUNTEREVIDENCE_VALUE",
+      "status": "CLOSED"
+    }
+  ],
+  "unified_statistics": {
+    "candidate_primary_key": "stable_candidate_id",
+    "jd_unit": "duplicate-aware independent JD",
+    "support": "independent support",
+    "company_support": "raw and effective company support disclosed separately",
+    "time_view": "strict historical as-of"
+  }
+}

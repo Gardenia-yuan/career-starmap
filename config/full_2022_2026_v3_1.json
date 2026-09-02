@@ -1,0 +1,46 @@
+{
+  "version": "full_2022_2026_v3_1",
+  "status": "versioned_full_run_candidate",
+  "raw_dir": "data/raw",
+  "years": [2022, 2023, 2024, 2025, 2026],
+  "target_year": 2026,
+  "partial_years": [2026],
+  "expected_business_cutoff": "2026-03-10",
+  "pipeline_config": "config/main_pipeline_candidate_v2.json",
+  "position_dictionary": "data/dictionaries/versions/main_pipeline_candidate_v2/position/position_dictionary_v1_6_boundary_gold_aligned.json",
+  "t15_cluster_map": "outputs/competition_showcase_v1/jd_near_duplicate_audit/duplicate_cluster_map.jsonl",
+  "t15_audit": "outputs/competition_showcase_v1/jd_near_duplicate_audit/jd_near_duplicate_audit.json",
+  "output_dir": "outputs/full_2022_2026_v3_1",
+  "expected": {
+    "source_rows": 309437,
+    "valid_rows": 309153,
+    "within_year_exact_removed": 31780,
+    "base_rows": 277373,
+    "global_duplicate_clusters": 199737,
+    "2026_base_rows": 12306
+  },
+  "discovery": {
+    "min_skill_df": 2,
+    "min_edge_cooccurrence": 2,
+    "min_cluster_support": 2,
+    "min_candidate_support": 3,
+    "min_candidate_companies": 2,
+    "enforce_effective_company_gate": true,
+    "min_cluster_skills": 3,
+    "max_cluster_skills": 30,
+    "candidate_experiment": true,
+    "discovery_only": true
+  },
+  "experiment_protocol": "config/experiments_2026_v3_protocol.json",
+  "safety": {
+    "external_api_allowed": false,
+    "restricted_evaluation_input_allowed": false,
+    "formal_dictionary_write_allowed": false,
+    "formal_graph_write_allowed": false,
+    "protected_output_roots": [
+      "outputs/p8_competition_evidence_v1",
+      "outputs/discovery_phase0_to4_v3",
+      "outputs/historical_pre_p8"
+    ]
+  }
+}

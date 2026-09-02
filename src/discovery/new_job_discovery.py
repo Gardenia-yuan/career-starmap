@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import itertools
 import json
 import math
@@ -99,6 +100,7 @@ def anchored_existing_job(required_skill_names: Set[str]) -> Optional[Dict[str, 
 
 @dataclass
 class DiscoveryConfig:
+    strict_historical_backtest: bool = True
     min_window_jds: int = 20
     low_confidence_window_jds: int = 50
     min_skill_df: int = 2
@@ -120,6 +122,10 @@ class DiscoveryConfig:
     emerging_seed_min_lift: float = 2.0
     emerging_seed_neighbors: int = 5
     max_emerging_seed_clusters: int = 8
+    demand_support_reference: int = 20
+    demand_penetration_reference: float = 0.10
+    market_diffusion_company_reference: int = 10
+    low_independent_support_warning_max: int = 4
 
 
 def clamp(value: float, low: float = 0.0, high: float = 1.0) -> float:
@@ -183,6 +189,98 @@ def record_year(record: Dict[str, Any]) -> Optional[int]:
         return int(record.get("year"))
     except (TypeError, ValueError):
         return None
+
+
+def duplicate_unit_key(record: Dict[str, Any], index: int) -> str:
+    """Return a conservative identity for graph/statistical counting.
+
+    Raw JD rows are retained as evidence.  Statistical discovery, however,
+    must not give a repost several votes.  Upstream duplicate clusters take
+    precedence; a content hash is the portable fallback; a JD id is used only
+    when neither is available.
+    """
+    year = record_year(record)
+    for field in ("duplicate_cluster_id", "content_hash"):
+        value = str(record.get(field) or "").strip()
+        if value:
+            # A cross-year repost contributes at most once *per year*.
+            return f"{year}:{field}:{value}"
+    return f"{year}:jd_id:{str(record.get('jd_id') or f'row_{index}') }"
+
+
+def duplicate_aware_records(records: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Collapse reposts to one deterministic statistical unit, without loss of raw evidence."""
+    grouped: Dict[str, List[Tuple[int, Dict[str, Any]]]] = defaultdict(list)
+    for index, record in enumerate(records):
+        grouped[duplicate_unit_key(record, index)].append((index, record))
+
+    units: List[Dict[str, Any]] = []
+    duplicate_rows = 0
+    for unit_key, members in sorted(grouped.items()):
+        members.sort(key=lambda item: (
+            str(item[1].get("source_version_id") or ""),
+            str(item[1].get("jd_id") or ""),
+            item[0],
+        ))
+        representative = dict(members[0][1])
+        member_records = [item[1] for item in members]
+        member_ids = sorted({str(item.get("jd_id") or "") for item in member_records if item.get("jd_id")})
+        member_companies = sorted({str(item.get("company") or "").strip() for item in member_records if str(item.get("company") or "").strip()})
+        representative["discovery_unit_id"] = unit_key
+        representative["duplicate_member_count"] = len(members)
+        representative["duplicate_member_jd_ids"] = member_ids
+        representative["duplicate_member_companies"] = member_companies
+        units.append(representative)
+        duplicate_rows += max(0, len(members) - 1)
+    return units, {
+        "raw_record_count": len(records),
+        "independent_jd_unit_count": len(units),
+        "duplicate_rows_excluded_from_statistics": duplicate_rows,
+    }
+
+
+def raw_statistical_records(records: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Expose one statistical unit per raw row for the frozen duplicate A/B baseline.
+
+    This is experiment instrumentation only.  Production/default discovery remains
+    duplicate-aware; callers must opt in explicitly through
+    ``duplicate_aware_statistics=False``.
+    """
+    units: List[Dict[str, Any]] = []
+    for index, record in enumerate(records):
+        unit = dict(record)
+        jd_id = str(record.get("jd_id") or f"row_{index}")
+        company = str(record.get("company") or record.get("company_name") or "").strip()
+        unit["discovery_unit_id"] = f"{record_year(record)}:raw:{jd_id}:{index}"
+        unit["duplicate_member_count"] = 1
+        unit["duplicate_member_jd_ids"] = [jd_id]
+        unit["duplicate_member_companies"] = [company] if company else []
+        units.append(unit)
+    return units, {
+        "raw_record_count": len(records),
+        "independent_jd_unit_count": len(units),
+        "duplicate_rows_excluded_from_statistics": 0,
+    }
+
+
+def strict_data_views(records: Sequence[Dict[str, Any]], target_year: int) -> Dict[str, List[Dict[str, Any]]]:
+    """Build the three explicit time views used by a leakage-safe replay."""
+    valid = [record for record in records if record_year(record) is not None]
+    return {
+        "as_of_records": [record for record in valid if record_year(record) <= target_year],
+        "target_records": [record for record in valid if record_year(record) == target_year],
+        "future_validation_records": [record for record in valid if record_year(record) > target_year],
+        "historical_baseline_records": [record for record in valid if record_year(record) < target_year],
+    }
+
+
+def stable_candidate_fingerprint(
+    target_year: int,
+    skills: Iterable[str],
+    source_channel: str = "skill_graph",
+) -> str:
+    payload = f"{target_year}|{source_channel}|" + "|".join(sorted(set(skills)))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
 
 
 def skill_ids(record: Dict[str, Any]) -> Set[str]:
@@ -252,11 +350,14 @@ def build_year_graph(
     global_idf: Dict[str, float],
     skill_names: Dict[str, str],
     config: DiscoveryConfig,
+    duplicate_aware_statistics: bool = True,
 ) -> Dict[str, Any]:
+    if duplicate_aware_statistics:
+        year_records, _ = duplicate_aware_records(year_records)
     skill_documents: Dict[str, Set[str]] = defaultdict(set)
     pair_counts: Counter[Tuple[str, str]] = Counter()
     for index, record in enumerate(year_records):
-        jd_id = str(record.get("jd_id") or f"row_{index}")
+        jd_id = str(record.get("discovery_unit_id") or record.get("jd_id") or f"row_{index}")
         current = sorted(skill_ids(record))
         for skill in current:
             skill_documents[skill].add(jd_id)
@@ -457,7 +558,11 @@ def split_oversized_community(
 
 
 def supporting_records(records: Sequence[Dict[str, Any]], cluster_skills: Set[str]) -> List[Dict[str, Any]]:
-    return [record for record in records if len(skill_ids(record) & cluster_skills) >= 2]
+    # run_pipeline marks already-collapsed units.  Re-collapsing the entire
+    # target window once per community turns candidate generation into an
+    # avoidable O(communities * records) grouping workload.
+    units = list(records) if records and records[0].get("discovery_unit_id") else duplicate_aware_records(records)[0]
+    return [record for record in units if len(skill_ids(record) & cluster_skills) >= 2]
 
 
 def cluster_cohesion(cluster_skills: Set[str], adjacency: Dict[str, Dict[str, float]]) -> Tuple[float, float]:
@@ -484,7 +589,10 @@ def discover_year_clusters(
     year_records: Sequence[Dict[str, Any]],
     graph: Dict[str, Any],
     config: DiscoveryConfig,
+    duplicate_aware_statistics: bool = True,
 ) -> List[Dict[str, Any]]:
+    if duplicate_aware_statistics:
+        year_records, _ = duplicate_aware_records(year_records)
     communities = louvain_local_moving(graph["adjacency"])
     clusters = []
     expanded_communities: List[Tuple[Set[str], float, bool, int]] = []
@@ -541,6 +649,7 @@ def discover_emerging_seed_clusters(
     existing_clusters: Sequence[Dict[str, Any]],
     skill_names: Dict[str, str],
     config: DiscoveryConfig,
+    duplicate_aware_statistics: bool = True,
 ) -> List[Dict[str, Any]]:
     """补充 Louvain 容易吞没的新兴技能局部簇。
 
@@ -550,6 +659,9 @@ def discover_emerging_seed_clusters(
     """
     if not config.enable_emerging_seed_clusters or not prior_records:
         return []
+    if duplicate_aware_statistics:
+        year_records, _ = duplicate_aware_records(year_records)
+        prior_records, _ = duplicate_aware_records(prior_records)
     target_df: Counter[str] = Counter()
     prior_df: Counter[str] = Counter()
     for record in year_records:
@@ -655,10 +767,9 @@ def baseline_rows(records: Sequence[Dict[str, Any]], skill_names: Dict[str, str]
 
 def comparison_baselines(records: Sequence[Dict[str, Any]], before_year: int) -> List[Dict[str, Any]]:
     eligible = [record for record in records if (record_year(record) or 9999) < before_year]
+    # A target-window fallback is future/target leakage in a historical replay.
+    # No baseline is preferable to silently comparing a candidate with itself.
     used_fallback = False
-    if not eligible:
-        eligible = list(records)
-        used_fallback = True
     grouped: Dict[Tuple[str, str], List[Dict[str, Any]]] = defaultdict(list)
     for record in eligible:
         if (
@@ -688,6 +799,36 @@ def comparison_baselines(records: Sequence[Dict[str, Any]], before_year: int) ->
             "fallback_used": used_fallback,
         })
     return baselines
+
+
+def cluster_temporal_metrics(
+    cluster: Dict[str, Any],
+    prior_records: Sequence[Dict[str, Any]],
+    target_window_jd_count: int,
+    duplicate_aware_statistics: bool = True,
+) -> Dict[str, float]:
+    prior_units = (
+        duplicate_aware_records(prior_records)[0]
+        if duplicate_aware_statistics else list(prior_records)
+    )
+    prior_support = supporting_records(prior_units, set(cluster["skills"]))
+    target_support = int(cluster["support_count"])
+    prior_total = len(prior_units)
+    target_rate = (target_support + 1.0) / (max(target_window_jd_count, 1) + 100.0)
+    prior_rate = (len(prior_support) + 1.0) / (max(prior_total, 1) + 100.0)
+    lift = target_rate / prior_rate
+    lift_component = clamp(math.log2(max(lift, 1.0)) / 2.0)
+    share_component = max((target_rate - prior_rate) / target_rate, 0.0) if target_rate else 0.0
+    return {
+        "target_support_count": target_support,
+        "prior_support_count": len(prior_support),
+        "target_rate": round6(target_rate) or 0.0,
+        "prior_rate": round6(prior_rate) or 0.0,
+        "lift": round6(lift) or 0.0,
+        "lift_component": round6(lift_component) or 0.0,
+        "share_component": round6(share_component) or 0.0,
+        "emergence_score": round6(0.6 * lift_component + 0.4 * share_component) or 0.0,
+    }
 
 
 def clean_title(title: str) -> str:
@@ -925,6 +1066,137 @@ def score_candidate(
     return {key: round(value, 4) for key, value in dimensions.items()}
 
 
+def effective_company_support(
+    support_records: Sequence[Dict[str, Any]],
+) -> Tuple[float, Dict[str, float], bool]:
+    """Return copy-aware company support using the v3.0 fractional rule."""
+    company_weights: Dict[str, float] = defaultdict(float)
+    cross_company_copy_risk = False
+    for record in support_records:
+        companies = {
+            str(value).strip()
+            for value in (
+                list(record.get("duplicate_member_companies") or [])
+                + [record.get("company") or record.get("company_name") or ""]
+            )
+            if str(value).strip()
+        }
+        if not companies:
+            continue
+        if len(companies) > 1:
+            cross_company_copy_risk = True
+        contribution = 1.0 / len(companies)
+        for company in companies:
+            company_weights[company] = min(1.0, company_weights[company] + contribution)
+    return sum(company_weights.values()), dict(company_weights), cross_company_copy_risk
+
+
+def unified_score_v2(
+    cluster: Dict[str, Any],
+    nearest_skill_similarity: Optional[float],
+    support_records: Sequence[Dict[str, Any]],
+    evidence: Sequence[Dict[str, Any]],
+    window_jd_count: int,
+    temporal: Dict[str, float],
+    historical_baseline_available: bool,
+    config: DiscoveryConfig,
+    include_diagnostics: bool = False,
+) -> Any:
+    """Five discovery dimensions; data-quality risks stay outside the score."""
+    support = int(cluster["support_count"])
+    penetration = support / max(window_jd_count, 1)
+    demand = 0.5 * clamp(math.log1p(support) / math.log1p(config.demand_support_reference))
+    demand += 0.5 * clamp(math.log1p(penetration * 1000.0) / math.log1p(config.demand_penetration_reference * 1000.0))
+    emergence = float(temporal["emergence_score"])
+    cohesion = clamp(float(cluster["cohesion"]))
+    skill_novelty = (
+        clamp(1.0 - float(nearest_skill_similarity))
+        if historical_baseline_available and nearest_skill_similarity is not None
+        else None
+    )
+    effective_support, company_weights, cross_company_copy_risk = effective_company_support(support_records)
+    raw_companies = {
+        str(value).strip()
+        for record in support_records
+        for value in (
+            list(record.get("duplicate_member_companies") or [])
+            + [record.get("company") or record.get("company_name") or ""]
+        )
+        if str(value).strip()
+    }
+    market_diffusion = clamp(
+        math.log1p(effective_support) / math.log1p(config.market_diffusion_company_reference)
+    )
+    dimensions: Dict[str, Optional[float]] = {
+        "demand": demand,
+        "emergence": emergence,
+        "cohesion": cohesion,
+        "skill_novelty": skill_novelty,
+        "market_diffusion": market_diffusion,
+    }
+    dimensions["overall"] = (
+        sum(float(value) for value in dimensions.values()) / len(dimensions)
+        if skill_novelty is not None else None
+    )
+    flags: List[str] = []
+    if config.min_window_jds <= window_jd_count < config.low_confidence_window_jds:
+        flags.append("LOW_WINDOW_SIZE")
+    if config.min_candidate_support <= support <= config.low_independent_support_warning_max:
+        flags.append("LOW_INDEPENDENT_SUPPORT")
+    if effective_support < 2.0:
+        flags.append("SINGLE_COMPANY_SUPPORT")
+    if effective_support and max(company_weights.values(), default=0.0) / effective_support >= 0.75:
+        flags.append("HIGH_COMPANY_CONCENTRATION")
+    if cross_company_copy_risk:
+        flags.append("CROSS_COMPANY_COPY_RISK")
+    raw_support = sum(int(record.get("duplicate_member_count") or 1) for record in support_records)
+    if raw_support >= max(2 * support, support + 3):
+        flags.append("HIGH_COPY_INFLATION")
+    if any(str(record.get("duplicate_relation") or "") == "SHARED_TEMPLATE_REVIEW" for record in support_records):
+        flags.append("SHARED_TEMPLATE_RISK")
+    if not historical_baseline_available:
+        flags.append("NO_HISTORICAL_BASELINE")
+    if temporal["prior_support_count"] == 0:
+        flags.append("NO_PRIOR_SUPPORT_FOR_EMERGENCE")
+    if any(not str(record.get("company") or record.get("company_name") or "").strip() for record in support_records):
+        flags.append("MISSING_COMPANY_METADATA")
+    sources = {
+        str(record.get("source_name") or "").strip()
+        for record in support_records if str(record.get("source_name") or "").strip()
+    }
+    if len(sources) == 1 and support >= config.min_candidate_support:
+        flags.append("SOURCE_CONCENTRATED")
+    if any(int(record.get("duplicate_member_count") or 1) > 1 for record in support_records):
+        flags.append("REPOSTS_COLLAPSED_FOR_STATISTICS")
+    confidences = [
+        float(item.get("confidence"))
+        for record in support_records
+        for item in (record.get("normalized_skills") or [])
+        if item.get("confidence") is not None
+    ]
+    if confidences and sum(confidences) / len(confidences) < 0.6:
+        flags.append("LOW_EXTRACTION_CONFIDENCE")
+    if len({item["jd_id"] for item in evidence}) < min(3, support):
+        flags.append("LIMITED_EVIDENCE_COVERAGE")
+    diagnostics = {
+        "raw_support": raw_support,
+        "independent_support": support,
+        "penetration": round6(penetration),
+        "p1000": round6(penetration * 1000.0),
+        "legacy_demand": round6(0.5 * clamp(support / 20.0) + 0.5 * clamp(penetration / 0.10)),
+        "v2_demand": round6(demand),
+        "raw_company_count": len(raw_companies),
+        "effective_company_support": round6(effective_support),
+        "company_weights": {key: round6(value) for key, value in sorted(company_weights.items())},
+        "cross_company_copy_risk": cross_company_copy_risk,
+    }
+    result = (
+        {key: (None if value is None else round(float(value), 4)) for key, value in dimensions.items()},
+        sorted(set(flags)),
+    )
+    return (*result, diagnostics) if include_diagnostics else result
+
+
 def evaluate_cluster(
     cluster: Dict[str, Any],
     records: Sequence[Dict[str, Any]],
@@ -938,6 +1210,9 @@ def evaluate_cluster(
     config: DiscoveryConfig,
     candidate_index: int,
     position_alias_index: Optional[Dict[str, str]] = None,
+    prior_records: Optional[Sequence[Dict[str, Any]]] = None,
+    historical_role_baselines: Optional[Sequence[Dict[str, Any]]] = None,
+    duplicate_aware_statistics: bool = True,
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
     support_records = [record_lookup[jd_id] for jd_id in cluster["support_jd_ids"] if jd_id in record_lookup]
     aliases = candidate_aliases(support_records)
@@ -969,7 +1244,7 @@ def evaluate_cluster(
     candidate_id = f"CAND_AUTO_{candidate_index:03d}"
     evidence = evidence_for_candidate(candidate_id, support_records, required_skills, core_duties)
 
-    baselines = comparison_baselines(records, target_year)
+    baselines = list(historical_role_baselines) if historical_role_baselines is not None else comparison_baselines(records, target_year)
     comparisons = []
     cluster_duties = set(cluster["duties"])
     title_inputs = [tentative_name] + aliases
@@ -983,6 +1258,7 @@ def evaluate_cluster(
         sim_duty = ordinary_jaccard(cluster_duties, baseline["duties"])
         sim_title = title_similarity(title_inputs, baseline["job_name"])
         sim_final = 0.45 * sim_skill + 0.25 * coverage + 0.20 * sim_duty + 0.10 * sim_title
+        skill_similarity = 0.64 * sim_skill + 0.36 * coverage
         comparisons.append({
             "job_id": baseline["job_id"],
             "job_name": baseline["job_name"],
@@ -991,14 +1267,20 @@ def evaluate_cluster(
             "sim_duty": sim_duty,
             "sim_title": sim_title,
             "sim_final": sim_final,
+            "skill_similarity": skill_similarity,
             "baseline_fallback_used": baseline["fallback_used"],
         })
     comparisons.sort(key=lambda row: (-row["sim_final"], row["job_name"]))
     nearest = comparisons[0] if comparisons else {
         "job_id": "", "job_name": "无可用岗位基线", "sim_skill": 0.0,
         "coverage_cluster": 0.0, "sim_duty": 0.0, "sim_title": 0.0,
-        "sim_final": 0.0, "baseline_fallback_used": True,
+        "sim_final": 0.0, "skill_similarity": None, "baseline_fallback_used": True,
     }
+    nearest_skill = min(
+        comparisons,
+        key=lambda row: (-row["skill_similarity"], row["job_name"]),
+        default=nearest,
+    )
 
     distinct_jobs = {
         str(record.get("standard_job_name")) for record in support_records
@@ -1013,11 +1295,10 @@ def evaluate_cluster(
     anchored_existing = anchored_existing_job(cluster_skill_names)
     window_ok = len(target_records) >= config.min_window_jds
     support_ok = cluster["support_count"] >= config.min_candidate_support
-    company_ok = len(cluster["company_names"]) >= config.min_candidate_companies
     llm_required = False
-    if not window_ok or not support_ok or not company_ok:
+    if not window_ok or not support_ok:
         classification = "证据不足/观察中"
-        reason = "目标窗口样本量、能力簇支持量或企业覆盖未达到硬门槛。"
+        reason = "目标窗口样本量或能力簇独立支持量未达到硬门槛。"
         decision_source = "rule"
     elif existing_title_match:
         classification = "既有岗位能力更新"
@@ -1051,8 +1332,18 @@ def evaluate_cluster(
         decision_source = "llm_pending"
         llm_required = True
 
-    dimensions = score_candidate(
+    legacy_dimensions = score_candidate(
         cluster, nearest["sim_final"], support_records, evidence, len(target_records),
+    )
+    temporal = cluster_temporal_metrics(
+        cluster,
+        prior_records or [],
+        len(target_records),
+        duplicate_aware_statistics=duplicate_aware_statistics,
+    )
+    unified_dimensions, quality_flags, score_diagnostics = unified_score_v2(
+        cluster, nearest_skill.get("skill_similarity"), support_records, evidence, len(target_records),
+        temporal, bool(baselines), config, include_diagnostics=True,
     )
     window_low_confidence = len(target_records) < config.low_confidence_window_jds
     review_status = "等待LLM语义判定" if llm_required else "待人工审核"
@@ -1066,9 +1357,15 @@ def evaluate_cluster(
         "sim_duty": round6(row["sim_duty"]),
         "sim_title": round6(row["sim_title"]),
         "sim_final": round6(row["sim_final"]),
+        "skill_similarity": round6(row["skill_similarity"]),
     } for row in comparisons[:config.baseline_top_k]]
+    candidate_fingerprint = stable_candidate_fingerprint(
+        target_year, cluster_skills, str(cluster.get("cluster_method") or "skill_graph")
+    )
     candidate = {
         "candidate_id": candidate_id,
+        "candidate_fingerprint": candidate_fingerprint,
+        "stable_candidate_id": f"CAND_{target_year}_{candidate_fingerprint[:12].upper()}",
         "source_cluster_id": cluster["cluster_id"],
         "cluster_method": cluster.get("cluster_method", ""),
         "community_split": bool(cluster.get("community_split", False)),
@@ -1077,7 +1374,7 @@ def evaluate_cluster(
         "target_window": target_year,
         "tentative_name": tentative_name,
         "aliases": aliases,
-        "candidate_gate_passed": window_ok and support_ok and company_ok,
+        "candidate_gate_passed": window_ok and support_ok,
         "classification": classification,
         "classification_reason": reason,
         "decision_source": decision_source,
@@ -1097,6 +1394,9 @@ def evaluate_cluster(
         "sim_title": round6(nearest["sim_title"]),
         "sim_final": round6(nearest["sim_final"]),
         "novelty": round6(1.0 - nearest["sim_final"]),
+        "nearest_existing_role_by_skill": nearest_skill["job_name"],
+        "skill_similarity": round6(nearest_skill.get("skill_similarity")),
+        "skill_novelty": unified_dimensions["skill_novelty"],
         "baseline_candidates": top_baselines,
         "anchored_existing_job": anchored_existing["job_name"] if anchored_existing else "",
         "anchored_skill_overlap": anchored_existing["skills"] if anchored_existing else [],
@@ -1115,13 +1415,19 @@ def evaluate_cluster(
             "support_company_count": len(cluster["company_names"]),
         },
         "role_title_evidence": role_title_evidence,
-        "demand_strength_score": dimensions["demand_strength"],
-        "novelty_score": dimensions["novelty"],
-        "cohesion_score": dimensions["cohesion"],
-        "universality_score": dimensions["universality"],
-        "independence_score": dimensions["independence"],
-        "credibility_score": dimensions["credibility"],
-        "overall_score": dimensions["overall"],
+        "score_version": "unified_v2",
+        "legacy_v1": legacy_dimensions,
+        "unified_v2": unified_dimensions,
+        "score_diagnostics": score_diagnostics,
+        "temporal_metrics": temporal,
+        "quality_flags": quality_flags,
+        "demand_strength_score": legacy_dimensions["demand_strength"],
+        "novelty_score": legacy_dimensions["novelty"],
+        "cohesion_score": legacy_dimensions["cohesion"],
+        "universality_score": legacy_dimensions["universality"],
+        "independence_score": legacy_dimensions["independence"],
+        "credibility_score": legacy_dimensions["credibility"],
+        "overall_score": unified_dimensions["overall"],
         "representative_jd_ids": sorted({str(item["jd_id"]) for item in evidence}),
         "evidence_ids": [item["evidence_id"] for item in evidence],
         "review_status": review_status,
@@ -1438,33 +1744,45 @@ def run_pipeline(
     llm_decisions_path: Optional[Path] = None,
     candidate_experiment: bool = False,
     position_dictionary_path: Optional[Path] = None,
+    discovery_only: bool = False,
+    duplicate_aware_statistics: bool = True,
 ) -> Dict[str, Any]:
     assert_allowed_path(input_path, "新岗位发现")
     if llm_decisions_path:
         assert_allowed_path(llm_decisions_path, "新岗位发现裁决")
-    records = load_records(input_path)
-    records = [record for record in records if record_year(record) is not None]
-    if not records:
+    raw_records = [record for record in load_records(input_path) if record_year(record) is not None]
+    if not raw_records:
         raise ValueError("输入文件没有可用的带年份 JD")
-    years = sorted({record_year(record) for record in records if record_year(record) is not None})
-    year_records = {year: [record for record in records if record_year(record) == year] for year in years}
-    year_totals = {year: len(items) for year, items in year_records.items()}
+    years = sorted({record_year(record) for record in raw_records if record_year(record) is not None})
     selected_year = target_year if target_year is not None else max(years)
-    if selected_year not in year_records:
+    views = strict_data_views(raw_records, selected_year)
+    if not views["target_records"]:
         raise ValueError(f"目标窗口 {selected_year} 不在输入年份中：{years}")
-    target_records = year_records[selected_year]
-    skill_names, duty_names, scenario_names = build_vocab(records)
-    global_idf = idf_weights(records)
+    statistical_view = duplicate_aware_records if duplicate_aware_statistics else raw_statistical_records
+    as_of_records, as_of_audit = statistical_view(views["as_of_records"])
+    target_records, target_audit = statistical_view(views["target_records"])
+    prior_records, prior_audit = statistical_view(views["historical_baseline_records"])
+    future_validation_records = views["future_validation_records"]
+    year_records = {year: [record for record in as_of_records if record_year(record) == year] for year in years if year <= selected_year}
+    year_totals = {year: len(items) for year, items in year_records.items()}
+    skill_names, duty_names, scenario_names = build_vocab(as_of_records)
+    global_idf = idf_weights(as_of_records)
     position_alias_index = (
         position_aliases(position_dictionary_path)
         if position_dictionary_path is not None else {}
     )
 
-    graph = build_year_graph(target_records, global_idf, skill_names, config)
-    clusters = discover_year_clusters(selected_year, target_records, graph, config)
-    prior_records = [record for record in records if (record_year(record) or 9999) < selected_year]
+    graph = build_year_graph(
+        target_records, global_idf, skill_names, config,
+        duplicate_aware_statistics=duplicate_aware_statistics,
+    )
+    clusters = discover_year_clusters(
+        selected_year, target_records, graph, config,
+        duplicate_aware_statistics=duplicate_aware_statistics,
+    )
     clusters.extend(discover_emerging_seed_clusters(
         selected_year, target_records, prior_records, graph, clusters, skill_names, config,
+        duplicate_aware_statistics=duplicate_aware_statistics,
     ))
     graph_export = {
         "year": selected_year,
@@ -1478,23 +1796,29 @@ def run_pipeline(
         "edges": graph["edges"],
     }
 
-    record_lookup = {str(record.get("jd_id")): record for record in records}
+    record_lookup = {str(record.get("jd_id")): record for record in views["as_of_records"]}
+    historical_role_baselines = comparison_baselines(as_of_records, selected_year)
     candidates = []
     evidence_rows = []
     for index, cluster in enumerate(clusters, start=1):
         candidate, evidence = evaluate_cluster(
-            cluster, records, record_lookup, global_idf, skill_names, duty_names,
+            cluster, as_of_records, record_lookup, global_idf, skill_names, duty_names,
             scenario_names, selected_year, target_records, config, index,
-            position_alias_index,
+            position_alias_index, prior_records, historical_role_baselines,
+            duplicate_aware_statistics=duplicate_aware_statistics,
         )
         candidates.append(candidate)
         evidence_rows.extend(evidence)
-    decisions = load_llm_decisions(llm_decisions_path)
-    apply_llm_decisions(candidates, decisions, evidence_rows)
-    apply_role_title_collision_guardrail(candidates)
-    candidates.sort(key=lambda row: (-row["overall_score"], row["candidate_id"]))
-    llm_tasks = build_llm_tasks(candidates, evidence_rows)
-    definition_tasks = build_definition_tasks(candidates, evidence_rows)
+    decisions = {} if discovery_only else load_llm_decisions(llm_decisions_path)
+    if not discovery_only:
+        apply_llm_decisions(candidates, decisions, evidence_rows)
+        apply_role_title_collision_guardrail(candidates)
+    candidates.sort(key=lambda row: (
+        -(row["overall_score"] if row["overall_score"] is not None else -1.0),
+        row["stable_candidate_id"],
+    ))
+    llm_tasks = [] if discovery_only else build_llm_tasks(candidates, evidence_rows)
+    definition_tasks = [] if discovery_only else build_definition_tasks(candidates, evidence_rows)
 
     output_dir.mkdir(parents=True, exist_ok=True)
     for obsolete_name in (
@@ -1505,23 +1829,46 @@ def run_pipeline(
         obsolete_path = output_dir / obsolete_name
         if obsolete_path.exists():
             obsolete_path.unlink()
-    multi_year_full_input = len(records) > 1000 and len(years) >= 2
+    multi_year_full_input = len(as_of_records) > 1000 and len(year_records) >= 2
     metadata = {
         "input_file": str(input_path.resolve()),
-        "record_count": len(records),
+        "record_count": len(raw_records),
+        "as_of_record_count": len(views["as_of_records"]),
+        "as_of_independent_jd_unit_count": len(as_of_records),
+        "future_validation_record_count": len(future_validation_records),
+        "duplicate_aware": {
+            "as_of": as_of_audit,
+            "target": target_audit,
+            "historical_baseline": prior_audit,
+        },
+        "statistical_unit_mode": (
+            "DUPLICATE_AWARE_INDEPENDENT_JD"
+            if duplicate_aware_statistics else "RAW_JD_ABLATION_ONLY"
+        ),
         "years": years,
         "year_totals": year_totals,
         "target_window": selected_year,
         "target_window_jd_count": len(target_records),
+        "target_window_raw_jd_count": len(views["target_records"]),
+        "data_views": {
+            "as_of_records": "year <= target_window; the only view used for discovery statistics and IDF",
+            "target_records": "year == target_window; duplicate-aware independent JD units",
+            "future_validation_records": "year > target_window; excluded from discovery and ranking",
+            "strict_historical_backtest": config.strict_historical_backtest,
+            "future_records_present": bool(future_validation_records),
+            "future_records_used_for_discovery": False,
+        },
         "data_scope": (
-            "2026全量单窗口" if len(records) > 1000 and years == [2026]
-            else f"{years[0]}—{years[-1]}全量跨年" if multi_year_full_input
+            "2026全量单窗口" if len(as_of_records) > 1000 and years == [2026]
+            else f"{years[0]}—{selected_year}全量跨年" if multi_year_full_input
             else "小样本演示"
         ),
         "community_algorithm": "Louvain第一阶段局部模块度优化 + 新兴种子技能锚定局部簇（均为标准库确定性实现）",
         "workflow": "Louvain社区与新兴种子局部簇双通道 -> 合并去重 -> 规则硬门槛 -> 不确定候选LLM语义裁决 -> 证据复核 -> 人工审核",
         "history_tracking_enabled": False,
-        "baseline_scope": "目标窗口之前的岗位基线" if any(year < selected_year for year in years) else "同窗口已有岗位回退基线",
+        "baseline_scope": "目标窗口之前的岗位基线；无历史记录时不回退到目标窗口",
+        "idf_scope": "as_of_records only; future_validation_records are excluded",
+        "skill_novelty_scope": "candidate skills vs historically observed role skills only; no duty or title dependency",
         "sim_final": "0.45*Sim_skill + 0.25*Coverage_cluster + 0.20*Sim_duty + 0.10*Sim_title",
         "duty_similarity_fallback": "当前使用职责集合Jaccard；接入向量模型后可替换为Embedding余弦相似度",
         "llm_policy": "通过硬门槛且规则无法确认岗位边界的候选进入LLM三分类；岗位定义仅对确认后的潜在独立岗位候选生成；LLM不得修改程序统计值",
@@ -1531,11 +1878,12 @@ def run_pipeline(
         "position_alias_guardrail_entry_count": len(position_alias_index),
         "llm_decisions_file": str(llm_decisions_path.resolve()) if llm_decisions_path else "",
         "candidate_experiment": candidate_experiment,
+        "discovery_only": discovery_only,
         "config": asdict(config),
         "formal_conclusion_allowed": (
             not candidate_experiment
             and
-            len(records) > 1000
+            len(as_of_records) > 1000
             and multi_year_full_input
             and len(target_records) >= config.min_window_jds
             and not llm_tasks
@@ -1550,10 +1898,7 @@ def run_pipeline(
     write_json(output_dir / "LLM岗位定义任务.json", definition_tasks)
 
     cluster_rows = flatten_cluster_rows({selected_year: clusters}, skill_names, duty_names)
-    baseline_records = [record for record in records if (record_year(record) or 9999) < selected_year]
-    if not baseline_records:
-        baseline_records = records
-    baseline = baseline_rows(baseline_records, skill_names, duty_names)
+    baseline = baseline_rows(prior_records, skill_names, duty_names)
     review_queue = build_review_queue(candidates)
     write_csv(output_dir / "目标窗口能力簇.csv", cluster_rows, [
         "cluster_id", "year", "skill_count", "skill_ids", "skill_names",
@@ -1572,7 +1917,9 @@ def run_pipeline(
         "core_responsibilities", "required_skills", "bonus_skills", "typical_scenarios",
         "nearest_existing_job", "sim_skill", "coverage_cluster", "sim_duty", "sim_title",
         "sim_final", "novelty", "baseline_candidates", "difference_from_existing_job", "window_support",
-        "role_title_evidence",
+        "role_title_evidence", "stable_candidate_id", "candidate_fingerprint",
+        "nearest_existing_role_by_skill", "skill_similarity", "skill_novelty",
+        "score_version", "legacy_v1", "unified_v2", "score_diagnostics", "quality_flags",
         "demand_strength_score", "novelty_score", "cohesion_score", "universality_score", "independence_score",
         "credibility_score", "overall_score", "representative_jd_ids", "evidence_ids",
         "review_status", "low_confidence_due_to_window_size", "baseline_fallback_used",
@@ -1618,6 +1965,11 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="标记为候选字典实验；即使流程完成也禁止输出正式结论",
     )
+    parser.add_argument(
+        "--discovery-only",
+        action="store_true",
+        help="仅执行 Louvain + Emerging-seed 与候选排序，不产生语义治理任务",
+    )
     parser.add_argument("--min-skill-df", type=int, default=2)
     parser.add_argument("--min-edge-cooccurrence", type=int, default=2)
     parser.add_argument("--min-cluster-support", type=int, default=2)
@@ -1647,6 +1999,7 @@ def main() -> None:
         llm_decisions_path=Path(args.llm_decisions) if args.llm_decisions else None,
         candidate_experiment=args.candidate_experiment,
         position_dictionary_path=Path(args.position_dictionary) if args.position_dictionary else None,
+        discovery_only=args.discovery_only,
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 

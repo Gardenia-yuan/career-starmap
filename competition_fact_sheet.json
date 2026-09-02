@@ -1,0 +1,179 @@
+{
+  "schema_version": "career_starmap_competition_fact_sheet_v1",
+  "fact_source": "outputs/p8_competition_evidence_v1",
+  "current_status": {
+    "p0_to_p7": "PASS",
+    "p7": "P7_CLOSED",
+    "experiments": "EXPERIMENTS_A_TO_F_CLOSED",
+    "p8_input": "P8_INPUT_READY",
+    "delivery_target": "JD_DISCOVERY_V3_2_FINAL_EXTERNAL_DELIVERY_READY",
+    "p8_base": "P8_COMPETITION_DELIVERY_READY"
+  },
+  "architecture_modules": [
+    "多来源招聘 JD",
+    "可信数据治理",
+    "技能共现图",
+    "双通道能力簇发现",
+    "职责证据 + 多智能体反证",
+    "新岗位 / 已有岗位能力演化"
+  ],
+  "innovation_points": [
+    "从岗位标题发现转向能力结构发现",
+    "Louvain + Emerging-seed 双通道能力簇发现",
+    "技能高召回发现 + 职责高精度边界验证",
+    "新岗位发现 + 已有岗位能力演化统一治理"
+  ],
+  "aidd": {
+    "stable_candidate_id": "CAND_2023_D7080B349414",
+    "status": "HUMAN_APPROVED_NEW_POSITION_CANDIDATE",
+    "publication_status": "NOT_PUBLISHED",
+    "baseline_year": 2022,
+    "target_year": 2023,
+    "rank": 38,
+    "discovery_score": 0.8079,
+    "independent_support": 40,
+    "company_support": 32,
+    "effective_company_support": 32.0,
+    "nearest_existing_role": "算法工程师",
+    "skills": [
+      "计算化学",
+      "分子生成",
+      "计算生物学"
+    ],
+    "responsibility_patterns": [
+      "药物研发领域的AI算法；研发与优化；构建算法的核心竞争力；提升早期药物研发的效率 [8 JD / 8 companies]",
+      "计算化学、云计算和人工智能等技术在药物发现和开发研究中的应用；发掘 [5 JD / 5 companies]",
+      "CADD助理研究员；带领；带领CADD助理研究员承担研发任务 [1 JD / 1 companies]",
+      "大模型和知识图谱相关研发项目；参与 [1 JD / 1 companies]"
+    ],
+    "business_outputs": [
+      "计算平台 [2 JD / 2 companies]",
+      "预训练模型 [2 JD / 2 companies]",
+      "基于口袋的全新分子生成算法 [1 JD / 1 companies]",
+      "适用于医疗领域的AI大模型；医疗领域的AI大模型；在多项下游任务中取得SOTA结果 [1 JD / 1 companies]",
+      "AI辅助药物分子生成、分子优化、分子动力学模拟等能力；药物研发领域的AI能力；提升早期药物研发的效率 [1 JD / 1 companies]"
+    ],
+    "scenarios": [
+      "药物研发或新药发现 [5 JD]",
+      "分子生成与设计 [3 JD]",
+      "分子模拟与计算 [2 JD]"
+    ],
+    "governance_dimensions": {
+      "existing_role_coverage": "MEDIUM",
+      "duty_closure_difference": "HIGH",
+      "output_difference": "MEDIUM",
+      "cross_company_boundary_repeat": "HIGH"
+    },
+    "quality_flags": [
+      "SOURCE_CONCENTRATED"
+    ],
+    "agent_recommendation": "PROPOSE_NEW_POSITION",
+    "human_review_action": "CONFIRM",
+    "future_year_use": {
+      "candidate_generation": false,
+      "ranking": false,
+      "idf": false,
+      "existing_role_decision": false,
+      "future_validation_postponed": true,
+      "source_validation": {
+        "target_year": 2023,
+        "years_read": [
+          2022,
+          2023
+        ],
+        "future_years_forbidden": [
+          2024,
+          2025,
+          2026
+        ],
+        "future_records_used_for_discovery": false
+      }
+    }
+  },
+  "duplicate_experiment": {
+    "raw_units": 63417,
+    "independent_units": 50342,
+    "duplicates_removed": 13075,
+    "raw_nodes": 4396,
+    "dedup_nodes": 4316,
+    "raw_edges": 32051,
+    "dedup_edges": 31665,
+    "raw_candidates": 230,
+    "dedup_candidates": 219,
+    "top20_overlap": 3
+  },
+  "novelty_experiment": {
+    "top20_overlap": 3,
+    "governance_change_status": "NOT_COMPUTABLE"
+  },
+  "score_experiment": {
+    "top20_overlap": 9,
+    "top50_overlap": 20,
+    "rank_correlation": 0.348683,
+    "aidd_legacy_rank": 35,
+    "aidd_new_rank": 38,
+    "aidd_legacy_score": 0.8158,
+    "aidd_new_score": 0.8079
+  },
+  "cluster_channels": {
+    "louvain": 211,
+    "emerging": 8,
+    "emerging_high_value": 2
+  },
+  "agent_value": {
+    "sample_size": 9,
+    "skill_novelty_new_like": 9,
+    "final_new": 1,
+    "reduction_count": 8,
+    "sample_level_reduction_rate": 0.888889,
+    "metric_boundary": "sample-level over-creation reduction; not accuracy, precision, recall, or population false-positive reduction"
+  },
+  "governance_distribution": {
+    "NEW": 1,
+    "UPDATE": 3,
+    "DIRECTION": 3,
+    "DEFER": 2,
+    "REJECT": 0
+  },
+  "ability_update_bundles": [
+    {
+      "target_position_name": "算法工程师",
+      "review_outcome": "HUMAN_PENDING",
+      "system_recommendation": "PARTIAL_ACCEPT_RECOMMENDED"
+    },
+    {
+      "target_position_name": "运维工程师",
+      "review_outcome": "HUMAN_PENDING",
+      "system_recommendation": "PARTIAL_ACCEPT_RECOMMENDED"
+    }
+  ],
+  "validation": {
+    "section_46_traceability": "21/21",
+    "protected_assets": 63,
+    "p8_input_existing_tests": 149,
+    "p8_input_new_tests": 16,
+    "p8_input_combined_tests": 165,
+    "frozen_changed_count": 0
+  },
+  "formal_writes": {
+    "position_dictionary": 0,
+    "skill_dictionary": 0,
+    "formal_graph": 0
+  },
+  "external_usage": {
+    "api_calls": 0,
+    "llm_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_cny": 0.0
+  },
+  "legacy_id_policy": "CAND_AUTO_xxx is lineage-only and never the current primary candidate ID",
+  "latest_competition_overlay": {
+    "fact_source": "competition_fact_sheet_v3_2.json",
+    "readiness_label": "JD_DISCOVERY_V3_2_FINAL_EXTERNAL_DELIVERY_READY",
+    "candidate_count": 164,
+    "community_decision": "NO_CLEAR_WINNER_KEEP_BASELINE",
+    "human_review_complete": true,
+    "video_in_current_scope": false
+  }
+}

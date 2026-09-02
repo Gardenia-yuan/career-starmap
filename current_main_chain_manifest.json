@@ -1,0 +1,102 @@
+{
+  "schema_version": "career_starmap_current_main_chain_v2",
+  "updated_at": "2026-08-25",
+  "status": "JD_DISCOVERY_V3_2_FINAL_EXTERNAL_DELIVERY_READY",
+  "documentation_entry": "docs/project_docs/current/README.md",
+  "documentation_file_count": 23,
+  "long_form_writing_package": "deliverables/Career_Starmap_v3.2_个人负责模块最终交付说明.md",
+  "fact_source": "competition_fact_sheet_v3_2.json",
+  "repository_inventory": {
+    "json": "repository_inventory.json",
+    "csv": "repository_file_roles.csv",
+    "generator": "scripts/audit_current_repository.py",
+    "scope": "local_repository_governance",
+    "included_in_public_export": false
+  },
+  "current_scripts": [
+    "scripts/run_discovery_phase0_to4.py",
+    "scripts/run_phase5_candidate_semantic_enrichment.py",
+    "scripts/run_phase5_5_existing_role_semantic_baseline.py",
+    "scripts/run_phase6_1_governance_rule_recalibration.py",
+    "scripts/run_phase6_2_human_review_queue.py",
+    "scripts/run_phase6_3_human_review_validation.py",
+    "scripts/run_phase7_existing_position_dual_channel.py",
+    "scripts/run_p8_competition_evidence.py",
+    "scripts/build_p8_competition_delivery.py",
+    "scripts/run_github_smoke.py",
+    "scripts/finalize_competition_v3_2_community_post_review.py",
+    "scripts/build_competition_v3_2_final_handoff.py",
+    "scripts/audit_competition_v3_2_final_handoff.py"
+  ],
+  "supporting_current_scripts": [
+    "scripts/evaluate_english_jd_language_routing.py",
+    "scripts/run_english_jd_compat.py",
+    "scripts/run_phase6_candidate_agent_governance.py",
+    "scripts/build_phase6_2_human_review_workbook.mjs",
+    "scripts/run_full_batch_zero_llm.py",
+    "scripts/audit_current_repository.py"
+  ],
+  "current_source_roots": [
+    "src/discovery",
+    "src/agent_governance",
+    "src/competition"
+  ],
+  "foundation_source_roots": [
+    "src/acquisition",
+    "src/analytics",
+    "src/common",
+    "src/pipeline",
+    "src/preprocessing"
+  ],
+  "optional_service_roots": [
+    "career-starmap-agent-jd-data-acquisition/services/jd-source-hub"
+  ],
+  "compatibility_modules": [
+    "src/preprocessing/multilingual_jd.py",
+    "src/pipeline/restored_skill_v33",
+    "src/pipeline/run_restored_skill_v33.py",
+    "src/discovery/llm_workflow.py",
+    "src/discovery/run_guarded_llm_tasks.py"
+  ],
+  "current_configs": [
+    "config/main_pipeline_candidate_v2.json",
+    "config/english_jd_compat_v1.json",
+    "config/english_jd_language_routing_selected_v1.json",
+    "config/english_jd_translation_llm_v1.json",
+    "config/phase5_5_semantic_baseline_v1.json",
+    "config/phase6_governance_rules_v2.json",
+    "config/agent_governance_v1.json",
+    "config/project_scope_20260803.json",
+    "config/career_source_integration_v1.json"
+  ],
+  "current_dictionary_root": "data/dictionaries/versions/main_pipeline_candidate_v2",
+  "current_outputs": [
+    "outputs/full_2022_2026_v3_1",
+    "outputs/competition_v3_2"
+  ],
+  "historical_full_run": {
+    "path": "outputs/historical_pre_p8/full_run_zero_llm_20220807",
+    "current_v3_result": false,
+    "reason": "T15 duplicate clusters and responsibility governance were not integrated"
+  },
+  "formal_writes": {
+    "position_dictionary": 0,
+    "skill_dictionary": 0,
+    "formal_graph": 0
+  },
+  "p8_base_status": "P8_COMPETITION_DELIVERY_READY",
+  "current_full_run": {
+    "path": "outputs/full_2022_2026_v3_1",
+    "duplicate_aware": true,
+    "target_cutoff": "2026-03-10",
+    "candidate_count": 164,
+    "frozen": true
+  },
+  "current_delivery": {
+    "handoff": "handoff/CURRENT_DELIVERY.md",
+    "presentation": "handoff/ppt/Career_Starmap_v3.2_核心展示页终稿.pptx",
+    "github_export": "github_export/Career-Starmap",
+    "external_package_root": "outputs/competition_v3_2/final_external_delivery",
+    "video_in_scope": false
+  }
+}

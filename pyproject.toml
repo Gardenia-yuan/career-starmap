@@ -61,7 +61,7 @@ namespaces = true
 "src.platform" = ["static/*"]
 
 [tool.pytest.ini_options]
-addopts = "-m 'not integration'"
+addopts = "-m 'not integration and not delivery_artifact and not public_export'"
 testpaths = ["tests"]
 norecursedirs = [
   ".git",
@@ -72,6 +72,8 @@ norecursedirs = [
 ]
 markers = [
   "integration: requires external model credentials and sample resume files",
+  "delivery_artifact: requires generated competition delivery artifacts",
+  "public_export: runs only inside the generated public export tree",
 ]
 
 [tool.coverage.run]
